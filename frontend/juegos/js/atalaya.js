@@ -152,10 +152,15 @@ async function iniciar() {
   const bAm = crearBateria(scene, tMet, RC.mats.hesco, sAm.pos, sAm.giro, { tubos: [4, 3], largo: 2.6, radio: 0.13 });
   // Dotación del puesto, de cuerpo real (MakeHuman, CC0): radio en la batería, guardia en el antimisil, veterano en el campamento
   // y una soldada junto al blindado.
+  // Cada uno tiene su rol: el de radio reporta, el guardia patrulla entre dos puntos, el jefe señala y la centinela vigila.
   const dotacion = [];
-  const enBateria = (n, b, x, z, giro) => { b.base.updateMatrixWorld(true); const p = b.base.localToWorld(new THREE.Vector3(x, 0, z)); p.y = P.terreno(p.x, p.z); dotacion.push(S.plantar(scene, n, p, b.base.rotation.y + giro)); };
-  enBateria('soldado-radio', bSam, 1.4, -4.4, Math.PI * 0.85); enBateria('soldado-guardia', bAm, -1.2, -4.2, Math.PI * 1.1);
-  for (const [n, ds, lat, giro] of [['soldado-veterano', -14, -8.5, Math.PI / 2], ['soldada-guardia', 7, 4.1, 0.4]]) { const s = sitio(ds, lat); dotacion.push(S.plantar(scene, n, s.pos, s.giro + giro)); }
+  const miembro = (n, p, giro, rol, rutina) => { const s = S.plantar(scene, n, p, giro); s.hacer(rutina[0], { fundido: 0, desde: Math.random() });
+    dotacion.push({ s, rol, rutina, paso: 0, t: 4 + Math.random() * 4, giroCasa: giro, golpe: 0, festejo: 0, ida: true, a: p.clone(), b: p.clone() }); return dotacion[dotacion.length - 1]; };
+  const enBateria = (b, x, z) => { b.base.updateMatrixWorld(true); const p = b.base.localToWorld(new THREE.Vector3(x, 0, z)); p.y = P.terreno(p.x, p.z); return p; };
+  miembro('soldado-radio', enBateria(bSam, 1.4, -4.4), bSam.base.rotation.y + Math.PI * 0.85, 'radio', ['Idle_TalkingPhone_Loop', 'Idle_Loop', 'Idle_TalkingPhone_Loop', 'Idle_FoldArms_Loop']);
+  { const m = miembro('soldado-guardia', enBateria(bAm, -1.2, -4.2), bAm.base.rotation.y + Math.PI, 'patrulla', ['Idle_Loop']), s = sitio(-8, 13.5); m.b.copy(s.pos); }
+  { const s = sitio(-14, -8.5); miembro('soldado-veterano', s.pos, s.giro + Math.PI / 2, 'jefe', ['Idle_Talking_Loop', 'Idle_FoldArms_Loop', 'Idle_Loop']); }
+  { const s = sitio(7, 4.1); miembro('soldada-guardia', s.pos, s.giro + 0.4, 'centinela', ['Idle_Loop', 'Idle_FoldArms_Loop', 'Idle_Loop', 'Interact']); }
   const PUESTO = new THREE.Vector3(veh.x, veh.y, veh.z);
   const aereo = crearAereo(scene, tMet, { estela: estelaAerea, impacto: impactoAereo, derribo: derriboAereo, lanza: lanzaAereo, estalla: estallaPropio, bengalas: bengalasAereo }, (x, z) => P.terreno(x, z));
   const mesa = crearMesa(P, PUESTO, { sam: SAM.alcance, am: AM.alcance });
@@ -178,7 +183,7 @@ async function iniciar() {
     restos: [[sP + 130, 1, 0.5], [sP + 230, -1, -0.4], [sP - 60, 1, 2.6]], crateres: [[sP + 40, 3.8, 1.5], [sP + 85, -14, 3], [sP + 140, 22, 3.5], [sP + 200, -4.2, 1.4]], redes: [] };
   const guerra = crearGuerra(scene, P, INI, zonaGuerra, { tex: { oxido: tOxido, hormigon: tHormigon, barro: tBarro, quemado: tQuemado, tela: tTela }, vehiculo: camion.grupo, excluir: camion.carga, evitar: campos });
   const evitar = campos.concat(tiradores.lista.map((t) => ({ centro: new THREE.Vector3(t.x, t.y, t.z), radio: 3.5 })), guerra.zonas, [{ centro: new THREE.Vector3(veh.x, veh.y, veh.z), radio: 8 }],
-    [{ centro: sSam.pos, radio: 9 }, { centro: sAm.pos, radio: 7 }], dotacion.map((o) => ({ centro: o.position, radio: 1.6 })));
+    [{ centro: sSam.pos, radio: 9 }, { centro: sAm.pos, radio: 7 }], dotacion.flatMap((m) => [{ centro: m.a, radio: 1.6 }, { centro: m.b, radio: 1.6 }]));
   const paisaje = crearPaisaje(scene, P, { tex: { abeto: iAbeto, pino: iPino, joven: iJoven, pasto: iPasto }, mod: { joven: mJoven, helecho: mHelecho, tocon: mTocon, rocas: mRocas, tronco: mTronco }, evitar, msaa: q.msaa, densidad: Math.min(1, q.distancia) });
   const humo = new Particulas(scene, Math.round(1000 * q.particulas), { aditivo: false, suave: 1 }), fuego = new Particulas(scene, Math.round(420 * q.particulas), { aditivo: true, suave: 0.75 });
   const estelas = new Particulas(scene, Math.round(3600 * q.particulas), { aditivo: false, suave: 1 }), brillo = new Particulas(scene, Math.round(500 * q.particulas), { aditivo: true, suave: 0.6 });
@@ -225,6 +230,7 @@ async function iniciar() {
     if (est.tv >= finOla[est.ola - 1] && !vivos) {
       const bono = 250 * est.ola; est.puntos += bono; est.integ = Math.min(100, est.integ + 15); est.intN = Math.min(6, est.intN + 1); if (est.ola % 3 === 0) est.kits++;
       est.sam = Math.min(SAM_MAX, est.sam + 4); est.am = Math.min(AM_MAX, est.am + 5);
+      for (const m of dotacion) m.festejo = 2.2 + Math.random();
       for (const t of tiradores.lista) if (t.viva) { t.viva = false; t.obj.visible = false; }   // los que quedaban se retiran
       mensaje(`Oleada ${est.ola} rechazada · +${bono} puntos`, 3); radio('Mando: buen trabajo, Sierra 07. Recarguen, viene otra.');
       est.respiro = RESPIRO;
@@ -244,6 +250,7 @@ async function iniciar() {
     for (let i = 0, N = n(40); i < N; i++) { const g = 0.75 + Math.random() * 0.3; humo.emitir(x + (Math.random() - 0.5) * 1.2, y + 0.6 + Math.random(), z + (Math.random() - 0.5) * 1.2, (Math.random() - 0.5) * 2, 1.5 + Math.random() * 3.5, (Math.random() - 0.5) * 2, 3.5 + Math.random() * 3, (1.6 + Math.random() * 1.2) * Math.max(0.5, k), 0.2 * g * luz, 0.19 * g * luz, 0.18 * g * luz, 0.4, -0.5, 0.7, 2.4); }
     destello.position.set(x, y + 1.2, z); destello.intensity = Math.max(destello.intensity, 300 * k);
     const d = Math.hypot(x - veh.x, y - veh.y, z - veh.z); if (d < 30) sacudida.sumar(k * clamp(12 / (d + 6), 0, 0.8));
+    for (const m of dotacion) if (Math.hypot(m.s.obj.position.x - x, m.s.obj.position.z - z) < 14 * k + 4) m.golpe = 0.4;
     if (sonidoOn && audio.activo() && !real.explosion(k, d)) ruido({ dur: 1.4, vol: 0.8 * clamp(25 / (d + 5), 0.15, 1) * k, tipo: 'lowpass', f: 900, f2: 60, q: 0.7 });
   }
   function avisoDron(d, que) { if (que === 'picada') mensaje(d.tipo === 'fibra' ? '¡FPV de fibra en picada! El inhibidor no lo para' : '¡Suicida en picada!', 1.6, true); else if (que === 'llamada') radio('El de reconocimiento marcó el puesto: vienen dos suicidas por detrás.'); else if (que === 'bomba') mensaje('¡Bomba soltada!', 1.4, true); }
@@ -312,6 +319,36 @@ async function iniciar() {
     const f = lejania(e.pos);
     for (let i = 0; i < 12; i++) brillo.emitir(e.pos.x, e.pos.y, e.pos.z, e.vel.x * 0.15 + (Math.random() - 0.5) * 50, -5 - Math.random() * 20, e.vel.z * 0.15 + (Math.random() - 0.5) * 50, 2.4 + Math.random(), 2.2 * f, 4, 3.2, 2.2, 1, 6, 0.6, 0);
     mensaje('El avión rompe y suelta bengalas', 1.3);
+  }
+
+  // ───────────── La dotación: lo que hace cada soldado según lo que pasa ─────────────
+  // Peligro encima (dron cerca o en picada, misil a menos de 1,2 km, lanzacohetes apuntando): se agachan a cubierto mirando
+  // la amenaza. Amenaza a la vista: la miran; el de radio la reporta y el jefe la señala. Calma: cada uno en su rutina.
+  // Una explosión cerca los sacude; al rechazar una oleada asienten.
+  const rumbo = (o, p) => Math.atan2(p.x - o.x, p.z - o.z);
+  function tripulacion(dt) {
+    let cerca = null, dc = 3000, peligro = false;
+    if (est.fase === 'juego') {
+      for (const d of drones.lista) if (d.viva && d.detectada) { const k = d.pos.distanceTo(PUESTO); if (k < dc) { dc = k; cerca = d; } if (k < 110 || d.estado === 'picada') peligro = true; }
+      for (const e of aereo.lista) if (e.detectada) { const k = e.pos.distanceTo(PUESTO); if (e.tipo !== 'caza' && k < 1200) peligro = true; if (k < dc) { dc = k; cerca = e; } }
+      for (const t of tiradores.lista) if (t.viva && t.estado === 'apunta') { peligro = true; if (!cerca) cerca = t; }
+    }
+    for (const m of dotacion) {
+      const s = m.s, o = s.obj.position; m.t -= dt;
+      if (m.golpe > 0) { m.golpe -= dt; s.hacer('Hit_Chest', { una: true, fundido: 0.08 }); continue; }
+      if (m.festejo > 0) { m.festejo -= dt; s.hacer('Yes'); continue; }
+      if (peligro) { s.hacer('Crouch_Idle_Loop', { fundido: 0.25 }); if (cerca) s.mirar(rumbo(o, cerca.pos), dt, 3); continue; }
+      if (cerca) { s.mirar(rumbo(o, cerca.pos), dt, 3); s.hacer(m.rol === 'radio' ? 'Idle_TalkingPhone_Loop' : m.rol === 'jefe' ? 'Idle_Rail_Call' : 'Idle_Loop'); continue; }
+      if (m.rol === 'patrulla') {
+        const meta = m.ida ? m.b : m.a, dx = meta.x - o.x, dz = meta.z - o.z, d = Math.hypot(dx, dz);
+        if (m.t > 0) { s.hacer('Idle_Loop'); s.mirar(m.ida ? m.giroCasa : m.giroCasa + Math.PI, dt, 2); }
+        else if (d > 0.3) { s.hacer('Walk_Loop'); s.mirar(Math.atan2(dx, dz), dt, 4); o.x += (dx / d) * 1.2 * dt; o.z += (dz / d) * 1.2 * dt; o.y = P.terreno(o.x, o.z); }
+        else { m.ida = !m.ida; m.t = 4 + Math.random() * 3; }
+      } else {
+        if (m.t <= 0) { m.paso = (m.paso + 1) % m.rutina.length; m.t = 6 + Math.random() * 5; }
+        s.hacer(m.rutina[m.paso]); s.mirar(m.giroCasa, dt, 1.5);
+      }
+    }
   }
 
   // ───────────── Equipo ─────────────
@@ -656,7 +693,7 @@ async function iniciar() {
         if (est.fase === 'caida' && (est.fin -= dt) <= 0) fin();
       }
     }
-    if (!pausado) { humo.actualizar(dt, camara, altoPx); fuego.actualizar(dt, camara, altoPx); estelas.actualizar(dt, camara, altoPx); brillo.actualizar(dt, camara, altoPx); destello.intensity *= Math.exp(-dt * 9); mira.acierto -= dt; if (msgT > 0 && (msgT -= dt) <= 0) hMsg.classList.remove('ver'); }
+    if (!pausado) { tripulacion(dt); S.actualizar(dt, camara.position, 260); humo.actualizar(dt, camara, altoPx); fuego.actualizar(dt, camara, altoPx); estelas.actualizar(dt, camara, altoPx); brillo.actualizar(dt, camara, altoPx); destello.intensity *= Math.exp(-dt * 9); mira.acierto -= dt; if (msgT > 0 && (msgT -= dt) <= 0) hMsg.classList.remove('ver'); }
     camion.grupo.updateMatrixWorld(true);
     moverCamara(dt);
     if (combate && est.fase !== 'resultado') combatir(dt);

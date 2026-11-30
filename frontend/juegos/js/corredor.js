@@ -28,7 +28,8 @@ import { Torreta, VEL_BALA } from './co-arma.js';
 import { crearHeridos, HERIDOS, RADIO_SUBIR } from './co-heridos.js';
 import { crearInterceptores, INTERCEPTORES } from './co-interceptores.js';
 import { Radar } from './co-radar.js';
-import { crearEmboscadas, NOMBRE_TIRADOR, figura, PROPIO } from './co-cohetes.js';
+import { crearEmboscadas, NOMBRE_TIRADOR } from './co-cohetes.js';
+import { cargarSoldados } from './soldados.js';
 import { crearCampamento } from './co-campo.js';
 import { crearPaisaje } from './co-paisaje.js';
 import { crearGuerra, crearFrente, GUERRA_RUTA, GUERRA_TRAMO } from './co-guerra.js';
@@ -199,13 +200,14 @@ function repartir(gltf, matrices, { sombra = true, hojas = false } = {}) {
 }
 
 async function iniciar() {
-  const [cielo, tAsf, tTer, tGra, tMet, mBarrera, mBidon, mCaja, mBarril, mBotiquin, mEstufa, mJoven, mHelecho, mTocon, mRocas, mTronco, iAbeto, iPino, iJoven, iPasto, tOxido, tHormigon, tBarro, tQuemado, tTela] = await Promise.all([
+  const [cielo, tAsf, tTer, tGra, tMet, mBarrera, mBidon, mCaja, mBarril, mBotiquin, mEstufa, mJoven, mHelecho, mTocon, mRocas, mTronco, iAbeto, iPino, iJoven, iPasto, tOxido, tHormigon, tBarro, tQuemado, tTela, SOLD] = await Promise.all([
     avance(new HDRLoader().loadAsync(`${BASE}cielo/${SOLEADO ? 'kloofendal_48d_partly_cloudy_puresky' : (MIS.cielo || 'kloppenheim_06_puresky')}_2k.hdr`)),
     textura('asphalt_02', '2k'), textura('leafy_grass', '1k'), textura('sandy_gravel_02', '1k'), textura('green_metal_rust', '1k'),
     modelo('concrete_road_barrier'), modelo('metal_jerrycan'), modelo('wooden_crate_02'), modelo('barrel_03'), modelo('medical_box'), modelo('barrel_stove'),
     modelo('fir_sapling'), modelo('fern_02'), modelo('tree_stump_01'), modelo('rock_moss_set_01'), modelo('dead_tree_trunk'),
     impostor('abeto'), impostor('pino'), impostor('abeto_joven'), impostor('pasto'),
     textura('rusty_metal_02', '1k'), textura('chipped_concrete', '1k'), textura('brown_mud_02', '1k'), textura('burned_ground_01', '1k'), textura('denim_fabric', '1k'),
+    cargarSoldados(['soldado-guardia', 'soldado-radio'], avance),
   ]);
 
   // Cielo y sol.
@@ -268,7 +270,7 @@ async function iniciar() {
   let guerra = null;
   const drones = crearDrones(scene, P, SALIDA, MIS.drones, { oleada: radioOleada, red: (p) => !!guerra && guerra.enRed(p), enRed: enRedDron, aviso: avisoDron, impacto: impactoDron, choque: choqueDron, derribo: derriboDron, bomba: bombaDron, humo: humoDron });
   const radar = new Radar($('hRadar'));
-  const heridos = crearHeridos(scene, P, SALIDA, MIS.heridos);
+  const heridos = crearHeridos(scene, P, SALIDA, MIS.heridos, SOLD);
   const propios = crearInterceptores(scene, (x, z) => P.terreno(x, z), { caza: cazaPropio, golpe: golpePropio, recuperado: recuperadoPropio });
   NOMBRES.tirador = NOMBRE_TIRADOR;
   const tiradores = crearEmboscadas(scene, P, SALIDA, MIS.emboscadas || [], { aviso: avisoCohete, disparo: disparoCohete, estela: estelaCohete, impacto: impactoCohete, suelo: sueloCohete, abatido: abatidoTirador }, MIS.cohetes);
@@ -289,8 +291,8 @@ async function iniciar() {
     sonido: (d, pan) => { if (sonidoOn && real.listo) real.lejana(d, pan); },
   }, 1 + 0.15 * (NIVEL - 1));
   if (gtao) { const r0 = gtao.render.bind(gtao); gtao.render = (...a) => { paisaje.ocultarImpostores(true); guerra.grupo.visible = false; r0(...a); guerra.grupo.visible = true; paisaje.ocultarImpostores(false); }; }
-  // El mecánico que baja a reparar (figura hecha en código, uniforme oliva).
-  const mecanico = new THREE.Mesh(figura(false, PROPIO), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 })); mecanico.castShadow = true; mecanico.visible = false; scene.add(mecanico);
+  // El mecánico que baja a reparar: soldado de cuerpo real; camina a la puerta y se arrodilla junto al motor.
+  const mec = SOLD.plantar(scene, 'soldado-radio', new THREE.Vector3(), 0), mecanico = mec.obj; mec.oculto = true;
   let chispa = 0;
   const polvo = new Particulas(scene, Math.round(500 * q.particulas), { aditivo: false, suave: 1 });
   const humo = new Particulas(scene, Math.round(1000 * q.particulas), { aditivo: false, suave: 1 });
@@ -349,7 +351,7 @@ async function iniciar() {
   function salir() {
     veh.colocar(P, SALIDA, CARRIL); veh.aj.fuerza = AJUSTE.tactica.fuerza; auto.lat = CARRIL;
     Object.assign(est, CERO, { fase: 'ruta' }); Object.assign(salto, { y: 0, vy: 0, p: 0, vp: 0, r: 0, vr: 0 }); Object.assign(mira, { yaw: 0, pitch: -0.04, quieto: 0, fijo: null });
-    minas.reiniciar(); drones.reiniciar(); torreta.reiniciar(); heridos.reiniciar(); propios.reiniciar(); tiradores.reiniciar(); nubes.length = 0; mecanico.visible = false; for (const pu of puestos) Object.assign(pu, { hecho: false, t: 0, avisado: false }); camion.carga.children.forEach((o) => { o.visible = true; });
+    minas.reiniciar(); drones.reiniciar(); torreta.reiniciar(); heridos.reiniciar(); propios.reiniciar(); tiradores.reiniciar(); nubes.length = 0; mec.oculto = true; for (const pu of puestos) Object.assign(pu, { hecho: false, t: 0, avisado: false }); camion.carga.children.forEach((o) => { o.visible = true; });
     menus.cerrarTodo(); jugando = true; pausado = false; $('hud').hidden = false; document.body.classList.add('corriendo');
     frente.reiniciar(); colaRadio.length = 0; radioT = 0; charlaT = 25; hRadio.classList.remove('ver');
     for (const x of [...tiradores.lista, ...heridos.lista, ...guerra.tuneles]) x.radiado = false;
@@ -561,11 +563,12 @@ async function iniciar() {
         est.reparando = false; est.subir = 1.2; mensaje(`Reparado · blindaje ${est.integ} % · ${est.kits === 1 ? 'queda 1 kit' : 'quedan ' + est.kits + ' kits'}`, 2.6);
       }
     } else if (!est.reparando && est.subir > 0) est.subir -= dt;
-    const fuera = est.reparando || est.subir > 0; mecanico.visible = fuera;
+    const fuera = est.reparando || est.subir > 0; mec.oculto = !fuera;
     if (fuera) {   // del costado derecho a la altura del motor; bajando y subiendo, junto a la puerta
       const sp = Math.sin(veh.psi), cp = Math.cos(veh.psi), puerta = !est.reparando || est.repPausa > 0.2 ? 0 : 1, f = 0.3 + 1.2 * puerta, l = 1.35 + 0.25 * puerta;
-      const x = veh.x + sp * f + cp * l, z = veh.z + cp * f - sp * l; mecanico.position.set(x, P.terreno(x, z) + (puerta ? Math.sin(uT.value * 7) * 0.015 : 0), z);
+      const x = veh.x + sp * f + cp * l, z = veh.z + cp * f - sp * l; mecanico.position.set(x, P.terreno(x, z), z);
       mecanico.rotation.y = veh.psi - Math.PI / 2;
+      mec.hacer(puerta ? 'Fixing_Kneeling' : 'Idle_Loop', { fundido: 0.3 });
     }
   }
   function mision(dt) {
@@ -906,7 +909,7 @@ async function iniciar() {
     if (Math.abs(camara.fov - cam.fov) > 0.04) { camara.fov = cam.fov; camara.updateProjectionMatrix(); }
     sol.position.set(veh.x + C.dir.x * 200, veh.y + C.dir.y * 200, veh.z + C.dir.z * 200); sol.target.position.set(veh.x, veh.y, veh.z);
     fx.uniforms.uVel.value = est.fase === 'titulo' ? 0 : clamp((vel - 10) / 26, 0, 1);
-    paisaje.actualizar(camara.position, LEJOS);
+    paisaje.actualizar(camara.position, LEJOS); SOLD.actualizar(dt, camara.position, 180);
     if (lluvia) lluvia.mover(camara.position, dt);
   }
 
@@ -1022,7 +1025,7 @@ async function iniciar() {
   const seguir = () => { pausado = false; menus.cerrarTodo(); document.body.classList.add('corriendo'); };
   const alMenu = () => {
     jugando = false; pausado = false; est.fase = 'titulo'; est.integ = 100; $('hud').hidden = true; document.body.classList.remove('corriendo'); menus.cerrarTodo();
-    veh.colocar(P, SALIDA, CARRIL); minas.reiniciar(); drones.reiniciar(); torreta.reiniciar(); heridos.reiniciar(); propios.reiniciar(); tiradores.reiniciar(); nubes.length = 0; mecanico.visible = false; for (const pu of puestos) Object.assign(pu, { hecho: false, t: 0, avisado: false }); camion.carga.children.forEach((o) => { o.visible = true; }); Object.assign(salto, { y: 0, vy: 0, p: 0, vp: 0, r: 0, vr: 0 });
+    veh.colocar(P, SALIDA, CARRIL); minas.reiniciar(); drones.reiniciar(); torreta.reiniciar(); heridos.reiniciar(); propios.reiniciar(); tiradores.reiniciar(); nubes.length = 0; mec.oculto = true; for (const pu of puestos) Object.assign(pu, { hecho: false, t: 0, avisado: false }); camion.carga.children.forEach((o) => { o.visible = true; }); Object.assign(salto, { y: 0, vy: 0, p: 0, vp: 0, r: 0, vr: 0 });
     pintarMejor(); menus.abrir($('pTitulo'), 0);
   };
   // Con ratón: un clic sobre la escena lo captura para apuntar; Esc lo suelta y pausa.

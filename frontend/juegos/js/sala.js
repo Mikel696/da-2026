@@ -63,9 +63,10 @@ export async function crearSala(canvas, { progreso = () => {}, marcas = () => {}
     .actualizar(V0, 450);
 
   // Soldados de cuerpo real (MakeHuman, CC0; sin insignias): dos junto al blindado y dos en la trinchera.
-  for (const [f, l, giro, n] of [[-3.2, 3.6, 0.6, 'soldado-radio'], [-1.2, 3.9, -1.9, 'soldado-guardia'], [-8, -9.6, 0.2, 'soldado-veterano'], [-4, -10.2, -0.3, 'soldado-guardia']]) {
+  for (const [f, l, giro, n, clip, k] of [[-3.2, 3.6, 0.6, 'soldado-radio', 'Idle_TalkingPhone_Loop', 0], [-1.2, 3.9, -1.9, 'soldado-guardia', 'Idle_Loop', 0.3],
+    [-8, -9.6, 0.2, 'soldado-veterano', 'Idle_FoldArms_Loop', 0.6], [-4, -10.2, -0.3, 'soldado-guardia', 'Crouch_Idle_Loop', 0.1]]) {
     const p = V0.clone().addScaledVector(F, f).addScaledVector(R, l - 1.9); p.y = P.terreno(p.x, p.z) - (l < 0 ? 0.25 : 0);
-    S.plantar(scene, n, p, camion.grupo.rotation.y + giro);
+    S.plantar(scene, n, p, camion.grupo.rotation.y + giro).hacer(clip, { fundido: 0, desde: k });
   }
 
   // Drones dando vueltas delante del puesto; la torreta les tira ráfagas cortas con trazadora.
@@ -107,6 +108,7 @@ export async function crearSala(canvas, { progreso = () => {}, marcas = () => {}
     if (!visible || !activo || document.hidden) return;
     t += dt; tamano();
     const vel = QUIETO ? 0.3 : 1;
+    S.actualizar(dt * vel);
     for (const d of drones) {
       if (d.caida > 0) { d.caida -= dt; d.pos.y -= dt * 18; d.g.rotation.z += dt * 6; if (d.caida <= 0) { d.fase += Math.PI; d.vida = 1; d.g.rotation.set(0, 0, 0); } continue; }
       const a = d.fase + t * d.vel * vel;

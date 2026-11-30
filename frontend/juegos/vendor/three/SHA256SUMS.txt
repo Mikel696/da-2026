@@ -22,3 +22,6 @@ a277f848d1035c751c54d9706e579aeb74689126ced25723e53d52ac3f26f445 *./addons/postp
 cdea7be60452f61105375d2c18e4da2e8ce7b39a89246b1bb8fbf79319d58cfd *./addons/shaders/GTAOShader.js
 61da074a9ad8b2139dd164c96b8b62c299f056ce06c216e1f707c5151d997602 *./addons/shaders/PoissonDenoiseShader.js
 4b1455617135e6b477de76244de07547d95570643379b72f4758e50161b06072 *./addons/math/SimplexNoise.js
+fdafdf4aa11bbc65d89adb338efd844bedf94073702f9049240ff1f1ea48ad5f *./addons/loaders/DRACOLoader.js
+a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac *./addons/libs/draco/gltf/draco_decoder.wasm
+8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6 *./addons/libs/draco/gltf/draco_wasm_wrapper.js

@@ -4,69 +4,70 @@
   "edad": 0.42,
   "musculo": 0.68,
   "alto": 0.58,
-  "huesos": [
+  "clips": [
    [
-    "upperarm01.L",
-    [
-     0,
-     1,
-     0
-    ],
-    38
+    1,
+    "Idle_Loop"
    ],
    [
-    "upperarm01.R",
-    [
-     0,
-     1,
-     0
-    ],
-    -38
+    1,
+    "Idle_Talking_Loop"
    ],
    [
-    "lowerarm01.L",
-    [
-     1,
-     0,
-     0
-    ],
-    -14
+    1,
+    "Walk_Loop"
    ],
    [
-    "lowerarm01.R",
-    [
-     1,
-     0,
-     0
-    ],
-    -14
+    1,
+    "Jog_Fwd_Loop"
    ],
    [
-    "upperleg01.L",
-    [
-     0,
-     1,
-     0
-    ],
-    -3
+    1,
+    "Crouch_Idle_Loop"
    ],
    [
-    "upperleg01.R",
-    [
-     0,
-     1,
-     0
-    ],
-    3
+    1,
+    "Crouch_Fwd_Loop"
    ],
    [
-    "head",
-    [
-     0,
-     0,
-     1
-    ],
-    8
+    1,
+    "Fixing_Kneeling"
+   ],
+   [
+    1,
+    "Death01"
+   ],
+   [
+    1,
+    "Hit_Chest"
+   ],
+   [
+    1,
+    "Interact"
+   ],
+   [
+    2,
+    "Idle_FoldArms_Loop"
+   ],
+   [
+    2,
+    "Idle_TalkingPhone_Loop"
+   ],
+   [
+    2,
+    "Idle_Rail_Call"
+   ],
+   [
+    2,
+    "LayToIdle"
+   ],
+   [
+    2,
+    "Yes"
+   ],
+   [
+    2,
+    "Walk_Carry_Loop"
    ]
   ],
   "aligerar_casco": 20000
@@ -78,69 +79,70 @@
   "peso": 0.55,
   "alto": 0.52,
   "cejas": "eyebrow004",
-  "huesos": [
+  "clips": [
    [
-    "upperarm01.L",
-    [
-     0,
-     1,
-     0
-    ],
-    38
+    1,
+    "Idle_Loop"
    ],
    [
-    "lowerarm01.L",
-    [
-     1,
-     0,
-     0
-    ],
-    -10
+    1,
+    "Idle_Talking_Loop"
    ],
    [
-    "upperarm01.R",
-    [
-     0,
-     1,
-     0
-    ],
-    -40
+    1,
+    "Walk_Loop"
    ],
    [
-    "upperarm01.R",
-    [
-     1,
-     0,
-     0
-    ],
-    -28
+    1,
+    "Jog_Fwd_Loop"
    ],
    [
-    "lowerarm01.R",
-    [
-     1,
-     0,
-     0
-    ],
-    -100
+    1,
+    "Crouch_Idle_Loop"
    ],
    [
-    "head",
-    [
-     0,
-     0,
-     1
-    ],
-    -18
+    1,
+    "Crouch_Fwd_Loop"
    ],
    [
-    "head",
-    [
-     1,
-     0,
-     0
-    ],
-    -6
+    1,
+    "Fixing_Kneeling"
+   ],
+   [
+    1,
+    "Death01"
+   ],
+   [
+    1,
+    "Hit_Chest"
+   ],
+   [
+    1,
+    "Interact"
+   ],
+   [
+    2,
+    "Idle_FoldArms_Loop"
+   ],
+   [
+    2,
+    "Idle_TalkingPhone_Loop"
+   ],
+   [
+    2,
+    "Idle_Rail_Call"
+   ],
+   [
+    2,
+    "LayToIdle"
+   ],
+   [
+    2,
+    "Yes"
+   ],
+   [
+    2,
+    "Walk_Carry_Loop"
    ]
   ],
   "aligerar_casco": 20000
@@ -157,87 +159,70 @@
    0.35,
    0.25
   ],
-  "huesos": [
+  "clips": [
    [
-    "upperarm01.L",
-    [
-     0,
-     1,
-     0
-    ],
-    36
+    1,
+    "Idle_Loop"
    ],
    [
-    "upperarm01.R",
-    [
-     0,
-     1,
-     0
-    ],
-    -36
+    1,
+    "Idle_Talking_Loop"
    ],
    [
-    "upperarm01.L",
-    [
-     1,
-     0,
-     0
-    ],
-    -12
+    1,
+    "Walk_Loop"
    ],
    [
-    "upperarm01.R",
-    [
-     1,
-     0,
-     0
-    ],
-    -12
+    1,
+    "Jog_Fwd_Loop"
    ],
    [
-    "lowerarm01.L",
-    [
-     1,
-     0,
-     0
-    ],
-    -62
+    1,
+    "Crouch_Idle_Loop"
    ],
    [
-    "lowerarm01.R",
-    [
-     1,
-     0,
-     0
-    ],
-    -62
+    1,
+    "Crouch_Fwd_Loop"
    ],
    [
-    "lowerarm01.L",
-    [
-     0,
-     0,
-     1
-    ],
-    -38
+    1,
+    "Fixing_Kneeling"
    ],
    [
-    "lowerarm01.R",
-    [
-     0,
-     0,
-     1
-    ],
-    38
+    1,
+    "Death01"
    ],
    [
-    "head",
-    [
-     0,
-     0,
-     1
-    ],
-    -10
+    1,
+    "Hit_Chest"
+   ],
+   [
+    1,
+    "Interact"
+   ],
+   [
+    2,
+    "Idle_FoldArms_Loop"
+   ],
+   [
+    2,
+    "Idle_TalkingPhone_Loop"
+   ],
+   [
+    2,
+    "Idle_Rail_Call"
+   ],
+   [
+    2,
+    "LayToIdle"
+   ],
+   [
+    2,
+    "Yes"
+   ],
+   [
+    2,
+    "Walk_Carry_Loop"
    ]
   ],
   "aligerar_casco": 20000
@@ -249,51 +234,70 @@
   "musculo": 0.6,
   "alto": 0.55,
   "cejas": "eyebrow010",
-  "huesos": [
+  "clips": [
    [
-    "upperarm01.L",
-    [
-     0,
-     1,
-     0
-    ],
-    38
+    1,
+    "Idle_Loop"
    ],
    [
-    "upperarm01.R",
-    [
-     0,
-     1,
-     0
-    ],
-    -38
+    1,
+    "Idle_Talking_Loop"
    ],
    [
-    "lowerarm01.L",
-    [
-     1,
-     0,
-     0
-    ],
-    -16
+    1,
+    "Walk_Loop"
    ],
    [
-    "lowerarm01.R",
-    [
-     1,
-     0,
-     0
-    ],
-    -16
+    1,
+    "Jog_Fwd_Loop"
    ],
    [
-    "head",
-    [
-     0,
-     0,
-     1
-    ],
-    -12
+    1,
+    "Crouch_Idle_Loop"
+   ],
+   [
+    1,
+    "Crouch_Fwd_Loop"
+   ],
+   [
+    1,
+    "Fixing_Kneeling"
+   ],
+   [
+    1,
+    "Death01"
+   ],
+   [
+    1,
+    "Hit_Chest"
+   ],
+   [
+    1,
+    "Interact"
+   ],
+   [
+    2,
+    "Idle_FoldArms_Loop"
+   ],
+   [
+    2,
+    "Idle_TalkingPhone_Loop"
+   ],
+   [
+    2,
+    "Idle_Rail_Call"
+   ],
+   [
+    2,
+    "LayToIdle"
+   ],
+   [
+    2,
+    "Yes"
+   ],
+   [
+    2,
+    "Walk_Carry_Loop"
    ]
   ],
   "aligerar_casco": 20000

@@ -2,8 +2,8 @@
  "fuente": "MakeHuman Community (paquetes de recursos CC0)",
  "licencia": "CC0 1.0 (dominio público)",
  "url": "https://static.makehumancommunity.org/assets/assetpacks/index.html",
- "descargado": "2026-11-27 (paquetes makehuman_system_assets_cc0 y hats02_cc0)",
- "hecho_con": "MPFB 2.0.18 (MakeHuman Plugin For Blender, GPL; el resultado no hereda la licencia) en Blender 4.5.17 LTS, con un script: cuerpo, ropa y casco ajustados, pose propia horneada en la malla, texturas a 1024 px en WebP.",
+ "descargado": "2026-11-27 (paquetes makehuman_system_assets_cc0 y hats02_cc0) y 2026-11-30 (Universal Animation Library 1 y 2, Standard)",
+ "hecho_con": "MPFB 2.0.18 (MakeHuman Plugin For Blender, GPL; el resultado no hereda la licencia) en Blender 4.5.17 LTS, con un script (scripts/hornear-soldados/animar.py): cuerpo, ropa y casco con el esqueleto «default» de MakeHuman; los 16 movimientos de Quaternius pasados a ese esqueleto; malla comprimida con Draco y texturas a 1024 px en WebP.",
  "piezas": [
   {
    "que": "cuerpo base, formas y esqueleto «default»",
@@ -44,32 +44,48 @@
    ],
    "licencia": "CC0 1.0",
    "fuente": "http://www.makehumancommunity.org/node/2697"
+  },
+  {
+   "que": "movimientos: Idle_Loop, Idle_Talking_Loop, Walk_Loop, Jog_Fwd_Loop, Crouch_Idle_Loop, Crouch_Fwd_Loop, Fixing_Kneeling, Death01, Hit_Chest, Interact (Universal Animation Library, Standard)",
+   "autores": [
+    "Quaternius"
+   ],
+   "licencia": "CC0 1.0",
+   "fuente": "https://opengameart.org/content/universal-animation-library"
+  },
+  {
+   "que": "movimientos: Idle_FoldArms_Loop, Idle_TalkingPhone_Loop, Idle_Rail_Call, LayToIdle, Yes, Walk_Carry_Loop (Universal Animation Library 2, Standard)",
+   "autores": [
+    "Quaternius"
+   ],
+   "licencia": "CC0 1.0",
+   "fuente": "https://opengameart.org/content/universal-animation-library-2"
   }
  ],
  "archivos": [
   {
    "ruta": "soldada-guardia.glb",
-   "variante": "piel young_caucasian_female, de guardia",
-   "bytes": 2516472,
-   "sha256": "262b166a9e03b99d4738db34d271bc6221b25a651566c14ed222333d32e856ff"
+   "variante": "piel young_caucasian_female",
+   "bytes": 3247060,
+   "sha256": "278186b8ff8891d25da36e4dc0949a5ddf5ba4bd761d3c263653a9b8d1098706"
   },
   {
    "ruta": "soldado-guardia.glb",
-   "variante": "piel young_caucasian_male, de guardia",
-   "bytes": 2508152,
-   "sha256": "124497222e8efaa14f13d7068b4a1a8edfd4bf7d788a61f79d3808566a4c904c"
+   "variante": "piel young_caucasian_male",
+   "bytes": 3246308,
+   "sha256": "04c6cfc80f24f0433142f01728a3970cd79ed8d202df3858b5cc1b56c153a3b3"
   },
   {
    "ruta": "soldado-radio.glb",
-   "variante": "piel young_caucasian_male2, hablando por radio",
-   "bytes": 2508152,
-   "sha256": "70981ef824882f58eadc8a22eb8c307cf8011ffa298efea57dd542d281cfc213"
+   "variante": "piel young_caucasian_male2",
+   "bytes": 3225496,
+   "sha256": "317f357569a2a2d1ba83595bab874af4705110f6895781bef370abff7fa287d6"
   },
   {
    "ruta": "soldado-veterano.glb",
-   "variante": "piel middleage_caucasian_male, manos al frente",
-   "bytes": 2485340,
-   "sha256": "318929cce9e8cbf1a84f1cceab4691729f84aa399bc29a32e0026f1e3bfef0ec"
+   "variante": "piel middleage_caucasian_male",
+   "bytes": 3197932,
+   "sha256": "6f871cf4e0d6c95ebd4f4671fe5eca11a74c67d90c4920e4718179e6235145c9"
   }
  ]
 }

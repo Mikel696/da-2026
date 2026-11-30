@@ -11,8 +11,20 @@ Genera los `.glb` de `frontend/juegos/assets/soldados/` con MakeHuman (CC0) dent
   `poses01_cc0.zip` descomprimidos en `portable/extensions/.user/user_default/mpfb/data`.
 - En el PC de Miguel todo esto está en `F:\Herramientas\soldados\` (descargado con su permiso el 27-nov-2026).
 
+- Movimientos (30-nov-2026, con su permiso): `universal_animation_librarystandard.zip` y `universal_animation_library_2standard.zip`
+  de Quaternius (CC0, OpenGameArt), descomprimidos en `F:\Herramientas\soldados\animaciones\ual1` y `ual2`.
+
 ## Generar una variante
-`blender.exe -b --python soldado.py -- variante.json salida.glb` · cada variante de `variantes.json` va en su propio `.json`.
+- **Animada (la que usa el juego):** `blender.exe -b --python animar.py -- variante.json salida.glb` · cada variante de
+  `variantes.json` va en su propio `.json`; `clips` = [biblioteca 1 o 2, nombre del movimiento].
+- Fija (versión vieja, pose horneada): `soldado.py`.
+
+## Cómo se pasan los movimientos (`animar.py`)
+- Pose común: los huesos emparejados del soldado se orientan como los de la biblioteca en su T; la diferencia queda como
+  corrección fija por hueso. Cada cuadro: orientación en el mundo del hueso de la biblioteca × corrección. La cadera además
+  se traslada, escalada por la altura de la cadera. Los huesos sin pareja (segundos tramos, columna intermedia) siguen al padre.
+- El casco va rígido en el hueso `head` (con pesos repartidos se rasgaba al agacharse).
+- Malla con Draco (de 5,9 a 3,3 MB): el juego carga `DRACOLoader` con el decodificador vendorizado de three.js.
 
 ## Trampas aprendidas
 - `create_human(detailed_helpers=True)`: sin los grupos de articulaciones los huesos quedan mal ubicados y el brazo gira

@@ -1,7 +1,8 @@
 // 19-JUE · Corredor · Heridos y puesto de socorro. Soldados heridos en camilla a la orilla de la vía; una bengala de
 // humo naranja los señala de lejos. Para subirlos hay que detenerse a su lado unos segundos (mientras te defiendes)
 // y llevarlos al puesto de control, donde hay una carpa de socorro. Ficticios: sin insignias, emblemas ni bandos reales.
-// Se arman en código. La lista es datos: [metros desde la salida, lado (−1 izquierda, +1 derecha)].
+// Con soldados.js el herido es un soldado de cuerpo real tendido sobre la camilla: cuando te detienes a su lado se levanta y
+// camina hasta la puerta; si te vas sin él, te hace señas. La lista es datos: [metros desde la salida, lado (−1 izq., +1 der.)].
 // Licencia: MIT (código propio).
 import * as THREE from 'three';
 import { fusionar, pintar } from './lc-util.js';
@@ -17,11 +18,12 @@ const COL = { uniforme: C(0.12, 0.14, 0.08), piel: C(0.42, 0.3, 0.22), venda: C(
 function cap(r, l, x, y, z, col, rz = Math.PI / 2, rx = 0) { const g = new THREE.CapsuleGeometry(r, l, 4, 8); g.rotateZ(rz); if (rx) g.rotateX(rx); g.translate(x, y, z); return pintar(g, col); }
 function caja(w, h, l, x, y, z, col) { const g = new THREE.BoxGeometry(w, h, l); g.translate(x, y, z); return pintar(g, col); }
 
-/** Herido tumbado en una camilla, a lo largo del eje x (la cabeza hacia +x). */
-function camilla() {
+/** Camilla (y, sin soldados animados, un herido hecho en código), a lo largo del eje x: la cabeza hacia +x. */
+function camilla(conCuerpo = true) {
   const p = [];
   for (const z of [-0.29, 0.29]) { const g = new THREE.CylinderGeometry(0.02, 0.02, 2.15, 6); g.rotateZ(Math.PI / 2); g.translate(0, 0.13, z); p.push(pintar(g, COL.palo)); }
   p.push(caja(1.85, 0.02, 0.56, 0, 0.13, 0, COL.lona));
+  if (!conCuerpo) return fusionar(p);
   p.push(cap(0.15, 0.42, 0.22, 0.29, 0, COL.uniforme));                                                     // torso
   p.push(cap(0.075, 0.6, -0.42, 0.23, -0.1, COL.uniforme), cap(0.075, 0.6, -0.42, 0.23, 0.1, COL.uniforme)); // piernas
   p.push(caja(0.12, 0.11, 0.1, -0.86, 0.25, -0.1, COL.bota), caja(0.12, 0.11, 0.1, -0.86, 0.25, 0.1, COL.bota));
@@ -40,9 +42,9 @@ function carpa() {
   return fusionar(p);
 }
 
-export function crearHeridos(scene, P, inicio, datos) {
+export function crearHeridos(scene, P, inicio, datos, S = null) {
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0 });
-  const gCamilla = camilla(), gBengala = new THREE.CylinderGeometry(0.035, 0.035, 0.22, 8);
+  const gCamilla = camilla(!S), gBengala = new THREE.CylinderGeometry(0.035, 0.035, 0.22, 8);
   const mBengala = new THREE.MeshStandardMaterial({ color: C(0.7, 0.2, 0.05), emissive: C(1, 0.35, 0.05), emissiveIntensity: 0.6 });
   const lista = [], W = P.def.ancho, o = {};
   for (const [s, lado] of datos) {
@@ -53,29 +55,48 @@ export function crearHeridos(scene, P, inicio, datos) {
     const b = new THREE.Mesh(gBengala, mBengala); b.position.set(0.4, 0.11, lado * 0.9); b.rotation.z = 0.5; obj.add(b);
     scene.add(obj);
     lista.push({ tipo: 'herido', s, lado, x, y, z, pos: new THREE.Vector3(x, y + 0.3, z), bengala: new THREE.Vector3(x + P.rx[i] * lado * 0.9, y + 0.2, z + P.rz[i] * lado * 0.9),
-      dist: d, obj, viva: true, detectada: true, estado: 'espera', prog: 0, avisado: false });
+      dist: d, obj, viva: true, detectada: true, estado: 'espera', prog: 0, avisado: false, sold: S ? S.plantar(scene, 'soldado-guardia', new THREE.Vector3(), 0) : null, fase: 'tendido', cerca: false });
+    tender(lista[lista.length - 1]);
   }
   // Puesto de socorro junto a las barreras del puesto de control.
   { const i = P.n - 22, l = -(W + ARCEN + 6.5), t = new THREE.Mesh(carpa(), mat); t.castShadow = true; t.receiveShadow = true;
     t.position.set(P.px[i] + P.rx[i] * l, P.terreno(P.px[i] + P.rx[i] * l, P.pz[i] + P.rz[i] * l) - 0.05, P.pz[i] + P.rz[i] * l); t.rotation.y = Math.atan2(-P.rz[i], P.rx[i]) + Math.PI / 2; scene.add(t); }
 
+  /** Tendido de espaldas sobre la lona (el primer cuadro de «LayToIdle», congelado): la cabeza hacia +x de la camilla. */
+  function tender(h) {
+    if (!h.sold) return; h.fase = 'tendido'; h.sold.oculto = false;
+    h.sold.obj.position.set(h.x, h.y + 0.14, h.z); h.sold.obj.rotation.y = h.obj.rotation.y - Math.PI / 2; h.sold.hacer('LayToIdle', { quieto: true, desde: 0, fundido: 0 });
+  }
+  /** Lo que hace el herido: se levanta cuando empiezan a subirlo, camina a la puerta, y si lo dejan, hace señas. */
+  function vida(h, dt, veh) {
+    const s = h.sold; if (!s) return;
+    if (h.estado === 'a bordo') { s.oculto = true; return; }
+    if (h.fase === 'tendido') { if (h.prog > 0.02) { s.hacer('LayToIdle', { una: true, fundido: 0 }); h.fase = 'levanta'; } return; }
+    if (h.fase === 'levanta') { if (s.termino()) h.fase = 'de pie'; return; }
+    const o = s.obj.position, dx = veh.x - o.x, dz = veh.z - o.z, d = Math.hypot(dx, dz);
+    s.mirar(Math.atan2(dx, dz), dt, 5);
+    if (!h.cerca) s.hacer('Idle_Rail_Call');
+    else if (d > 2.8) { s.hacer('Walk_Loop'); o.x += (dx / d) * 1.25 * dt; o.z += (dz / d) * 1.25 * dt; o.y = P.terreno(o.x, o.z); }
+    else s.hacer('Idle_Loop');
+  }
   return {
     lista,
-    reiniciar() { for (const h of lista) { Object.assign(h, { viva: true, estado: 'espera', prog: 0, avisado: false }); h.obj.visible = true; } },
+    reiniciar() { for (const h of lista) { Object.assign(h, { viva: true, estado: 'espera', prog: 0, avisado: false, cerca: false }); h.obj.visible = true; tender(h); } },
     /** Devuelve lo que pasó en este cuadro: { subiendo, subido, cerca, abandonado }. */
     actualizar(dt, veh, activa) {
       const ev = { subiendo: null, subido: null, cerca: false, abandonado: null };
       if (!activa) return ev;
       for (const h of lista) {
         if (h.estado !== 'espera') continue;
-        const d = Math.hypot(h.x - veh.x, h.z - veh.z);
+        const d = Math.hypot(h.x - veh.x, h.z - veh.z); h.cerca = d < RADIO_SUBIR + 4;
         if (d < RADIO_SUBIR) {
           if (Math.abs(veh.u) < PARADO) {
             h.prog += dt / SUBIR; ev.subiendo = h;
-            if (h.prog >= 1) { h.estado = 'a bordo'; h.viva = false; h.obj.visible = false; ev.subido = h; ev.subiendo = null; }
+            if (h.prog >= 1) { h.estado = 'a bordo'; h.viva = false; h.obj.visible = false; ev.subido = h; ev.subiendo = null; vida(h, dt, veh); }
           } else ev.cerca = true;
         }
         if (!h.avisado && veh.sup.dist > h.dist + 25) { h.avisado = true; ev.abandonado = h; }
+        if (h.estado === 'espera') vida(h, dt, veh);
       }
       return ev;
     },

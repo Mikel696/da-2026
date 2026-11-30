@@ -11,6 +11,22 @@
 
 ---
 
+## 🎬 19-JUE · Soldados con movimiento de persona y vida propia — lunes 30-nov (tarde)
+
+- **Pedido:** «son unos maniquíes… quiero movimientos reales de personas», heridos y mecánico de Corredor sin cambiar, «dale
+  vida lógica». Con su permiso: Universal Animation Library 1 y 2 de Quaternius (CC0, 24,8 MB) en `F:\Herramientas\soldados\animaciones`.
+- **Hecho:** `scripts/hornear-soldados/animar.py` pasa 16 movimientos al esqueleto de MakeHuman (pose común en T + corrección por
+  hueso; cadera escalada) y exporta con Draco (3,3 MB por soldado; `DRACOLoader` y decodificador vendorizados de three.js 0.186.1).
+  `soldados.js`: copias con mezclador propio, fundidos, giro suave y sin animar lo lejano.
+  - Atalaya: dotación con roles (radio reporta, guardia patrulla 20 m, jefe señala, centinela vigila); con peligro encima se
+    agachan mirando la amenaza, una explosión cerca los sacude, al rechazar una oleada asienten.
+  - Corredor: herido tendido en la camilla; al detenerte se levanta, camina a la puerta y sube; si te vas, te hace señas.
+    El mecánico se arrodilla junto a la rueda a reparar. Casco rígido en la cabeza (se rasgaba al agacharse).
+  - Portada: los cuatro con su movimiento.
+- **Medido con el piloto:** las conductas aparecen en 3 min de Atalaya; el rescate pasa por tendido → se levanta → camina → a bordo.
+
+---
+
 ## 🪖 19-JUE · Soldados de cuerpo real — lunes 30-nov
 
 - **Pedido:** «los soldados diseñalos reales físicamente»; aprobó la vía MakeHuman y la descarga (27-nov): Blender 4.5.17 LTS
