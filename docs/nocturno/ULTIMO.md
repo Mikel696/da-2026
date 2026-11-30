@@ -1,13 +1,13 @@
-# Informe nocturno · 2026-11-29
+# Informe nocturno 2026-11-30
 
-1. Versiones en lockstep: 🟢 cloud-sync.js?v=p26 (28 páginas) y nb-shared.js?v=p28 (4 páginas); una sola versión por archivo.
-2. Frescura de datos: 🟢 credit-co, jobs-feed, macro-co y world generados hoy 29-nov (03:55 UTC). Las demás fechas (plan-cerebro 26-nov, jobs-companies 24-nov) son de edición manual.
-3. Sintaxis: 🟢 `node --check` sin fallos en frontend/js/ y frontend/.
-4. Enlaces internos: 🟢 10 hallazgos, todos falsos positivos (cadenas de JS como «mix», «fav», «x», «about:blank»); no falta ningún archivo real.
-5. Seguridad: 🟢 sin service_role real, sk-, tokens ni contraseñas; solo menciones del texto en informes viejos de docs/nocturno. Nombres de clientes: 0 en el árbol, 0 en el historial (el repo estaba superficial; se completó con fetch --unshallow antes de contar).
-6. Sesiones: docs/sesiones/2026-11-10-convoy-diseno.md — el juego de carreras pasa a ser «Corredor» (convoy); sin cambios en las últimas 48 h.
+1. 🟢 Versiones: cloud-sync.js?v=p26 en 28 páginas; nb-shared.js?v=p28 en 4. Una sola versión por archivo.
+2. 🟢 Frescura: credit-co, jobs-feed, macro-co y world generados hoy 30-nov (~04:30 UTC). Los otros tres JSON llevan fecha manual (plan-cerebro 26-nov; los otros dos de agosto, son estáticos).
+3. 🟢 Sintaxis: `node --check` sin fallos en frontend/js/ y frontend/.
+4. 🟢 Enlaces: no hay rutas rotas; solo salieron fragmentos de plantillas JS (`'+x+'`, `${j.link}`) y `about:blank`, que no son archivos.
+5. 🟢 Seguridad: sin service_role real, sk-, tokens ni claves privadas (solo menciones en informes viejos). Nombres de clientes: 0 en el árbol, 0 en el historial publicado (con palabra completa). Nota: la búsqueda por subcadena da 7 commits en el historial para un término corto, que es parte de otras palabras comunes; no es un nombre de cliente.
+6. Sesiones: docs/sesiones/2026-11-10-convoy-diseno.md (diseño del convoy de Corredor, modificado en las últimas 48 h).
 
-Cola: sin tarea nueva. Solo hay una en [r] (3-ENG · 5, «English»/«Spanish») y ninguna en [ ]; no se hizo nada.
+Cola: en espera de revisión. Hay 1 tarea en [r] (3-ENG · 5) y ninguna en [ ]; no hay tarea que hacer esta noche.
 
 Arreglos: ninguno necesario.
-Decisión de Miguel: ninguna. Pendiente de día: que el Integrador revise la tarea 3-ENG · 5 y rellene la cola.
+Decisiones para Miguel: ninguna.
