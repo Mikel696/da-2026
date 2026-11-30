@@ -21,6 +21,12 @@
   campamento, blindado); la portada reemplaza las figuras hechas en código. Generador y trampas: `scripts/hornear-soldados/`.
 - **Medido:** Atalaya 252-365 llamadas y 1,2-1,5 M triángulos; +9,6 MB de descarga en Atalaya (7,5 MB en la portada).
 - **Sin verificar:** cómo se ven en su pantalla y con el panel a la vista. Sin fusil ni chaleco (no hay CC0 confirmado).
+- **Su veredicto (30-nov):** «son unos maniquíes»: pide movimientos reales de personas; no encontraba las vistas de Atalaya
+  (solo «Tomar la torreta»); ratón invertido; heridos y mecánico de Corredor sin cambiar. Arreglado (`e8645d1`): ratón y
+  stick (giraban al revés en los dos juegos), barra de vistas, botón «Ir al puesto de mando» y aviso por radio.
+  **Siguiente:** animaciones CC0 de Quaternius (Universal Animation Library 1 y 2, 14,5 + 10,3 MB, OpenGameArt) pasadas a los
+  soldados de MakeHuman en Blender, con conductas (patrulla, mirar, radio, cubrirse) y en Corredor (heridos, mecánico).
+  Pendiente de su permiso para descargar.
 
 ---
 
