@@ -1,6 +1,6 @@
 # ESTADO DEL CEREBRO DA-2026
 
-- **Última actualización:** 2026-11-27 (19-JUE: Atalaya con defensa aérea completa y mesa táctica 3D; cámara panorámica de Corredor sin recorrido)
+- **Última actualización:** 2026-11-30 (19-JUE: soldados de cuerpo real de MakeHuman en Atalaya y en la portada)
 - **Estado global:** 🟢 PRODUCCIÓN — Todos los módulos críticos online en GitHub Pages
 - **Live URL:** https://mikel696.github.io/da-2026/frontend/
 - **Modo de trabajo:** 🛠 Mantenimiento continuo — ver `MANDATO DE INGENIERÍA` en CLAUDE.md
@@ -8,6 +8,19 @@
 - **📍 El plan vive en `frontend/data/plan-cerebro.json`** — no en este archivo, no en un `.md`.
   Se lee desde 13-NOT (pestaña 🗺️ Plan) y desde 8-PRO (pestaña 🚀 Plan, un prompt listo por tarea).
   Cuando termines una tarea, cambiá su `estado` ahí: las dos vistas se actualizan solas.
+
+---
+
+## 🪖 19-JUE · Soldados de cuerpo real — lunes 30-nov
+
+- **Pedido:** «los soldados diseñalos reales físicamente»; aprobó la vía MakeHuman y la descarga (27-nov): Blender 4.5.17 LTS
+  portátil, MPFB 2.0.18 y los paquetes CC0 de MakeHuman (sistema, casco M1, poses), ~750 MB en `F:\Herramientas\soldados\`.
+- **Hecho (`0befbac`):** 4 variantes `.glb` en `juegos/assets/soldados/` (guardia, radio, veterano, soldada): cuerpo y cara de
+  MakeHuman, camisa y pantalón teñidos de oliva, botas, casco M1 con red; pose propia horneada, ~56 mil triángulos y 2,5 MB
+  cada una, con `CREDITOS.json` y sumas. `soldados.js` los carga y planta copias. Atalaya: dotación de 4 (batería, antimisil,
+  campamento, blindado); la portada reemplaza las figuras hechas en código. Generador y trampas: `scripts/hornear-soldados/`.
+- **Medido:** Atalaya 252-365 llamadas y 1,2-1,5 M triángulos; +9,6 MB de descarga en Atalaya (7,5 MB en la portada).
+- **Sin verificar:** cómo se ven en su pantalla y con el panel a la vista. Sin fusil ni chaleco (no hay CC0 confirmado).
 
 ---
 

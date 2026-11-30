@@ -199,8 +199,10 @@ lo que ya vio.
   tiro y bengalas (45 % de morder el señuelo) para que importe tirar de a uno o de a dos. La mesa usa `aRadio(d)`
   logarítmico (300 m) para que el dron a 200 m y el avión a 10 km quepan juntos. Seguimiento electroóptico desde 30 m: a 6 m
   los árboles lo tapaban. Cámara libre con tope de 34 m de altura y foco a menos de 200 m del puesto: más allá se acaba el mundo.
-- Siguiente en Atalaya: soldados de cuerpo real (MakeHuman, con permiso), sonido de avión que pasa (grabación CC0, con
-  permiso) y campaña de defensa con mapa de varios puestos.
+- **Soldados de cuerpo real (30-nov, hecho):** MakeHuman CC0 armado con MPFB en Blender por script
+  (`scripts/hornear-soldados/`), pose horneada, 4 variantes en `assets/soldados/`, cargadas por `soldados.js`.
+- Siguiente en Atalaya: fusil y chaleco para los soldados (buscar CC0; si no hay, pedirle permiso para un CC-BY con crédito),
+  sonido de avión que pasa (grabación CC0, con permiso), soldados en Corredor (mecánico, heridos) y campaña de varios puestos.
 
 ## Siguiente (sin empezar) · partida aún más completa
 «Quiero que la partida sea más larga, completa» (11-nov): la ruta ya pasó de 2,4 a 6,3 km (paso 6b, ~10,6 min con el piloto).

@@ -47,3 +47,5 @@ porque three.js 0.186.1 solo se distribuye así (vendorizado sin modificar en `j
 13. **Atalaya: la defensa aérea son datos** (`TIPOS_AEREOS`, `SAM`, `AM`, `planAereo`). Todo cambio de balance se mide con
    `__at.auto` con y sin misiles (`auto.equipo`): hoy cae en la oleada 10. Las capturas con el panel oculto se fuerzan con
    `__at.simular(s)` + `__at.dibujar()`. Lo que está a más de 200 m del puesto no tiene suelo: ninguna cámara baja ahí.
+14. **Soldados = MakeHuman CC0 horneado** (`soldados.js`, `assets/soldados/`): se rehacen con `scripts/hornear-soldados/`
+   (Blender portátil + MPFB en `F:\Herramientas\soldados\`; trampas en su `LEEME.md`). Nunca figuras hechas en código.
