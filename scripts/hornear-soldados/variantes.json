@@ -1,0 +1,301 @@
+{
+ "soldado-guardia": {
+  "piel": "young_caucasian_male",
+  "edad": 0.42,
+  "musculo": 0.68,
+  "alto": 0.58,
+  "huesos": [
+   [
+    "upperarm01.L",
+    [
+     0,
+     1,
+     0
+    ],
+    38
+   ],
+   [
+    "upperarm01.R",
+    [
+     0,
+     1,
+     0
+    ],
+    -38
+   ],
+   [
+    "lowerarm01.L",
+    [
+     1,
+     0,
+     0
+    ],
+    -14
+   ],
+   [
+    "lowerarm01.R",
+    [
+     1,
+     0,
+     0
+    ],
+    -14
+   ],
+   [
+    "upperleg01.L",
+    [
+     0,
+     1,
+     0
+    ],
+    -3
+   ],
+   [
+    "upperleg01.R",
+    [
+     0,
+     1,
+     0
+    ],
+    3
+   ],
+   [
+    "head",
+    [
+     0,
+     0,
+     1
+    ],
+    8
+   ]
+  ],
+  "aligerar_casco": 20000
+ },
+ "soldado-radio": {
+  "piel": "young_caucasian_male2",
+  "edad": 0.47,
+  "musculo": 0.62,
+  "peso": 0.55,
+  "alto": 0.52,
+  "cejas": "eyebrow004",
+  "huesos": [
+   [
+    "upperarm01.L",
+    [
+     0,
+     1,
+     0
+    ],
+    38
+   ],
+   [
+    "lowerarm01.L",
+    [
+     1,
+     0,
+     0
+    ],
+    -10
+   ],
+   [
+    "upperarm01.R",
+    [
+     0,
+     1,
+     0
+    ],
+    -40
+   ],
+   [
+    "upperarm01.R",
+    [
+     1,
+     0,
+     0
+    ],
+    -28
+   ],
+   [
+    "lowerarm01.R",
+    [
+     1,
+     0,
+     0
+    ],
+    -100
+   ],
+   [
+    "head",
+    [
+     0,
+     0,
+     1
+    ],
+    -18
+   ],
+   [
+    "head",
+    [
+     1,
+     0,
+     0
+    ],
+    -6
+   ]
+  ],
+  "aligerar_casco": 20000
+ },
+ "soldado-veterano": {
+  "piel": "middleage_caucasian_male",
+  "edad": 0.68,
+  "musculo": 0.6,
+  "peso": 0.62,
+  "alto": 0.5,
+  "cejas": "eyebrow006",
+  "uniforme": [
+   0.33,
+   0.35,
+   0.25
+  ],
+  "huesos": [
+   [
+    "upperarm01.L",
+    [
+     0,
+     1,
+     0
+    ],
+    36
+   ],
+   [
+    "upperarm01.R",
+    [
+     0,
+     1,
+     0
+    ],
+    -36
+   ],
+   [
+    "upperarm01.L",
+    [
+     1,
+     0,
+     0
+    ],
+    -12
+   ],
+   [
+    "upperarm01.R",
+    [
+     1,
+     0,
+     0
+    ],
+    -12
+   ],
+   [
+    "lowerarm01.L",
+    [
+     1,
+     0,
+     0
+    ],
+    -62
+   ],
+   [
+    "lowerarm01.R",
+    [
+     1,
+     0,
+     0
+    ],
+    -62
+   ],
+   [
+    "lowerarm01.L",
+    [
+     0,
+     0,
+     1
+    ],
+    -38
+   ],
+   [
+    "lowerarm01.R",
+    [
+     0,
+     0,
+     1
+    ],
+    38
+   ],
+   [
+    "head",
+    [
+     0,
+     0,
+     1
+    ],
+    -10
+   ]
+  ],
+  "aligerar_casco": 20000
+ },
+ "soldada-guardia": {
+  "genero": 0.0,
+  "piel": "young_caucasian_female",
+  "edad": 0.4,
+  "musculo": 0.6,
+  "alto": 0.55,
+  "cejas": "eyebrow010",
+  "huesos": [
+   [
+    "upperarm01.L",
+    [
+     0,
+     1,
+     0
+    ],
+    38
+   ],
+   [
+    "upperarm01.R",
+    [
+     0,
+     1,
+     0
+    ],
+    -38
+   ],
+   [
+    "lowerarm01.L",
+    [
+     1,
+     0,
+     0
+    ],
+    -16
+   ],
+   [
+    "lowerarm01.R",
+    [
+     1,
+     0,
+     0
+    ],
+    -16
+   ],
+   [
+    "head",
+    [
+     0,
+     0,
+     1
+    ],
+    -12
+   ]
+  ],
+  "aligerar_casco": 20000
+ }
+}

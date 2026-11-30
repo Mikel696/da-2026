@@ -27,6 +27,7 @@ import { SonidoReal } from './co-sonido-real.js';
 import { JUEGOS } from './catalogo.js';
 import { crearAereo, crearBateria, TIPOS_AEREOS, SAM, AM, SUELTA, PASADA } from './at-aereo.js';
 import { crearMesa } from './at-mando.js';
+import { cargarSoldados, SOLDADOS } from './soldados.js';
 
 const $ = (id) => document.getElementById(id);
 const DEF = JUEGOS.find((j) => j.id === 'atalaya');
@@ -113,13 +114,14 @@ function leerCielo(tex) {
 }
 
 async function iniciar() {
-  const [cielo, tAsf, tTer, tGra, tMet, tOxido, tHormigon, tBarro, tQuemado, tTela, mBarrera, mBidon, mCaja, mBarril, mBotiquin, mEstufa, mJoven, mHelecho, mTocon, mRocas, mTronco, iAbeto, iPino, iJoven, iPasto] = await Promise.all([
+  const [cielo, tAsf, tTer, tGra, tMet, tOxido, tHormigon, tBarro, tQuemado, tTela, mBarrera, mBidon, mCaja, mBarril, mBotiquin, mEstufa, mJoven, mHelecho, mTocon, mRocas, mTronco, iAbeto, iPino, iJoven, iPasto, S] = await Promise.all([
     avance(new HDRLoader().loadAsync(`${BASE}cielo/kloppenheim_06_puresky_2k.hdr`)),
     textura('asphalt_02', '2k'), textura('leafy_grass', '1k'), textura('sandy_gravel_02', '1k'), textura('green_metal_rust', '1k'),
     textura('rusty_metal_02', '1k'), textura('chipped_concrete', '1k'), textura('brown_mud_02', '1k'), textura('burned_ground_01', '1k'), textura('denim_fabric', '1k'),
     modelo('concrete_road_barrier'), modelo('metal_jerrycan'), modelo('wooden_crate_02'), modelo('barrel_03'), modelo('medical_box'), modelo('barrel_stove'),
     modelo('fir_sapling'), modelo('fern_02'), modelo('tree_stump_01'), modelo('rock_moss_set_01'), modelo('dead_tree_trunk'),
     impostor('abeto'), impostor('pino'), impostor('abeto_joven'), impostor('pasto'),
+    cargarSoldados(SOLDADOS, avance),
   ]);
   cielo.mapping = THREE.EquirectangularReflectionMapping;
   const C = leerCielo(cielo);
@@ -148,6 +150,12 @@ async function iniciar() {
   const sSam = sitio(-34, 15), sAm = sitio(14, 15);
   const bSam = crearBateria(scene, tMet, RC.mats.hesco, sSam.pos, sSam.giro, { tubos: [2, 2], largo: 5.2, radio: 0.36, radar: true });
   const bAm = crearBateria(scene, tMet, RC.mats.hesco, sAm.pos, sAm.giro, { tubos: [4, 3], largo: 2.6, radio: 0.13 });
+  // Dotación del puesto, de cuerpo real (MakeHuman, CC0): radio en la batería, guardia en el antimisil, veterano en el campamento
+  // y una soldada junto al blindado.
+  const dotacion = [];
+  const enBateria = (n, b, x, z, giro) => { b.base.updateMatrixWorld(true); const p = b.base.localToWorld(new THREE.Vector3(x, 0, z)); p.y = P.terreno(p.x, p.z); dotacion.push(S.plantar(scene, n, p, b.base.rotation.y + giro)); };
+  enBateria('soldado-radio', bSam, 1.4, -4.4, Math.PI * 0.85); enBateria('soldado-guardia', bAm, -1.2, -4.2, Math.PI * 1.1);
+  for (const [n, ds, lat, giro] of [['soldado-veterano', -14, -8.5, Math.PI / 2], ['soldada-guardia', 7, 4.1, 0.4]]) { const s = sitio(ds, lat); dotacion.push(S.plantar(scene, n, s.pos, s.giro + giro)); }
   const PUESTO = new THREE.Vector3(veh.x, veh.y, veh.z);
   const aereo = crearAereo(scene, tMet, { estela: estelaAerea, impacto: impactoAereo, derribo: derriboAereo, lanza: lanzaAereo, estalla: estallaPropio, bengalas: bengalasAereo }, (x, z) => P.terreno(x, z));
   const mesa = crearMesa(P, PUESTO, { sam: SAM.alcance, am: AM.alcance });
@@ -170,7 +178,7 @@ async function iniciar() {
     restos: [[sP + 130, 1, 0.5], [sP + 230, -1, -0.4], [sP - 60, 1, 2.6]], crateres: [[sP + 40, 3.8, 1.5], [sP + 85, -14, 3], [sP + 140, 22, 3.5], [sP + 200, -4.2, 1.4]], redes: [] };
   const guerra = crearGuerra(scene, P, INI, zonaGuerra, { tex: { oxido: tOxido, hormigon: tHormigon, barro: tBarro, quemado: tQuemado, tela: tTela }, vehiculo: camion.grupo, excluir: camion.carga, evitar: campos });
   const evitar = campos.concat(tiradores.lista.map((t) => ({ centro: new THREE.Vector3(t.x, t.y, t.z), radio: 3.5 })), guerra.zonas, [{ centro: new THREE.Vector3(veh.x, veh.y, veh.z), radio: 8 }],
-    [{ centro: sSam.pos, radio: 9 }, { centro: sAm.pos, radio: 7 }]);
+    [{ centro: sSam.pos, radio: 9 }, { centro: sAm.pos, radio: 7 }], dotacion.map((o) => ({ centro: o.position, radio: 1.6 })));
   const paisaje = crearPaisaje(scene, P, { tex: { abeto: iAbeto, pino: iPino, joven: iJoven, pasto: iPasto }, mod: { joven: mJoven, helecho: mHelecho, tocon: mTocon, rocas: mRocas, tronco: mTronco }, evitar, msaa: q.msaa, densidad: Math.min(1, q.distancia) });
   const humo = new Particulas(scene, Math.round(1000 * q.particulas), { aditivo: false, suave: 1 }), fuego = new Particulas(scene, Math.round(420 * q.particulas), { aditivo: true, suave: 0.75 });
   const estelas = new Particulas(scene, Math.round(3600 * q.particulas), { aditivo: false, suave: 1 }), brillo = new Particulas(scene, Math.round(500 * q.particulas), { aditivo: true, suave: 0.6 });
@@ -653,7 +661,7 @@ async function iniciar() {
   tamano(); $('cargando').remove(); pintarMejor(); menus.abrir($('pTitulo'), 0); requestAnimationFrame(cuadro);
   // Para pruebas desde la consola. El juego no lo usa.
   window.__at = { est, auto, drones, tiradores, propios, torreta, camion, veh, P, renderer, scene, camara, composer, medidor, paisaje, mira, salir, usarInhibidor, lanzarInterceptor, reparar,
-    aereo, mesa, bSam, bAm, lanzarMisil, cambiarVista, ponerVista, cambiarModo, elegir, prioritario, sel: () => sel, planAereo,
+    aereo, mesa, bSam, bAm, dotacion, lanzarMisil, cambiarVista, ponerVista, cambiarModo, elegir, prioritario, sel: () => sel, planAereo,
     dibujar: () => { composer.render(); if (mesaRect) mesa.dibujar(renderer, mesaRect); },
     simular: (seg, dt = 1 / 60) => { for (let t = 0; t < seg; t += dt) logica(dt); }, sonido: () => ({ activado: sonidoOn, contexto: audio.ctx ? audio.ctx.state : null }) };
 }

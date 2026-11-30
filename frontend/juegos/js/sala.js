@@ -9,7 +9,7 @@ import { TRAMO, crearVia } from './co-via.js';
 import { crearCamion } from './co-camion.js';
 import { crearPaisaje } from './co-paisaje.js';
 import { crearGuerra } from './co-guerra.js';
-import { figura, PROPIO } from './co-cohetes.js';
+import { cargarSoldados } from './soldados.js';
 import { modelos, NOMBRES } from './co-drones.js';
 import { leerCielo } from './co-cielo.js';
 import { calidad } from './comun.js';
@@ -34,12 +34,13 @@ export async function crearSala(canvas, { progreso = () => {}, marcas = () => {}
   const modelo = (id) => avance(gl.loadAsync(`${BASE}mod/${id}/${id}.gltf`));
   const material = (t, extra = {}) => new THREE.MeshStandardMaterial(Object.assign({ map: t.map, normalMap: t.normalMap, roughnessMap: t.armMap, aoMap: t.armMap, roughness: 1, metalness: 0 }, extra));
 
-  const [cielo, tAsf, tTer, tGra, tMet, tOxido, tBarro, tTela, mCaja, mBidon, mBarril, iAbeto, iPino, iJoven, iPasto] = await Promise.all([
+  const [cielo, tAsf, tTer, tGra, tMet, tOxido, tBarro, tTela, mCaja, mBidon, mBarril, iAbeto, iPino, iJoven, iPasto, S] = await Promise.all([
     avance(new HDRLoader().loadAsync(`${BASE}cielo/belfast_sunset_puresky_2k.hdr`)),
     textura('asphalt_02', '2k'), textura('leafy_grass', '1k'), textura('sandy_gravel_02', '1k'), textura('green_metal_rust', '1k'),
     textura('rusty_metal_02', '1k'), textura('brown_mud_02', '1k'), textura('denim_fabric', '1k'),
     modelo('wooden_crate_02'), modelo('metal_jerrycan'), modelo('barrel_03'),
     impostor('abeto'), impostor('pino'), impostor('abeto_joven'), impostor('pasto'),
+    cargarSoldados(['soldado-guardia', 'soldado-radio', 'soldado-veterano'], avance),
   ]);
   cielo.mapping = THREE.EquirectangularReflectionMapping;
   const C = leerCielo(cielo);
@@ -61,11 +62,10 @@ export async function crearSala(canvas, { progreso = () => {}, marcas = () => {}
   crearPaisaje(scene, P, { tex: { abeto: iAbeto, pino: iPino, joven: iJoven, pasto: iPasto }, mod: null, evitar: guerra.zonas.concat([{ centro: V0, radio: 9 }]), msaa: 0, densidad: alta ? 1 : 0.7 })
     .actualizar(V0, 450);
 
-  // Soldados de guardia (sin insignias): dos junto al blindado y dos en la trinchera.
-  const mSold = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }), gSold = [figura(false, PROPIO), figura(true, PROPIO)];
-  for (const [f, l, giro, k] of [[-3.2, 3.6, 0.6, 0], [-1.2, 3.9, -1.9, 1], [-8, -9.6, 0.2, 1], [-4, -10.2, -0.3, 0]]) {
+  // Soldados de cuerpo real (MakeHuman, CC0; sin insignias): dos junto al blindado y dos en la trinchera.
+  for (const [f, l, giro, n] of [[-3.2, 3.6, 0.6, 'soldado-radio'], [-1.2, 3.9, -1.9, 'soldado-guardia'], [-8, -9.6, 0.2, 'soldado-veterano'], [-4, -10.2, -0.3, 'soldado-guardia']]) {
     const p = V0.clone().addScaledVector(F, f).addScaledVector(R, l - 1.9); p.y = P.terreno(p.x, p.z) - (l < 0 ? 0.25 : 0);
-    const m = new THREE.Mesh(gSold[k], mSold); m.position.copy(p); m.rotation.y = camion.grupo.rotation.y + giro; m.castShadow = m.receiveShadow = true; scene.add(m);
+    S.plantar(scene, n, p, camion.grupo.rotation.y + giro);
   }
 
   // Drones dando vueltas delante del puesto; la torreta les tira ráfagas cortas con trazadora.

@@ -1,0 +1,75 @@
+{
+ "fuente": "MakeHuman Community (paquetes de recursos CC0)",
+ "licencia": "CC0 1.0 (dominio público)",
+ "url": "https://static.makehumancommunity.org/assets/assetpacks/index.html",
+ "descargado": "2026-11-27 (paquetes makehuman_system_assets_cc0 y hats02_cc0)",
+ "hecho_con": "MPFB 2.0.18 (MakeHuman Plugin For Blender, GPL; el resultado no hereda la licencia) en Blender 4.5.17 LTS, con un script: cuerpo, ropa y casco ajustados, pose propia horneada en la malla, texturas a 1024 px en WebP.",
+ "piezas": [
+  {
+   "que": "cuerpo base, formas y esqueleto «default»",
+   "autores": [
+    "Equipo de MakeHuman (makehuman_system)"
+   ],
+   "licencia": "CC0 1.0",
+   "fuente": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+  },
+  {
+   "que": "piel",
+   "autores": [
+    "Equipo de MakeHuman (makehuman_system)"
+   ],
+   "licencia": "CC0 1.0",
+   "fuente": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+  },
+  {
+   "que": "ojos low-poly, cejas y pestañas",
+   "autores": [
+    "Equipo de MakeHuman (makehuman_system)"
+   ],
+   "licencia": "CC0 1.0",
+   "fuente": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+  },
+  {
+   "que": "camisa y pantalón male_casualsuit01 (teñidos de verde oliva) y botas shoes04 (oscurecidas)",
+   "autores": [
+    "Equipo de MakeHuman (makehuman_system)"
+   ],
+   "licencia": "CC0 1.0",
+   "fuente": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+  },
+  {
+   "que": "casco M1 con red (mrgreaterthan_m1_helmet, «Standard Issue Army Helmet»)",
+   "autores": [
+    "MrGreaterThan"
+   ],
+   "licencia": "CC0 1.0",
+   "fuente": "http://www.makehumancommunity.org/node/2697"
+  }
+ ],
+ "archivos": [
+  {
+   "ruta": "soldada-guardia.glb",
+   "variante": "piel young_caucasian_female, de guardia",
+   "bytes": 2516472,
+   "sha256": "262b166a9e03b99d4738db34d271bc6221b25a651566c14ed222333d32e856ff"
+  },
+  {
+   "ruta": "soldado-guardia.glb",
+   "variante": "piel young_caucasian_male, de guardia",
+   "bytes": 2508152,
+   "sha256": "124497222e8efaa14f13d7068b4a1a8edfd4bf7d788a61f79d3808566a4c904c"
+  },
+  {
+   "ruta": "soldado-radio.glb",
+   "variante": "piel young_caucasian_male2, hablando por radio",
+   "bytes": 2508152,
+   "sha256": "70981ef824882f58eadc8a22eb8c307cf8011ffa298efea57dd542d281cfc213"
+  },
+  {
+   "ruta": "soldado-veterano.glb",
+   "variante": "piel middleage_caucasian_male, manos al frente",
+   "bytes": 2485340,
+   "sha256": "318929cce9e8cbf1a84f1cceab4691729f84aa399bc29a32e0026f1e3bfef0ec"
+  }
+ ]
+}
