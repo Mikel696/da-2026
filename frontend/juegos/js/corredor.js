@@ -699,7 +699,7 @@ async function iniciar() {
   function apuntarMira(dt) {
     const [mx, my] = inp.tomarRaton(), sx = inp.e('apuntarX'), sy = inp.e('apuntarY');
     const mueve = Math.abs(sx) + Math.abs(sy) > 0.05 || mx !== 0 || my !== 0;
-    mira.yaw = angulo(mira.yaw + sx * 2.3 * dt + mx * 0.0022); mira.pitch = clamp(mira.pitch - sy * 1.5 * dt - my * 0.0022, -0.22, 1.15);
+    mira.yaw = angulo(mira.yaw - sx * 2.3 * dt - mx * 0.0022); mira.pitch   // restado: derecha gira a la derecha (estaba al revés) = clamp(mira.pitch - sy * 1.5 * dt - my * 0.0022, -0.22, 1.15);
     mira.quieto = mueve ? 0 : mira.quieto + dt;
     if (inp.j('centrar')) mira.centrar = 0.5;
     if ((mira.centrar -= dt) > 0 || (mira.quieto > 2.5 && !mira.fijo)) { const r = mira.centrar > 0 ? 9 : 1.4; mira.yaw = amort(mira.yaw, 0, r, dt); mira.pitch = amort(mira.pitch, -0.04, r, dt); }

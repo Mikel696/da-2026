@@ -392,9 +392,11 @@ async function iniciar() {
   const artillero = () => est.vista !== 'torreta' || (auto.on && auto.tirador);
   function apuntar(dt) {
     const [mx, my] = inp.tomarRaton(), sx = inp.e('apuntarX'), sy = inp.e('apuntarY'), k = mira.zoom > 0.5 ? 0.45 : 1;
-    if (est.vista === 'mando') { vc.mesaYaw += sx * 1.6 * dt + mx * 0.004; vc.mesaPitch = clamp(vc.mesaPitch - (sy * 1.2 * dt + my * 0.003), 0.4, 1.4); }
-    else if (est.vista === 'libre') { vc.yaw += sx * 1.8 * dt + mx * 0.003; vc.pitch = clamp(vc.pitch + (sy * 1.2 * dt + my * 0.003), 0.04, 1.3); }
-    else { mira.yaw = angulo(mira.yaw + (sx * 2.3 * dt + mx * 0.0022) * k); mira.pitch = clamp(mira.pitch - (sy * 1.5 * dt + my * 0.0022) * k, -0.2, 1.15); }
+    // Ángulo creciente = la vista gira a la IZQUIERDA (mirar hacia +x con la cámara de three.js): la entrada va restada,
+    // así ratón y stick a la derecha giran a la derecha. Hasta el 30-nov estaba al revés.
+    if (est.vista === 'mando') { vc.mesaYaw -= sx * 1.6 * dt + mx * 0.004; vc.mesaPitch = clamp(vc.mesaPitch - (sy * 1.2 * dt + my * 0.003), 0.4, 1.4); }
+    else if (est.vista === 'libre') { vc.yaw -= sx * 1.8 * dt + mx * 0.003; vc.pitch = clamp(vc.pitch + (sy * 1.2 * dt + my * 0.003), 0.04, 1.3); }
+    else { mira.yaw = angulo(mira.yaw - (sx * 2.3 * dt + mx * 0.0022) * k); mira.pitch = clamp(mira.pitch - (sy * 1.5 * dt + my * 0.0022) * k, -0.2, 1.15); }
     mira.zoom = amort(mira.zoom, est.vista === 'torreta' && inp.p('mirar') ? 1 : 0, 10, dt); mira.fijo = null; auto.fuego = false;
     if (est.fase !== 'juego') return;
     if (artillero()) {
@@ -453,6 +455,7 @@ async function iniciar() {
     else { camara.clearViewOffset(); camara.aspect = innerWidth / innerHeight; }
     if (v === 'libre') { vc.yaw = veh.psi + mira.yaw + 0.5; vc.pitch = 0.42; vc.enLibre = false; }
     camion.verTorreta(v === 'torreta' && est.fase !== 'titulo'); $('hud').dataset.vista = v; camara.updateProjectionMatrix();
+    for (const s of $('hVistas').querySelectorAll('span')) s.classList.toggle('activa', s.dataset.v === v);
   }
   function cambiarVista() { const l = Object.keys(VISTAS), v = l[(l.indexOf(est.vista) + 1) % l.length]; ponerVista(v); mensaje(VISTAS[v], 1.4); }
   /** Centro de la pelea para la cámara libre (y cuánto abarca): la pista elegida, o lo que vuela cerca, mezclado con el puesto. */
@@ -582,6 +585,7 @@ async function iniciar() {
     aereo.reiniciar(); caidos.length = 0; colaAire.length = 0; sel = null; espSam = espAm = 0; ponerVista('torreta');
     menus.cerrarTodo(); jugando = true; pausado = false; $('hud').hidden = false; document.body.classList.add('corriendo');
     empezarOla(1);
+    radio('Mando: C o Y te lleva al puesto de mando, con el radar y los misiles. G o X lanza un misil al avión más urgente.');
   }
   function fin() {
     est.fase = 'resultado'; const previo = mejor();
@@ -610,6 +614,7 @@ async function iniciar() {
   lienzo.addEventListener('contextmenu', (e) => e.preventDefault());
   document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && jugando && est.fase === 'juego') pausar(); });
   $('mJugar').addEventListener('click', () => { iniciarAudio(); ui.ok(); salir(); });
+  $('mMando').addEventListener('click', () => { iniciarAudio(); ui.ok(); salir(); ponerVista('mando'); });
   for (const id of ['mCtl', 'pCtl']) $(id).addEventListener('click', () => { ui.ok(); menus.abrir($('pControles'), 0); });
   $('cVolver').addEventListener('click', () => { ui.atras(); menus.cerrar(); });
   $('mSalir').addEventListener('click', () => { location.href = '../juegos.html'; });
@@ -661,7 +666,7 @@ async function iniciar() {
   tamano(); $('cargando').remove(); pintarMejor(); menus.abrir($('pTitulo'), 0); requestAnimationFrame(cuadro);
   // Para pruebas desde la consola. El juego no lo usa.
   window.__at = { est, auto, drones, tiradores, propios, torreta, camion, veh, P, renderer, scene, camara, composer, medidor, paisaje, mira, salir, usarInhibidor, lanzarInterceptor, reparar,
-    aereo, mesa, bSam, bAm, dotacion, lanzarMisil, cambiarVista, ponerVista, cambiarModo, elegir, prioritario, sel: () => sel, planAereo,
+    aereo, mesa, bSam, bAm, dotacion, inp, lanzarMisil, cambiarVista, ponerVista, cambiarModo, elegir, prioritario, sel: () => sel, planAereo,
     dibujar: () => { composer.render(); if (mesaRect) mesa.dibujar(renderer, mesaRect); },
     simular: (seg, dt = 1 / 60) => { for (let t = 0; t < seg; t += dt) logica(dt); }, sonido: () => ({ activado: sonidoOn, contexto: audio.ctx ? audio.ctx.state : null }) };
 }
