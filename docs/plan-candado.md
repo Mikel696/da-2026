@@ -45,3 +45,8 @@ Hay datos personales en archivos públicos (4 archivos; ver `git grep` con la li
   llave real de Supabase importada; `wrangler deploy --dry-run` válido; `wrangler dev`: sin sesión hasta `CLAUDE.md` manda a «Acceso privado».
 - Falta: Miguel conecta GitHub en Workers & Pages → «Import a repository» → `da-2026` (Workers Builds, comando `npx wrangler deploy`).
   Después: probar en producción como extraño y con la sesión de Miguel (él escribe su contraseña), luego la mudanza (paso 4).
+- **Publicado 1-dic 4:23 p. m.:** Worker `cerebro` (Workers Builds desde `main`, vistas previas apagadas, sin Access) en
+  `https://cerebro.migueiro69.workers.dev`. Ataque sin sesión: 0 bytes en todas las rutas (incluidos `CLAUDE.md`, `academic-history.json`,
+  `.git/config`, `wrangler.jsonc`); sesión falsa → 401. Algunos 404 «error code: 1042» los primeros minutos (propagación).
+- **Por comprobar con la sesión de Miguel:** el build dice «Uploaded 535 files (1 already uploaded)» y hay ~1.814 archivos únicos en git:
+  contar 404 de los archivos esperados desde su sesión antes de dar el sitio por bueno.
