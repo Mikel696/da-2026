@@ -1,13 +1,14 @@
-# Informe nocturno 2026-11-30
+# Informe del guardián · 2026-12-01
 
-1. 🟢 Versiones: cloud-sync.js?v=p26 en 28 páginas; nb-shared.js?v=p28 en 4. Una sola versión por archivo.
-2. 🟢 Frescura: credit-co, jobs-feed, macro-co y world generados hoy 30-nov (~04:30 UTC). Los otros tres JSON llevan fecha manual (plan-cerebro 26-nov; los otros dos de agosto, son estáticos).
-3. 🟢 Sintaxis: `node --check` sin fallos en frontend/js/ y frontend/.
-4. 🟢 Enlaces: no hay rutas rotas; solo salieron fragmentos de plantillas JS (`'+x+'`, `${j.link}`) y `about:blank`, que no son archivos.
-5. 🟢 Seguridad: sin service_role real, sk-, tokens ni claves privadas (solo menciones en informes viejos). Nombres de clientes: 0 en el árbol, 0 en el historial publicado (con palabra completa). Nota: la búsqueda por subcadena da 7 commits en el historial para un término corto, que es parte de otras palabras comunes; no es un nombre de cliente.
-6. Sesiones: docs/sesiones/2026-11-10-convoy-diseno.md (diseño del convoy de Corredor, modificado en las últimas 48 h).
+1. Versiones en lockstep: 🟢 cloud-sync.js?v=p26 (28 páginas) y nb-shared.js?v=p28 (4 páginas), una sola versión de cada una.
+2. Frescura de datos: 🟢 credit-co, jobs-feed, macro-co y world generados hoy a las 04:50 UTC. Los de «fecha» (jobs-companies, rol-objetivo del 24-nov; plan-cerebro del 26-nov) son curados a mano, no de la Action.
+3. Sintaxis: 🟢 `node --check` sin fallos en todos los .js de frontend/ y frontend/js/.
+4. Enlaces internos: 🟢 ningún enlace roto real (solo plantillas de JS dentro de cadenas, falsos positivos).
+5. Seguridad: 🟢 sin service_role, tokens ni sk- (solo menciones en informes viejos). Nombres de clientes: 0 en el árbol, 0 en el historial publicado como palabra completa (una búsqueda sin límite de palabra da coincidencias dentro de otra palabra, que no es un cliente).
+6. Sesiones: docs/sesiones/2026-11-10-convoy-diseno.md se tocó en las últimas 48 h (diseño del convoy de Corredor).
 
-Cola: en espera de revisión. Hay 1 tarea en [r] (3-ENG · 5) y ninguna en [ ]; no hay tarea que hacer esta noche.
+Cola: «cola en espera de revisión» no aplica (solo 1 tarea en [r]) pero no hay ninguna tarea [ ] pendiente. Nada que hacer esta noche. En [r] sigue 3-ENG · 5 (rama claude/noche-20261116, commit 5a32284) esperando al Integrador.
 
 Arreglos: ninguno necesario.
-Decisiones para Miguel: ninguna.
+
+Para Miguel: nada urgente. La tarea 3-ENG · 5 espera revisión y la cola está vacía de tareas nuevas (conviene rellenarla).
