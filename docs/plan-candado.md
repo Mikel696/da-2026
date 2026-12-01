@@ -72,3 +72,8 @@ Hay datos personales en archivos públicos (4 archivos; ver `git grep` con la li
   Arreglo (Miguel): GitHub → Settings → Applications → Cloudflare Workers and Pages → Configure → Repository access → agregar `da-2026`;
   luego en Cloudflare → cerebro → Settings → Builds, reconectar si sigue el aviso. Verificar: Deployments muestra un build de `2086535` o posterior.
 - **Resuelto 1-dic noche:** Miguel agregó `da-2026` a la app de Cloudflare en GitHub (antes solo `engine-compartido`); el aviso de desconexión desapareció.
+- **Mudanza del Chrome principal HECHA (1-dic noche):** las 163 keys exportables de la dirección vieja están en la nueva (0 faltan,
+  comprobado key por key); IndexedDB igual en las dos (`da2026_nb`: 160 imágenes, 19 adjuntos, 4 historial; `da2026_respaldo`: 1). Outbox vacía.
+- **Falta (paso 6):** preguntar a Miguel si usa el Cerebro en otro equipo o celular (mudar ahí antes de cerrar Pages del todo);
+  luego repo privado (revisar antes: app «Claude» de GitHub y rutinas en la nube, minutos de Actions de `macro-snapshot`), y quitar
+  datos personales de `CLAUDE.md`, `frontend/data/academic-*.json` y `frontend/js/music.js`.
