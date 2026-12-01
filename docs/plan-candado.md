@@ -50,3 +50,7 @@ Hay datos personales en archivos públicos (4 archivos; ver `git grep` con la li
   `.git/config`, `wrangler.jsonc`); sesión falsa → 401. Algunos 404 «error code: 1042» los primeros minutos (propagación).
 - **Por comprobar con la sesión de Miguel:** el build dice «Uploaded 535 files (1 already uploaded)» y hay ~1.814 archivos únicos en git:
   contar 404 de los archivos esperados desde su sesión antes de dar el sitio por bueno.
+- **Comprobado con la sesión de Miguel (1-dic, tarde):** los 536 archivos del sitio responden 200 (los demás del árbol son
+  `scraper/node_modules`, que wrangler no sube; nada del sitio los usa). `systems.html` en la dirección nueva: sesión de Miguel,
+  sincronización inicial hecha, parte `26V05-S10` bajado de Supabase, cola 0, sin errores en consola.
+- **Siguiente sesión:** paso 4 (herramienta de mudanza de las 104 keys locales + IndexedDB). La dirección vieja sigue pública hasta el paso 6.

@@ -11,6 +11,16 @@
 
 ---
 
+## 🔒 1-IND · Cerebro privado: portero en Cloudflare — martes 1-dic
+- Pedido de Miguel: que nadie sin su autorización vea ninguna página. Medido: Supabase ya negaba todo sin sesión, pero el repo
+  y GitHub Pages son públicos (código, docs y datos personales en archivos).
+- Zero Trust Access pidió tarjeta → descartado. Hecho: `worker/portero.js` (Worker gratis + archivos) que solo entrega algo con la
+  sesión de Supabase del uid de Miguel, verificada con la llave pública ES256 (sin secretos). Mismas rutas `/da-2026/...`.
+- Publicado en `https://cerebro.migueiro69.workers.dev` (Workers Builds desde `main`). Sin sesión: 0 bytes en todas las rutas;
+  sesión falsa → 401; `node scripts/prueba-portero.mjs` 16/16. Con la sesión de Miguel: 536/536 archivos, sync y cola 0.
+- **Riesgo P0 abierto:** 104 keys solo locales + IndexedDB viven en la dirección vieja. No apagar GitHub Pages ni volver privado
+  el repo antes de la mudanza. Plan y pasos: `docs/plan-candado.md`.
+
 ## 📡 10-SYS · Parte `26V05-S10` (Bloque II, semana 2) — martes 1-dic
 - Revisión completa por la tarea programada (CDigital tenía sesión): 4 aulas, restricciones, libros de calificaciones, mensajes
   y PDF de TI, correo y Calendar CUN, grabaciones de Animación e IO del 30-nov (por palabras clave).
