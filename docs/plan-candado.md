@@ -1,0 +1,29 @@
+# Plan · Candado completo del Cerebro (decidido por Miguel el 1-dic-2026)
+
+**Meta:** que nadie sin autorización de Miguel pueda ver ninguna página, módulo ni archivo del Cerebro.
+
+**Medido el 1-dic (navegador sin sesión):** Supabase devuelve 0 filas sin sesión (los datos guardados están protegidos).
+El código, los archivos de datos y los documentos del repo se ven: el repo es público y GitHub Pages publica la raíz entera.
+Hay datos personales en archivos públicos (4 archivos; ver `git grep` con la lista privada, sin escribirla aquí).
+
+**Camino elegido:** Cloudflare Pages + Cloudflare Access (Zero Trust Free, solo el correo de Miguel) y repo privado
+(un repo privado en plan gratis apaga GitHub Pages). La cuenta de Cloudflare ya existe (1-dic) y tiene un worker previo
+(`engine-compartido`): no tocarlo.
+
+## Riesgo P0 · los datos que viven solo en el navegador
+`localStorage` e IndexedDB son por dirección. En la dirección nueva **no aparecen**. Medido en el Chrome de Miguel el 1-dic:
+62 keys sincronizadas (3,4 MB, vuelven solas desde Supabase) y **104 keys solo locales (345 KB)**, más IndexedDB
+`da2026_nb` y `da2026_respaldo`. Entre las locales: cuaderno y canciones de inglés (`eng_*`), `karen_*`, `jt_radar_conocidas`,
+`sys_subj_files_*`, `jue_records`, `apply_state`. **La dirección vieja no se apaga hasta pasar estos datos en cada equipo.**
+
+## Orden (no saltarse pasos)
+1. **Miguel:** Zero Trust → elegir plan Free (si pide tarjeta, parar y avisar). Workers & Pages → crear Pages → conectar GitHub (autorizar).
+2. **Claude:** proyecto Pages sin build, salida = raíz del repo. Access: aplicación para `*.pages.dev` del proyecto (producción **y**
+   vistas previas), política «solo el correo de Miguel», código por correo. Probar desde un navegador sin sesión: nada visible.
+3. **Claude:** cambiar las direcciones fijas (`frontend/js/auth.js` emailRedirectTo, `frontend/js/core.js` BASE_URL y los textos que
+   las citan); en Supabase → Auth → URL Configuration agregar la dirección nueva (Miguel o Claude con su permiso).
+4. **Claude:** herramienta de mudanza: en la dirección vieja exportar TODAS las keys locales (sin tokens de sesión) + IndexedDB a un
+   .json; en la nueva importarlas sin pisar lo que llega de Supabase. Probarla en preview y luego en el Chrome de Miguel.
+5. **Miguel, por cada equipo/celular donde use el Cerebro:** abrir la vieja → descargar mudanza → abrir la nueva → importar.
+6. Verificar en la dirección nueva (romper a propósito: sin sesión, sin red). Solo entonces: repo privado (apaga GitHub Pages),
+   revisar rutinas nocturnas y `macro-snapshot.yml`, quitar los datos personales de los archivos, actualizar CLAUDE.md y accesos (INICIO.html, Plan Maestro).
