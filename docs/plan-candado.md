@@ -10,6 +10,16 @@ Hay datos personales en archivos públicos (4 archivos; ver `git grep` con la li
 (un repo privado en plan gratis apaga GitHub Pages). La cuenta de Cloudflare ya existe (1-dic) y tiene un worker previo
 (`engine-compartido`): no tocarlo.
 
+## Cambio del 1-dic: Zero Trust pidió tarjeta → candado propio con un Worker (sin tarjeta)
+- Zero Trust Free pidió tarjeta: descartado (Miguel no la pone).
+- **Nuevo camino:** un Worker de Cloudflare (plan gratis, ya hay uno en la cuenta, sin tarjeta) sirve los archivos del Cerebro
+  (Workers Static Assets, `run_worker_first`) y **no entrega ninguno** sin una cookie con la sesión de Supabase válida y del uid de Miguel.
+  Sin sesión solo se ve una página mínima de inicio de sesión (sin nombre ni datos).
+- Verificación sin secretos: Supabase firma las sesiones con ES256 y publica la llave en
+  `https://mbuhlxypuvlxxylryjzi.supabase.co/auth/v1/.well-known/jwks.json` (kid `cc05a63e…`, comprobado contra la sesión real el 1-dic).
+  El Worker la verifica con WebCrypto. Cuando la cookie vence (1 h), la página de entrada la renueva sola con la sesión guardada.
+- Despliegue: Workers Builds conectado a GitHub (autorización de Miguel). El riesgo P0 y el orden de abajo siguen igual.
+
 ## Riesgo P0 · los datos que viven solo en el navegador
 `localStorage` e IndexedDB son por dirección. En la dirección nueva **no aparecen**. Medido en el Chrome de Miguel el 1-dic:
 62 keys sincronizadas (3,4 MB, vuelven solas desde Supabase) y **104 keys solo locales (345 KB)**, más IndexedDB
