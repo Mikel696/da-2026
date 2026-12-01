@@ -11,6 +11,16 @@
 
 ---
 
+## 📡 10-SYS · Parte `26V05-S10` (Bloque II, semana 2) — martes 1-dic
+- Revisión completa por la tarea programada (CDigital tenía sesión): 4 aulas, restricciones, libros de calificaciones, mensajes
+  y PDF de TI, correo y Calendar CUN, grabaciones de Animación e IO del 30-nov (por palabras clave).
+- Parte S10 inyectado (13 actividades, 2 clases) + ACA nuevos `aca_pna`, `aca_io`, `aca_anim` con `SYS.setAca`. Supabase
+  (`app_state.sys_week_live`) lo confirma, cola 0; Dashboard visto en producción.
+- **Checks cruzados con CDigital:** dos checks del Cerebro no los confirmaba el aula (Acuerdo de Animación y un foro que se
+  completa a mano) → desmarcados con `setWeekItem` + `setCrono`. Dos foros sí confirmados → marcados.
+- Auditoría de esquema del Bloque II: Animación e IO cuadran con el esquema oficial; Plan de Negocio no muestra pesos (pendiente).
+- TI: el aula ya muestra ACA Final y Quiz 3; sin instrucciones del docente (PDF P1 del 7-nov), así que no se recomienda nada.
+
 ## 🎬 19-JUE · Soldados con movimiento de persona y vida propia — lunes 30-nov (tarde)
 
 - **Pedido:** «son unos maniquíes… quiero movimientos reales de personas», heridos y mecánico de Corredor sin cambiar, «dale
