@@ -10,7 +10,7 @@
 // │  BASE URL — RAÍZ DEL SITIO                         │
 // │  Este es el único lugar donde se define la ruta    │
 // └─────────────────────────────────────────────────────┘
-const BASE_URL = 'https://mikel696.github.io/da-2026';
+const BASE_URL = location.origin + '/da-2026';
 const url = (path) => BASE_URL + '/' + path.replace(/^\//, '');
 
 // ┌─────────────────────────────────────────────────────┐

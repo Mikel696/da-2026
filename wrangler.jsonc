@@ -1,0 +1,19 @@
+// Cerebro privado en Cloudflare (Worker + archivos). El portero exige la sesión de Supabase de Miguel.
+// Ver docs/plan-candado.md
+{
+  "name": "cerebro",
+  "main": "worker/portero.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "SUPA_URL": "https://mbuhlxypuvlxxylryjzi.supabase.co",
+    "SUPA_ANON": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1idWhseHlwdXZseHh5bHJ5anppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwNTc0NTQsImV4cCI6MjA5MDYzMzQ1NH0.vO7DInzO4Cu1unQ9-KL65Z3ev1WQfCcj60ZtK4-GQn8",
+    "ALLOWED_UID": "a6d0d165-b4dc-47b7-80eb-0016c650d0d8"
+  }
+}

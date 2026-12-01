@@ -17,3 +17,10 @@ const SB = window.supabase.createClient(SUPA_URL, SUPA_ANON, {
 });
 
 window.SB = SB;
+
+// Cerebro privado (Worker de Cloudflare, docs/plan-candado.md): cada token renovado renueva la cookie del portero.
+if (!/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
+  SB.auth.onAuthStateChange((_evt, s) => {
+    if (s && s.access_token) fetch('/__sesion', { method: 'POST', body: s.access_token }).catch(() => {});
+  });
+}

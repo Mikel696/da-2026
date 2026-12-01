@@ -37,3 +37,11 @@ Hay datos personales en archivos públicos (4 archivos; ver `git grep` con la li
 5. **Miguel, por cada equipo/celular donde use el Cerebro:** abrir la vieja → descargar mudanza → abrir la nueva → importar.
 6. Verificar en la dirección nueva (romper a propósito: sin sesión, sin red). Solo entonces: repo privado (apaga GitHub Pages),
    revisar rutinas nocturnas y `macro-snapshot.yml`, quitar los datos personales de los archivos, actualizar CLAUDE.md y accesos (INICIO.html, Plan Maestro).
+
+## Avance 1-dic (noche)
+- Hecho: `worker/portero.js` + `wrangler.jsonc` + `.assetsignore` (sirve las mismas rutas `/da-2026/...`). `core.js` y `auth.js` usan
+  `location.origin`; `supabase-client.js` renueva la cookie del portero en cada token nuevo (fuera de github.io).
+- Probado: `node scripts/prueba-portero.mjs` 16/16 (otro usuario, firma falsa, token alterado, vencido, otro proyecto → fuera);
+  llave real de Supabase importada; `wrangler deploy --dry-run` válido; `wrangler dev`: sin sesión hasta `CLAUDE.md` manda a «Acceso privado».
+- Falta: Miguel conecta GitHub en Workers & Pages → «Import a repository» → `da-2026` (Workers Builds, comando `npx wrangler deploy`).
+  Después: probar en producción como extraño y con la sesión de Miguel (él escribe su contraseña), luego la mudanza (paso 4).
