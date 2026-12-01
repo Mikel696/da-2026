@@ -71,3 +71,4 @@ Hay datos personales en archivos públicos (4 archivos; ver `git grep` con la li
   despliegue (902c100) NO se publicaron (falta `frontend/mudanza.html` en el sitio nuevo; core.js y el portero sí están).
   Arreglo (Miguel): GitHub → Settings → Applications → Cloudflare Workers and Pages → Configure → Repository access → agregar `da-2026`;
   luego en Cloudflare → cerebro → Settings → Builds, reconectar si sigue el aviso. Verificar: Deployments muestra un build de `2086535` o posterior.
+- **Resuelto 1-dic noche:** Miguel agregó `da-2026` a la app de Cloudflare en GitHub (antes solo `engine-compartido`); el aviso de desconexión desapareció.
