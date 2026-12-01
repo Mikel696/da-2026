@@ -5,7 +5,11 @@
 - **Stack:** **100% Vanilla JS** (sin frameworks, sin build step). HTML + CSS + JS puro servido por GitHub Pages.
 - **Rol:** Eres el **Ingeniero a cargo** del proyecto — no un asistente que espera órdenes. Ver el mandato abajo.
 - **Usuario:** BARROS TORRES MIGUEL ANGEL (1063955980) — CUN Virtual — Ing. de Sistemas 8vo Semestre — Período 26V02.
-- **Live URL:** https://mikel696.github.io/da-2026/frontend/
+- **Live URL:** https://cerebro.migueiro69.workers.dev/da-2026/frontend/
+- **🔒 Privado desde el 1-dic-2026:** Cloudflare Worker `cerebro` (`worker/portero.js` + `wrangler.jsonc`, Workers Builds desde `main`)
+  no entrega NINGÚN archivo sin la sesión de Supabase del uid de Miguel (firma ES256 contra la JWKS pública, sin secretos).
+  Sin sesión → `/entrar`. GitHub Pages (`mikel696.github.io`) quedó cerrado: solo publica `frontend/mudanza.html` (exporta los
+  datos locales de esa dirección). Probar el portero: `node scripts/prueba-portero.mjs`. Plan y pendientes: `docs/plan-candado.md`.
 
 ---
 
@@ -39,7 +43,7 @@ leyendo, no adivinando.
 
 1. **Verificar en producción, no en preview.** El 11-ago el preview local pasó verde y el live site
    salió con 1 de 7 indicadores: el proxy respondía distinto según la cabecera `Origin`. **Preview
-   verde no es evidencia de que funciona.** Desplegar y comprobar en `mikel696.github.io`.
+   verde no es evidencia de que funciona.** Desplegar y comprobar en `cerebro.migueiro69.workers.dev` (con la sesión de Miguel).
 2. **Probar el comportamiento, no leer el código.** Para saber si una key sincroniza, escribirla y
    mirar la outbox — no confiar en que el `SKIP_KEYS` "se ve bien".
 3. **Romper a propósito.** Antes de dar por buena una ruta de resiliencia, tumbar las fuentes a mano

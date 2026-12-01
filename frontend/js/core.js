@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════
    DA-2026 · CORE ENGINE v3.1
-   mikel696.github.io/da-2026
+   cerebro.migueiro69.workers.dev/da-2026
    ─────────────────────────────────────────────────────
    SOLUCIONA: Bug de rutas rotas — todos los links usan
    BASE_URL en lugar de rutas relativas.

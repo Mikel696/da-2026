@@ -171,7 +171,7 @@ const PROJECT_META = {
 
 const PROJECT_BASE = `DA-2026 "Cerebro" · WHOLE-PROJECT scope (16 modules + shared infra).
 REPO: E:\\\\Aplicaciones\\\\ANALISIS DE DATOS\\\\Pagina Web\\\\HTML\\\\da-2026
-LIVE: https://mikel696.github.io/da-2026/frontend/
+LIVE: https://cerebro.migueiro69.workers.dev/da-2026/frontend/
 
 PRE-READ (mandatory): CEREBRO_STATE.md (FULL · all-module status matrix + last entries) + CLAUDE.md (architecture + strict rules) + MEMORY.md (user prefs).
 SHARED INFRA: cloud-sync.js (SYNC_REGISTRY + DYNAMIC_PREFIXES + smartSync + realtime postgres_changes) · nb-shared.js + nb-engine.js (notebook standard + cross-module transfer) · design-tokens.css + components.css (Design System v1.0) · auth chain (4 scripts on EVERY .html).

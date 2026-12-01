@@ -77,7 +77,7 @@ El parte completo queda plegado en **Dashboard → "Ver el parte completo"**, co
    - Leer **completas** las de materias con evaluación esa semana; para inglés basta filtrar por palabras clave y los últimos minutos.
    - "No tienes permiso" o "ya no existe" → decirlo en la tarjeta de la clase, nunca rellenar.
 4. **Armar el parte** (`id` = `<período>-S<n>`, ej. `26V05-S4`) con el esquema de abajo y **verificar cada cita contra el texto** antes de inyectar.
-5. **Inyectar** en la pestaña real `https://mikel696.github.io/da-2026/frontend/systems.html`: `SYS.injectWeek({...})` → `CLOUD.diagnostics()` / outbox en 0 → captura del Dashboard.
+5. **Inyectar** en la pestaña real `https://cerebro.migueiro69.workers.dev/da-2026/frontend/systems.html`: `SYS.injectWeek({...})` → `CLOUD.diagnostics()` / outbox en 0 → captura del Dashboard.
 6. Responder a Miguel en el chat con el resumen compacto (lo P0 primero) y anotar en `CEREBRO_STATE.md`.
 
 **Si Miguel puede estar presentando una evaluación:** CDigital se lee solo desde su Chrome, nunca desde otro navegador (una sola sesión). No pulsar "Entrar" en Dexway: abre una ventana emergente encima de su examen.

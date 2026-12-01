@@ -54,3 +54,16 @@ Hay datos personales en archivos públicos (4 archivos; ver `git grep` con la li
   `scraper/node_modules`, que wrangler no sube; nada del sitio los usa). `systems.html` en la dirección nueva: sesión de Miguel,
   sincronización inicial hecha, parte `26V05-S10` bajado de Supabase, cola 0, sin errores en consola.
 - **Siguiente sesión:** paso 4 (herramienta de mudanza de las 104 keys locales + IndexedDB). La dirección vieja sigue pública hasta el paso 6.
+
+## 1-dic (noche) · Dirección vieja CERRADA a pedido de Miguel
+- `frontend/mudanza.html`: en github.io (o con `?exportar`) descarga `cerebro-mudanza-AAAA-MM-DD.json` con TODAS las keys de
+  localStorage menos `sb-*` (sesión) y `_cloud*` (estado de sync), más IndexedDB `da2026_nb`, `da2026_respaldo` y `da2026_mus`
+  (los Blob van como dataURL). En la dirección nueva solo importa y **nunca pisa** una key ni un registro que ya exista.
+  Probado en preview: export → borrar → import devolvió key, imagen idéntica byte a byte e historial; la key cambiada no se pisó; la sesión no viajó.
+- `deploy.yml` publica en Pages solo esa página (como `index.html`, `frontend/index.html` y `404.html`); el job `deploy` de
+  `macro-snapshot.yml` quedó desactivado (`if: false`). Comprobado desde afuera: todas las rutas viejas devuelven la página de mudanza,
+  sin cédula ni nombre.
+- Direcciones cambiadas a `cerebro.migueiro69.workers.dev` en CLAUDE.md, reglas, prompts, frontend e `E:\CLAUDE\PROYECTOS\INICIO.html`
+  (copia previa en `%TEMP%\INICIO.antes-candado.html`).
+- **Pendiente:** Miguel exporta e importa en cada equipo; luego repo privado (apaga Pages del todo) y quitar datos personales de
+  los archivos. El guardián nocturno en la nube ya no puede abrir el sitio sin la sesión de Miguel: revisar su chequeo de salud.

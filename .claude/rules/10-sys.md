@@ -85,7 +85,7 @@ Feature operativa para cuando el usuario pierde una clase. Hay **dos modos** par
 4. Yo hago `javascript_tool` → extraigo el `innerText` del panel `[role="complementary"]` con `aria-label*="ranscripci"`, filtro las etiquetas de UI ("Copiar enlace en esta transcripción", "Cerrar hoja lateral", "Transcripción") y lo guardo en `window.__transcript`.
 5. Pre-proceso EN LA PÁGINA (no en mi contexto) — parseo a `[timestamp, texto]`, filtro por keywords (`tarea|entrega|parcial|examen|quiz|fecha|plazo|abril|mayo|cdigital|drive|http|recuerden|no olviden|para el|hasta el`) y me devuelvo solo los excerpts relevantes + los últimos ~25 segmentos (donde están los anuncios de cierre). **Esto es clave**: 100K+ caracteres de transcript reventarían mi context window — el filtrado se hace en el browser y solo regresan los hits.
 6. Genero el informe estructurado **solo con datos verbatim** (cada tarea cita la frase del profesor + timestamp como evidencia).
-7. **Ejecuto `SYS.injectClassSession({ ... })` directamente en la pestaña REAL del usuario en `https://mikel696.github.io/da-2026/frontend/systems.html`**, NO en localhost ni en preview. Esa es la única vía para que llegue al Supabase del usuario y aparezca en sus otros devices. El proxy `cloud-sync.js` intercepta el `setItem` y dispara `CLOUD.push('class_sessions', ...)` automáticamente.
+7. **Ejecuto `SYS.injectClassSession({ ... })` directamente en la pestaña REAL del usuario en `https://cerebro.migueiro69.workers.dev/da-2026/frontend/systems.html`**, NO en localhost ni en preview. Esa es la única vía para que llegue al Supabase del usuario y aparezca en sus otros devices. El proxy `cloud-sync.js` intercepta el `setItem` y dispara `CLOUD.push('class_sessions', ...)` automáticamente.
 8. Verifico visualmente: `showTab(7)` → screenshot → confirmo que la tarjeta aparece en "Sesiones guardadas".
 
 **Modo B — Prompt portable (fallback cuando no tengo Chrome MCP en esta sesión):**
@@ -97,5 +97,5 @@ Feature operativa para cuando el usuario pierde una clase. Hay **dos modos** par
 1. **Nunca extrapolar.** Si la transcripción está vacía o el panel no está visible, NO inventar — pedir al usuario que active el panel y reintentar.
 2. **Nunca usar `curl`/`fetch` contra Drive** — falla con 401. Solo via la sesión autenticada del browser del usuario (Chrome MCP).
 3. **Toda tarea detectada debe llevar timestamp + verbatim** del profesor en el campo de evidencia. Sin verbatim, no se inyecta.
-4. **Inyectar siempre en la pestaña REAL del live site** (`mikel696.github.io/da-2026/frontend/systems.html`), nunca en localhost ni preview — el push a Supabase requiere la sesión autenticada del usuario.
+4. **Inyectar siempre en la pestaña REAL del live site** (`cerebro.migueiro69.workers.dev/da-2026/frontend/systems.html`), nunca en localhost ni preview — el push a Supabase requiere la sesión autenticada del usuario.
 5. **Una sesión por video.** Si el video ya tiene una sesión guardada (mismo `url` o `subject_id + date`), update en vez de duplicar.
