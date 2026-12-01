@@ -27,11 +27,17 @@ jobs:
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
+      # 1-dic-2026: la dirección vieja quedó CERRADA (docs/plan-candado.md). Solo publica la página de mudanza, que exporta
+      # los datos que viven en el navegador de Miguel. El Cerebro se sirve en Cloudflare detrás del portero (worker/portero.js).
+      - name: Armar la dirección cerrada (solo mudanza)
+        run: |
+          mkdir -p _cerrado/frontend
+          for f in _cerrado/index.html _cerrado/404.html _cerrado/frontend/index.html; do cp frontend/mudanza.html "$f"; done
+
       - name: Upload Frontend as Artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          # Deploy the whole repo root so /frontend/ is accessible
-          path: './'
+          path: './_cerrado'
 
       # 27-nov-2026: tres despliegues fallaron con «No artifacts named github-pages were found» aunque la subida salió bien
       # (el paquete tarda en aparecer). Se reintenta una vez tras 45 s en vez de dejar el sitio sin publicar.

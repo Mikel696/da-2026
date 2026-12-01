@@ -90,6 +90,8 @@ jobs:
           git push
           echo "pushed=1" >> $GITHUB_OUTPUT
 
+  # 1-dic-2026: GitHub Pages quedó cerrado (solo mudanza). El sitio vive en Cloudflare, que publica solo con cada push
+  # a main (Workers Builds sí recibe los push del bot). Este job ya no publica nada: se deja desactivado por si hay que volver.
   # ══════════════════════════════════════════════════════════════════════
   #  Sin este job, el dato se actualizaba en el repo y NUNCA llegaba al sitio.
   #
@@ -106,7 +108,7 @@ jobs:
   # ══════════════════════════════════════════════════════════════════════
   deploy:
     needs: snapshot
-    if: needs.snapshot.outputs.pushed == '1'
+    if: false && needs.snapshot.outputs.pushed == '1'
     runs-on: ubuntu-latest
     permissions:
       contents: read

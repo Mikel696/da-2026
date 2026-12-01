@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mudanza</title>
+<!-- Mudanza del Cerebro (1-dic-2026, docs/plan-candado.md). En la dirección vieja (github.io) solo EXPORTA los datos de este
+     navegador a un archivo; en la nueva solo IMPORTA, sin pisar nada que ya exista. Sin nombres ni datos en pantalla. -->
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1117;color:#e6edf3;font:16px/1.5 system-ui,sans-serif}
+  main{width:min(520px,92vw);padding:28px;border:1px solid #30363d;border-radius:12px;background:#161b22}
+  h1{margin:0 0 8px;font-size:21px} p{margin:8px 0;color:#c9d1d9}
+  button,label.btn{display:inline-block;margin-top:14px;font:inherit;padding:11px 16px;border-radius:8px;border:0;background:#238636;color:#fff;cursor:pointer}
+  input[type=file]{display:none} #out{margin-top:14px;font-size:14px;white-space:pre-line;color:#f0883e}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+(() => {
+  const VIEJA = /github\.io$/.test(location.hostname) || /[?&]exportar\b/.test(location.search);
+  const SALTAR = (k) => /^sb-/.test(k) || /^_cloud/.test(k);    // sesión de Supabase y estado interno de la sincronización
+  const BASES = ['da2026_nb', 'da2026_respaldo', 'da2026_mus'];
+  const m = document.getElementById('m');
+  const out = (t) => (document.getElementById('out').textContent = t);
+  const hoy = () => new Date().toISOString().slice(0, 10);
+  const req = (r) => new Promise((ok, ko) => { r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+
+  const aDato = (b) => new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); });
+  async function empacar(v) {
+    if (v instanceof Blob) return { __blob: await aDato(v), type: v.type };
+    if (Array.isArray(v)) return Promise.all(v.map(empacar));
+    if (v && typeof v === 'object' && !(v instanceof Date)) {
+      const o = {}; for (const [k, x] of Object.entries(v)) o[k] = await empacar(x); return o;
+    }
+    return v;
+  }
+  async function desempacar(v) {
+    if (v && typeof v === 'object' && typeof v.__blob === 'string') return (await fetch(v.__blob)).blob();
+    if (Array.isArray(v)) return Promise.all(v.map(desempacar));
+    if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = await desempacar(x); return o; }
+    return v;
+  }
+  async function existentes() {
+    if (!indexedDB.databases) return BASES;
+    const n = (await indexedDB.databases()).map((d) => d.name);
+    return BASES.filter((b) => n.includes(b));
+  }
+
+  async function exportar() {
+    out('Preparando…');
+    const keys = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!SALTAR(k)) keys[k] = localStorage.getItem(k);
+    }
+    const bases = {}; let registros = 0;
+    for (const nombre of await existentes()) {
+      const db = await req(indexedDB.open(nombre));
+      const almacenes = {};
+      for (const s of db.objectStoreNames) {
+        const st = db.transaction(s).objectStore(s);
+        const [vals, llaves] = await Promise.all([req(st.getAll()), req(st.getAllKeys())]);
+        const filas = [];
+        for (let i = 0; i < vals.length; i++) filas.push({ k: llaves[i], v: await empacar(vals[i]) });
+        almacenes[s] = { keyPath: st.keyPath, autoIncrement: st.autoIncrement, filas };
+        registros += filas.length;
+      }
+      bases[nombre] = { version: db.version, almacenes };
+      db.close();
+    }
+    const txt = JSON.stringify({ tipo: 'cerebro-mudanza', v: 1, exportado: new Date().toISOString(), origen: location.origin, keys, bases });
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([txt], { type: 'application/json' })), download: 'cerebro-mudanza-' + hoy() + '.json' });
+    document.body.appendChild(a); a.click(); a.remove();
+    out(`Listo: ${Object.keys(keys).length} datos y ${registros} registros guardados en «${a.download}» (${(txt.length / 1048576).toFixed(1)} MB), en tu carpeta de Descargas.\nAhora ábrelo en el Cerebro nuevo: Mudanza → Cargar archivo.`);
+  }
+
+  async function importar(f) {
+    out('Cargando…');
+    let d; try { d = JSON.parse(await f.text()); } catch { return out('Ese archivo no es una mudanza del Cerebro.'); }
+    if (!d || d.tipo !== 'cerebro-mudanza') return out('Ese archivo no es una mudanza del Cerebro.');
+    let nuevos = 0, yaEstaban = 0, regNuevos = 0, regYa = 0;
+    for (const [k, v] of Object.entries(d.keys || {})) {
+      if (SALTAR(k)) continue;
+      if (localStorage.getItem(k) !== null) { yaEstaban++; continue; }
+      try { localStorage.setItem(k, v); nuevos++; } catch (e) { return out('El navegador no tiene espacio para «' + k + '». Nada más se cargó.'); }
+    }
+    for (const [nombre, b] of Object.entries(d.bases || {})) {
+      const r = indexedDB.open(nombre, b.version);
+      r.onupgradeneeded = () => {
+        for (const [s, a] of Object.entries(b.almacenes)) if (!r.result.objectStoreNames.contains(s))
+          r.result.createObjectStore(s, a.keyPath == null ? { autoIncrement: a.autoIncrement } : { keyPath: a.keyPath, autoIncrement: a.autoIncrement });
+      };
+      let db; try { db = await req(r); } catch { out('No se pudo abrir la base ' + nombre + '.'); continue; }
+      for (const [s, a] of Object.entries(b.almacenes)) {
+        if (!db.objectStoreNames.contains(s)) continue;
+        for (const fila of a.filas) {
+          const st = db.transaction(s, 'readwrite').objectStore(s);
+          if ((await req(st.count(fila.k))) > 0) { regYa++; continue; }
+          const v = await desempacar(fila.v);
+          const st2 = db.transaction(s, 'readwrite').objectStore(s);
+          await req(st.keyPath == null ? st2.add(v, fila.k) : st2.add(v));
+          regNuevos++;
+        }
+      }
+      db.close();
+    }
+    out(`Listo: ${nuevos} datos cargados (${yaEstaban} ya estaban y no se tocaron), ${regNuevos} registros nuevos (${regYa} ya estaban).\nAbre el Cerebro normalmente.`);
+  }
+
+  if (VIEJA) {
+    m.innerHTML = '<h1>Esta dirección ya no se usa</h1><p>Si este es tu equipo, guarda tus datos para pasarlos al sitio nuevo.</p>' +
+      '<button id="b">Descargar mis datos</button><div id="out"></div>';
+    document.getElementById('b').onclick = () => exportar().catch((e) => out('No se pudo: ' + e.message));
+  } else {
+    m.innerHTML = '<h1>Mudanza</h1><p>Carga el archivo <b>cerebro-mudanza-….json</b> que descargaste en la dirección vieja. No borra ni reemplaza nada de lo que ya tienes aquí.</p>' +
+      '<label class="btn">Cargar archivo<input id="f" type="file" accept=".json,application/json"></label><div id="out"></div>';
+    document.getElementById('f').onchange = (e) => e.target.files[0] && importar(e.target.files[0]).catch((x) => out('No se pudo: ' + x.message));
+  }
+})();
+</script>
+</body>
+</html>
