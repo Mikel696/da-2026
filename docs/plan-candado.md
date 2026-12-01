@@ -77,3 +77,19 @@ Hay datos personales en archivos públicos (4 archivos; ver `git grep` con la li
 - **Falta (paso 6):** preguntar a Miguel si usa el Cerebro en otro equipo o celular (mudar ahí antes de cerrar Pages del todo);
   luego repo privado (revisar antes: app «Claude» de GitHub y rutinas en la nube, minutos de Actions de `macro-snapshot`), y quitar
   datos personales de `CLAUDE.md`, `frontend/data/academic-*.json` y `frontend/js/music.js`.
+
+## Diagnóstico «que funcione en cualquier equipo» (1-dic noche)
+- **Viaja sola a cualquier equipo:** las 74 keys de `SYNC_REGISTRY` + `fin_*` (Sistemas, finanzas, cuadernos de notas/sistemas/trabajo,
+  objetivos, prompts…), tablas propias (`sys_tasks`, `sys_class_sessions`, `da_vacancies`), inglés (`09_sync.js`: `eng_nb`, `eng_song`,
+  `eng_srs`…), AI Dojo y AI Engine (sync propio) y las fotos de cuadernos (Storage).
+- **Se queda en el navegador (no aparece en otro equipo):** fichas de adjuntos de materia `sys_subj_files_*` (el archivo sí está en
+  Storage), progreso de 4-RUT (`ruta_state`, `ruta_start`), 2-APP (`apply_state`, `apply_checklist*`), récords y ajustes de juegos
+  (`jue_*`), lista de ofertas vistas del radar (`jt_radar_conocidas`), `e2` (27K, sin dueño en el código actual), restos viejos `da2026_*`.
+  El resto son cachés y preferencias de pantalla (no importan). `karen_*` es de Sistema Karen (otro proyecto), no del Cerebro.
+- **Riesgo iPhone/Safari:** borra el localStorage de un sitio tras 7 días sin abrirlo (ITP); lo que no viaja a la nube se perdería.
+- **Arreglado hoy:** el chequeo de salud del guardián leía `macro-co.json` del sitio (ahora daría 302 → rojo); lee el repo y exige 302 sin sesión.
+- **Pendiente (Miguel):** Supabase → Authentication → URL Configuration: Site URL y Redirect URLs a
+  `https://cerebro.migueiro69.workers.dev/da-2026/frontend/` (hoy los correos de «olvidé mi contraseña» llevarían a la dirección cerrada).
+  No se pudo leer: el panel de Supabase pedía iniciar sesión.
+- **Siguiente sesión recomendada:** sumar a la nube las keys de la lista «se queda en el navegador» que son datos de Miguel
+  (adjuntos, 4-RUT, 2-APP, juegos, radar), con prueba de comportamiento en dos navegadores (escribir en uno, ver en el otro).

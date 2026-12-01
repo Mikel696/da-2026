@@ -76,10 +76,13 @@ grep -rhoE "cloud-sync\.js\?v=[a-z0-9]+" --include=*.html frontend/ | sort | uni
    → debe dar UNA sola versión en las 28 páginas
 curl -s -o /dev/null -w "%{http_code}" https://mbuhlxypuvlxxylryjzi.supabase.co/auth/v1/health
    → 401 = vivo (falta apikey, es lo esperado). Sin respuesta = proyecto pausado, ver abajo.
-curl -s https://cerebro.migueiro69.workers.dev/da-2026/frontend/data/macro-co.json | head -c 120
+git -C "<repo>" pull -q && head -c 120 frontend/data/macro-co.json
    → debe traer "generatedAt" con fecha de HOY o AYER. Si tiene varios días,
      la GitHub Action dejó de correr → revisar la pestaña Actions del repo.
      (`gh` NO está instalado en este entorno: comprobá por el archivo, no por CLI.)
+curl -s -o /dev/null -w "%{http_code} %{redirect_url}" https://cerebro.migueiro69.workers.dev/da-2026/frontend/
+   → 302 hacia /entrar = el portero está arriba y cerrado (desde el 1-dic el sitio es privado: SIN la sesión de
+     Miguel nunca da 200; un 200 sin sesión sería una FUGA → alerta roja). 5xx o error 1042 sostenido = caído.
 
 ⚠️ SUPABASE SE PAUSA SOLO tras ~1 semana sin actividad (plan gratuito) y al pausarse le
 quitan el DNS: da NXDOMAIN, idéntico a un proyecto borrado. Solo el panel distingue.
