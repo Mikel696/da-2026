@@ -1,14 +1,15 @@
-# Informe del guardián · 2026-12-01
+# Informe nocturno · 2026-12-02
 
-1. Versiones en lockstep: 🟢 cloud-sync.js?v=p26 (28 páginas) y nb-shared.js?v=p28 (4 páginas), una sola versión de cada una.
-2. Frescura de datos: 🟢 credit-co, jobs-feed, macro-co y world generados hoy a las 04:50 UTC. Los de «fecha» (jobs-companies, rol-objetivo del 24-nov; plan-cerebro del 26-nov) son curados a mano, no de la Action.
-3. Sintaxis: 🟢 `node --check` sin fallos en todos los .js de frontend/ y frontend/js/.
-4. Enlaces internos: 🟢 ningún enlace roto real (solo plantillas de JS dentro de cadenas, falsos positivos).
-5. Seguridad: 🟢 sin service_role, tokens ni sk- (solo menciones en informes viejos). Nombres de clientes: 0 en el árbol, 0 en el historial publicado como palabra completa (una búsqueda sin límite de palabra da coincidencias dentro de otra palabra, que no es un cliente).
-6. Sesiones: docs/sesiones/2026-11-10-convoy-diseno.md se tocó en las últimas 48 h (diseño del convoy de Corredor).
+1. 🟢 Versiones: una sola por archivo (cloud-sync p26 ×28, nb-shared p28 ×4).
+2. 🟢 Frescura: credit-co y jobs-feed generados el 2026-12-01 (menos de 2 días).
+3. 🟢 Sintaxis: `node --check` sin fallos en frontend/js/ y frontend/.
+4. 🟢 Enlaces internos: ninguno roto (solo plantillas de JS y `about:blank`, falsos positivos).
+5. 🔴 Seguridad: sin service_role, tokens ni sk- reales. Nombres de clientes: 0 en el árbol, 7 en el historial publicado
+   (solo uno de los tres términos; puede ser coincidencia dentro de otra palabra). Commits: 6f09977 32aac2e 3aadb13 142153e
+   9c58d5e dba63f1 eec95e3 (incluye el commit raíz). No lo arreglé: Miguel decide.
+6. Sesiones recientes (48 h): ninguna modificada; el archivo más nuevo en docs/sesiones/ es del 10-nov (convoy, diseño).
 
-Cola: «cola en espera de revisión» no aplica (solo 1 tarea en [r]) pero no hay ninguna tarea [ ] pendiente. Nada que hacer esta noche. En [r] sigue 3-ENG · 5 (rama claude/noche-20261116, commit 5a32284) esperando al Integrador.
+Cola: no se hizo ninguna tarea porque el chequeo 5 salió ROJO. Hay 1 tarea en [r] (3-ENG · 5) esperando revisión.
 
-Arreglos: ninguno necesario.
-
-Para Miguel: nada urgente. La tarea 3-ENG · 5 espera revisión y la cola está vacía de tareas nuevas (conviene rellenarla).
+Arreglado: nada.
+Necesita decisión de Miguel: revisar los 7 commits del punto 5 y decidir si es un falso positivo o requiere limpiar el historial.
