@@ -22,6 +22,19 @@
 - **Mudanza del Chrome principal hecha y comprobada** (163/163 keys, IndexedDB idéntico). Falta: otros equipos, repo privado y
   quitar datos personales de los archivos. Plan y pasos: `docs/plan-candado.md`.
 
+## 📡 10-SYS · Revisión completa del Bloque II — miércoles 2-dic (noche)
+- Pedido de Miguel: analizar todas las clases, cronogramas y correos, y decir qué es urgente. Leído: 4 aulas con sesión
+  (requisitos, intentos, libros de calificaciones, mensajes), correo CUN desde el 22-nov y 10 grabaciones del Bloque II
+  (filtradas en la página; 1 sin permiso).
+- **Check falso detectado:** un quiz figuraba hecho en el Cerebro sin intento en CDigital → desmarcado (`setWeekItem` +
+  `setCrono`). Al abrir una página de «Reglas» para leerla, CDigital la marcó vista: la condición de desbloqueo quedó
+  cumplida (el formulario enlazado no se llenó).
+- Parte `26V05-S10` reinyectado en `cerebro.migueiro69.workers.dev` (16 actividades, 5 clases, ACAs con reglas de clase);
+  confirmado en Supabase, cola 0, con clic real antes de escribir.
+- **Código (`a0d597d`, systems_logic `?v=p53`):** fechas reales de dos Quiz 1 (ya no ≈), horario de IO (lunes y martes,
+  choca con Animación los lunes) y las semanas de Quiz/Parcial de Plan de Negocio dichas en clase (≈). Verificado en
+  producción: el Dashboard muestra los cierres del domingo y la clase de IO del lunes.
+
 ## 📡 10-SYS · Parte `26V05-S10` (Bloque II, semana 2) — martes 1-dic
 - Revisión completa por la tarea programada (CDigital tenía sesión): 4 aulas, restricciones, libros de calificaciones, mensajes
   y PDF de TI, correo y Calendar CUN, grabaciones de Animación e IO del 30-nov (por palabras clave).
