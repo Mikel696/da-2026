@@ -157,7 +157,7 @@ const SYS = (() => {
       desc: 'Período 26V05 · Segundo Bloque (curso 23-nov-2026 → 19-ene-2027). Clase los lunes, 8 sesiones. Tutorías en otro Meet (bup-uady-pcg), horario sin confirmar. En Participantes también figura EDWARD ORVEY OVALLE ARIAS.',
       cronograma: [
         { id: 'anim5_tq', title: '"Te queremos conocer" (cierra 23:59)', date: '2026-11-30', type: 'tarea', cm: 8293961 },
-        ...cronoB2('anim', { 0: 8293964, 2: 8293973, 3: 8293974, 4: 8293978, 5: 8293982, 6: 8293983, 7: 8293987, 8: 8293991, 9: 8293992, 12: 8293996, 13: 8293997, 10: 8293998, 14: 8293999 }, { 14: '2027-01-09' }),
+        ...cronoB2('anim', { 0: 8293964, 2: 8293973, 3: 8293974, 4: 8293978, 5: 8293982, 6: 8293983, 7: 8293987, 8: 8293991, 9: 8293992, 12: 8293996, 13: 8293997, 10: 8293998, 14: 8293999 }, { 3: '2026-12-06', 14: '2027-01-09' }),
       ] },
     { id: 'plan_negocio_aplicado', period: '26V05', code: 'DIS42', name: 'Plan de Negocio Aplicado', short: 'Plan de Negocio', group: '55535', icon: '💼', color: 'hsl(145,55%,42%)', type: 'Bloque II',
       professor: 'OSCAR JAVIER MORENO MARTINEZ', professor_email: 'oscar_morenom@cun.edu.co', cdigital_id: 124529, schedule: 'La MISMA clase martes o miércoles (elige un día) · 6:15-7:45 PM',
@@ -169,17 +169,20 @@ const SYS = (() => {
         { id: 'pna5_tq', title: '"Te queremos conocer"', date: '2026-12-13', type: 'tarea', cm: 8318808 },
         { id: 'pna5_ed1', title: 'Evaluación docente · primer corte (abre el 7-dic)', date: '', type: 'tarea' },
         { id: 'pna5_ed2', title: 'Evaluación docente · segundo corte (abre el 21-dic)', date: '', type: 'tarea' },
-        { id: 'pna5_qp', title: 'Quiz y Parcial de cada corte (fechas sin publicar)', date: '', type: 'quiz' },
+        // Semanas dichas por el docente en clase (24-nov, min 64:00); el aula aún no publica los cierres.
+        { id: 'pna5_qp1', title: 'Quiz 1 (10%) + Parcial 1 (20%) · semana del 7 al 13-dic', date: '2026-12-13', type: 'parcial', est: true, cm: 8318837 },
+        { id: 'pna5_qp2', title: 'Quiz 2 (10%) + Parcial 2 (20%) · semana del 21 al 27-dic', date: '2026-12-27', type: 'parcial', est: true, cm: 8318865 },
+        { id: 'pna5_q3', title: 'Quiz 3 + Autoevaluación + Coevaluación · semana del 4 al 10-ene', date: '2027-01-10', type: 'quiz', est: true, cm: 8318895 },
         { id: 'pna5_ed3', title: 'Evaluación docente · tercer corte (abre el 4-ene)', date: '', type: 'tarea' },
         { id: 'pna5_aca', title: 'ACA Final (abre el 28-dic, cierra 11:55 PM)', date: '2027-01-03', type: 'proyecto', cm: 8318879 },
         { id: 'pna5_acp', title: 'ACA Presentación del proyecto de aula (abre el 28-dic, cierra 11:55 PM)', date: '2027-01-03', type: 'proyecto', cm: 8326665 },
       ] },
     { id: 'investigacion_operaciones', period: '26V05', code: 'DIS37', name: 'Investigación de Operaciones', short: 'Inv. de Operaciones', group: '55545', icon: '📐', color: 'hsl(20,80%,55%)', type: 'Bloque II', esquema: 'cun_b8',
-      professor: 'DAVID GUILLERMO GAONA RAMIREZ', cdigital_id: 123284, schedule: '',
-      clases: [],
+      professor: 'DAVID GUILLERMO GAONA RAMIREZ', professor_email: 'david_gaona@cun.edu.co', cdigital_id: 123284, schedule: 'Lunes y martes · 6:15-7:45 PM (Google Meet)',
+      clases: [{ dias: [1, 2], ini: '18:15', fin: '19:45' }],
       subject_links: {},
-      desc: 'Período 26V05 · Segundo Bloque. Sin invitación de clase en Calendar todavía: revisar Avisos del aula.',
-      cronograma: cronoB2('io', { 0: 7183337, 2: 7183344, 3: 7183345, 4: 7183349, 5: 7183353, 6: 7183354, 7: 7183358, 8: 7183362, 9: 7183366, 12: 7183370, 13: 7183371, 14: 7183372, 10: 7183373 }) },
+      desc: 'Período 26V05 · Segundo Bloque. Clases lunes y martes 6:15 PM (correo del docente, 24-nov); los lunes chocan con Animación. ACA en grupo, del 28-dic al 3-ene, cada integrante lo sube (clases 30-nov y 1-dic).',
+      cronograma: cronoB2('io', { 0: 7183337, 2: 7183344, 3: 7183345, 4: 7183349, 5: 7183353, 6: 7183354, 7: 7183358, 8: 7183362, 9: 7183366, 12: 7183370, 13: 7183371, 14: 7183372, 10: 7183373 }, { 3: '2026-12-06' }) },
   ];
 
   // Cronograma estándar de una materia del Bloque I 26V05 (pesos del calendario oficial).
