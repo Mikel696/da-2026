@@ -2632,7 +2632,7 @@ const SYS = (() => {
     const cell = ([k, v]) => `<div class="mt-fi"><span class="mt-fi-k">${esc(k)}</span>${v
       ? `<button type="button" class="mt-fi-v" data-mt="copy" data-v="${escA(v)}" title="Copiar">${esc(v)}<span aria-hidden="true">📋</span></button>`
       : '<span class="mt-fi-v none">Sin dato verificado</span>'}</div>`;
-    return `<details class="mt-blk mt-ficha"><summary class="mt-blk-h">🪪 Ficha de la materia <span class="mt-fi-h">· para formularios · toca un dato para copiarlo</span></summary>
+    return `<details class="mt-blk mt-ficha" open><summary class="mt-blk-h">🪪 Ficha de la materia <span class="mt-fi-h">· para formularios · toca un dato para copiarlo</span></summary>
       <div class="mt-fi-g">${rows.map(cell).join('')}<div class="mt-fi"><span class="mt-fi-k">Cédula</span><span class="mt-fi-v none">La tuya (no se guarda en esta página pública)</span></div></div></details>`;
   }
   function _mtPanel(host, s, f, ctx) {
@@ -2679,7 +2679,7 @@ const SYS = (() => {
         <div class="mt-ph-l"><h3 class="mt-pt"><span aria-hidden="true">${s.icon || '📚'}</span> ${esc(s.name)}</h3>${sub ? `<p class="mt-ps">${sub}</p>` : ''}</div>
         <button type="button" class="mt-x" data-mt="tile" data-host="${host}" data-sid="${escA(s.id)}" aria-label="Cerrar ${escA(_short(s))}">✕</button>
       </header>
-      ${grade}${out.join('')}${_mtFicha(s)}
+      ${grade}${_mtFicha(s)}${out.join('')}
       ${foot.length || past ? `<div class="mt-pf">${foot.join('')}${past}</div>` : ''}
       ${showDone && f.done.length ? `<section class="mt-blk done"><h4 class="mt-blk-h">Hechas <span class="n">${f.done.length}</span></h4>${f.done.map(e => _mtRow(e, { compact: true })).join('')}</section>` : ''}`;
   }
