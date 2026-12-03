@@ -22,6 +22,24 @@
 - **Mudanza del Chrome principal hecha y comprobada** (163/163 keys, IndexedDB idéntico). Falta: otros equipos, repo privado y
   quitar datos personales de los archivos. Plan y pasos: `docs/plan-candado.md`.
 
+## 🪟 10-SYS · Tarjetas cortas con ventana emergente — miércoles 2-dic (noche, 3.ª parte)
+- Pedido de Miguel: «no quiero una lista larga, quiero tarjetas desplegables con ventanas emergentes con toda la información
+  que necesito para ejecutar cada tarea, tanto en el dashboard como en las materias» + «el cronograma… más pequeño, que no
+  ocupe tanto espacio, desplegable».
+- **Nuevo (`a85fc6f` + `2e7bb6d`, systems_logic `?v=p57`, css `?v=9`):** `_todoBlock` pinta una rejilla de tarjetas-botón
+  (turno, materia, título, cierre, minutos); `tdOpen(id, sid)` abre un único `<dialog class="td-dlg">` nativo (`showModal`,
+  `closedby="any"` + respaldo por clic fuera, ✕ con `form method=dialog`, `aria-labelledby`, `overscroll-behavior` para que la
+  página no se desplace) con qué es, para qué, pasos con 📋, repaso, fuente, botón al aula, «✓ Hecho» (cierra la ventana) y
+  «Siguiente». Lo ya hecho va en «✓ N ya hechas» (plegado, con Deshacer). Dashboard: «Los próximos 14 días» (celdas de 64 px,
+  máx. 3 avisos por día), bloque y notas son `<details class="db-fold">` con resumen en una línea; el estado abierto vive en
+  `_dbFold` (memoria, no se guarda). En cada materia, «Más adelante en el cronograma» quedó plegado.
+- Datos (CDigital leído a las 10:49 p. m.): Evaluación Docente 1 de IO hecha (parte + cronograma `io5_2`); Quiz 1 de IO con
+  fecha real, 45 min, 2 intentos, cuenta la más alta (antes «≈ estimada»). Confirmado en Supabase.
+- Verificado en producción: Esc, clic fuera, «Siguiente» y la ventana en Dashboard y Materias. **Sin confirmar:** «✓ Hecho»
+  dentro de la ventana (no se pulsó para no tocar datos reales) y la vista en móvil.
+- Ojo de despliegue: la primera carga tras el push de `p57` ejecutó el cuerpo viejo bajo la URL nueva (carrera HTML↔asset
+  durante el build); una recarga lo corrigió. Al verificar, recargar dos veces antes de dar algo por roto o por bueno.
+
 ## 🧭 10-SYS · «Qué hacer, en orden» — miércoles 2-dic (noche, 2.ª parte)
 - Queja de Miguel: «en Materias todo es confuso… en ningún lado me dice para qué es ni qué colocar». Diagnóstico en el
   código: cada materia abría con la ficha, los pendientes se partían en 4 cajas (Urgente / Esta semana / Más adelante /
