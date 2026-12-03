@@ -2632,7 +2632,7 @@ const SYS = (() => {
     const cell = ([k, v]) => `<div class="mt-fi"><span class="mt-fi-k">${esc(k)}</span>${v
       ? `<button type="button" class="mt-fi-v" data-mt="copy" data-v="${escA(v)}" title="Copiar">${esc(v)}<span aria-hidden="true">📋</span></button>`
       : '<span class="mt-fi-v none">Sin dato verificado</span>'}</div>`;
-    return `<details class="mt-blk mt-ficha" open><summary class="mt-blk-h">🪪 Ficha de la materia <span class="mt-fi-h">· para formularios · toca un dato para copiarlo</span></summary>
+    return `<details class="mt-blk mt-ficha"><summary class="mt-blk-h">🪪 Ficha de la materia <span class="mt-fi-h">· para formularios · toca un dato para copiarlo</span></summary>
       <div class="mt-fi-g">${rows.map(cell).join('')}<div class="mt-fi"><span class="mt-fi-k">Cédula</span><span class="mt-fi-v none">La tuya (no se guarda en esta página pública)</span></div></div></details>`;
   }
   function _mtPanel(host, s, f, ctx) {
@@ -2647,13 +2647,16 @@ const SYS = (() => {
       grade = `<p class="mt-grade">Notas: llevas <b>${g.acum.toFixed(2)}</b> de 5 con el ${g.done} % evaluado${tail}</p>`;
     }
     const out = [];
-    if (f.urgent.length) out.push(blk('Urgente', f.urgent.length, f.urgent.map(e => _mtRow(e, { why: true })).join(''), 'urg'));
+    // 1. Lo que hay que hacer, en orden y con sus pasos a la vista (mismas tarjetas que el Dashboard).
+    const todo = _todoBlock(ctx, s.id, 2);
+    if (todo) out.push(blk('Qué hacer, en orden', null, todo));
+    // 2. Lo que solo está en el cronograma (sin pasos del parte): una línea por entrega.
+    const rest = [...f.urgent, ...f.week, ...f.later].filter(e => e.kind !== 'item');
+    if (rest.length || f.next.length) out.push(blk('Más adelante en el cronograma', rest.length + f.next.length,
+      rest.map(e => _mtRow(e, { compact: true })).join('') + f.next.map(_mtNote).join('')));
     if (f.acas.length) out.push(blk(f.acas.length > 1 ? 'ACAs' : 'ACA', null, f.acas.map(a => _mtAcaMini(a, ctx.raw)).join('')));
-    if (f.week.length) out.push(blk('Esta semana', f.week.length, f.week.map(e => _mtRow(e)).join('')));
     if (f.classes.length) out.push(blk('Clases recientes', f.classes.length, f.classes.map(_mtClass).join('')));
-    if (f.later.length || f.next.length) out.push(blk('Más adelante', f.later.length + f.next.length,
-      f.later.map(e => _mtRow(e, { compact: true })).join('') + f.next.map(_mtNote).join('')));
-    if (!f.urgent.length && !f.week.length && !f.later.length && !f.acas.length) out.push(`<p class="mt-empty">Nada pendiente en ${esc(_short(s))}.</p>`);
+    if (!todo && !rest.length && !f.acas.length) out.push(`<p class="mt-empty">Nada pendiente en ${esc(_short(s))}.</p>`);
     const sl = s.subject_links || {};
     const links = [
       s.cdigital_id ? _mtLink({ label: '🎓 Aula en CDigital', url: `https://cdigital.cun.edu.co/course/view.php?id=${s.cdigital_id}` }) : '',
@@ -2674,7 +2677,7 @@ const SYS = (() => {
         <div class="mt-ph-l"><h3 class="mt-pt"><span aria-hidden="true">${s.icon || '📚'}</span> ${esc(s.name)}</h3>${sub ? `<p class="mt-ps">${sub}</p>` : ''}</div>
         <button type="button" class="mt-x" data-mt="tile" data-host="${host}" data-sid="${escA(s.id)}" aria-label="Cerrar ${escA(_short(s))}">✕</button>
       </header>
-      ${grade}${_mtFicha(s)}${out.join('')}
+      ${grade}${out.join('')}${_mtFicha(s)}
       ${foot.length || past ? `<div class="mt-pf">${foot.join('')}${past}</div>` : ''}
       ${showDone && f.done.length ? `<section class="mt-blk done"><h4 class="mt-blk-h">Hechas <span class="n">${f.done.length}</span></h4>${f.done.map(e => _mtRow(e, { compact: true })).join('')}</section>` : ''}`;
   }
@@ -2792,12 +2795,90 @@ const SYS = (() => {
     return rows ? rows + '<p class="db-note">Calculado con las notas que tienes registradas en cada materia (📚 Materias → Notas). La oficial es la de SGA.</p>'
       : '<p class="db-empty">Las materias de este período no tienen esquema de notas.</p>';
   }
+  // ══ QUÉ HACER, EN ORDEN ══
+  // Pedido de Miguel (2-dic): «todo ordenado por prioridad, fácil de entender y ejecutar; en ningún lado
+  // me dice para qué es ni qué colocar». Una sola fila de turnos con las actividades del parte: cada tarjeta
+  // dice qué es, para qué, los pasos (con el texto listo para pegar) y abre la actividad en el aula.
+  // Orden: el de la ruta del parte (la curó Claude), luego prioridad y luego cierre.
+  const QUE_ES = [
+    [/evaluaci[oó]n docente/i, 'Encuesta corta de opinión sobre el profe (unos 5 min). No tiene nota, pero sin ella CDigital no abre el quiz ni el parcial.'],
+    [/te queremos conocer|foro/i, 'Foro de bienvenida: te presentas ante la clase y comentas la presentación de un compañero. Cuenta como actividad cumplida.'],
+    [/actividades introductorias/i, 'Lista de lectura del inicio del curso (reglas, guía y recorrido del aula). Se cierra pulsando «Marcar como hecha».'],
+    [/reglas/i, 'Formulario de la CUN donde aceptas las reglas de participación. Es el requisito que abre la Evaluación Docente.'],
+    [/autoevaluaci/i, 'Te calificas tú mismo en un cuestionario corto.'],
+    [/coevaluaci/i, 'Calificas el trabajo de tus compañeros (o ellos el tuyo) en un cuestionario o foro corto.'],
+    [/quiz|parcial/i, 'Prueba con tiempo en CDigital. La presentas tú; aquí tienes el repaso de lo que entra.'],
+    [/\baca\b/i, 'El trabajo final de la materia: es lo que más pesa en la nota.'],
+    [/clase/i, 'Clase en vivo por Meet. Si no puedes, queda la grabación.'],
+  ];
+  const _queEs = it => it.what || ((QUE_ES.find(([re]) => re.test(it.title)) || [])[1]) || '';
+  const _PRIO = { p0: 0, p1: 1, p2: 2, p3: 3 };
+  function _todoList(ctx, sid) {
+    const w = ctx.w;
+    if (!w) return { todo: [], info: [], done: 0 };
+    const subs = currentSubjects();
+    const route = new Map((w.route || []).map((r, i) => [r.item, i]));
+    const items = (w.items || []).filter(it => !sid || it.subj === sid);
+    const done = items.filter(it => wlItemDone(it, ctx.raw)).length;
+    const open = items.filter(it => !wlItemDone(it, ctx.raw)).map(it => ({ it, s: subs.find(x => x.id === it.subj) || null }));
+    const key = x => [route.has(x.it.id) ? route.get(x.it.id) : 99, _PRIO[x.it.prio] ?? 2, _ms(x.it.due) || Infinity];
+    open.sort((a, b) => { const ka = key(a), kb = key(b); return ka[0] - kb[0] || ka[1] - kb[1] || ka[2] - kb[2]; });
+    // Un aviso (dato para tener en cuenta) no es una tarea: va aparte y sin número.
+    const isInfo = x => x.it.kind === 'aviso' || (x.it.prio === 'p3' && !(x.it.steps || []).length);
+    return { todo: open.filter(x => !isInfo(x)), info: open.filter(isInfo), done };
+  }
+  function _todoCard(x, n, open, first) {
+    const { it, s } = x;
+    const sc = (s && s.color) || 'var(--vi)';
+    const links = (it.links || []).filter(l => l && (l.url || l.nb));
+    const main = links.find(l => l.url);
+    const meta = [
+      it.due ? `${_cdHtml(it.due)}<span>${wlFmtDue(it.due)}</span>${it.est ? EST_MINI : ''}` : '<span>sin fecha de cierre</span>',
+      it.mins ? `<span>⏱ ${esc(String(it.mins))} min</span>` : '',
+      it.weight ? `<span>vale ${esc(it.weight)}</span>` : '',
+    ].join('');
+    const what = _queEs(it), steps = it.steps || [], guide = it.guide || [], ev = it.ev || [];
+    return `<details class="td-card${first ? ' first' : ''}" style="--sc:${escA(sc)}"${open ? ' open' : ''}>
+      <summary><span class="td-n" aria-label="Turno ${n}">${n}</span>
+        <span class="td-sum"><span class="td-sub"><span class="db-chip">${s ? `${s.icon || '📚'} ${esc(_short(s))}` : 'General'}</span></span>
+          <span class="td-t">${esc(it.title)}</span><span class="td-meta">${meta}</span></span>
+        <span class="td-arr" aria-hidden="true">▾</span></summary>
+      <div class="td-body">
+        ${what ? `<p class="td-what"><b>Qué es:</b> ${esc(what)}</p>` : ''}
+        ${it.why ? `<p class="td-why"><b>Para qué:</b> ${esc(it.why)}</p>` : ''}
+        ${steps.length ? `<ol class="td-steps">${steps.map(_mtStep).join('')}</ol>` : ''}
+        ${guide.length ? `<details class="td-more"><summary>📘 Repaso de lo que entra</summary><ul>${guide.map(g => `<li>${esc(g)}</li>`).join('')}</ul></details>` : ''}
+        ${ev.length ? `<details class="td-more"><summary>De dónde sale esto</summary>${ev.map(_mtQuote).join('')}</details>` : ''}
+        <div class="td-act">${main ? `<a class="db-btn main" href="${escA(main.url)}" target="_blank" rel="noopener">${esc(main.label || 'Abrir en el aula')}</a>` : ''}
+          ${links.filter(l => l !== main).map(_mtLink).join('')}
+          ${_mtDoneBtn({ kind: 'item', key: it.id, title: it.title, done: false })}</div>
+      </div></details>`;
+  }
+  function _todoInfo(x) {
+    const { it, s } = x;
+    return `<li style="--sc:${escA((s && s.color) || 'var(--vi)')}"><span class="db-dot"></span><span><b>${esc(it.title)}.</b> ${esc(it.why || '')}</span></li>`;
+  }
+  // nOpen: cuántas tarjetas salen abiertas (las demás, plegadas en una línea).
+  function _todoBlock(ctx, sid, nOpen) {
+    const L = _todoList(ctx, sid);
+    if (!L.todo.length && !L.info.length) return '';
+    const cards = L.todo.map((x, i) => _todoCard(x, i + 1, i < nOpen, !sid && i === 0)).join('');
+    const info = L.info.length ? `<div class="td-info"><p class="td-info-h">Para tener en cuenta (no hay que hacer nada)</p><ul>${L.info.map(_todoInfo).join('')}</ul></div>` : '';
+    return `<div class="td">${cards || '<p class="mt-empty">Nada pendiente.</p>'}${info}</div>`;
+  }
+
   function renderDashboard() {
     const el = document.getElementById('dbBoard');
     if (!el) return;
     const ctx = _mtCtx(), evs = _dbEvents(ctx);
     const past = evs._past ? `<button type="button" class="db-past" data-mt="db-go" data-sid="">⚠ ${evs._past} entrega${evs._past !== 1 ? 's' : ''} con fecha pasada sin marcar: revísalas en Materias</button>` : '';
-    el.innerHTML = `${_dbNext(evs)}${past}
+    const L = _todoList(ctx);
+    const todo = L.todo.length
+      ? `<section class="db-sec"><h3 class="db-h">Qué hacer, en orden <span class="td-count">${L.todo.length} pendiente${L.todo.length !== 1 ? 's' : ''}${L.done ? ` · ${L.done} ya hecha${L.done !== 1 ? 's' : ''}` : ''}</span></h3>
+          <p class="td-lead">Empieza por el 1. Cada tarjeta dice qué es, para qué sirve y qué hacer; el botón de color abre la actividad en el aula. Cuando termines, pulsa «✓ Hecho» y la tarjeta desaparece.</p>
+          ${_todoBlock(ctx, null, 3)}</section>`
+      : _dbNext(evs);
+    el.innerHTML = `${todo}${past}
       <section class="db-sec"><h3 class="db-h">Los próximos 14 días</h3>${_dbQuincena(evs)}</section>
       <div class="db-pair">
         <section class="db-sec"><h3 class="db-h">En qué punto del bloque vas</h3>${_dbBloque()}</section>
