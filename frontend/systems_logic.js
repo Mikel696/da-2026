@@ -2827,27 +2827,30 @@ const SYS = (() => {
     const isInfo = x => x.it.kind === 'aviso' || (x.it.prio === 'p3' && !(x.it.steps || []).length);
     return { todo: open.filter(x => !isInfo(x)), info: open.filter(isInfo), done };
   }
-  function _todoCard(x, n, open, first) {
+  function _todoCard(x, n, open, first, inSubj) {
     const { it, s } = x;
     const sc = (s && s.color) || 'var(--vi)';
     const links = (it.links || []).filter(l => l && (l.url || l.nb));
     const main = links.find(l => l.url);
+    // Un paso que solo repite el enlace del botón principal no lo vuelve a mostrar.
+    const stepsRaw = it.steps || [];
+    const stepsShown = stepsRaw.map(st => st && typeof st === 'object' && st.link && main && st.link.url === main.url && !st.copy ? { ...st, link: null } : st);
     const meta = [
       it.due ? `${_cdHtml(it.due)}<span>${wlFmtDue(it.due)}</span>${it.est ? EST_MINI : ''}` : '<span>sin fecha de cierre</span>',
       it.mins ? `<span>⏱ ${esc(String(it.mins))} min</span>` : '',
       it.weight ? `<span>vale ${esc(it.weight)}</span>` : '',
     ].join('');
-    const what = _queEs(it), steps = it.steps || [], guide = it.guide || [], ev = it.ev || [];
+    const what = _queEs(it), steps = stepsShown, guide = it.guide || [], ev = it.ev || [];
     return `<details class="td-card${first ? ' first' : ''}" style="--sc:${escA(sc)}"${open ? ' open' : ''}>
       <summary><span class="td-n" aria-label="Turno ${n}">${n}</span>
-        <span class="td-sum"><span class="td-sub"><span class="db-chip">${s ? `${s.icon || '📚'} ${esc(_short(s))}` : 'General'}</span></span>
+        <span class="td-sum">${inSubj ? '' : `<span class="td-sub"><span class="db-chip">${s ? `${s.icon || '📚'} ${esc(_short(s))}` : 'General'}</span></span>`}
           <span class="td-t">${esc(it.title)}</span><span class="td-meta">${meta}</span></span>
         <span class="td-arr" aria-hidden="true">▾</span></summary>
       <div class="td-body">
         ${what ? `<p class="td-what"><b>Qué es:</b> ${esc(what)}</p>` : ''}
         ${it.why ? `<p class="td-why"><b>Para qué:</b> ${esc(it.why)}</p>` : ''}
         ${steps.length ? `<ol class="td-steps">${steps.map(_mtStep).join('')}</ol>` : ''}
-        ${guide.length ? `<details class="td-more"><summary>📘 Repaso de lo que entra</summary><ul>${guide.map(g => `<li>${esc(g)}</li>`).join('')}</ul></details>` : ''}
+        ${guide.length ? `<details class="td-more" open><summary>📘 Repaso de lo que entra</summary><ul>${guide.map(g => `<li>${esc(g)}</li>`).join('')}</ul></details>` : ''}
         ${ev.length ? `<details class="td-more"><summary>De dónde sale esto</summary>${ev.map(_mtQuote).join('')}</details>` : ''}
         <div class="td-act">${main ? `<a class="db-btn main" href="${escA(main.url)}" target="_blank" rel="noopener">${esc(main.label || 'Abrir en el aula')}</a>` : ''}
           ${links.filter(l => l !== main).map(_mtLink).join('')}
@@ -2856,13 +2859,14 @@ const SYS = (() => {
   }
   function _todoInfo(x) {
     const { it, s } = x;
-    return `<li style="--sc:${escA((s && s.color) || 'var(--vi)')}"><span class="db-dot"></span><span><b>${esc(it.title)}.</b> ${esc(it.why || '')}</span></li>`;
+    const t = String(it.title || '').replace(/\.$/, '');
+    return `<li style="--sc:${escA((s && s.color) || 'var(--vi)')}"><span class="db-dot"></span><span><b>${esc(t)}.</b> ${esc(it.why || '')}</span></li>`;
   }
   // nOpen: cuántas tarjetas salen abiertas (las demás, plegadas en una línea).
   function _todoBlock(ctx, sid, nOpen) {
     const L = _todoList(ctx, sid);
     if (!L.todo.length && !L.info.length) return '';
-    const cards = L.todo.map((x, i) => _todoCard(x, i + 1, i < nOpen, !sid && i === 0)).join('');
+    const cards = L.todo.map((x, i) => _todoCard(x, i + 1, i < nOpen, !sid && i === 0, !!sid)).join('');
     const info = L.info.length ? `<div class="td-info"><p class="td-info-h">Para tener en cuenta (no hay que hacer nada)</p><ul>${L.info.map(_todoInfo).join('')}</ul></div>` : '';
     return `<div class="td">${cards || '<p class="mt-empty">Nada pendiente.</p>'}${info}</div>`;
   }
