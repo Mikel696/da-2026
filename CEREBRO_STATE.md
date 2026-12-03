@@ -33,6 +33,9 @@
   «Siguiente». Lo ya hecho va en «✓ N ya hechas» (plegado, con Deshacer). Dashboard: «Los próximos 14 días» (celdas de 64 px,
   máx. 3 avisos por día), bloque y notas son `<details class="db-fold">` con resumen en una línea; el estado abierto vive en
   `_dbFold` (memoria, no se guarda). En cada materia, «Más adelante en el cronograma» quedó plegado.
+- **Corrección de Miguel (`ef52dee`, `?v=p58`):** «en las materias desapareció la ficha… ¿por qué quitas información relevante?». La
+  ficha (docente, correo, código, grupo, período, horario) vuelve a ser lo primero y abierta al abrir una materia: es lo que
+  distingue Materias del Dashboard. Regla: reordenar no es esconder; lo que identifica la materia no se pliega ni se baja.
 - Datos (CDigital leído a las 10:49 p. m.): Evaluación Docente 1 de IO hecha (parte + cronograma `io5_2`); Quiz 1 de IO con
   fecha real, 45 min, 2 intentos, cuenta la más alta (antes «≈ estimada»). Confirmado en Supabase.
 - Verificado en producción: Esc, clic fuera, «Siguiente» y la ventana en Dashboard y Materias. **Sin confirmar:** «✓ Hecho»
@@ -48,7 +51,7 @@
   fila de turnos numerada (orden: ruta del parte → prioridad → cierre); cada tarjeta trae **Qué es** (campo `what` del ítem o
   glosario `QUE_ES` por tipo de actividad), **Para qué** (`why`), pasos visibles con texto para copiar, repaso (`guide`, lista
   nueva del ítem), evidencia plegada, botón principal al aula y «✓ Hecho». Las 3 primeras abiertas en el Dashboard (la #1
-  destacada); en Materias, las de la materia primero y la ficha al final, plegada. Los avisos (`kind: 'aviso'`) van aparte, sin número.
+  destacada); en Materias, las de la materia primero (la ficha bajó al final, plegada: revertido en `ef52dee`, ver 3.ª parte). Los avisos (`kind: 'aviso'`) van aparte, sin número.
 - Parte S10 completado con pasos reales por actividad, comentario listo para el foro de PNA y repasos de los dos Quiz 1
   sacados de las guías G1-G2 del aula. `contraparte` → CORREGIR (un texto afirmaba algo de Miguel sin evidencia; dos
   promesas de repaso sin quién las cumpla; una duración no verificada): corregido.
