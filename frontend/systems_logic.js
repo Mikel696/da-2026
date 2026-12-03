@@ -2652,8 +2652,10 @@ const SYS = (() => {
     if (todo) out.push(blk('Qué hacer, en orden', null, todo));
     // 2. Lo que solo está en el cronograma (sin pasos del parte): una línea por entrega.
     const rest = [...f.urgent, ...f.week, ...f.later].filter(e => e.kind !== 'item');
-    if (rest.length || f.next.length) out.push(blk('Más adelante en el cronograma', rest.length + f.next.length,
-      rest.map(e => _mtRow(e, { compact: true })).join('') + f.next.map(_mtNote).join('')));
+    // Plegado: son fechas del resto del bloque, no tareas de hoy (Miguel, 2-dic: «no quiero una lista larga»).
+    if (rest.length || f.next.length) out.push(`<details class="mt-fold" data-fold="later"${_dbFold.later ? ' open' : ''}>
+        <summary>Más adelante en el cronograma <span class="n">${rest.length + f.next.length} fechas del resto del bloque</span></summary>
+        <div class="mt-fold-b">${rest.map(e => _mtRow(e, { compact: true })).join('') + f.next.map(_mtNote).join('')}</div></details>`);
     if (f.acas.length) out.push(blk(f.acas.length > 1 ? 'ACAs' : 'ACA', null, f.acas.map(a => _mtAcaMini(a, ctx.raw)).join('')));
     if (f.classes.length) out.push(blk('Clases recientes', f.classes.length, f.classes.map(_mtClass).join('')));
     if (!todo && !rest.length && !f.acas.length) out.push(`<p class="mt-empty">Nada pendiente en ${esc(_short(s))}.</p>`);
