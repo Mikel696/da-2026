@@ -22,6 +22,20 @@
 - **Mudanza del Chrome principal hecha y comprobada** (163/163 keys, IndexedDB idéntico). Falta: otros equipos, repo privado y
   quitar datos personales de los archivos. Plan y pasos: `docs/plan-candado.md`.
 
+## 🧭 10-SYS · «Qué hacer, en orden» — miércoles 2-dic (noche, 2.ª parte)
+- Queja de Miguel: «en Materias todo es confuso… en ningún lado me dice para qué es ni qué colocar». Diagnóstico en el
+  código: cada materia abría con la ficha, los pendientes se partían en 4 cajas (Urgente / Esta semana / Más adelante /
+  cronograma) y los pasos quedaban escondidos bajo «Qué hacer».
+- **Nuevo (`2e72295` + `beda9b3`, systems_logic `?v=p55`, css `?v=8`):** `_todoList` / `_todoCard` / `_todoBlock`. Una sola
+  fila de turnos numerada (orden: ruta del parte → prioridad → cierre); cada tarjeta trae **Qué es** (campo `what` del ítem o
+  glosario `QUE_ES` por tipo de actividad), **Para qué** (`why`), pasos visibles con texto para copiar, repaso (`guide`, lista
+  nueva del ítem), evidencia plegada, botón principal al aula y «✓ Hecho». Las 3 primeras abiertas en el Dashboard (la #1
+  destacada); en Materias, las de la materia primero y la ficha al final, plegada. Los avisos (`kind: 'aviso'`) van aparte, sin número.
+- Parte S10 completado con pasos reales por actividad, comentario listo para el foro de PNA y repasos de los dos Quiz 1
+  sacados de las guías G1-G2 del aula. `contraparte` → CORREGIR (un texto afirmaba algo de Miguel sin evidencia; dos
+  promesas de repaso sin quién las cumpla; una duración no verificada): corregido.
+- Verificado en producción con datos reales: 9 tarjetas en orden, 3 avisos, sin errores, nube con cola 0.
+
 ## 📡 10-SYS · Revisión completa del Bloque II — miércoles 2-dic (noche)
 - Pedido de Miguel: analizar todas las clases, cronogramas y correos, y decir qué es urgente. Leído: 4 aulas con sesión
   (requisitos, intentos, libros de calificaciones, mensajes), correo CUN desde el 22-nov y 10 grabaciones del Bloque II
