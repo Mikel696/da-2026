@@ -49,7 +49,10 @@
     los corre; migrarlos a una clave estable es trabajo aparte; (7) `08_app.js` pesa 461 kB: los datos (GLOSARIO, LEX…) deberían
     vivir en piezas propias; (8) `supabase-js@2` sin versión fija; (9) ~9 600 nodos al arrancar; (10) la racha y las fechas de
     Práctica usan la fecha UTC (`today()` con `toISOString`): después de las 7 p. m. en Colombia cuentan como el día siguiente.
-- Pendiente: producción (abajo) y que Miguel pruebe Habla 1 minuto con su micrófono en Chrome.
+- **Verificado en producción** (3-dic, `063dd13`, en su Chrome con su sesión): 9 auditorías en 0, falsos positivos 0/0/0/0,
+  `probar` 0, 12 pestañas visibles, 160 tarjetas, 61 «En Frases», 12 temas de Habla con el texto nuevo, Práctica abre con un
+  chunk (sin responder), `eng_ch` en la nube y 0 pendientes. Sus datos no se tocaron (solo cambió `eng_tab`: abrirá en Chunks).
+- Pendiente: que Miguel pruebe Habla 1 minuto con su micrófono en Chrome.
 
 ## 🔒 1-IND · Cerebro privado: portero en Cloudflare — martes 1-dic
 - Pedido de Miguel: que nadie sin su autorización vea ninguna página. Medido: Supabase ya negaba todo sin sesión, pero el repo

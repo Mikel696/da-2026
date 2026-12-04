@@ -91,7 +91,7 @@ en el navegador, fusiona a `main` y comprueba en producción. Aprobado por Migue
   > Rama `claude/noche-20261116` · commit `5a32284` · Añadidas «English» y «Spanish» al final de `_W2m.txt` (2 líneas, ninguna cambiada).
   > Verificación: `revisa.js` 0 problemas y 4232 palabras; build dice 4233 palabras; `git diff --stat` solo `_W2m.txt` y `english-engine.html` (+2 cada uno). No se probó la frase en navegador: falta que el Integrador la compruebe.
   > 3-dic: **absorbida** por la sesión de Chunks (3-ENG) — se tomaron solo las 2 líneas de `_W2m.txt` de `5a32284` sobre
-  > `main` actual y se reconstruyó (4233 palabras). La comprobación de la frase va con la verificación en producción de Chunks.
+  > `main` actual y se reconstruyó (4233 palabras). Verificado en producción el 3-dic: «He doesn't speak English.» sin rojos ni «No puedo verificar».
   > La rama `claude/noche-20261116` ya no hace falta fusionarla.
 
 ## Hecho
