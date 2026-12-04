@@ -57,8 +57,13 @@ const $ = id => document.getElementById(id);
    el Escape que venia despues en el mismo listener). */
 const isTyping = el => !!(el && typeof el.matches === 'function'
   && el.matches('input,textarea,select,[contenteditable="true"]'));
-const today = () => new Date().toISOString().slice(0, 10);
-const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0,10); };
+/* El día en hora LOCAL (AAAA-MM-DD). Hasta el 4-dic-2026 era toISOString(), la
+   fecha UTC: en Colombia (UTC−5) el día cambiaba a las 7 p. m., así que estudiar
+   un día por la tarde y el siguiente por la noche rompía la racha, y una tarjeta
+   repasada de noche vencía un día tarde. */
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => ymd(new Date());
+const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return ymd(d); };
 
 /* ─────────── TOAST ─────────── */
 let toastT;
@@ -658,6 +663,10 @@ const Streak = (() => {
   let s = store.get('eng_streak', { last:null, days:0, log:{} });
   function ping(){
     const t = today();
+    /* Una fecha guardada en UTC antes del 4-dic, después de las 7 p. m., va un
+       día adelante: es hoy, no mañana. Sin esto, esa noche y el día siguiente
+       no sumaban a la racha. */
+    if(s.last && s.last > t) s.last = t;
     if(s.last === t) { s.log[t] = (s.log[t] || 0) + 1; store.set('eng_streak', s); return; }
     const yest = addDays(-1);
     s.days = (s.last === yest) ? s.days + 1 : 1;
