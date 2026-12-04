@@ -31,6 +31,10 @@
   vieja abierta en otro equipo sigue escribiendo fechas UTC hasta que se recarga (la racha lo tolera).
 - Verificado en preview: 9 auditorías en 0, falsos positivos 0/0/0/0, `probar` 0, 12 pestañas, mezcla de la racha igual; la
   preview no tiene sesión (nada de las pruebas llegó a la nube).
+- **Verificado en producción** (4-dic, `137360b`, en su Chrome con su sesión): 9 auditorías en 0, falsos positivos 0/0/0/0,
+  `probar` 0, 12 pestañas visibles, el código nuevo servido, y las huellas de palabras, frases y bifurcaciones **iguales a las
+  del candado** (sus ★ y cajas apuntan a lo mismo). Su racha guardada: último día 9-oct, sin fecha adelantada (la transición no
+  le toca). 0 claves suyas cambiadas; sincronización lista, 0 pendientes.
 
 ## 🗣 3-ENG · Chunks: del saber al hablar — jueves 3-dic
 - Pedido de Miguel: «investiga y agrega los Chunks que me den conocimiento, fluidez para hablar inglés, crea esa nueva sección
