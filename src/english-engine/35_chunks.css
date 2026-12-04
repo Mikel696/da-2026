@@ -106,4 +106,6 @@
 @media (max-width:420px){
   .ck-ciclo{grid-template-columns:1fr}
   .ck-verbo{grid-template-columns:1fr}
+  .ckh-tabla{width:100%;font-size:var(--f2)}
+  .ckh-tabla th,.ckh-tabla td{padding:6px 4px}
 }
