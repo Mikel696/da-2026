@@ -11936,6 +11936,9 @@ const Omni = (() => {
       k:'expresión', t:e.en, s:e.es,
       key:norm(e.en + ' ' + e.es + ' ' + (e.use || '') + ' ' + (e.xe || '')),
       dic:e.en, say:e.en }));
+    /* Los chunks: «thinking of» o «pensando» llevan a su tarjeta en Chunks. */
+    if(typeof CHUNKS !== 'undefined') CHUNKS.LISTA.forEach(c => idx.push({
+      k:'chunk', t:c.en, s:c.es, key:norm(c.en + ' ' + c.es + ' ' + c.cuando), ch:c.id }));
     if(typeof BIFUR !== 'undefined') BIFUR.forEach((b, n) => {
       idx.push({ k:'bifurcación', t:b.q + '  →  ' + b.r.map(x => x.w).join(' · '),
                  s:'una palabra tuya, varias suyas', key:norm(b.q + ' ' + b.r.map(x => x.w).join(' ')),
@@ -11976,7 +11979,7 @@ const Omni = (() => {
     const box = $('omniRes');
     if(!res.length){
       box.innerHTML = `<div style="padding:22px;color:var(--t3);font-size:13.5px;text-align:center">
-        ${$('omniIn').value.trim() ? 'Nada coincide con eso.' : 'Escribe para buscar en las 4000 palabras, las expresiones, las 1000 frases, las piezas y el método.'}</div>`;
+        ${$('omniIn').value.trim() ? 'Nada coincide con eso.' : 'Escribe para buscar en las 4000 palabras, las expresiones, los chunks, las 1000 frases, las piezas y el método.'}</div>`;
       return;
     }
     box.innerHTML = res.map((r, i) =>
@@ -11995,6 +11998,8 @@ const Omni = (() => {
       inp.value = term;
       inp.dispatchEvent(new Event('input'));
       if(r.say) setTimeout(() => TTS.say(r.say), 120);
+    } else if(r.ch){
+      CH.abrir(r.ch);
     } else if(r.dic){
       // La ficha del diccionario ya sabe pintar una expresion, con su
       // significado y los cuatro diccionarios de fuera si hiciera falta.
@@ -15227,6 +15232,14 @@ const WR = (() => {
        qué acción, negada o no, qué pregunta) y se reconstruyen frases
        correctas con el MISMO generador que produce las 640 del Laboratorio.
        No es una adivinanza: sale de una gramática ya verificada. */
+    /* Los chunks que salen en lo que escribiste: el paso 4 del ciclo (usarlo). */
+    let chs = [];
+    try { chs = CHUNKS.enTexto(ingles); } catch(e){}
+    const chunksHTML = chs.length ? `<div class="wr-card">
+        <div class="wr-ct">🗣 Chunks que usaste · ${chs.length}</div>
+        <div class="wr-acts">${chs.map(c => `<button class="lab-b" data-chab="${c.id}" title="${esc(c.es)}">${esc(c.en)}</button>`).join('')}</div>
+        <div class="wr-nota">Bloques que se dicen de una pieza. Toca uno para ver su molde y practicarlo.</div>
+      </div>` : '';
     let sugHTML = '';
     if(dir === 'en' && graves.length){
       let cand = [];
@@ -15313,6 +15326,7 @@ const WR = (() => {
       </div>
 
       ${sugHTML}
+      ${chunksHTML}
       ${graves.length ? `<div class="wr-card">
         <div class="wr-ct">🔧 Qué corregir · ${graves.length}</div>
         ${graves.map(h => `<div class="wr-h ${h.sev}">
@@ -16775,9 +16789,26 @@ const SONG = (() => {
       </div>`;
   }
 
+  /* Y los chunks: el paso 2 del ciclo (oírlo dentro de algo real). */
+  function chunksDelVideo(L){
+    let hay = [];
+    try { hay = CHUNKS.enTexto(L.join(' ')); } catch(e){ return ''; }
+    if(!hay.length) return '';
+    return `
+      <div class="sg-expr">
+        <div class="sg-expr-t">🗣 ${hay.length === 1 ? 'Un chunk que sale aquí'
+          : hay.length + ' chunks salen en este vídeo'} · tócalos para ver su molde</div>
+        <div class="sg-expr-l">${hay.slice(0, 14).map(c =>
+          `<button class="sg-expr-b" data-chab="${c.id}">${esc(c.en)}
+             <i>${esc(c.es)}</i></button>`).join('')}</div>
+        ${hay.length > 14 ? `<div class="sg-ver-u">y ${hay.length - 14} más</div>` : ''}
+      </div>`;
+  }
+
   function cuerpo(c, L){
     return `
       ${expresionesDelVideo(L)}
+      ${chunksDelVideo(L)}
       <div class="sg-busca">
         <input class="sg-busca-in" id="sgBuscar" placeholder="Buscar una palabra en estos subtítulos…"
                value="${esc(S.q || '')}" autocomplete="off" spellcheck="false">
@@ -17949,6 +17980,8 @@ const CH = (() => {
     const fr = e.target.closest('[data-chfr]');
     if(fr){ irAFrases(CHUNKS.porId(fr.dataset.chfr)); return; }
     if(e.target.closest('[data-chsrs]')){ SRS.preparar('chunks', 'es2en'); go('pr'); return; }
+    const ab = e.target.closest('[data-chab]');
+    if(ab){ abrir(ab.dataset.chab); return; }
     const tm = e.target.closest('[data-chtema]');
     if(tm){ elegir(tm.dataset.chtema); return; }
     const hh = e.target.closest('[data-chh]');
