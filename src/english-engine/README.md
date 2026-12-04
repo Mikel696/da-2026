@@ -29,11 +29,11 @@ cambio muere en el próximo build.**
 
 | Bloque | Piezas | Por qué ahí |
 |---|---|---|
-| Cabecera y estilos | `01_head.html`, `07_css2.css`, `11_bifur.css`, y dentro de un `<style>`: `17_didac.css`, `22_wr.css`, `28_club.css`, `29_vibe.css`, `31_song.css` | Los últimos ganan en la cascada. `29_vibe.css` es una capa de diseño **añadida**: se puede quitar entera sin romper nada |
-| Estructura | `02_body.html` (pestañas y portada), `02b_piezas.html`, y los `03*` (un panel cada uno) | |
+| Cabecera y estilos | `01_head.html`, `07_css2.css`, `11_bifur.css`, y dentro de un `<style>`: `17_didac.css`, `22_wr.css`, `28_club.css`, `29_vibe.css`, `31_song.css`, `35_chunks.css` | Los últimos ganan en la cascada. `29_vibe.css` es una capa de diseño **añadida**: se puede quitar entera sin romper nada |
+| Estructura | `02_body.html` (pestañas y portada), `02b_piezas.html`, y los `03*` (un panel cada uno; `03i_chunks.html` va justo después de `03_panes.html`) | |
 | Contenido largo | `04_method_a.html`, `05_method_b.html`, `06_videos.html`, `_foot.html` | |
-| Datos | `_W.txt` + `_W2*.txt` → `RAW_WORDS` · `_P.txt` → `RAW_PHRASES` · `12/13_bifur_data.js` · `33_expr.js` | `33_expr.js` va **antes** de `08_app.js`: define `EXPR`, que el motor usa |
-| Motor | `09_sync.js`, `08_app.js` | `08_app.js` es todo el motor, ~409 kB |
+| Datos | `_W.txt` + `_W2*.txt` → `RAW_WORDS` · `_P.txt` → `RAW_PHRASES` · `12/13_bifur_data.js` · `33_expr.js` · `34_chunks.js` | `33_expr.js` y `34_chunks.js` van **antes** de `08_app.js`: definen `EXPR` y `CHUNKS`, que el motor usa |
+| Motor | `09_sync.js`, `08_app.js` | `08_app.js` es todo el motor, ~461 kB (3-dic-2026) |
 
 ---
 
@@ -45,6 +45,7 @@ cambio muere en el próximo build.**
 | `_W2a…m.txt` | Las **2231 siguientes**, por tema. Aquí se añaden las nuevas | igual |
 | `_P.txt` | Las 1000 frases | `en\|es\|tiempo\|función\|molde\|nota` |
 | `33_expr.js` | Las 231 expresiones compuestas | `en\|es\|uso\|ejemplo EN\|ejemplo ES` |
+| `34_chunks.js` | Los 160 chunks para hablar (3-dic-2026) y los 12 temas de «Habla 1 minuto» | `id\|escalón\|grupo\|en\|es\|cuándo\|molde\|ejemplo EN\|ejemplo ES` · el hueco se escribe `…` |
 
 **Categorías válidas:** `verbo sust adj adv prep pron conj det num expr modal`
 
@@ -112,14 +113,15 @@ A.WORDS.forEach(w => { if(w.xe&&rojos(A.ANL.analizar(w.xe))>0)c++; if(w.xs&&rojo
    song:A.SONG.auditar().malas.length,     // 0
    busca:A.BUSCA.auditar().ok,             // true
    expr:EXPR.auditar().malas.length,       // 0
+   chunks:CHUNKS.auditar().malas.length,  // 0 · la novena (3-dic): cada ejemplo lleva su chunk y pasa el corrector
    palabras:A.WORDS.length, pestañas:document.querySelectorAll('.tabs .tab').length })
 ```
 
-Y abrir las 11 pestañas comprobando que ninguna queda invisible. Ha pasado: una regla CSS con
+Y abrir las 12 pestañas comprobando que ninguna queda invisible. Ha pasado: una regla CSS con
 más especificidad dejó `-webkit-text-fill-color:transparent` sobre un fondo sólido y el texto
 desapareció **sin dar ningún error en consola**.
 
-**Y siempre en producción** (`mikel696.github.io`), no solo en el preview local. El preview
+**Y siempre en producción** (`cerebro.migueiro69.workers.dev`, con la sesión de Miguel), no solo en el preview local. El preview
 verde no es evidencia: el 11-ago el proxy respondía distinto según la cabecera `Origin`, y el
 11-sep el traductor llevaba semanas muerto en el sitio publicado mientras en local iba bien.
 
@@ -153,12 +155,12 @@ una de las clases que el motor conmuta (`.on .sel .open .done .good .bad .wrong
 |---|---|
 | `01_head.html` | Fuentes, tokens (`:root`), base, cabecera, portadas, tarjetas de palabra y de frase, tablas, táctil |
 | `07_css2.css` | Buscador global, piezas, práctica, cuaderno, barra de pestañas, filtros |
-| `11_bifur.css` · `17_didac.css` · `22_wr.css` · `28_club.css` · `31_song.css` | Cada módulo |
+| `11_bifur.css` · `17_didac.css` · `22_wr.css` · `28_club.css` · `31_song.css` · `35_chunks.css` | Cada módulo |
 | `29_vibe.css` | Capa de acabado. **Se puede quitar entera del build** y el documento sigue entero |
 
 **Los seis colores de las piezas** (`--r-suj --r-aux --r-ver --r-com --r-neg
 --r-wh`) no se reasignan ni se reordenan: no son decoración, son lo que enseña
-el documento, y aparecen igual en las once secciones.
+el documento, y aparecen igual en las doce secciones.
 
 ### §fuentes · por qué las declaraciones están dentro
 
@@ -240,11 +242,13 @@ pintado.
 Lo que hay ahora, **en un solo sitio** (`07_css2.css`):
 
 - La tira es un bloque que **no se parte por la mitad**: `order` deja la marca y
-  los botones arriba y, si las once no caben al lado, la tira baja **entera** a
+  los botones arriba y, si las doce no caben al lado, la tira baja **entera** a
   su propia fila.
-- Las once caben en los **1244px útiles** de la cabecera (el contenedor está
-  topado en 1280). Medido: con 12px de aire lateral suman 1258 y se parte por
-  «Método»; con 10 suman 1203.
+- Las doce caben en los **1244px útiles** de la cabecera (el contenedor está
+  topado en 1280). Medido con once: con 12px de aire lateral suman 1258 y se parte
+  por «Método»; con 10 suman 1203. Con doce (Chunks, 3-dic): a 10 suman 1240 —4 px
+  de margen, y un contador de Práctica de tres cifras las parte—; a **9** suman
+  1216 (1229 con «120» pendientes). Por eso «Club de Frases» pasó a «Club».
 - En móvil (≤819px) la tira ocupa **todo el ancho** — antes se quedaba con los
   ~230px que sobraban al lado de los botones y se veían **dos** pestañas de
   once. Ahora se desliza con anclaje, barra de scroll fina y la siguiente
@@ -259,7 +263,7 @@ que también cubre el caso «abres Método y recargas».
 
 ### Cómo se comprueba que la capa visual no rompió nada
 
-Además de las ocho auditorías de arriba, en el navegador y sobre el HTML
+Además de las nueve auditorías de arriba, en el navegador y sobre el HTML
 construido:
 
 ```js

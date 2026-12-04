@@ -1,6 +1,6 @@
 # ESTADO DEL CEREBRO DA-2026
 
-- **Última actualización:** 2026-11-30 (19-JUE: soldados de cuerpo real de MakeHuman en Atalaya y en la portada)
+- **Última actualización:** 2026-12-03 (3-ENG: pestaña Chunks, Habla 1 minuto y revisión de la app)
 - **Estado global:** 🟢 PRODUCCIÓN — Todos los módulos críticos online en GitHub Pages
 - **Live URL:** https://mikel696.github.io/da-2026/frontend/
 - **Modo de trabajo:** 🛠 Mantenimiento continuo — ver `MANDATO DE INGENIERÍA` en CLAUDE.md
@@ -10,6 +10,46 @@
   Cuando termines una tarea, cambiá su `estado` ahí: las dos vistas se actualizan solas.
 
 ---
+
+## 🗣 3-ENG · Chunks: del saber al hablar — jueves 3-dic
+- Pedido de Miguel: «investiga y agrega los Chunks que me den conocimiento, fluidez para hablar inglés, crea esa nueva sección
+  y haz una revisión completa de la app… que los módulos se complementen… pero no quites lo que ya verifiques que está bien».
+  Corrección suya a mitad de camino: «no construyamos alrededor del examen, sino en un aprendizaje completo».
+- Evidencia usada: Boers et al. 2006 (*Language Teaching Research* 10(3), N=32: enseñar chunks sube la fluidez percibida);
+  Tavakoli & Uchihara 2020 (*Language Learning* 70(2)); el 4/3/2 de Nation (1989) y de Jong & Perfetti 2011 (*Language
+  Learning* 61(2)). CUN (flujograma Be, PDF oficial): prueba de selección múltiple por correo; si sale A2 o más, oral ≤15 min;
+  Profesional pide 3 módulos de B1 (cun.edu.co/grados). **Contenido y formato de la prueba escrita: sin fuente pública** (hueco).
+- **Nuevo (9 commits, `276d136`…`e83f506`):** `34_chunks.js` con **160 chunks** en 12 grupos («Opinar», «Ganar tiempo», «No entendí»…)
+  y 3 escalones, cada uno con molde, ejemplo y cuándo usarlo, + 12 temas de su vida. Pestaña **🗣 Chunks** (la 12.ª; «Club de
+  Frases» pasa a «Club» y el relleno de pestañas a 9 px para que quepan en una fila) con el ciclo en 4 pasos, todos enlazados a
+  lo que ya existía: **entenderlo** (tarjetas, ★, «💬 En Frases · n»), **oírlo** (Frases y un bloque nuevo en Vídeos),
+  **sacarlo** (Práctica con tarjetas `c:<id>`, español → inglés) y **usarlo** (**Habla 1 minuto**: 3 vueltas de 90/60/45 s con
+  reconocimiento de voz en-US que cuenta palabras por minuto y chunks; sin micrófono, cronómetro y casillas; y Escribir dice
+  qué chunks usaste). Ctrl+K los busca. `eng_ch` entra a la nube (mezcla entrada a entrada). Las 231 expresiones de
+  `33_expr.js`, que no tenían vista propia, quedan por verbo dentro de Chunks.
+- De paso: «English» y «Spanish» al vocabulario (absorbe 3-ENG·5 de la cola, 4233 palabras) y un falso positivo del corrector
+  arreglado («The first thing I do is check my email.» salía en rojo; `ANL.CASOS` 84 → 90).
+- Verificado en preview: 9 auditorías (la nueva, `CHUNKS.auditar()`), falsos positivos 0/0/0/0, `ANL.probar()` 90/0,
+  `node src/english-engine/prueba-chunks.js` 37/37, 12 pestañas en una fila a 1536 px (a 1024 pasan a dos filas, como antes),
+  0 desbordes a 360 px, 0 errores. Habla se probó con un reconocimiento de voz **simulado** (nunca con su micrófono ni con sonido).
+- **Revisión final (revisor nuevo, lente de contraparte): «aprobado con cambios»**, arreglado antes de publicar (`e83f506`), cada
+  cosa con una prueba que primero falló: (C1) marcar ★ y luego Ctrl+Z **borraba la sesión de Habla** (el deshacer fotografiaba
+  toda `eng_ch`); (C2) la sesión se perdía si no pulsabas «Ver las tres vueltas» → ahora se guarda al cerrar la 3.ª; vueltas de
+  menos de 20 s ya no dan palabras por minuto (5 s daban 168); el detector contaba trozos lejanos, chunks dentro de otros,
+  «What kind of» y «no way to»; «En Frases» llevaba a frases sin el chunk (73 → 61 botones, todos buenos); Escribir en español
+  felicitaba por los chunks del traductor; el texto de Habla ahora dice que Chrome manda el audio a Google. Contenido: turnos de
+  dos personas separados con «—», «Me too / Me neither» con la regla correcta, 6 traducciones que eran calco.
+  Menores que quedan (no rompen nada): el reloj marca 0 un instante al cerrar la vuelta; un corte de red a mitad de vuelta pierde
+  lo reconocido de esa vuelta; «I had better» y «Im/dont» sin apóstrofo no se detectan; Práctica vacía dice «módulos 1 y 2».
+- **Revisión de la app (lo encontrado, por prioridad):**
+  - Metodología: (1) nada entrenaba hablar seguido → Habla 1 minuto; (2) Práctica entrenaba reconocer, no producir → Chunks en
+    español → inglés; (3) las expresiones no tenían dónde verse → dentro de Chunks; (4) no se veía el avance → «x en caja 3+»
+    por grupo y palabras por minuto por tema; (5) la prueba escrita de la CUN: falta el dato (no hay fuente pública).
+  - Desarrollo: (6) **P0**: los ★ de Palabras y Frases se guardan por número de línea (`eng_fav_w/p`): una línea metida en medio
+    los corre; migrarlos a una clave estable es trabajo aparte; (7) `08_app.js` pesa 461 kB: los datos (GLOSARIO, LEX…) deberían
+    vivir en piezas propias; (8) `supabase-js@2` sin versión fija; (9) ~9 600 nodos al arrancar; (10) la racha y las fechas de
+    Práctica usan la fecha UTC (`today()` con `toISOString`): después de las 7 p. m. en Colombia cuentan como el día siguiente.
+- Pendiente: producción (abajo) y que Miguel pruebe Habla 1 minuto con su micrófono en Chrome.
 
 ## 🔒 1-IND · Cerebro privado: portero en Cloudflare — martes 1-dic
 - Pedido de Miguel: que nadie sin su autorización vea ninguna página. Medido: Supabase ya negaba todo sin sesión, pero el repo
