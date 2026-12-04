@@ -3028,8 +3028,9 @@ const CADENA = (() => {
       if(!sig || LEX.AUX.has(sig) || sig === 'been' || sig === 'going') return;
       /* Oración partida con «do»: «The first thing I do is check», «What you
          need to do is call», «All I did was cry». Ese is/was no es auxiliar del
-         verbo de detrás: une las dos mitades, y detrás va el verbo desnudo. Se
-         marcaba en rojo una frase correcta (3-dic, al auditar los chunks). */
+         verbo de detrás: une las dos mitades. Aquí solo se deja de marcar en rojo
+         (pasaba con una frase correcta, 3-dic, al auditar los chunks); la forma del
+         verbo de detrás no se comprueba. */
       if((w === 'is' || w === 'was') && ['do','does','did'].includes(c[i-1])) return;
       /* «sort of», «kind of», «type of»: delante de «of» no son verbos, son la
          muletilla de «algo asi». Las tres existen como verbo, asi que «It's sort
@@ -4044,7 +4045,7 @@ const ANL = (() => {
     ['What does it mean?','verde'], ["Why don't you come?",'verde'],
     ["What I told you doesn't matter.",'verde'], ["People who saw it don't believe it.",'verde'],
     ["But it don't work.",'rojo'], ["I know that you doesn't care.",'rojo'],
-    // R-forma · oración partida con «do» + is/was: detrás va el verbo desnudo (3-dic)
+    // R-forma · oración partida con «do» + is/was: no es auxiliar, no se marca (3-dic)
     ['The first thing I do is check my email.','verde'], ['All I did was cry.','verde'],
     ['What you need to do is call her.','verde'], ['What I did was wait for the bus.','verde'],
     ['She is check my email.','rojo'], ['I was call my mom.','rojo']
@@ -4997,9 +4998,11 @@ const WR = (() => {
        qué acción, negada o no, qué pregunta) y se reconstruyen frases
        correctas con el MISMO generador que produce las 640 del Laboratorio.
        No es una adivinanza: sale de una gramática ya verificada. */
-    /* Los chunks que salen en lo que escribiste: el paso 4 del ciclo (usarlo). */
+    /* Los chunks que salen en lo que escribiste: el paso 4 del ciclo (usarlo).
+       Solo si escribiste en inglés: si escribiste en español, ese inglés lo puso
+       el traductor y felicitarte por sus chunks sería mentir. */
     let chs = [];
-    try { chs = CHUNKS.enTexto(ingles); } catch(e){}
+    if(dir === 'en') try { chs = CHUNKS.enTexto(ingles); } catch(e){}
     const chunksHTML = chs.length ? `<div class="wr-card">
         <div class="wr-ct">🗣 Chunks que usaste · ${chs.length}</div>
         <div class="wr-acts">${chs.map(c => `<button class="lab-b" data-chab="${c.id}" title="${esc(c.es)}">${esc(c.en)}</button>`).join('')}</div>
@@ -7374,6 +7377,7 @@ const CH = (() => {
   const fav = id => !!(est['f:' + id] && est['f:' + id].on);
   const favIds = () => CHUNKS.LISTA.filter(c => fav(c.id)).map(c => c.id);
   function setFav(id, on){
+    est = store.get(KEY, {});             // releer: la nube u otra pestaña pudo cambiar eng_ch
     est['f:' + id] = { on, ts: Date.now() };
     store.set(KEY, est);
   }
@@ -7390,13 +7394,17 @@ const CH = (() => {
 
   /* Cuántas frases de Frases llevan el chunk dentro. Es EXACTAMENTE la búsqueda
      que hará Frases al pulsar el botón (sin filtros, sobre p.k), para que el
-     número de la tarjeta y el de la lista cuadren. Con una sola palabra
-     («Actually») saldrían cientos de frases que no lo usan como chunk: no hay botón. */
+     número de la tarjeta y el de la lista cuadren. Solo hay botón si TODAS las
+     frases que salen usan el chunk de verdad (CHUNKS.usa): «What a» también
+     encuentra «What about…», y un botón que lleva a frases sin el chunk enseña
+     otra cosa. Con una sola palabra («Actually») tampoco hay botón. */
   const frN = {};
   function enFrases(c){
     if(frN[c.id] !== undefined) return frN[c.id];
     const n = CHUNKS.nucleo(c), q = norm(n.trim());
-    return frN[c.id] = (!q || n.trim().split(/\s+/).length < 2) ? 0 : PHRASES.filter(p => p.k.includes(q)).length;
+    if(!q || n.trim().split(/\s+/).length < 2) return frN[c.id] = 0;
+    const L = PHRASES.filter(p => p.k.includes(q));
+    return frN[c.id] = L.length && L.every(p => CHUNKS.usa(p.en, c)) ? L.length : 0;
   }
   function irAFrases(c){
     if(!c) return;
@@ -7489,6 +7497,7 @@ const CH = (() => {
      minuto y chunks usados; sin él, cronómetro y casillas «lo usé».
      Se guardan solo números e ids, ni audio ni texto: 'h:<tema>:<ts>'. */
   const VUELTAS = [90, 60, 45];
+  const MIN_S = 20;    // con menos segundos, «palabras por minuto» engaña (5 s y 14 palabras = 168)
   const H = { tema:null, n:0, fase:'elige', v:[], texto:'', interino:'', t0:0, seg:0,
               manual:false, aviso:'', rec:null, reloj:null, guardado:false, ts:0, cortes:[] };
   const Rec = () => window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -7510,14 +7519,14 @@ const CH = (() => {
 
   function vistaTemas(){
     return `<div class="ckh-intro">
-      <p><b style="color:var(--tx)">Cuentas lo mismo tres veces, cada vez con menos tiempo: 90, 60 y 45 segundos.</b> En la primera vuelta buscas las palabras; en la segunda y la tercera ya las tienes y lo dices más seguido. Es una versión corta del ejercicio 4/3/2 de Paul Nation, que se hace con 4, 3 y 2 minutos.</p>
-      <p>${Rec() ? '🎙 En Chrome te escucha en inglés y, al acabar cada vuelta, cuenta tus palabras por minuto y los chunks que usaste. El reconocimiento lo hace el servicio de voz del navegador; aquí solo se guardan los números, ni el audio ni el texto.'
+      <p><b style="color:var(--tx)">Cuentas lo mismo tres veces, cada vez con menos tiempo: 90, 60 y 45 segundos.</b> En la primera vuelta buscas las palabras; en la segunda y la tercera ya las tienes y lo dices más seguido. Es una versión corta del ejercicio 4/3/2, popularizado por Paul Nation, que se hace con 4, 3 y 2 minutos.</p>
+      <p>${Rec() ? '🎙 En Chrome te escucha en inglés y, al acabar cada vuelta, cuenta tus palabras por minuto y los chunks que usaste. Para pasar la voz a texto, Chrome manda el audio a Google (por eso necesita internet); esta página solo guarda los números, ni el audio ni el texto.'
                  : '⏱ Este navegador no reconoce voz (funciona en Chrome y en Edge). Se puede usar igual: cronómetro, y al final marcas los chunks que usaste.'}</p>
     </div>
     <div class="ckh-temas">${CHUNKS.TEMAS.map(t => {
       const u = sesiones(t.id)[0], ult = u ? u.v[u.v.length - 1] : null;
       return `<button class="ckh-tema" data-chtema="${t.id}"><b>${esc(t.n)}</b><span>${esc(t.q)}</span>${u
-        ? `<small>Última vez ${fecha(u.ts)}${ult && ult.ppm ? ' · ' + ult.ppm + ' palabras por minuto' : ''}</small>` : ''}</button>`;
+        ? `<small>Última vez ${fecha(u.ts)}${ult && ult.ppm ? ' · ' + ult.ppm + ' palabras por minuto en la 3.ª vuelta' : ''}</small>` : ''}</button>`;
     }).join('')}</div>`;
   }
 
@@ -7549,21 +7558,23 @@ const CH = (() => {
                  : `<div class="ckh-vivo" id="ckhVivo"><span class="fin"></span><span class="int"></span></div><div class="cnt" id="ckhN">0 palabras</div>`}
       ${H.fase === 'cerrando' ? '<p class="ckh-pie">Cerrando la vuelta…</p>' : '<button class="lab-b" data-chh="parar">■ Terminar la vuelta ya</button>'}`;
     if(H.fase === 'vuelta'){
-      const x = H.v[H.n], sugIds = new Set(t.ids);
-      const nums = x.ppm != null
-        ? `<div class="ckh-num"><b>${x.p}</b><span>palabras</span></div><div class="ckh-num"><b>${x.ppm}</b><span>por minuto</span></div><div class="ckh-num"><b>${x.c.length}</b><span>chunks</span></div>`
+      const x = H.v[H.n], sugIds = new Set(t.ids), voz = x.p != null;
+      const nums = voz
+        ? `<div class="ckh-num"><b>${x.p}</b><span>palabras</span></div><div class="ckh-num"><b>${x.ppm != null ? x.ppm : '—'}</b><span>por minuto</span></div><div class="ckh-num"><b>${x.c.length}</b><span>chunks</span></div>`
         : `<div class="ckh-num"><b>${x.s}</b><span>segundos</span></div>`;
-      const usados = x.ppm != null
+      const corta = voz && x.ppm == null
+        ? `<p class="ckh-pie">La vuelta duró ${x.s} s: con menos de ${MIN_S} s no se calculan palabras por minuto, el número engañaría.</p>` : '';
+      const usados = voz
         ? (x.c.length ? `<div class="ckh-usados">${x.c.map(id => { const c = CHUNKS.porId(id); return `<span class="ckh-s${sugIds.has(id) ? ' ok' : ''}">${esc(c ? c.en : id)}</span>`; }).join('')}</div>`
                       : '<p class="ckh-pie">No se oyó ningún chunk de la lista. En la siguiente vuelta prueba con uno de los sugeridos.</p>')
         : `<div class="ckh-marca"><p class="ckh-pie">Marca los que usaste:</p>${t.ids.concat(CHUNKS.SALVAVIDAS).map(id => {
             const c = CHUNKS.porId(id); return c ? `<label><input type="checkbox" data-chuse="${id}"> ${esc(c.en)}</label>` : ''; }).join('')}</div>`;
-      return `${aviso}<div class="ckh-res">${nums}</div>${usados}
+      return `${aviso}<div class="ckh-res">${nums}</div>${corta}${usados}
         <button class="btn pri ckh-go" data-chh="siguiente">${H.n < VUELTAS.length - 1
           ? `▶ Vuelta ${H.n + 2} · ${VUELTAS[H.n + 1]} segundos, lo mismo más seguido` : 'Ver las tres vueltas'}</button>`;
     }
     // fin
-    const prev = sesiones(H.tema).find(s => s.ts !== H.ts);
+    const prev = sesiones(H.tema).find(s => (s.ini || s.ts) !== H.ts);
     const a = H.v[0], z = H.v[H.v.length - 1], zp = prev ? prev.v[prev.v.length - 1] : null;
     const lineas = [];
     if(a.ppm != null && z.ppm != null) lineas.push(`De la 1.ª a la 3.ª vuelta: <b>${a.ppm} → ${z.ppm}</b> palabras por minuto.`);
@@ -7573,7 +7584,8 @@ const CH = (() => {
     return `<table class="ckh-tabla"><thead><tr><th>Vuelta</th><th>Segundos</th><th>Palabras</th><th>Por minuto</th><th>Chunks</th></tr></thead><tbody>${
       H.v.map((x, i) => `<tr><td>${i + 1}</td><td>${x.s}</td><td>${x.p != null ? x.p : '—'}</td><td>${x.ppm != null ? x.ppm : '—'}</td><td>${x.c.length}</td></tr>`).join('')}</tbody></table>
       ${lineas.map(l => `<p class="ckh-comp">${l}</p>`).join('')}
-      ${a.ppm == null ? '<p class="ckh-pie">Sin reconocimiento de voz no hay palabras por minuto: se mide lo que marcaste.</p>' : ''}
+      ${H.v.some(x => x.p == null) ? '<p class="ckh-pie">Sin reconocimiento de voz no hay palabras por minuto: se mide lo que marcaste.</p>' : ''}
+      ${H.v.some(x => x.p != null && x.ppm == null) ? `<p class="ckh-pie">Las vueltas de menos de ${MIN_S} segundos no dan palabras por minuto.</p>` : ''}
       <div class="ckh-fin"><button class="btn pri" data-chh="repetir">↻ Otra vez este tema</button><button class="lab-b" data-chh="temas">← Elegir otro tema</button></div>`;
   }
 
@@ -7634,6 +7646,7 @@ const CH = (() => {
 
   function empezar(){
     H.texto = ''; H.interino = ''; H.t0 = Date.now(); H.fase = 'hablando'; H.cortes = [];
+    if(H.n === 0) H.ts = H.t0;
     if(!Rec()) H.manual = true;
     if(!H.manual) escuchar();
     pintarHabla();
@@ -7662,19 +7675,25 @@ const CH = (() => {
     soltarMic();
     const texto = (H.texto + ' ' + H.interino).trim(), p = contar(texto);
     H.v[H.n] = H.manual ? { s:H.seg, p:null, ppm:null, c:[] }
-                        : { s:H.seg, p, ppm:Math.round(p * 60 / H.seg), c:CHUNKS.enTexto(texto).map(c => c.id) };
-    H.fase = 'vuelta'; pintarHabla();
+                        : { s:H.seg, p, ppm:H.seg >= MIN_S ? Math.round(p * 60 / H.seg) : null, c:CHUNKS.enTexto(texto).map(c => c.id) };
+    H.fase = 'vuelta';
+    if(H.n === VUELTAS.length - 1) guardar();   // guardada ya: salir de la pestaña aquí no la pierde
+    pintarHabla();
   }
   function cancelar(msg){
     clearInterval(H.reloj); soltarMic();
     H.fase = 'lista'; H.aviso = msg; pintarHabla();
   }
+  /* Se guarda al cerrar la 3.ª vuelta, sin esperar a ningún botón. La clave
+     lleva la hora de inicio (H.ts), así que guardar otra vez (las casillas del
+     modo manual) reescribe la misma sesión; su ts nuevo es el que mergeSrs deja
+     ganar. La racha cuenta una sola vez. */
   function guardar(){
-    if(H.guardado) return;
-    H.guardado = true; H.ts = Date.now();
-    est['h:' + H.tema + ':' + H.ts] = { ts:H.ts, tema:H.tema, v:H.v.map(x => ({ s:x.s, p:x.p, ppm:x.ppm, c:x.c })) };
+    if(!H.ts) H.ts = Date.now();
+    est = store.get(KEY, {});
+    est['h:' + H.tema + ':' + H.ts] = { ts:Date.now(), ini:H.ts, tema:H.tema, v:H.v.map(x => ({ s:x.s, p:x.p, ppm:x.ppm, c:x.c })) };
     store.set(KEY, est);
-    Streak.ping();
+    if(!H.guardado){ H.guardado = true; Streak.ping(); }
   }
   function elegir(id){
     clearInterval(H.reloj); soltarMic();
@@ -7688,11 +7707,11 @@ const CH = (() => {
     if(a === 'parar'){ if(H.fase === 'hablando') terminar(); return; }
     if(a === 'repetir'){ elegir(H.tema); return; }
     if(a === 'siguiente' && H.fase === 'vuelta'){
-      if(H.v[H.n].ppm == null)
-        H.v[H.n].c = [...document.querySelectorAll('#ckHabla [data-chuse]:checked')].map(i => i.dataset.chuse);
+      const manual = H.v[H.n].p == null;
+      if(manual) H.v[H.n].c = [...document.querySelectorAll('#ckHabla [data-chuse]:checked')].map(i => i.dataset.chuse);
       H.aviso = '';
       if(H.n < VUELTAS.length - 1){ H.n++; empezar(); }
-      else { H.fase = 'fin'; guardar(); pintarHabla(); }
+      else { H.fase = 'fin'; if(manual) guardar(); pintarHabla(); }
     }
   }
 
@@ -7735,11 +7754,12 @@ const CH = (() => {
   document.addEventListener('click', e => {
     const f = e.target.closest('[data-chfav]');
     if(f){
-      const id = f.dataset.chfav, on = !fav(id), c = CHUNKS.porId(id);
-      UNDO.record((on ? 'Marcar ★ ' : 'Quitar ★ de ') + '«' + (c ? c.en : id) + '»', [KEY]);
+      /* Sin UNDO.record: su foto es de la clave entera, eng_ch, y deshacer una ★
+         borraría también la sesión de Habla guardada después. Se deshace esta ★. */
+      const id = f.dataset.chfav, on = !fav(id);
       setFav(id, on); pintarLista();
       toast(on ? '★ Añadido a tu práctica' : 'Quitado de tu práctica', null,
-        { label:'↶ Deshacer', fn: () => { const e2 = UNDO.undo(); if(e2){ refreshAll(); toast('Deshecho', 'warn'); } } });
+        { label:'↶ Deshacer', fn: () => { setFav(id, !on); pintarLista(); toast('Deshecho', 'warn'); } });
       return;
     }
     const fr = e.target.closest('[data-chfr]');

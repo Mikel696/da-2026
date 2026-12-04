@@ -17,7 +17,7 @@
 const RAW_CHUNKS = `
 ab01|1|abrir|Nice to meet you.|Mucho gusto.|al conocer a alguien|Expresión fija|Hi, I'm Laura. Nice to meet you.|Hola, soy Laura. Mucho gusto.
 ab02|1|abrir|How's it going?|¿Cómo va todo?|saludo informal entre conocidos|How + 's + it + V-ing ?|Hey, Ana! How's it going?|¡Hola, Ana! ¿Cómo va todo?
-ab03|1|abrir|Pretty good, thanks.|Bastante bien, gracias.|responder cuando te preguntan cómo estás|Expresión fija|How are you? Pretty good, thanks.|¿Cómo estás? Bastante bien, gracias.
+ab03|1|abrir|Pretty good, thanks.|Bastante bien, gracias.|responder cuando te preguntan cómo estás|Expresión fija|How are you? — Pretty good, thanks.|¿Cómo estás? — Bastante bien, gracias.
 ab04|1|abrir|Long time no see!|¡Cuánto tiempo sin verte!|al encontrar a alguien después de mucho tiempo|Expresión fija|Carlos! Long time no see!|¡Carlos! ¡Cuánto tiempo sin verte!
 ab05|2|abrir|What have you been up to?|¿Qué has hecho últimamente?|preguntar por la vida de alguien que no ves hace tiempo|What + have + S + been + up to ?|Long time no see! What have you been up to?|¡Cuánto tiempo! ¿Qué has hecho últimamente?
 ab06|1|abrir|It was nice talking to you.|Fue un gusto hablar contigo.|cerrar una conversación con amabilidad|It + was + ADJ + V-ing + to + OBJ|I have to go now. It was nice talking to you.|Me tengo que ir. Fue un gusto hablar contigo.
@@ -57,7 +57,7 @@ ru13|2|rutina|Once a week,…|Una vez a la semana…|una frecuencia concreta|Onc
 pa01|1|pasado|Last week, I…|La semana pasada…|situar algo en el pasado reciente|Last week + S + V-ed|Last week, I visited my parents.|La semana pasada visité a mis padres.
 pa02|1|pasado|A few years ago,…|Hace unos años…|algo que pasó hace tiempo|A few years ago + S + V-ed|A few years ago, I lived in another city.|Hace unos años vivía en otra ciudad.
 pa03|2|pasado|I remember when…|Me acuerdo de cuando…|empezar un recuerdo|S + remember + when + S + V-ed|I remember when I got my first job.|Me acuerdo de cuando conseguí mi primer trabajo.
-pa04|2|pasado|It was the first time I…|Fue la primera vez que…|contar una experiencia nueva|It + was + the first time + S + V-ed|It was the first time I saw the sea.|Fue la primera vez que vi el mar.
+pa04|2|pasado|It was the first time I…|Fue la primera vez que…|contar una experiencia nueva. Hablando se oye «I saw»; la gramática de libro, y los exámenes, piden «I had seen»|It + was + the first time + S + V-ed|It was the first time I saw the sea.|Fue la primera vez que vi el mar.
 pa05|1|pasado|At first,…|Al principio…|cómo empezó algo, antes de cambiar|At first + S + V-ed|At first, I didn't like the city.|Al principio no me gustaba la ciudad.
 pa06|1|pasado|Then…|Luego… / Entonces…|el siguiente paso de una historia|Then + S + V-ed|We had dinner. Then we went for a walk.|Cenamos. Luego salimos a caminar.
 pa07|2|pasado|All of a sudden,…|De repente…|algo inesperado en la historia|All of a sudden + S + V-ed|All of a sudden, the lights went out.|De repente se fue la luz.
@@ -105,8 +105,8 @@ ac06|1|acuerdo|I don't agree.|No estoy de acuerdo.|desacuerdo directo|S + do + n
 ac07|2|acuerdo|I'm not so sure about that.|No estoy tan seguro de eso.|desacuerdo suave|S + 'm + not + so sure about that|I'm not so sure about that. The data says something else.|No estoy tan seguro de eso. Los datos dicen otra cosa.
 ac08|3|acuerdo|I couldn't agree more.|Estoy totalmente de acuerdo.|acuerdo fuerte|S + could + n't + agree more|I couldn't agree more. We need a break.|Estoy totalmente de acuerdo. Necesitamos un descanso.
 ac09|1|acuerdo|You're right.|Tienes razón.|darle la razón a alguien|S + 're + right|You're right. I made a mistake.|Tienes razón. Me equivoqué.
-ac10|1|acuerdo|Me too.|Yo también.|sumarte a algo positivo que dijo el otro|Expresión fija|I love this song. Me too!|Me encanta esta canción. ¡A mí también!
-ac11|2|acuerdo|Me neither.|Yo tampoco.|sumarte a algo negativo que dijo el otro|Expresión fija|I don't like the cold. Me neither.|No me gusta el frío. A mí tampoco.
+ac10|1|acuerdo|Me too.|Yo también. / A mí también.|sumarte a una frase afirmativa del otro (I love…, I'm…)|Expresión fija|I love this song. — Me too!|Me encanta esta canción. — ¡A mí también!
+ac11|2|acuerdo|Me neither.|Yo tampoco. / A mí tampoco.|sumarte a una frase con not, don't o never del otro|Expresión fija|I don't like the cold. — Me neither.|No me gusta el frío. — A mí tampoco.
 ac12|3|acuerdo|That's a good point.|Buen punto.|reconocer una buena idea del otro|That + 's + a good point|That's a good point. I didn't think about that.|Buen punto. No había pensado en eso.
 ac13|3|acuerdo|Fair enough.|Me parece justo.|aceptar el argumento del otro|Expresión fija|Fair enough. Let's do it your way.|Me parece justo. Hagámoslo a tu manera.
 pe01|1|pensar|Let me think.|Déjame pensar.|pedir un segundo antes de responder|Let + me + BASE|Let me think. Maybe on Friday.|Déjame pensar. Tal vez el viernes.
@@ -114,12 +114,12 @@ pe02|1|pensar|Let me see.|A ver…|mientras miras o calculas algo|Let + me + BAS
 pe03|2|pensar|That's a good question.|Buena pregunta.|ganar tiempo ante una pregunta difícil|That + 's + a good question|That's a good question. Let me think.|Buena pregunta. Déjame pensar.
 pe04|2|pensar|How can I put it?|¿Cómo te lo digo?|cuando buscas la forma de explicarte|How + can + S + put it ?|How can I put it? It's not bad, just different.|¿Cómo te lo digo? No es malo, solo diferente.
 pe05|2|pensar|Give me a second.|Dame un segundo.|pedir un momento|BASE + me + a second|Give me a second. I'm looking for the file.|Dame un segundo. Estoy buscando el archivo.
-pe06|2|pensar|It's hard to say.|Es difícil de decir.|cuando no tienes una respuesta clara|It + 's + hard to say|It's hard to say. Maybe next month.|Es difícil de decir. Tal vez el próximo mes.
+pe06|2|pensar|It's hard to say.|Es difícil decirlo.|cuando no tienes una respuesta clara|It + 's + hard to say|It's hard to say. Maybe next month.|Es difícil decirlo. Tal vez el próximo mes.
 pe07|2|pensar|I've never thought about it.|Nunca lo había pensado.|ante una pregunta que te sorprende|S + 've + never + thought about it|Good question. I've never thought about it.|Buena pregunta. Nunca lo había pensado.
 pe08|3|pensar|I'm trying to remember…|Estoy tratando de recordar…|mientras buscas un dato en la memoria|S + 'm + trying to + BASE + N|I'm trying to remember her name.|Estoy tratando de recordar su nombre.
 pe09|3|pensar|It's on the tip of my tongue.|Lo tengo en la punta de la lengua.|cuando casi recuerdas una palabra|Expresión fija|It's on the tip of my tongue. It starts with M.|Lo tengo en la punta de la lengua. Empieza con M.
 pe10|3|pensar|Do you know what I mean?|¿Me entiendes?|comprobar que te siguen mientras piensas|Do + S + know + what + S + mean ?|It was strange. Do you know what I mean?|Fue raro. ¿Me entiendes?
-pe11|3|pensar|Kind of.|Más o menos. / Algo así.|una respuesta a medias|Expresión fija|Do you understand the rules? Kind of.|¿Entiendes las reglas? Más o menos.
+pe11|3|pensar|Kind of.|Más o menos. / Algo así.|una respuesta a medias|Expresión fija|Do you understand the rules? — Kind of.|¿Entiendes las reglas? — Más o menos.
 re01|1|reparar|Sorry, could you repeat that?|Perdona, ¿podrías repetirlo?|cuando no entendiste|could + S + BASE + that ?|Sorry, could you repeat that? I didn't hear you.|Perdona, ¿podrías repetirlo? No te escuché.
 re02|1|reparar|Could you speak more slowly?|¿Podrías hablar más despacio?|cuando hablan muy rápido|Could + S + BASE + more slowly ?|Could you speak more slowly, please?|¿Podrías hablar más despacio, por favor?
 re03|1|reparar|What does… mean?|¿Qué significa…?|preguntar por una palabra|What + does + N + mean ?|What does this word mean?|¿Qué significa esta palabra?
@@ -127,7 +127,7 @@ re04|1|reparar|How do you say… in English?|¿Cómo se dice… en inglés?|pedi
 re05|2|reparar|What do you mean by…?|¿Qué quieres decir con…?|pedir que aclaren algo|What + do + S + mean by + N ?|What do you mean by soon?|¿Qué quieres decir con pronto?
 re06|2|reparar|I mean…|O sea… / Quiero decir…|aclarar o corregirte sobre la marcha|S + mean + COMP|It's cheap. I mean, it's not expensive.|Es barato. O sea, no es caro.
 re07|2|reparar|What I'm trying to say is…|Lo que intento decir es…|decirlo de nuevo cuando no te entendieron|What + S + 'm + trying to say + is + COMP|What I'm trying to say is that we need help.|Lo que intento decir es que necesitamos ayuda.
-re08|2|reparar|Sorry, I didn't catch that.|Perdona, no te entendí.|cuando no oíste bien|S + did + n't + catch that|Sorry, I didn't catch that. Can you say it again?|Perdona, no te entendí. ¿Puedes decirlo otra vez?
+re08|2|reparar|Sorry, I didn't catch that.|Perdona, no te alcancé a oír.|cuando no oíste bien|S + did + n't + catch that|Sorry, I didn't catch that. Can you say it again?|Perdona, no te alcancé a oír. ¿Puedes decirlo otra vez?
 re09|2|reparar|Do you mean…?|¿Quieres decir…?|comprobar si entendiste bien|Do + S + mean + COMP ?|Do you mean tomorrow or next week?|¿Quieres decir mañana o la próxima semana?
 re10|3|reparar|In other words,…|En otras palabras…|decir lo mismo de otra forma|In other words + S + V|In other words, we need to start again.|En otras palabras, tenemos que empezar de nuevo.
 re11|1|reparar|I don't understand.|No entiendo.|decir que no entendiste|S + do + n't + understand|I'm sorry, I don't understand. Can you explain?|Lo siento, no entiendo. ¿Puedes explicarlo?
@@ -146,7 +146,7 @@ co10|3|conectar|Not only that, but…|No solo eso, sino que…|sumar algo todav�
 co11|3|conectar|At the end of the day,…|Al fin y al cabo…|lo que importa al final|At the end of the day + S + V|At the end of the day, it's your decision.|Al fin y al cabo, es tu decisión.
 co12|2|conectar|By the way,…|Por cierto…|cambiar de tema o añadir algo de pasada|By the way + S + V|By the way, did you call your mom?|Por cierto, ¿llamaste a tu mamá?
 co13|2|conectar|In fact,…|De hecho…|reforzar con un dato|In fact + S + V|I like the city. In fact, I want to live here.|Me gusta la ciudad. De hecho, quiero vivir aquí.
-co14|3|conectar|On top of that,…|Encima de eso…|añadir un problema o una ventaja más|On top of that + S + V|The bus was late. On top of that, it was raining.|El bus llegó tarde. Encima de eso, estaba lloviendo.
+co14|3|conectar|On top of that,…|Además… / Y encima…|añadir un problema o una ventaja más|On top of that + S + V|The bus was late. On top of that, it was raining.|El bus llegó tarde. Y encima, estaba lloviendo.
 pd01|1|pedir|Could you…?|¿Podrías…?|pedir algo con educación|Could + S + BASE + OBJ ?|Could you help me with this box?|¿Podrías ayudarme con esta caja?
 pd02|1|pedir|Can I have…?|¿Me das…?|pedir algo en una tienda o un restaurante|Can + S + have + N ?|Can I have a glass of water, please?|¿Me das un vaso de agua, por favor?
 pd03|2|pedir|Would you mind…?|¿Te importaría…?|pedir un favor con mucha educación|Would + S + mind + V-ing ?|Would you mind closing the window?|¿Te importaría cerrar la ventana?
@@ -156,24 +156,24 @@ pd06|2|pedir|How about…?|¿Qué tal si…?|proponer algo|How about + V-ing ?|H
 pd07|3|pedir|I was wondering if…|Me preguntaba si…|pedir algo de forma muy amable|S + was + wondering if + S + could + BASE|I was wondering if you could help me.|Me preguntaba si podrías ayudarme.
 pd08|1|pedir|Let's…|Vamos a… / Hagamos…|proponer hacer algo juntos|Let's + BASE|Let's take a break.|Tomemos un descanso.
 pd09|2|pedir|Is it OK if I…?|¿Está bien si…?|pedir permiso|Is + it + OK if + S + V ?|Is it OK if I open the window?|¿Está bien si abro la ventana?
-pd10|2|pedir|Do you need a hand?|¿Necesitas una mano?|ofrecer ayuda en tono informal|Do + S + need + a hand ?|That looks heavy. Do you need a hand?|Eso se ve pesado. ¿Necesitas una mano?
+pd10|2|pedir|Do you need a hand?|¿Te ayudo?|ofrecer ayuda en tono informal|Do + S + need + a hand ?|That looks heavy. Do you need a hand?|Eso se ve pesado. ¿Te ayudo?
 pd11|1|pedir|I'd like…|Quisiera…|pedir algo con educación|S + 'd + like + N|I'd like a coffee, please.|Quisiera un café, por favor.
 pd12|2|pedir|You should…|Deberías…|dar un consejo|S + should + BASE|You should see a doctor.|Deberías ver a un médico.
-pd13|3|pedir|If I were you, I'd…|Yo que tú…|dar un consejo poniéndote en su lugar|If + S + were + you + S + 'd + BASE|If I were you, I'd take the job.|Yo que tú, aceptaría el trabajo.
+pd13|3|pedir|If I were you, I'd…|Yo en tu lugar… / Si yo fuera tú…|dar un consejo poniéndote en su lugar|If + S + were + you + S + 'd + BASE|If I were you, I'd take the job.|Yo en tu lugar, aceptaría el trabajo.
 pd14|2|pedir|Do you mind if I…?|¿Te importa si…?|pedir permiso con educación|Do + S + mind if + S + V ?|Do you mind if I sit here?|¿Te importa si me siento aquí?
 rx01|1|reaccionar|That sounds great!|¡Suena genial!|reaccionar a una buena idea|That + sounds + ADJ|A trip to the coast? That sounds great!|¿Un viaje a la costa? ¡Suena genial!
 rx02|2|reaccionar|You're kidding!|¡No te creo!|sorpresa ante algo difícil de creer|S + 're + V-ing|You're kidding! Did she really win?|¡No te creo! ¿De verdad ganó?
 rx03|2|reaccionar|No way!|¡No puede ser!|sorpresa fuerte|Expresión fija|No way! Did you really meet Shakira?|¡No puede ser! ¿De verdad conociste a Shakira?
 rx04|1|reaccionar|That's a shame.|Qué lástima.|reaccionar a una mala noticia leve|That + 's + a shame|Oh, you can't come. That's a shame.|Ah, no puedes venir. Qué lástima.
-rx05|2|reaccionar|I'm glad to hear that.|Me alegra oír eso.|reaccionar a una buena noticia|S + 'm + glad to hear that|I got the job! I'm glad to hear that.|¡Conseguí el trabajo! Me alegra oír eso.
-rx06|2|reaccionar|I'm sorry to hear that.|Siento oír eso.|reaccionar a una mala noticia|S + 'm + sorry to hear that|Your dog is sick? I'm sorry to hear that.|¿Tu perro está enfermo? Siento oír eso.
-rx07|1|reaccionar|Congratulations!|¡Felicitaciones!|felicitar a alguien|Expresión fija|I passed the exam! Congratulations!|¡Aprobé el examen! ¡Felicitaciones!
-rx08|2|reaccionar|I can't believe…|No puedo creer…|sorpresa o indignación|S + can + 't + believe + S + V|I can't believe it's already December.|No puedo creer que ya sea diciembre.
-rx09|2|reaccionar|Good for you!|¡Bien por ti!|alegrarte por un logro de otro|Expresión fija|I run every day now. Good for you!|Ahora corro todos los días. ¡Bien por ti!
-rx10|2|reaccionar|It doesn't matter.|No importa.|quitarle importancia a algo|It + does + n't + matter|Sorry, I forgot. It doesn't matter.|Perdón, se me olvidó. No importa.
+rx05|2|reaccionar|I'm glad to hear that.|Me alegra oír eso.|reaccionar a una buena noticia|S + 'm + glad to hear that|I got the job! — I'm glad to hear that.|¡Conseguí el trabajo! — Me alegra oír eso.
+rx06|2|reaccionar|I'm sorry to hear that.|Lamento oír eso.|reaccionar a una mala noticia|S + 'm + sorry to hear that|Your dog is sick? — I'm sorry to hear that.|¿Tu perro está enfermo? — Lamento oír eso.
+rx07|1|reaccionar|Congratulations!|¡Felicitaciones!|felicitar a alguien|Expresión fija|I passed the exam! — Congratulations!|¡Aprobé el examen! — ¡Felicitaciones!
+rx08|2|reaccionar|I can't believe…|No puedo creer…|sorpresa o indignación|S + can + n't + believe + S + V|I can't believe it's already December.|No puedo creer que ya sea diciembre.
+rx09|2|reaccionar|Good for you!|¡Bien por ti!|alegrarte por un logro de otro|Expresión fija|I run every day now. — Good for you!|Ahora corro todos los días. — ¡Bien por ti!
+rx10|2|reaccionar|It doesn't matter.|No importa.|quitarle importancia a algo|It + does + n't + matter|Sorry, I forgot. — It doesn't matter.|Perdón, se me olvidó. — No importa.
 rx11|3|reaccionar|That makes sense.|Tiene sentido.|cuando algo te convence|That + makes sense|Ah, that makes sense. Thanks for explaining.|Ah, tiene sentido. Gracias por explicarlo.
-rx12|3|reaccionar|I'm so happy for you.|Me alegro mucho por ti.|alegría sincera por otro|S + 'm + so happy for + OBJ|We're getting married! I'm so happy for you!|¡Nos vamos a casar! ¡Me alegro mucho por ti!
-rx13|2|reaccionar|What a…!|¡Qué…!|exclamar sobre algo|What + a + ADJ + N|What a beautiful day!|¡Qué día tan bonito!
+rx12|3|reaccionar|I'm so happy for you.|Me alegro mucho por ti.|alegría sincera por otro|S + 'm + so happy for + OBJ|We're getting married! — I'm so happy for you!|¡Nos vamos a casar! — ¡Me alegro mucho por ti!
+rx13|2|reaccionar|What a…!|¡Qué…!|exclamar sobre algo. «a» solo con un sustantivo contable en singular (What a day!); sin «a» con plural o incontable (What nice weather!)|What + a + ADJ + N|What a beautiful day!|¡Qué día tan bonito!
 rx14|3|reaccionar|No worries.|Tranquilo. / No te preocupes.|responder a una disculpa o a un gracias|Expresión fija|No worries, these things happen.|Tranquilo, son cosas que pasan.
 `.trim().split(String.fromCharCode(10));
 
@@ -234,11 +234,15 @@ const CHUNKS = (() => {
       .replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
   }
 
+  /* Las tildes se quitan ANTES de normalizar: normaliza() borra todo lo que no
+     es a-z, y «todavía» quedaba «todav a» (buscar «dejame» no encontraba «Déjame»). */
+  const sinTildes = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '');
+
   const LISTA = RAW_CHUNKS.map(l => {
     const p = l.split('|');
     const c = { id:p[0], esc:+p[1], fun:p[2], en:p[3], es:p[4], cuando:p[5], m:p[6], xe:p[7], xs:p[8] };
     c.seg = c.en.split('…').map(s => normaliza(s).trim()).filter(Boolean);
-    c.k = normaliza(c.en + ' ' + c.es + ' ' + c.cuando).normalize('NFD').replace(/[̀-ͯ]/g, '');
+    c.k = normaliza(sinTildes(c.en + ' ' + c.es + ' ' + c.cuando));
     return c;
   });
   const IDX = new Map(LISTA.map(c => [c.id, c]));
@@ -251,19 +255,53 @@ const CHUNKS = (() => {
 
   /* ¿Qué chunks hay en este texto? Cada trozo del chunk tiene que aparecer
      entero (con espacios alrededor, así «then» no salta dentro de «authentic») y
-     en orden: «I'd rather… than…» no cuenta si «than» va antes. */
-  function contiene(norm, c){
-    let desde = 0;
-    for(const s of c.seg){
-      const p = norm.indexOf(' ' + s + ' ', desde);
-      if(p < 0) return false;
-      desde = p + s.length + 1;
+     en orden: «I'd rather… than…» no cuenta si «than» va antes. Y cerca: en un
+     hueco «…» caben como mucho MAXH palabras («I was born in Cali… [once palabras]…
+     when» no es «I was… when…»; en Vídeos se junta la letra entera).
+     huellas() devuelve cada aparición como [inicio, fin] en el texto normalizado. */
+  const MAXH = 6;
+  /* Detrás de un determinante, el trozo no es el chunk: «What kind of music» no es
+     «Kind of.» y «there's no way to» no es «No way!». */
+  const ANTES_NO = {
+    pe11: ['what', 'which', 'this', 'that', 'these', 'those', 'the', 'a', 'any', 'some', 'every', 'same', 'other', 'another'],
+    rx03: ['is', 'was', 'be', 'been', 'a', 'the', 'any', 'no', 'only', 'one', 'some', 'this', 'that', 'other', 'another', 'same', 'every', 'which']
+  };
+  function huellas(norm, c){
+    const seg = c.seg, out = [], no = ANTES_NO[c.id];
+    if(!seg.length) return out;
+    const hallar = (i, desde) => norm.indexOf(' ' + seg[i] + ' ', desde);
+    function sigue(i, pos){            // fin de la aparición desde el trozo i, o -1
+      for(let p = hallar(i, pos); p >= 0; p = hallar(i, p + 1)){
+        const h = norm.slice(pos, p).trim();
+        if(h && h.split(' ').length > MAXH) return -1;   // las siguientes quedan aún más lejos
+        const fin = p + seg[i].length + 1;
+        if(i === seg.length - 1) return fin;
+        const f = sigue(i + 1, fin);
+        if(f >= 0) return f;
+      }
+      return -1;
     }
-    return c.seg.length > 0;
+    for(let p = hallar(0, 0); p >= 0; p = hallar(0, p + 1)){
+      if(no && no.includes(norm.slice(0, p).trim().split(' ').pop())) continue;
+      const fin = p + seg[0].length + 1;
+      const f = seg.length === 1 ? fin : sigue(1, fin);
+      if(f >= 0) out.push([p, f]);
+    }
+    return out;
   }
+  const contiene = (norm, c) => huellas(norm, c).length > 0;
+  /** ¿Lleva este texto el chunk? Sin quitar los que van dentro de otro. */
+  const usa = (t, c) => !!c && contiene(normaliza(t), c);
+
+  /** Los chunks que se USARON. Uno que solo aparece dentro de otro más largo
+     («I agree» dentro de «I agree with you», «Could you…?» dentro de «Could you
+     speak more slowly?») no cuenta aparte; si además sale suelto, sí. */
   function enTexto(t){
     const n = normaliza(t);
-    return LISTA.filter(c => contiene(n, c));
+    const hay = LISTA.map(c => ({ c, h: huellas(n, c) })).filter(x => x.h.length);
+    const dentro = ([a, b], x) => hay.some(y => y !== x &&
+      y.h.some(([a2, b2]) => a2 <= a && b <= b2 && b2 - a2 > b - a));
+    return hay.filter(x => x.h.some(s => !dentro(s, x))).map(x => x.c);
   }
 
   /* Para el enlace a Frases: el primer trozo, escrito como se ve («I'm thinking
@@ -273,7 +311,7 @@ const CHUNKS = (() => {
   }
 
   function buscar(q){
-    const n = normaliza(q).normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+    const n = normaliza(sinTildes(q)).trim();
     if(!n) return LISTA.slice();
     return LISTA.filter(c => c.k.indexOf(n) >= 0);
   }
@@ -314,9 +352,12 @@ const CHUNKS = (() => {
     if(ids("Miguel's plan is good.").length) malas.push("la 's posesiva inventa chunks");
     if(ids('Blue cars are fast.').length) malas.push('una frase sin chunks devuelve alguno');
     if(ids("than walking, I'd rather sleep").includes('op14')) malas.push('los trozos al revés cuentan');
+    if(ids('What kind of music do you like?').includes('pe11')) malas.push('«What kind of» cuenta como «Kind of.»');
+    if(ids('I agree with you.').includes('ac01')) malas.push('un chunk dentro de otro cuenta doble');
+    if(!buscar('dejame').length) malas.push('buscar sin tildes no encuentra «Déjame»');
 
     return { malas, ok: malas.length === 0, total: LISTA.length, temas: TEMAS.length, conCorrector: !!A };
   }
 
-  return { LISTA, FUN, ESC, TEMAS, SALVAVIDAS, porId, buscar, enTexto, normaliza, nucleo, auditar };
+  return { LISTA, FUN, ESC, TEMAS, SALVAVIDAS, porId, buscar, enTexto, usa, normaliza, nucleo, auditar };
 })();
