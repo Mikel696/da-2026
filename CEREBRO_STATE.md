@@ -1,6 +1,6 @@
 # ESTADO DEL CEREBRO DA-2026
 
-- **Última actualización:** 2026-12-03 (3-ENG: pestaña Chunks, Habla 1 minuto y revisión de la app)
+- **Última actualización:** 2026-12-04 (3-ENG: candado del orden de las ★ y racha en hora de Colombia)
 - **Estado global:** 🟢 PRODUCCIÓN — Todos los módulos críticos online en GitHub Pages
 - **Live URL:** https://mikel696.github.io/da-2026/frontend/
 - **Modo de trabajo:** 🛠 Mantenimiento continuo — ver `MANDATO DE INGENIERÍA` en CLAUDE.md
@@ -10,6 +10,27 @@
   Cuando termines una tarea, cambiá su `estado` ahí: las dos vistas se actualizan solas.
 
 ---
+
+## 🔒 3-ENG · Tus ★ y tu racha, a salvo — viernes 4-dic
+- Pedido de Miguel: hacer aquí las dos tareas que dejó la revisión del 3-dic: «★ y Práctica con clave estable, no por
+  línea» (P0) y «la racha cuenta el día en UTC, no en Colombia».
+- **★ por número (P0).** Medido: las ★ (`eng_fav_w/p`), las cajas de Práctica (`eng_srs` `w:<n>`/`p:<n>`), el Club
+  (`eng_cf`) y las Bifurcaciones (`eng_bifur`) guardan el número de la entrada. En toda la historia (26-ago → hoy, incluido
+  el historial privado) **solo se añadió al final: hoy todo apunta bien.** El riesgo era a futuro (una línea metida en medio).
+  `analisis-profundo` → **hacer distinto**: no migrar a una clave de texto (un equipo con la versión vieja descarta lo que no
+  es número y subiría las ★ vacías) sino un **candado en el build**: `orden/palabras.txt` (4233), `orden/frases.txt` (1000) y
+  `orden/bifur.txt` (24) guardan qué hay en cada número y `build.sh` se niega a construir si alguno cambia de dueño. Lo nuevo
+  al final pasa y el candado crece; corrección en su sitio con `ORDEN_CAMBIO=1`. Tus datos no se tocan. `prueba-orden.sh`:
+  15 casos en verde (sin el candado fallaban 11). Las huellas del candado = las de la página (palabras `07774c0e0c66`, frases `dbf9b3fc863c`).
+- **Racha en UTC.** `today()`/`addDays()` usaban `toISOString()`: el día cambiaba a las 7 p. m. Estudiar un día de tarde y
+  el siguiente de noche **rompía la racha (5 → 1)** y una tarjeta repasada de noche vencía un día tarde. Ahora fecha local
+  (`ymd()`); la noche del cambio, una fecha UTC adelantada se toma como hoy. `prueba-racha.js` (en el navegador, hora
+  simulada, solo sin sesión: con sesión se niega a correr): 7 casos en verde; con el código viejo fallaban los de la noche
+  (racha 5 → 1, la tarjeta vencía el 7-dic en vez del 6). `mergeStreak` (09_sync) ya era correcta para Colombia: no se tocó.
+  Efectos de la transición, una sola vez: una tarjeta repasada de noche antes del cambio vence un día tarde; una pestaña
+  vieja abierta en otro equipo sigue escribiendo fechas UTC hasta que se recarga (la racha lo tolera).
+- Verificado en preview: 9 auditorías en 0, falsos positivos 0/0/0/0, `probar` 0, 12 pestañas, mezcla de la racha igual; la
+  preview no tiene sesión (nada de las pruebas llegó a la nube).
 
 ## 🗣 3-ENG · Chunks: del saber al hablar — jueves 3-dic
 - Pedido de Miguel: «investiga y agrega los Chunks que me den conocimiento, fluidez para hablar inglés, crea esa nueva sección
@@ -46,9 +67,10 @@
     español → inglés; (3) las expresiones no tenían dónde verse → dentro de Chunks; (4) no se veía el avance → «x en caja 3+»
     por grupo y palabras por minuto por tema; (5) la prueba escrita de la CUN: falta el dato (no hay fuente pública).
   - Desarrollo: (6) **P0**: los ★ de Palabras y Frases se guardan por número de línea (`eng_fav_w/p`): una línea metida en medio
-    los corre; migrarlos a una clave estable es trabajo aparte; (7) `08_app.js` pesa 461 kB: los datos (GLOSARIO, LEX…) deberían
+    los corre → **resuelto el 4-dic con un candado en el build** (entrada de arriba); (7) `08_app.js` pesa 461 kB: los datos (GLOSARIO, LEX…) deberían
     vivir en piezas propias; (8) `supabase-js@2` sin versión fija; (9) ~9 600 nodos al arrancar; (10) la racha y las fechas de
-    Práctica usan la fecha UTC (`today()` con `toISOString`): después de las 7 p. m. en Colombia cuentan como el día siguiente.
+    Práctica usan la fecha UTC (`today()` con `toISOString`): después de las 7 p. m. en Colombia cuentan como el día siguiente
+    → **resuelto el 4-dic** (fecha local).
 - **Verificado en producción** (3-dic, `063dd13`, en su Chrome con su sesión): 9 auditorías en 0, falsos positivos 0/0/0/0,
   `probar` 0, 12 pestañas visibles, 160 tarjetas, 61 «En Frases», 12 temas de Habla con el texto nuevo, Práctica abre con un
   chunk (sin responder), `eng_ch` en la nube y 0 pendientes. Sus datos no se tocaron (solo cambió `eng_tab`: abrirá en Chunks).

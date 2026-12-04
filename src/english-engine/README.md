@@ -65,6 +65,7 @@ bash src/english-engine/build.sh
 apunte a otra palabra, sin ningún error. Por eso `--limpia` (que reescribe el archivo quitando
 repetidas) no se pasa sobre `_W2*.txt` enteros: el 15-nov el build tenía 4231 palabras y
 `revisa.js` contaba 4230 únicas, o sea que hay una repetida vieja que `--limpia` quitaría.
+Desde el 4-dic el build ya no lo deja pasar: ver la trampa 4.
 
 `revisa.js` avisa de repetidas, campos vacíos o categorías inválidas. Lo que **no**
 puede comprobar es si el ejemplo usa de verdad la palabra: eso necesita el lematizador y se
@@ -72,7 +73,7 @@ hace en el navegador (ver más abajo).
 
 ---
 
-## ⚠️ Tres trampas que ya han mordido
+## ⚠️ Cinco trampas que ya han mordido
 
 **1 · El acento grave con comillas dobles.**
 En `build.sh`, la plantilla `RAW_WORDS` se abre con comillas **simples**. Con dobles, bash lee
@@ -91,6 +92,27 @@ trampa — se editaba la copia, no pasaba nada, y costaba entender por qué.
 Para inyectar código por script hay que usar `split(a).join(b)`. Con `replace`, el resultado
 sigue siendo JavaScript válido, así que `node --check` no dice nada y el fallo queda vivo en
 silencio. Para reparaciones, mejor **por índice de línea con asignación literal**.
+
+**4 · Correr los números de las entradas.**
+Las ★ (`eng_fav_w`, `eng_fav_p`), las cajas de Práctica (`eng_srs`, `w:<n>` y `p:<n>`), el Club
+(`eng_cf`) y las Bifurcaciones (`eng_bifur`) guardan el **número** de cada palabra, frase o
+bifurcación: su posición en la lista. Una línea metida o quitada en medio, o un `_W2` nuevo
+cuyo nombre se ordene entre dos viejos (`_W2aa.txt` va antes de `_W2b.txt`), corre todos los
+números de detrás y las ★ y las cajas de Miguel pasan **sin ningún error** a otra entrada.
+Desde el 4-dic `build.sh` lo impide: `orden/palabras.txt`, `orden/frases.txt` y
+`orden/bifur.txt` guardan qué hay en cada número (una línea por número) y el build **se niega
+a construir** si alguno cambia de dueño, diciendo cuál. Lo añadido al final pasa y el candado
+crece solo: súbelo en el mismo commit que los datos. Si corregiste el inglés de una entrada en
+su sitio (mismo número, misma entrada), repite con `ORDEN_CAMBIO=1 bash src/english-engine/build.sh`.
+No se migró a una clave de texto a propósito: un equipo con la versión vieja descartaría las
+claves que no son números y subiría a la nube las ★ vacías. Medido ese día: desde el 26-ago
+solo se había añadido al final, así que los datos de Miguel apuntan bien.
+
+**5 · `toISOString()` da la fecha UTC, no la de Colombia.**
+`today()` y `addDays()` la usaban: el día cambiaba a las 7 p. m., y estudiar un día por la tarde
+y el siguiente por la noche rompía la racha (y una tarjeta repasada de noche vencía un día
+tarde). Desde el 4-dic son la fecha local (`ymd()`). Para un **día** se usa `ymd(fecha)`;
+`toISOString()` sirve para **instantes** (sellos de sincronización), no para fechas de calendario.
 
 ---
 
@@ -116,6 +138,12 @@ A.WORDS.forEach(w => { if(w.xe&&rojos(A.ANL.analizar(w.xe))>0)c++; if(w.xs&&rojo
    chunks:CHUNKS.auditar().malas.length,  // 0 · la novena (3-dic): cada ejemplo lleva su chunk y pasa el corrector
    palabras:A.WORDS.length, pestañas:document.querySelectorAll('.tabs .tab').length })
 ```
+
+Sin navegador: `node src/english-engine/prueba-chunks.js` (el detector de chunks) y
+`bash src/english-engine/prueba-orden.sh` (el candado del orden, sobre una copia). En el
+navegador, además, `prueba-racha.js`: se pega en la consola sobre el HTML construido, simula la
+hora en Colombia y deja la racha y Práctica como estaban. **Solo en la vista previa, sin sesión
+de la nube:** con sesión, la nube recibiría los valores de prueba (el script se niega a correr).
 
 Y abrir las 12 pestañas comprobando que ninguna queda invisible. Ha pasado: una regla CSS con
 más especificidad dejó `-webkit-text-fill-color:transparent` sobre un fondo sólido y el texto
