@@ -881,20 +881,31 @@ const SRS = (() => {
   let cfg = { src:'mix', dir:'en2es' };
   let queue = [], cur = null, flipped = false, doneCount = 0;
 
-  const idOf = c => (c.kind === 'w' ? 'w:' : 'p:') + c.i;
+  const idOf = c => (c.kind === 'w' ? 'w:' : c.kind === 'c' ? 'c:' : 'p:') + c.i;
   const save = () => store.set(KEY, db);
 
+  /* Los chunks (c:<id>): la ★ vive en eng_ch (CH), no en eng_fav_*. Con la
+     fuente «Chunks» salen los marcados primero y después todos por escalón,
+     en el orden del archivo (sort es estable). */
+  function chunks(){
+    const favC = new Set(CH.favIds());
+    const cs = CHUNKS.LISTA.map(c => ({ kind:'c', i:c.id, esc:c.esc, front:c.en, back:c.es, extra:c.m,
+      ex:c.xe, exs:c.xs, say:CH.decir(c) }));
+    return { todos: cs.filter(c => favC.has(c.i)).concat(cs.filter(c => !favC.has(c.i)).sort((a, b) => a.esc - b.esc)),
+             fav: cs.filter(c => favC.has(c.i)) };
+  }
   function pool(){
     let ws = WORDS.map(w => ({ kind:'w', i:w.i, front:w.en, back:w.es, extra:w.use, ex:w.xe }));
     let ps = PHRASES.map(p => ({ kind:'p', i:p.i, front:p.en, back:p.es, extra:p.m, ex:p.n }));
     if(cfg.src === 'words') return ws;
     if(cfg.src === 'phrases') return ps;
+    if(cfg.src === 'chunks') return chunks().todos;
     if(cfg.src === 'fav'){
-      const f = ws.filter(c => favW.has(c.i)).concat(ps.filter(c => favP.has(c.i)));
+      const f = ws.filter(c => favW.has(c.i)).concat(ps.filter(c => favP.has(c.i)), chunks().fav);
       return f;
     }
     // mezcla: prioriza lo marcado, completa con el núcleo de alta frecuencia
-    const fav = ws.filter(c => favW.has(c.i)).concat(ps.filter(c => favP.has(c.i)));
+    const fav = ws.filter(c => favW.has(c.i)).concat(ps.filter(c => favP.has(c.i)), chunks().fav);
     const core = ws.filter(c => c.i <= 300).concat(ps.filter(c => c.i <= 300));
     const seen = new Set(fav.map(idOf));
     return fav.concat(core.filter(c => !seen.has(idOf(c))));
@@ -980,15 +991,16 @@ const SRS = (() => {
     }
     const front = cfg.dir === 'en2es' ? cur.front : cur.back;
     const back  = cfg.dir === 'en2es' ? cur.back  : cur.front;
-    const sayTxt = cur.front;   // el audio SIEMPRE es el inglés
+    const sayTxt = cur.say || cur.front;   // el audio SIEMPRE es el inglés (sin los «…» del chunk)
     const rec = db[idOf(cur)];
     st.innerHTML = `
       <div class="card3d">
-        <div class="side">${cur.kind === 'w' ? 'palabra' : 'frase'} · ${cfg.dir === 'en2es' ? 'inglés' : 'español'}${rec ? ' · caja ' + rec.b : ' · nueva'}</div>
+        <div class="side">${cur.kind === 'w' ? 'palabra' : cur.kind === 'c' ? 'chunk' : 'frase'} · ${cfg.dir === 'en2es' ? 'inglés' : 'español'}${rec ? ' · caja ' + rec.b : ' · nueva'}</div>
         <div class="front">${esc(front)}</div>
         ${cfg.dir === 'en2es' ? `<button class="spk lg" data-say="${esc(sayTxt)}">🔊</button>` : ''}
         ${flipped ? `<div class="back">${esc(back)}</div>
-          ${cur.extra ? `<div class="extra">${cur.kind === 'p' ? paintMold(cur.extra) : esc(cur.extra)}</div>` : ''}
+          ${cur.extra ? `<div class="extra">${cur.kind === 'w' ? esc(cur.extra) : paintMold(cur.extra)}</div>` : ''}
+          ${cur.kind === 'c' ? `<div class="extra pr-ej"><button class="spk sm" data-say="${esc(cur.ex)}" title="Pronunciar el ejemplo">🔊</button> ${esc(cur.ex)}<br><span style="color:var(--t3)">${esc(cur.exs)}</span></div>` : ''}
           ${cfg.dir === 'es2en' ? `<button class="spk lg" data-say="${esc(sayTxt)}">🔊</button>` : ''}`
         : `<div class="hint">Dilo en voz alta antes de girar.</div>`}
       </div>
@@ -1020,12 +1032,20 @@ const SRS = (() => {
   }
 
   function setCfg(k, v){ cfg[k] = v; start(); }
+  /** Deja fuente y dirección puestas (con sus chips) sin arrancar: quien llama
+     abre Práctica y esa apertura arranca UNA vez (dos arranques en inglés →
+     español leerían en voz alta dos tarjetas seguidas). */
+  function preparar(src, dir){
+    cfg.src = src; cfg.dir = dir;
+    document.querySelectorAll('[data-src]').forEach(x => x.classList.toggle('on', x.dataset.src === src));
+    document.querySelectorAll('[data-dir]').forEach(x => x.classList.toggle('on', x.dataset.dir === dir));
+  }
   function reload(){ db = store.get(KEY, {}); renderBoxes(); }
   /** Olvida el progreso de práctica. Se puede deshacer. */
   function resetAll(){
     db = {}; save(); queue = []; cur = null; doneCount = 0; render();
   }
-  return { start, render, renderBoxes, key, setCfg, reload, resetAll,
+  return { start, render, renderBoxes, key, setCfg, preparar, reload, resetAll,
            get total(){ return Object.keys(db).length; } };
 })();
 
@@ -7328,8 +7348,14 @@ const CH = (() => {
   }
   function reload(){ est = store.get(KEY, {}); }
 
-  /* El audio no puede leer «…»: se leen los trozos con una pausa entre ellos. */
-  const decir = c => c.en.split('…').map(s => s.trim()).filter(Boolean).join(', ');
+  /* El audio no puede leer «…». Con un solo trozo se lee ese trozo («Have you
+     ever?»); con hueco en medio («I'd rather… than…») el trozo suelto no suena a
+     inglés («I'd rather, than»), así que se lee el ejemplo: el chunk en uso. */
+  function decir(c){
+    const t = c.en.split('…').map(s => s.trim()).filter(s => /[a-z]/i.test(s));
+    if(t.length > 1) return c.xe;
+    return (t[0] || c.en) + (/\?\s*$/.test(c.en) && !/\?$/.test(t[0] || '') ? '?' : '');
+  }
 
   /* Cuántas frases de Frases llevan el chunk dentro. Es EXACTAMENTE la búsqueda
      que hará Frases al pulsar el botón (sin filtros, sobre p.k), para que el
@@ -7475,6 +7501,7 @@ const CH = (() => {
     }
     const fr = e.target.closest('[data-chfr]');
     if(fr){ irAFrases(CHUNKS.porId(fr.dataset.chfr)); return; }
+    if(e.target.closest('[data-chsrs]')){ SRS.preparar('chunks', 'es2en'); go('pr'); return; }
     const v = e.target.closest('[data-chvista]');
     if(v){
       verVista(v.dataset.chvista);
@@ -7482,7 +7509,7 @@ const CH = (() => {
     }
   });
 
-  return { render, abrir, reload, fav, favIds, enFrases, get vista(){ return vista; } };
+  return { render, abrir, reload, fav, favIds, enFrases, decir, get vista(){ return vista; } };
 })();
 
 /* ─────────── 14 · REFRESCO GLOBAL ───────────
