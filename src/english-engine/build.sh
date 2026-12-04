@@ -24,11 +24,12 @@ OUT="${1:-$RAIZ/frontend/pages/english-engine.html}"
   cat "$SP/11_bifur.css"
   printf '<style>\n'
   cat "$SP/17_didac.css"; cat "$SP/22_wr.css"; cat "$SP/28_club.css"
-  cat "$SP/29_vibe.css";  cat "$SP/31_song.css"
+  cat "$SP/29_vibe.css";  cat "$SP/31_song.css"; cat "$SP/35_chunks.css"
   printf '</style>\n'
   cat "$SP/02_body.html"
   cat "$SP/02b_piezas.html"
   cat "$SP/03_panes.html"
+  cat "$SP/03i_chunks.html"
   cat "$SP/03b_practica.html"
   cat "$SP/03f_escribir.html"
   cat "$SP/03g_club.html"

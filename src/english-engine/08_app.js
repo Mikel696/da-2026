@@ -7306,6 +7306,185 @@ const CTL = (() => {
   return { headerH, wire, label, apply };
 })();
 
+/* ─────────── 13b · CHUNKS ───────────
+   Bloques para hablar (datos en 34_chunks.js). La pestaña es el paso 1 del
+   ciclo, entenderlo; sus botones llevan al resto: Frases y Vídeos (oírlo),
+   Práctica (sacarlo), Habla 1 minuto y Escribir (usarlo).
+   Estado en eng_ch, una entrada por cosa y cada una con su sello, para que
+   mergeSrs mezcle dos equipos sin perder nada:
+     'f:<id>'        → { on, ts }              la ★ del chunk
+     'h:<tema>:<ts>' → { ts, tema, … }         una sesión de Habla 1 minuto  */
+const CH = (() => {
+  const KEY = 'eng_ch';
+  let est = store.get(KEY, {});
+  const F = { q:'', esc:0, fun:'all', fav:false };
+  let vista = 'lista', armado = false;
+
+  const fav = id => !!(est['f:' + id] && est['f:' + id].on);
+  const favIds = () => CHUNKS.LISTA.filter(c => fav(c.id)).map(c => c.id);
+  function setFav(id, on){
+    est['f:' + id] = { on, ts: Date.now() };
+    store.set(KEY, est);
+  }
+  function reload(){ est = store.get(KEY, {}); }
+
+  /* El audio no puede leer «…»: se leen los trozos con una pausa entre ellos. */
+  const decir = c => c.en.split('…').map(s => s.trim()).filter(Boolean).join(', ');
+
+  /* Cuántas frases de Frases llevan el chunk dentro. Es EXACTAMENTE la búsqueda
+     que hará Frases al pulsar el botón (sin filtros, sobre p.k), para que el
+     número de la tarjeta y el de la lista cuadren. Con una sola palabra
+     («Actually») saldrían cientos de frases que no lo usan como chunk: no hay botón. */
+  const frN = {};
+  function enFrases(c){
+    if(frN[c.id] !== undefined) return frN[c.id];
+    const n = CHUNKS.nucleo(c), q = norm(n.trim());
+    return frN[c.id] = (!q || n.trim().split(/\s+/).length < 2) ? 0 : PHRASES.filter(p => p.k.includes(q)).length;
+  }
+  function irAFrases(c){
+    if(!c) return;
+    M2.func = 'all'; M2.tense = 'all'; M2.fav = false; M2.q = CHUNKS.nucleo(c);
+    go('p2');
+    [...$('funcs').children].forEach((x, i) => x.classList.toggle('on', i === 0));
+    [...$('tenses').children].forEach((x, i) => x.classList.toggle('on', i === 0));
+    $('fav2').classList.remove('on');
+    $('q2').value = M2.q;
+    renderPhrases(true);
+  }
+
+  /* La caja de Práctica de cada chunk (c:<id> en eng_srs), para la tarjeta. */
+  function cajas(){
+    const db = store.get('eng_srs', {}), o = {};
+    Object.keys(db).forEach(k => { if(k.startsWith('c:') && db[k]) o[k.slice(2)] = db[k].b; });
+    return o;
+  }
+
+  function tarjeta(c, caja){
+    const on = fav(c.id), n = enFrases(c);
+    const g = CHUNKS.FUN.find(f => f.id === c.fun), e = CHUNKS.ESC.find(x => x.id === c.esc);
+    return `<div class="p ck${on ? ' done' : ''}" id="ck-${c.id}">
+    <button class="p-fav${on ? ' on' : ''}" data-chfav="${c.id}" title="Marcar para practicar">${on ? '★' : '☆'}</button>
+    <button class="p-fav nbsend" data-nb-en="${esc(c.xe)}" data-nb-es="${esc(c.xs)}" title="Guardar el ejemplo en mi cuaderno">📓</button>
+    <div class="p-top">
+      <button class="spk lg" data-say="${esc(decir(c))}" title="Pronunciar">🔊</button>
+      <div class="p-body">
+        <div class="p-en">${esc(c.en).replace(/…/g, '<span class="hueco">…</span>')}</div>
+        <div class="p-es">${esc(c.es)}</div>
+        <div class="p-meta">
+          <span class="tag f">${esc(g ? g.n : c.fun)}</span>
+          <span class="tag t">${c.esc} · ${esc(e ? e.n : '')}</span>
+          ${caja ? `<span class="tag caja">caja ${caja}</span>` : ''}
+        </div>
+        <div class="p-mold">${paintMold(c.m)}</div>
+        <div class="ck-x"><button class="spk sm" data-say="${esc(c.xe)}" title="Pronunciar el ejemplo">🔊</button>
+          <div><div class="en">${esc(c.xe)}</div><div class="es">${esc(c.xs)}</div></div></div>
+        <div class="p-note">💡 ${esc(c.cuando)}</div>
+        ${n ? `<div class="ck-acts"><button class="lab-b" data-chfr="${c.id}" data-n="${n}" title="Ver las frases del módulo 2 que lo llevan">💬 En Frases · ${n}</button></div>` : ''}
+      </div>
+    </div>
+  </div>`;
+  }
+
+  function filtrar(){
+    return CHUNKS.buscar(F.q).filter(c =>
+      (!F.esc || c.esc === F.esc) && (F.fun === 'all' || c.fun === F.fun) && (!F.fav || fav(c.id)));
+  }
+  function pintarLista(){
+    const L = filtrar(), cj = cajas(), box = $('ckList');
+    $('ckN').textContent = L.length + ' / ' + CHUNKS.LISTA.length;
+    if(!L.length){
+      box.innerHTML = '<div class="empty"><div class="e1">🔍</div>Ningún chunk con esos filtros. Quita alguno o busca otra palabra.</div>';
+      return;
+    }
+    box.innerHTML = CHUNKS.FUN.map(g => {
+      const de = L.filter(c => c.fun === g.id);
+      if(!de.length) return '';
+      const sueltos = CHUNKS.LISTA.filter(c => c.fun === g.id && (cj[c.id] || 0) >= 3).length;
+      return `<div class="ck-grupo"><h3>${esc(g.n)}<span class="cnt">${de.length}${sueltos ? ` · <b>${sueltos}</b> ya en caja 3+` : ''}</span></h3><p>${esc(g.d)}</p></div>`
+        + de.map(c => tarjeta(c, cj[c.id])).join('');
+    }).join('');
+  }
+  function chips(){
+    const L = CHUNKS.LISTA;
+    buildChips($('ckEsc'), [{ id:'0', lb:'Todos', n:L.length }].concat(CHUNKS.ESC.map(e =>
+      ({ id:String(e.id), lb:e.id + ' · ' + e.n, n:L.filter(c => c.esc === e.id).length }))),
+      String(F.esc), v => { F.esc = +v; pintarLista(); });
+    buildChips($('ckFun'), [{ id:'all', lb:'Todo', n:L.length }].concat(CHUNKS.FUN.map(f =>
+      ({ id:f.id, lb:f.n, n:L.filter(c => c.fun === f.id).length }))),
+      F.fun, v => { F.fun = v; pintarLista(); });
+  }
+
+  /* Las expresiones de 33_expr.js, por verbo. Se pintan al abrir el bloque:
+     son cientos de nodos que casi nunca hacen falta. */
+  function pintarExpr(){
+    const box = $('ckExprList');
+    if(!box || box.children.length || typeof EXPR === 'undefined') return;
+    const por = new Map();
+    EXPR.LISTA.forEach(x => { const v = x.en.split(' ')[0]; if(!por.has(v)) por.set(v, []); por.get(v).push(x); });
+    box.innerHTML = [...por].map(([v, xs]) => `<div class="ck-verbo"><h4>${esc(v)}</h4><ul>${
+      xs.map(x => `<li><button data-dic="${esc(x.en)}" title="${esc(x.use)}">${esc(x.en)}</button> ${esc(x.es)}</li>`).join('')}</ul></div>`).join('');
+  }
+
+  function pintarHabla(){}
+
+  function verVista(v){
+    vista = v;
+    document.querySelectorAll('#ch .ck-vistas [data-chvista]').forEach(b => b.classList.toggle('on', b.dataset.chvista === v));
+    $('ckLista').hidden = v !== 'lista';
+    $('ckHabla').hidden = v !== 'habla';
+    if(v === 'habla') pintarHabla();
+  }
+
+  function render(){
+    if(!armado){
+      armado = true;
+      $('ckTotal').textContent = CHUNKS.LISTA.length;
+      if(typeof EXPR !== 'undefined') $('ckExprN').textContent = EXPR.LISTA.length;
+      chips();
+      let t;
+      $('ckQ').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { F.q = e.target.value; pintarLista(); }, 140); });
+      $('ckFav').onclick = e => { F.fav = !F.fav; e.currentTarget.classList.toggle('on', F.fav); pintarLista(); };
+      $('ckExpr').addEventListener('toggle', pintarExpr);
+    }
+    pintarLista();
+    verVista(vista);
+  }
+
+  /** Abre la pestaña con el chunk a la vista (Ctrl+K, Escribir, Vídeos). */
+  function abrir(id){
+    const c = CHUNKS.porId(id); if(!c) return;
+    F.q = ''; F.esc = 0; F.fun = 'all'; F.fav = false; vista = 'lista';
+    go('ch');
+    $('ckQ').value = ''; $('ckFav').classList.remove('on'); chips();
+    setTimeout(() => {
+      const el = $('ck-' + id); if(!el) return;
+      el.scrollIntoView({ block:'center' });
+      el.classList.add('ck-flash'); setTimeout(() => el.classList.remove('ck-flash'), 1600);
+    }, 80);
+  }
+
+  document.addEventListener('click', e => {
+    const f = e.target.closest('[data-chfav]');
+    if(f){
+      const id = f.dataset.chfav, on = !fav(id), c = CHUNKS.porId(id);
+      UNDO.record((on ? 'Marcar ★ ' : 'Quitar ★ de ') + '«' + (c ? c.en : id) + '»', [KEY]);
+      setFav(id, on); pintarLista();
+      toast(on ? '★ Añadido a tu práctica' : 'Quitado de tu práctica', null,
+        { label:'↶ Deshacer', fn: () => { const e2 = UNDO.undo(); if(e2){ refreshAll(); toast('Deshecho', 'warn'); } } });
+      return;
+    }
+    const fr = e.target.closest('[data-chfr]');
+    if(fr){ irAFrases(CHUNKS.porId(fr.dataset.chfr)); return; }
+    const v = e.target.closest('[data-chvista]');
+    if(v){
+      verVista(v.dataset.chvista);
+      if(!v.closest('.ck-vistas')) document.querySelector('#ch .ck-vistas').scrollIntoView({ block:'start' });
+    }
+  });
+
+  return { render, abrir, reload, fav, favIds, enFrases, get vista(){ return vista; } };
+})();
+
 /* ─────────── 14 · REFRESCO GLOBAL ───────────
    Deshacer y sincronizar cambian el almacenamiento por debajo. Sin esto,
    el disco quedaría actualizado y la pantalla mostrando lo viejo. */
@@ -7319,6 +7498,8 @@ function refreshAll(){
   renderPhrases();
   if($('nb').classList.contains('on')) NB.render();
   if($('pr').classList.contains('on')) SRS.start();
+  CH.reload();
+  if($('ch').classList.contains('on')) CH.render();
 }
 
 /* ─────────── 15 · PANEL DE SINCRONIZACIÓN ─────────── */
@@ -7504,6 +7685,7 @@ function init(){
       if(b.dataset.p === 'nb') NB.render();
       if(b.dataset.p === 'pz' && !$('qzBox').children.length){ qzShuffle(); renderQuiz(); }
       if(b.dataset.p === 'bf' && !$('bfList').children.length) BF.render();
+      if(b.dataset.p === 'ch') CH.render();
       /* Repaso del glosario al abrir. Varias pestañas se pintan aquí mismo
          (las listas, las bifurcaciones), así que marcarlas solo al arrancar
          dejaba sin marcar todo lo que aún no existía. Es idempotente: el cupo
@@ -7616,7 +7798,7 @@ document.readyState === 'loading'
   ? document.addEventListener('DOMContentLoaded', init)
   : init();
 
-return { WORDS, PHRASES, BUSCA, TTS, NB, SRS, Omni, go, toast, refreshAll, UNDO, CTL, BF, PZ, LAB, RG, GL, GLOSARIO, PIEZAS, REGLAS, glAutoMarcar, sanearFavs, WR, ANL, LEX, DIC, RECURSOS, SUG, CADENA, ES, MORFO, MARC, CLUB, SONG };
+return { WORDS, PHRASES, BUSCA, TTS, NB, SRS, Omni, go, toast, refreshAll, UNDO, CTL, BF, PZ, LAB, RG, GL, GLOSARIO, PIEZAS, REGLAS, glAutoMarcar, sanearFavs, WR, ANL, LEX, DIC, RECURSOS, SUG, CADENA, ES, MORFO, MARC, CLUB, SONG, CH };
 })();
 
 // Mismo motivo que en SYNC: sin esto, window.APP no existe y SYNC no puede repintar.

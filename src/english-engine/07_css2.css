@@ -320,8 +320,10 @@
 #omniBtn,#syncBtn,.streak,.audiowrap{order:2}
 .tabs{order:3;flex:1 1 1240px;flex-wrap:wrap;min-width:0;gap:4px;padding-bottom:1px}
 /* Medido: con 12px de aire lateral las once suman 1258 y no caben en los
-   1244 útiles; con 10 suman 1203 y entran. */
-.tab{flex:0 0 auto;padding:8px 10px;font-size:var(--f3);gap:6px}
+   1244 útiles; con 10 suman 1203 y entran. Con Chunks son doce: a 10 suman
+   1240 (4 px de margen, y un contador de Práctica de tres cifras las parte
+   en dos filas); a 9 suman 1216. */
+.tab{flex:0 0 auto;padding:8px 9px;font-size:var(--f3);gap:6px}
 .tab b{font-size:var(--f1);padding:1px 6px}
 .brand{font-size:var(--f4);flex:0 0 auto}
 .brand small{display:none}

@@ -1,0 +1,51 @@
+/* ═══════════ CHUNKS (3-dic-2026) ═══════════
+   La tarjeta reutiliza la de Frases (.p): aquí solo va lo que no existía. */
+
+/* El ciclo: cuatro pasos de verdad, en orden. El número sale del contador. */
+.ck-ciclo{list-style:none;counter-reset:ck;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:var(--s2);margin:0 0 var(--s4);padding:0}
+.ck-ciclo li{counter-increment:ck;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rad-s);
+  padding:12px 14px;display:flex;flex-direction:column;gap:5px;font-size:var(--f3);color:var(--t2);line-height:1.5}
+.ck-ciclo b{color:var(--tx);font-size:var(--f4)}
+.ck-ciclo b::before{content:counter(ck) "  ";font-family:var(--fm);color:var(--ac2);font-weight:600}
+.ck-ciclo .lab-b{margin-top:auto;align-self:flex-start}
+
+.ck-vistas{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 var(--s3)}
+.ck-filtros{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rad);padding:12px 14px;margin-bottom:var(--s4)}
+.ck-chips{display:flex;gap:6px;flex-wrap:wrap}
+
+/* Cabecera de cada grupo: qué haces con estos chunks y cuántos ya salen solos */
+.ck-grupo{margin:var(--s5) 0 var(--s2)}
+.ck-grupo:first-child{margin-top:0}
+.ck-grupo h3{font-size:var(--f6);letter-spacing:-.3px;margin:0}
+.ck-grupo p{color:var(--t2);font-size:var(--f3);margin:2px 0 0}
+.ck-grupo .cnt{margin-left:6px}
+
+/* La tarjeta: el hueco «…» se ve como hueco, no como texto */
+.ck .p-en .hueco{color:var(--ac2);font-weight:500}
+.ck .ck-x{display:flex;align-items:flex-start;gap:8px;margin-top:8px;font-size:var(--f3)}
+.ck .ck-x .en{color:var(--tx)}
+.ck .ck-x .es{color:var(--t3)}
+.ck .ck-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ck .tag.caja{color:var(--ok);background:rgba(34,197,94,.12)}
+.ck.ck-flash{border-color:var(--ac);box-shadow:0 0 0 3px var(--acbg)}
+
+.ck-expr{margin-top:var(--s5);background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rad);padding:12px 16px}
+.ck-expr summary{cursor:pointer;font-weight:700;font-size:var(--f5)}
+.ck-sum-n{font-family:var(--fm);font-size:var(--f2);color:var(--t3);font-weight:400;margin-left:6px}
+.ck-expr-p{color:var(--t2);font-size:var(--f3);margin:8px 0 12px;max-width:var(--medida)}
+.ck-verbo{display:grid;grid-template-columns:7.5em 1fr;gap:4px 12px;padding:8px 0;border-top:1px solid var(--bd)}
+.ck-verbo h4{margin:2px 0 0;font-family:var(--fm);font-size:var(--f3);color:var(--ac2)}
+.ck-verbo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px}
+.ck-verbo li{font-size:var(--f3);color:var(--t2)}
+.ck-verbo button{background:none;border:none;padding:0;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;
+  text-decoration:underline dotted var(--bd2);text-underline-offset:3px}
+.ck-verbo button:hover,.ck-verbo button:focus-visible{color:var(--ac2)}
+
+@media (max-width:760px){
+  .ck-ciclo{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){
+  .ck-ciclo{grid-template-columns:1fr}
+  .ck-verbo{grid-template-columns:1fr}
+}

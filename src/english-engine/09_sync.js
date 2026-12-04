@@ -26,7 +26,7 @@ const SUPA_URL  = 'https://mbuhlxypuvlxxylryjzi.supabase.co';
 const SUPA_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1idWhseHlwdXZseHh5bHJ5anppIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUwNTc0NTQsImV4cCI6MjA5MDYzMzQ1NH0.vO7DInzO4Cu1unQ9-KL65Z3ev1WQfCcj60ZtK4-GQn8';
 const CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
 
-const KEYS = ['eng_nb', 'eng_nb_trash', 'eng_fav_w', 'eng_fav_p', 'eng_srs', 'eng_streak', 'eng_bifur', 'eng_cf', 'eng_song'];
+const KEYS = ['eng_nb', 'eng_nb_trash', 'eng_fav_w', 'eng_fav_p', 'eng_srs', 'eng_streak', 'eng_bifur', 'eng_cf', 'eng_song', 'eng_ch'];
 
 let sb = null, user = null, state = 'off', dirty = new Set(), pushT = null, booting = false;
 /* Último payload subido por clave, SOLO en memoria. Portado de la idea de
@@ -255,6 +255,9 @@ async function pull(){
 
     // 3c · canciones, cancion a cancion (misma forma que las demas)
     J.set('eng_song', mergeSrs(J.get('eng_song', {}), remote.eng_song ? remote.eng_song.p : {}));
+
+    // 3d · chunks: cada ★ y cada sesión de Habla es una entrada con su sello
+    J.set('eng_ch', mergeSrs(J.get('eng_ch', {}), remote.eng_ch ? remote.eng_ch.p : {}));
 
     // 4 · racha
     J.set('eng_streak', mergeStreak(J.get('eng_streak', { last:null, days:0, log:{} }),

@@ -1,0 +1,51 @@
+<!-- ══════════ CHUNKS · bloques para hablar (3-dic-2026) ══════════
+     Lo pinta CH (08_app.js) la primera vez que se abre la pestaña.
+     Datos: 34_chunks.js. Estado: eng_ch (★ y sesiones de Habla). -->
+<div class="pane" id="ch">
+  <div class="hero">
+    <div class="kick">chunks · el puente entre saber y hablar</div>
+    <h1>No armes cada frase.<br>Sácala <em>en bloque</em>.</h1>
+    <p>Hablando no hay tiempo de montar la frase pieza por pieza. La gente que habla con soltura saca bloques ya hechos —<b style="color:var(--tx)">«I'm thinking of…»</b>, <b style="color:var(--tx)">«What I mean is…»</b>— y solo rellena el hueco. Aquí hay <b id="ckTotal" style="color:var(--tx)">160</b>, ordenados por lo que quieres hacer en una conversación.</p>
+  </div>
+
+  <ol class="ck-ciclo">
+    <li><b>Entenderlo</b><span>Léelo, mira su molde y escúchalo aquí.</span></li>
+    <li><b>Oírlo</b><span>Dentro de frases reales: botón «💬 En Frases» de cada tarjeta y el bloque de chunks en Vídeos.</span></li>
+    <li><b>Sacarlo</b><span>Práctica te da el español y tú lo dices en inglés.</span>
+      <button class="lab-b" data-chsrs>🗣 Sácalos en Práctica</button></li>
+    <li><b>Usarlo</b><span>Habla un minuto sobre un tema, o escríbelo en Escribir.</span>
+      <button class="lab-b" data-chvista="habla">🎙 Habla 1 minuto</button></li>
+  </ol>
+
+  <div class="ck-vistas">
+    <button class="chip on" data-chvista="lista">📖 Los chunks</button>
+    <button class="chip" data-chvista="habla">🎙 Habla 1 minuto</button>
+  </div>
+
+  <div id="ckLista">
+    <div class="ck-filtros">
+      <div class="ctl-row">
+        <input class="srch" id="ckQ" placeholder="Buscar en inglés o español…  (ej: pensando, mean, de acuerdo)" autocomplete="off">
+        <span class="cnt">Mostrando <b id="ckN">0</b></span>
+        <button class="chip" id="ckFav">★ Solo mis marcados</button>
+      </div>
+      <div class="ctl-row">
+        <span class="ctl-lbl">Escalón</span>
+        <div id="ckEsc" class="ck-chips"></div>
+      </div>
+      <div class="ctl-row">
+        <span class="ctl-lbl">Para</span>
+        <div id="ckFun" class="ck-chips"></div>
+      </div>
+    </div>
+    <div id="ckList"></div>
+
+    <details class="ck-expr" id="ckExpr">
+      <summary>🧩 Las expresiones de dos palabras <span class="ck-sum-n" id="ckExprN"></span></summary>
+      <p class="ck-expr-p">«Give up», «hang out», «break down»: bloques más cortos que un chunk, de un verbo y una partícula. Ninguna palabra suelta dice lo que significa el bloque. Toca una para verla en contexto.</p>
+      <div id="ckExprList"></div>
+    </details>
+  </div>
+
+  <div id="ckHabla" hidden></div>
+</div>
