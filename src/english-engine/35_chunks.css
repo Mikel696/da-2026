@@ -42,8 +42,66 @@
   text-decoration:underline dotted var(--bd2);text-underline-offset:3px}
 .ck-verbo button:hover,.ck-verbo button:focus-visible{color:var(--ac2)}
 
+/* ── Habla 1 minuto ── el reloj es lo único grande: mientras hablas, solo importa cuánto queda */
+.ckh-intro{max-width:var(--medida);color:var(--t2);font-size:var(--f4);line-height:1.6;margin-bottom:var(--s4)}
+.ckh-intro p{margin:0 0 10px}
+.ckh-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--s2)}
+.ckh-tema{text-align:left;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rad-s);padding:12px 14px;
+  color:var(--t2);cursor:pointer;display:flex;flex-direction:column;gap:3px;font:inherit;font-size:var(--f3);
+  transition:border-color var(--tt)}
+.ckh-tema:hover,.ckh-tema:focus-visible{border-color:var(--ac)}
+.ckh-tema b{color:var(--tx);font-size:var(--f4)}
+.ckh-tema small{color:var(--ok);font-size:var(--f2);margin-top:4px}
+
+.ckh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:var(--s3)}
+.ckh-pills{display:flex;gap:6px}
+.ckh-pill{font-family:var(--fm);font-size:var(--f2);padding:4px 10px;border-radius:var(--rad-p);border:1px solid var(--bd);color:var(--t3)}
+.ckh-pill.on{border-color:var(--ac);color:var(--tx);background:var(--acbg)}
+.ckh-pill.ok{border-color:rgba(34,197,94,.4);color:var(--ok)}
+.ckh-q{display:flex;gap:12px;align-items:flex-start;margin-bottom:var(--s4)}
+.ckh-qen{font-size:var(--f7);font-weight:700;letter-spacing:-.4px;line-height:1.25}
+.ckh-tn{color:var(--t3);font-size:var(--f3);margin-top:2px}
+.ckh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-bottom:var(--s4)}
+.ckh-grid h4{margin:0 0 8px;font-size:var(--f3);color:var(--t3);font-weight:600}
+.ckh-guia{margin:0;padding-left:18px;color:var(--t2);font-size:var(--f4);line-height:1.7}
+.ckh-ch{display:flex;gap:8px;align-items:flex-start;font-size:var(--f3);color:var(--t2);margin-bottom:7px}
+.ckh-ch b{color:var(--tx)}
+.ckh-go{display:block;margin:var(--s3) 0 6px}
+.ckh-pie{color:var(--t3);font-size:var(--f3);margin:6px 0}
+
+.ckh-reloj{display:flex;align-items:center;gap:var(--s4);margin:var(--s2) 0 var(--s4)}
+.ckh-t{font-family:var(--fm);font-size:64px;font-weight:600;line-height:1;min-width:2.2ch;color:var(--tx);font-variant-numeric:tabular-nums}
+.ckh-bar{flex:1;height:6px;background:var(--bg4);border-radius:var(--rad-p);overflow:hidden}
+.ckh-bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s linear}
+.ckh-sug,.ckh-usados{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--s3)}
+.ckh-s{font-size:var(--f3);padding:4px 10px;border-radius:var(--rad-p);border:1px solid var(--bd);color:var(--t2)}
+.ckh-s.ok{border-color:rgba(34,197,94,.5);color:var(--ok);background:rgba(34,197,94,.08)}
+.ckh-vivo{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rad-s);padding:12px 14px;min-height:4.5em;
+  font-size:var(--f4);line-height:1.6;color:var(--tx);margin-bottom:6px}
+.ckh-vivo .int{color:var(--t3)}
+
+.ckh-res{display:flex;gap:var(--s5);flex-wrap:wrap;margin:var(--s2) 0 var(--s3)}
+.ckh-num b{display:block;font-family:var(--fm);font-size:var(--f8);color:var(--tx);font-variant-numeric:tabular-nums}
+.ckh-num span{color:var(--t3);font-size:var(--f2)}
+.ckh-marca{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:var(--s3)}
+.ckh-marca p{flex-basis:100%;margin:0}
+.ckh-marca label{font-size:var(--f3);color:var(--t2);display:flex;gap:6px;align-items:center;cursor:pointer}
+
+.ckh-tabla{border-collapse:collapse;margin:var(--s2) 0 var(--s3);font-size:var(--f3)}
+.ckh-tabla th,.ckh-tabla td{padding:7px 14px;text-align:right;border-bottom:1px solid var(--bd)}
+.ckh-tabla th:first-child,.ckh-tabla td:first-child{text-align:left}
+.ckh-tabla th{color:var(--t3);font-weight:600}
+.ckh-tabla td{font-family:var(--fm);font-variant-numeric:tabular-nums}
+.ckh-comp{font-size:var(--f4);color:var(--t2);margin:6px 0;max-width:var(--medida)}
+.ckh-comp b{color:var(--tx)}
+.ckh-fin{display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--s3)}
+
+@media (prefers-reduced-motion:reduce){ .ckh-bar i{transition:none} }
+
 @media (max-width:760px){
   .ck-ciclo{grid-template-columns:1fr 1fr}
+  .ckh-grid{grid-template-columns:1fr}
+  .ckh-t{font-size:48px}
 }
 @media (max-width:420px){
   .ck-ciclo{grid-template-columns:1fr}

@@ -1955,8 +1955,66 @@ h2.sec .n{
   text-decoration:underline dotted var(--bd2);text-underline-offset:3px}
 .ck-verbo button:hover,.ck-verbo button:focus-visible{color:var(--ac2)}
 
+/* ── Habla 1 minuto ── el reloj es lo único grande: mientras hablas, solo importa cuánto queda */
+.ckh-intro{max-width:var(--medida);color:var(--t2);font-size:var(--f4);line-height:1.6;margin-bottom:var(--s4)}
+.ckh-intro p{margin:0 0 10px}
+.ckh-temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--s2)}
+.ckh-tema{text-align:left;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rad-s);padding:12px 14px;
+  color:var(--t2);cursor:pointer;display:flex;flex-direction:column;gap:3px;font:inherit;font-size:var(--f3);
+  transition:border-color var(--tt)}
+.ckh-tema:hover,.ckh-tema:focus-visible{border-color:var(--ac)}
+.ckh-tema b{color:var(--tx);font-size:var(--f4)}
+.ckh-tema small{color:var(--ok);font-size:var(--f2);margin-top:4px}
+
+.ckh-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:var(--s3)}
+.ckh-pills{display:flex;gap:6px}
+.ckh-pill{font-family:var(--fm);font-size:var(--f2);padding:4px 10px;border-radius:var(--rad-p);border:1px solid var(--bd);color:var(--t3)}
+.ckh-pill.on{border-color:var(--ac);color:var(--tx);background:var(--acbg)}
+.ckh-pill.ok{border-color:rgba(34,197,94,.4);color:var(--ok)}
+.ckh-q{display:flex;gap:12px;align-items:flex-start;margin-bottom:var(--s4)}
+.ckh-qen{font-size:var(--f7);font-weight:700;letter-spacing:-.4px;line-height:1.25}
+.ckh-tn{color:var(--t3);font-size:var(--f3);margin-top:2px}
+.ckh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-bottom:var(--s4)}
+.ckh-grid h4{margin:0 0 8px;font-size:var(--f3);color:var(--t3);font-weight:600}
+.ckh-guia{margin:0;padding-left:18px;color:var(--t2);font-size:var(--f4);line-height:1.7}
+.ckh-ch{display:flex;gap:8px;align-items:flex-start;font-size:var(--f3);color:var(--t2);margin-bottom:7px}
+.ckh-ch b{color:var(--tx)}
+.ckh-go{display:block;margin:var(--s3) 0 6px}
+.ckh-pie{color:var(--t3);font-size:var(--f3);margin:6px 0}
+
+.ckh-reloj{display:flex;align-items:center;gap:var(--s4);margin:var(--s2) 0 var(--s4)}
+.ckh-t{font-family:var(--fm);font-size:64px;font-weight:600;line-height:1;min-width:2.2ch;color:var(--tx);font-variant-numeric:tabular-nums}
+.ckh-bar{flex:1;height:6px;background:var(--bg4);border-radius:var(--rad-p);overflow:hidden}
+.ckh-bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s linear}
+.ckh-sug,.ckh-usados{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:var(--s3)}
+.ckh-s{font-size:var(--f3);padding:4px 10px;border-radius:var(--rad-p);border:1px solid var(--bd);color:var(--t2)}
+.ckh-s.ok{border-color:rgba(34,197,94,.5);color:var(--ok);background:rgba(34,197,94,.08)}
+.ckh-vivo{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rad-s);padding:12px 14px;min-height:4.5em;
+  font-size:var(--f4);line-height:1.6;color:var(--tx);margin-bottom:6px}
+.ckh-vivo .int{color:var(--t3)}
+
+.ckh-res{display:flex;gap:var(--s5);flex-wrap:wrap;margin:var(--s2) 0 var(--s3)}
+.ckh-num b{display:block;font-family:var(--fm);font-size:var(--f8);color:var(--tx);font-variant-numeric:tabular-nums}
+.ckh-num span{color:var(--t3);font-size:var(--f2)}
+.ckh-marca{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:var(--s3)}
+.ckh-marca p{flex-basis:100%;margin:0}
+.ckh-marca label{font-size:var(--f3);color:var(--t2);display:flex;gap:6px;align-items:center;cursor:pointer}
+
+.ckh-tabla{border-collapse:collapse;margin:var(--s2) 0 var(--s3);font-size:var(--f3)}
+.ckh-tabla th,.ckh-tabla td{padding:7px 14px;text-align:right;border-bottom:1px solid var(--bd)}
+.ckh-tabla th:first-child,.ckh-tabla td:first-child{text-align:left}
+.ckh-tabla th{color:var(--t3);font-weight:600}
+.ckh-tabla td{font-family:var(--fm);font-variant-numeric:tabular-nums}
+.ckh-comp{font-size:var(--f4);color:var(--t2);margin:6px 0;max-width:var(--medida)}
+.ckh-comp b{color:var(--tx)}
+.ckh-fin{display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--s3)}
+
+@media (prefers-reduced-motion:reduce){ .ckh-bar i{transition:none} }
+
 @media (max-width:760px){
   .ck-ciclo{grid-template-columns:1fr 1fr}
+  .ckh-grid{grid-template-columns:1fr}
+  .ckh-t{font-size:48px}
 }
 @media (max-width:420px){
   .ck-ciclo{grid-template-columns:1fr}
@@ -17628,7 +17686,219 @@ const CH = (() => {
       xs.map(x => `<li><button data-dic="${esc(x.en)}" title="${esc(x.use)}">${esc(x.en)}</button> ${esc(x.es)}</li>`).join('')}</ul></div>`).join('');
   }
 
-  function pintarHabla(){}
+  /* ── Habla 1 minuto ──
+     El 4/3/2 de Nation (1989) en corto: lo mismo tres veces, con 90, 60 y 45 s.
+     La 1.ª vuelta busca las palabras; en la 2.ª y la 3.ª ya están y sale más
+     seguido. Con reconocimiento de voz (Chrome, en-US) cuenta palabras por
+     minuto y chunks usados; sin él, cronómetro y casillas «lo usé».
+     Se guardan solo números e ids, ni audio ni texto: 'h:<tema>:<ts>'. */
+  const VUELTAS = [90, 60, 45];
+  const H = { tema:null, n:0, fase:'elige', v:[], texto:'', interino:'', t0:0, seg:0,
+              manual:false, aviso:'', rec:null, reloj:null, guardado:false, ts:0, cortes:[] };
+  const Rec = () => window.SpeechRecognition || window.webkitSpeechRecognition;
+  const contar = t => String(t || '').trim().split(/\s+/).filter(w => /[a-z0-9]/i.test(w)).length;
+  const temaH = () => CHUNKS.TEMAS.find(t => t.id === H.tema);
+  const fecha = ts => new Date(ts).toLocaleDateString('es-CO', { day:'numeric', month:'short' });
+  const AVISO = {
+    'not-allowed': 'Chrome no tiene permiso para usar el micrófono. Sigue con el cronómetro y marca a mano los chunks que usaste (el permiso se da en el candado de la barra de direcciones).',
+    'service-not-allowed': 'El navegador no deja usar su servicio de voz. Sigue con el cronómetro y marca a mano los chunks que usaste.',
+    'audio-capture': 'No se encontró ningún micrófono. Sigue con el cronómetro y marca a mano los chunks que usaste.',
+    'network': 'El reconocimiento de voz de Chrome necesita internet y no hay conexión. Sigue con el cronómetro y marca a mano los chunks que usaste.',
+    'corta': 'El reconocimiento de voz se corta una y otra vez. Sigue con el cronómetro y marca a mano los chunks que usaste.'
+  };
+  function sesiones(tema){
+    return Object.entries(est).filter(([k]) => k.startsWith('h:' + tema + ':')).map(([, s]) => s)
+      .filter(s => s && Array.isArray(s.v)).sort((a, b) => b.ts - a.ts);
+  }
+  const chipCh = c => c ? `<div class="ckh-ch"><button class="spk sm" data-say="${esc(decir(c))}" title="Escucharlo">🔊</button><span><b>${esc(c.en)}</b> ${esc(c.es)}</span></div>` : '';
+
+  function vistaTemas(){
+    return `<div class="ckh-intro">
+      <p><b style="color:var(--tx)">Cuentas lo mismo tres veces, cada vez con menos tiempo: 90, 60 y 45 segundos.</b> En la primera vuelta buscas las palabras; en la segunda y la tercera ya las tienes y lo dices más seguido. Es una versión corta del ejercicio 4/3/2 de Paul Nation, que se hace con 4, 3 y 2 minutos.</p>
+      <p>${Rec() ? '🎙 En Chrome te escucha en inglés y, al acabar cada vuelta, cuenta tus palabras por minuto y los chunks que usaste. El reconocimiento lo hace el servicio de voz del navegador; aquí solo se guardan los números, ni el audio ni el texto.'
+                 : '⏱ Este navegador no reconoce voz (funciona en Chrome y en Edge). Se puede usar igual: cronómetro, y al final marcas los chunks que usaste.'}</p>
+    </div>
+    <div class="ckh-temas">${CHUNKS.TEMAS.map(t => {
+      const u = sesiones(t.id)[0], ult = u ? u.v[u.v.length - 1] : null;
+      return `<button class="ckh-tema" data-chtema="${t.id}"><b>${esc(t.n)}</b><span>${esc(t.q)}</span>${u
+        ? `<small>Última vez ${fecha(u.ts)}${ult && ult.ppm ? ' · ' + ult.ppm + ' palabras por minuto' : ''}</small>` : ''}</button>`;
+    }).join('')}</div>`;
+  }
+
+  function cabecera(){
+    const t = temaH();
+    return `<div class="ckh-top">
+      <button class="lab-b" data-chh="temas">← Temas</button>
+      <div class="ckh-pills">${VUELTAS.map((s, i) => `<span class="ckh-pill${H.fase !== 'fin' && i === H.n ? ' on' : ''}${H.v[i] ? ' ok' : ''}">${i + 1} · ${s} s</span>`).join('')}</div>
+    </div>
+    <div class="ckh-q"><button class="spk lg" data-say="${esc(t.q)}" title="Escuchar la pregunta">🔊</button>
+      <div><div class="ckh-qen">${esc(t.q)}</div><div class="ckh-tn">${esc(t.n)}</div></div></div>`;
+  }
+
+  function cuerpo(){
+    const t = temaH(), sug = t.ids.map(CHUNKS.porId).filter(Boolean);
+    const aviso = H.aviso ? `<div class="note">${esc(H.aviso)}</div>` : '';
+    if(H.fase === 'lista') return `<div class="ckh-grid">
+        <div><h4>Ideas para hablar</h4><ul class="ckh-guia">${t.guia.map(g => `<li>${esc(g)}</li>`).join('')}</ul></div>
+        <div><h4>Chunks que te sirven aquí</h4>${sug.map(chipCh).join('')}</div>
+        <div><h4>Si te trabas</h4>${CHUNKS.SALVAVIDAS.map(CHUNKS.porId).map(chipCh).join('')}</div>
+      </div>${aviso}
+      <button class="btn pri ckh-go" data-chh="empezar">▶ Empezar la vuelta ${H.n + 1} · ${VUELTAS[H.n]} segundos</button>
+      <p class="ckh-pie">${H.manual ? '⏱ Sin reconocimiento de voz: habla en voz alta y al final marca los chunks que usaste.'
+                                    : '🎙 Al empezar, Chrome pide permiso para el micrófono la primera vez.'}</p>`;
+    if(H.fase === 'hablando' || H.fase === 'cerrando') return `${aviso}
+      <div class="ckh-reloj"><div class="ckh-t" id="ckhT">${VUELTAS[H.n]}</div><div class="ckh-bar"><i id="ckhBar"></i></div></div>
+      <div class="ckh-sug">${sug.map(c => `<span class="ckh-s" data-chs="${c.id}">${esc(c.en)}</span>`).join('')}</div>
+      ${H.manual ? '<p class="ckh-pie">Habla en voz alta. Al acabar marcas los chunks que usaste.</p>'
+                 : `<div class="ckh-vivo" id="ckhVivo"><span class="fin"></span><span class="int"></span></div><div class="cnt" id="ckhN">0 palabras</div>`}
+      ${H.fase === 'cerrando' ? '<p class="ckh-pie">Cerrando la vuelta…</p>' : '<button class="lab-b" data-chh="parar">■ Terminar la vuelta ya</button>'}`;
+    if(H.fase === 'vuelta'){
+      const x = H.v[H.n], sugIds = new Set(t.ids);
+      const nums = x.ppm != null
+        ? `<div class="ckh-num"><b>${x.p}</b><span>palabras</span></div><div class="ckh-num"><b>${x.ppm}</b><span>por minuto</span></div><div class="ckh-num"><b>${x.c.length}</b><span>chunks</span></div>`
+        : `<div class="ckh-num"><b>${x.s}</b><span>segundos</span></div>`;
+      const usados = x.ppm != null
+        ? (x.c.length ? `<div class="ckh-usados">${x.c.map(id => { const c = CHUNKS.porId(id); return `<span class="ckh-s${sugIds.has(id) ? ' ok' : ''}">${esc(c ? c.en : id)}</span>`; }).join('')}</div>`
+                      : '<p class="ckh-pie">No se oyó ningún chunk de la lista. En la siguiente vuelta prueba con uno de los sugeridos.</p>')
+        : `<div class="ckh-marca"><p class="ckh-pie">Marca los que usaste:</p>${t.ids.concat(CHUNKS.SALVAVIDAS).map(id => {
+            const c = CHUNKS.porId(id); return c ? `<label><input type="checkbox" data-chuse="${id}"> ${esc(c.en)}</label>` : ''; }).join('')}</div>`;
+      return `${aviso}<div class="ckh-res">${nums}</div>${usados}
+        <button class="btn pri ckh-go" data-chh="siguiente">${H.n < VUELTAS.length - 1
+          ? `▶ Vuelta ${H.n + 2} · ${VUELTAS[H.n + 1]} segundos, lo mismo más seguido` : 'Ver las tres vueltas'}</button>`;
+    }
+    // fin
+    const prev = sesiones(H.tema).find(s => s.ts !== H.ts);
+    const a = H.v[0], z = H.v[H.v.length - 1], zp = prev ? prev.v[prev.v.length - 1] : null;
+    const lineas = [];
+    if(a.ppm != null && z.ppm != null) lineas.push(`De la 1.ª a la 3.ª vuelta: <b>${a.ppm} → ${z.ppm}</b> palabras por minuto.`);
+    if(!prev) lineas.push('Es tu primera sesión con este tema: la próxima vez verás aquí la comparación.');
+    else if(zp && zp.ppm != null && z.ppm != null) lineas.push(`La última vez con este tema (${fecha(prev.ts)}), la 3.ª vuelta fue a <b>${zp.ppm}</b> palabras por minuto; hoy, a <b>${z.ppm}</b>.`);
+    else if(zp) lineas.push(`La última vez con este tema (${fecha(prev.ts)}) usaste <b>${zp.c.length}</b> chunks en la 3.ª vuelta; hoy, <b>${z.c.length}</b>.`);
+    return `<table class="ckh-tabla"><thead><tr><th>Vuelta</th><th>Segundos</th><th>Palabras</th><th>Por minuto</th><th>Chunks</th></tr></thead><tbody>${
+      H.v.map((x, i) => `<tr><td>${i + 1}</td><td>${x.s}</td><td>${x.p != null ? x.p : '—'}</td><td>${x.ppm != null ? x.ppm : '—'}</td><td>${x.c.length}</td></tr>`).join('')}</tbody></table>
+      ${lineas.map(l => `<p class="ckh-comp">${l}</p>`).join('')}
+      ${a.ppm == null ? '<p class="ckh-pie">Sin reconocimiento de voz no hay palabras por minuto: se mide lo que marcaste.</p>' : ''}
+      <div class="ckh-fin"><button class="btn pri" data-chh="repetir">↻ Otra vez este tema</button><button class="lab-b" data-chh="temas">← Elegir otro tema</button></div>`;
+  }
+
+  function pintarHabla(){
+    const box = $('ckHabla'); if(!box) return;
+    box.innerHTML = H.fase === 'elige' ? vistaTemas() : cabecera() + cuerpo();
+    if(H.fase === 'hablando'){ tic(); vivo(); }
+  }
+
+  function vivo(){
+    const V = $('ckhVivo'), todo = H.texto + ' ' + H.interino;
+    if(V){
+      V.querySelector('.fin').textContent = H.texto.trim().split(/\s+/).slice(-40).join(' ');
+      V.querySelector('.int').textContent = ' ' + H.interino;
+      $('ckhN').textContent = contar(todo) + ' palabras';
+    }
+    const usados = new Set(CHUNKS.enTexto(todo).map(c => c.id));
+    document.querySelectorAll('#ckHabla [data-chs]').forEach(s => s.classList.toggle('ok', usados.has(s.dataset.chs)));
+  }
+
+  function soltarMic(){
+    const r = H.rec; H.rec = null;
+    if(r){ r.onend = null; r.onresult = null; r.onerror = null; try { r.abort(); } catch(e){} }
+  }
+  function escuchar(){
+    const R = Rec();
+    try {
+      const r = new R();
+      r.lang = 'en-US'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+      r.onresult = e => {
+        let int = '';
+        for(let i = e.resultIndex; i < e.results.length; i++){
+          const t = e.results[i][0].transcript;
+          if(e.results[i].isFinal) H.texto += ' ' + t; else int += t;
+        }
+        H.interino = int; vivo();
+      };
+      r.onerror = e => {
+        if(!AVISO[e.error]) return;               // no-speech, aborted: se relanza en onend
+        H.manual = true; H.aviso = AVISO[e.error]; soltarMic(); pintarHabla();
+      };
+      // Chrome corta tras un silencio: mientras corra el tiempo, se vuelve a escuchar.
+      r.onend = () => {
+        if(H.rec !== r) return;
+        if(H.fase === 'hablando'){
+          H.texto += ' ' + H.interino; H.interino = '';
+          // Un corte tras un silencio es normal; más de 5 en 3 s es un fallo que no avisa: sin esto, bucle.
+          const ahora = Date.now();
+          H.cortes = H.cortes.filter(t => ahora - t < 3000).concat(ahora);
+          if(H.cortes.length > 5){ H.manual = true; H.aviso = AVISO.corta; soltarMic(); pintarHabla(); return; }
+          escuchar();
+        }
+        else if(H.fase === 'cerrando') cerrarVuelta();
+      };
+      H.rec = r; r.start();
+    } catch(e){ H.manual = true; H.aviso = AVISO['service-not-allowed']; H.rec = null; }
+  }
+
+  function empezar(){
+    H.texto = ''; H.interino = ''; H.t0 = Date.now(); H.fase = 'hablando'; H.cortes = [];
+    if(!Rec()) H.manual = true;
+    if(!H.manual) escuchar();
+    pintarHabla();
+    clearInterval(H.reloj); H.reloj = setInterval(tic, 250);
+  }
+  function tic(){
+    if(H.fase !== 'hablando') return;
+    // Fuera de la vista no se deja el micrófono abierto: la vuelta se cancela.
+    if(!$('ch').classList.contains('on') || vista !== 'habla'){ cancelar('Vuelta cancelada: saliste de Habla 1 minuto.'); return; }
+    const dur = VUELTAS[H.n], s = (Date.now() - H.t0) / 1000;
+    const T = $('ckhT'); if(T) T.textContent = Math.max(0, Math.ceil(dur - s));
+    const B = $('ckhBar'); if(B) B.style.width = Math.min(100, s / dur * 100) + '%';
+    if(s >= dur) terminar();
+  }
+  function terminar(){
+    clearInterval(H.reloj);
+    H.seg = Math.min(VUELTAS[H.n], Math.max(1, Math.round((Date.now() - H.t0) / 1000)));
+    if(H.rec){
+      H.fase = 'cerrando'; pintarHabla();
+      try { H.rec.stop(); } catch(e){}
+      setTimeout(() => { if(H.fase === 'cerrando') cerrarVuelta(); }, 1500);   // por si onend no llega
+    } else { H.fase = 'cerrando'; cerrarVuelta(); }
+  }
+  function cerrarVuelta(){
+    if(H.fase !== 'cerrando') return;
+    soltarMic();
+    const texto = (H.texto + ' ' + H.interino).trim(), p = contar(texto);
+    H.v[H.n] = H.manual ? { s:H.seg, p:null, ppm:null, c:[] }
+                        : { s:H.seg, p, ppm:Math.round(p * 60 / H.seg), c:CHUNKS.enTexto(texto).map(c => c.id) };
+    H.fase = 'vuelta'; pintarHabla();
+  }
+  function cancelar(msg){
+    clearInterval(H.reloj); soltarMic();
+    H.fase = 'lista'; H.aviso = msg; pintarHabla();
+  }
+  function guardar(){
+    if(H.guardado) return;
+    H.guardado = true; H.ts = Date.now();
+    est['h:' + H.tema + ':' + H.ts] = { ts:H.ts, tema:H.tema, v:H.v.map(x => ({ s:x.s, p:x.p, ppm:x.ppm, c:x.c })) };
+    store.set(KEY, est);
+    Streak.ping();
+  }
+  function elegir(id){
+    clearInterval(H.reloj); soltarMic();
+    Object.assign(H, { tema:id, n:0, v:[], fase:'lista', aviso:'', manual:!Rec(), guardado:false, ts:0 });
+    pintarHabla();
+    $('ckHabla').scrollIntoView({ block:'start' });
+  }
+  function accion(a){
+    if(a === 'temas'){ clearInterval(H.reloj); soltarMic(); H.fase = 'elige'; pintarHabla(); return; }
+    if(a === 'empezar'){ H.aviso = ''; empezar(); return; }
+    if(a === 'parar'){ if(H.fase === 'hablando') terminar(); return; }
+    if(a === 'repetir'){ elegir(H.tema); return; }
+    if(a === 'siguiente' && H.fase === 'vuelta'){
+      if(H.v[H.n].ppm == null)
+        H.v[H.n].c = [...document.querySelectorAll('#ckHabla [data-chuse]:checked')].map(i => i.dataset.chuse);
+      H.aviso = '';
+      if(H.n < VUELTAS.length - 1){ H.n++; empezar(); }
+      else { H.fase = 'fin'; guardar(); pintarHabla(); }
+    }
+  }
 
   function verVista(v){
     vista = v;
@@ -17679,6 +17949,10 @@ const CH = (() => {
     const fr = e.target.closest('[data-chfr]');
     if(fr){ irAFrases(CHUNKS.porId(fr.dataset.chfr)); return; }
     if(e.target.closest('[data-chsrs]')){ SRS.preparar('chunks', 'es2en'); go('pr'); return; }
+    const tm = e.target.closest('[data-chtema]');
+    if(tm){ elegir(tm.dataset.chtema); return; }
+    const hh = e.target.closest('[data-chh]');
+    if(hh){ accion(hh.dataset.chh); return; }
     const v = e.target.closest('[data-chvista]');
     if(v){
       verVista(v.dataset.chvista);
