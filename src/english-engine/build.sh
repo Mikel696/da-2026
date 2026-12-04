@@ -56,6 +56,9 @@ OUT="${1:-$RAIZ/frontend/pages/english-engine.html}"
   cat "$SP/12_bifur_data.js"
   cat "$SP/13_bifur_data2.js"
   cat "$SP/33_expr.js"
+  # Los chunks: bloques para HABLAR («I'm thinking of…»). Antes del motor,
+  # que los usa en la pestaña Chunks, en Práctica, en Escribir y en Vídeos.
+  cat "$SP/34_chunks.js"
   # La copia para invitados no lleva la nube — ni, por tanto, la clave de la
   # base de datos: se comparte un archivo que no puede tocar nada de Miguel.
   if [ -n "$INVITADOS" ]; then cat "$SP/09_sync_invitados.js"; else cat "$SP/09_sync.js"; fi
@@ -79,7 +82,7 @@ fi
 # Un "construido" a secas NO es prueba de nada: hay que ver que las piezas
 # grandes siguen dentro del archivo.
 faltan=""
-for marca in 'const RAW_WORDS' 'const RAW_PHRASES' 'const RAW_EXPR' 'const BUSCA' 'window.APP = APP'; do
+for marca in 'const RAW_WORDS' 'const RAW_PHRASES' 'const RAW_EXPR' 'const RAW_CHUNKS' 'const BUSCA' 'window.APP = APP'; do
   grep -q "$marca" "$OUT" || faltan="$faltan $marca"
 done
 if [ -n "$faltan" ]; then
@@ -90,5 +93,6 @@ fi
 pal=$(cat "$SP/_W.txt" "$SP"/_W2*.txt | grep -c '|')
 fra=$(grep -c '|' "$SP/_P.txt")
 exp=$(grep -c '|' "$SP/33_expr.js")
-echo "construido: $(wc -c < "$OUT") bytes · $pal palabras · $fra frases · ~$exp expresiones"
+chk=$(grep -c '^[a-z][a-z][0-9][0-9]|' "$SP/34_chunks.js")
+echo "construido: $(wc -c < "$OUT") bytes · $pal palabras · $fra frases · ~$exp expresiones · $chk chunks"
 echo "salida: $OUT"

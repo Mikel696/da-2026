@@ -3001,6 +3001,11 @@ const CADENA = (() => {
             LEX.SUJ.has(c[j]) || LEX.es(c[j], 'det') || LEX.es(c[j], 'pron'))) j++;
       const sig = c[j];
       if(!sig || LEX.AUX.has(sig) || sig === 'been' || sig === 'going') return;
+      /* Oración partida con «do»: «The first thing I do is check», «What you
+         need to do is call», «All I did was cry». Ese is/was no es auxiliar del
+         verbo de detrás: une las dos mitades, y detrás va el verbo desnudo. Se
+         marcaba en rojo una frase correcta (3-dic, al auditar los chunks). */
+      if((w === 'is' || w === 'was') && ['do','does','did'].includes(c[i-1])) return;
       /* «sort of», «kind of», «type of»: delante de «of» no son verbos, son la
          muletilla de «algo asi». Las tres existen como verbo, asi que «It's sort
          of blue» pedia «is sorting». Va aqui ADEMAS de en el etiquetador: esta
@@ -4013,7 +4018,11 @@ const ANL = (() => {
     ['Why do it like that?','verde'], ['Does he work?','verde'],
     ['What does it mean?','verde'], ["Why don't you come?",'verde'],
     ["What I told you doesn't matter.",'verde'], ["People who saw it don't believe it.",'verde'],
-    ["But it don't work.",'rojo'], ["I know that you doesn't care.",'rojo']
+    ["But it don't work.",'rojo'], ["I know that you doesn't care.",'rojo'],
+    // R-forma · oración partida con «do» + is/was: detrás va el verbo desnudo (3-dic)
+    ['The first thing I do is check my email.','verde'], ['All I did was cry.','verde'],
+    ['What you need to do is call her.','verde'], ['What I did was wait for the bus.','verde'],
+    ['She is check my email.','rojo'], ['I was call my mom.','rojo']
   ];
   function probar(){
     const fallos = [];
