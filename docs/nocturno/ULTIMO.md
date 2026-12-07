@@ -1,12 +1,12 @@
-# Informe nocturno 2026-12-06
+# Informe del guardián · 2026-12-07
 
-1. Versiones en lockstep: VERDE. cloud-sync.js?v=p26 (28 páginas), nb-shared.js?v=p28 (4 páginas). Una sola versión por archivo.
-2. Frescura de datos: VERDE. credit-co, jobs-feed, macro-co y world generados hoy 04:15 UTC. Los de fecha fija (jobs-companies, rol-objetivo 24-nov; plan-cerebro 26-nov) no son automáticos.
-3. Sintaxis: VERDE. node --check sin fallos en frontend/js/ y frontend/.
-4. Enlaces internos: VERDE. Solo salieron plantillas de JavaScript (falsos positivos), ningún archivo inexistente.
-5. Seguridad: VERDE. Sin claves service_role, tokens ni sk-. Nombres de clientes: 0 en el árbol, 0 en el historial (palabra completa). La búsqueda por subcadena de uno de los términos da 9 commits, todos coincidencias dentro de otras palabras; no es un nombre de cliente.
-6. Sesiones (48 h): los 3 archivos de docs/sesiones/ solo aparecen por el clon reciente; su último cambio real es del 28-oct, 9-nov y 30-nov. Nada nuevo que resumir.
+1. Versiones: 🟢 cloud-sync.js?v=p26 (28 páginas) y nb-shared.js?v=p28 (4 páginas). Una sola versión por archivo.
+2. Frescura: 🟢 credit-co, jobs-feed, macro-co y world generados hoy 7-dic (~04:34 UTC). Los demás JSON llevan fecha manual (24 y 26-nov), no automática.
+3. Sintaxis: 🟢 node --check sin fallos en frontend/js/ y frontend/.
+4. Enlaces: 🟢 sin archivos faltantes. Solo salen falsos positivos (about:blank, x, y nombres de pestañas como «mix», «fav», «words» dentro de código).
+5. Seguridad: 🟢 sin service_role, tokens ni sk-. Nombres de clientes: 0 en el árbol, 0 en el historial (palabra completa). Una búsqueda por subcadena da 9 commits, todos coincidencias dentro de otras palabras, igual que en informes anteriores.
+6. Sesiones: sin archivos en docs/sesiones/ modificados en 48 h.
 
-Cola: sin tareas [ ] pendientes ni [r]; no se hizo ninguna.
+Cola: no hay tareas `[ ]` ni `[r]`; no se hizo ninguna tarea.
 Arreglos: ninguno necesario.
-Decisión de Miguel: ninguna.
+Decisión de Miguel: la cola está vacía; si quiere trabajo nocturno, hay que llenarla.
