@@ -1,12 +1,10 @@
-# Informe del guardián · 2026-12-07
-
-1. Versiones: 🟢 cloud-sync.js?v=p26 (28 páginas) y nb-shared.js?v=p28 (4 páginas). Una sola versión por archivo.
-2. Frescura: 🟢 credit-co, jobs-feed, macro-co y world generados hoy 7-dic (~04:34 UTC). Los demás JSON llevan fecha manual (24 y 26-nov), no automática.
-3. Sintaxis: 🟢 node --check sin fallos en frontend/js/ y frontend/.
-4. Enlaces: 🟢 sin archivos faltantes. Solo salen falsos positivos (about:blank, x, y nombres de pestañas como «mix», «fav», «words» dentro de código).
-5. Seguridad: 🟢 sin service_role, tokens ni sk-. Nombres de clientes: 0 en el árbol, 0 en el historial (palabra completa). Una búsqueda por subcadena da 9 commits, todos coincidencias dentro de otras palabras, igual que en informes anteriores.
-6. Sesiones: sin archivos en docs/sesiones/ modificados en 48 h.
-
-Cola: no hay tareas `[ ]` ni `[r]`; no se hizo ninguna tarea.
+# Informe nocturno 2026-12-08
+1. Versiones en lockstep: VERDE. cloud-sync.js?v=p26 (28 páginas), nb-shared.js?v=p28 (4 páginas).
+2. Frescura de datos: VERDE. credit-co, jobs-feed, macro-co y world generados hoy 08-dic ~06:44 UTC. Los que solo traen fecha (jobs-companies, rol-objetivo 24-nov; plan-cerebro 26-nov) son curados a mano, no de la Action.
+3. Sintaxis: VERDE. node --check sin fallos en todos los .js de frontend/js/ y frontend/.
+4. Enlaces internos: VERDE. 0 rotos reales (11 coincidencias son valores de atributos como "mix" o "fav", no archivos).
+5. Seguridad: VERDE. Sin claves ni tokens (solo una frase de README que dice que la service_role no está). Nombres de clientes: 0 en el árbol, 0 en el historial publicado.
+6. Sesiones: sin cambios en docs/sesiones/ en las últimas 48 horas.
+Cola: no hay tareas [ ] en docs/noche/COLA.md (todas [x]); no se hizo ninguna.
 Arreglos: ninguno necesario.
-Decisión de Miguel: la cola está vacía; si quiere trabajo nocturno, hay que llenarla.
+Decisiones para Miguel: ninguna. Para que el guardián vuelva a producir hace falta rellenar la cola.
