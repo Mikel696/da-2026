@@ -1,10 +1,16 @@
-# Informe nocturno 2026-12-08
+# Informe del guardián · 2026-12-09
+
 1. Versiones en lockstep: VERDE. cloud-sync.js?v=p26 (28 páginas), nb-shared.js?v=p28 (4 páginas).
-2. Frescura de datos: VERDE. credit-co, jobs-feed, macro-co y world generados hoy 08-dic ~06:44 UTC. Los que solo traen fecha (jobs-companies, rol-objetivo 24-nov; plan-cerebro 26-nov) son curados a mano, no de la Action.
-3. Sintaxis: VERDE. node --check sin fallos en todos los .js de frontend/js/ y frontend/.
-4. Enlaces internos: VERDE. 0 rotos reales (11 coincidencias son valores de atributos como "mix" o "fav", no archivos).
-5. Seguridad: VERDE. Sin claves ni tokens (solo una frase de README que dice que la service_role no está). Nombres de clientes: 0 en el árbol, 0 en el historial publicado.
-6. Sesiones: sin cambios en docs/sesiones/ en las últimas 48 horas.
-Cola: no hay tareas [ ] en docs/noche/COLA.md (todas [x]); no se hizo ninguna.
+2. Frescura de datos: VERDE. credit-co, jobs-feed, macro-co y world generados hoy 04:43 UTC.
+3. Sintaxis: VERDE. node --check a todos los .js de frontend/ y frontend/js/, sin fallos.
+4. Enlaces internos: VERDE. Solo 10 «faltantes» que son texto de código (x, mix, fav, words…), no archivos.
+5. Seguridad: ROJO.
+   - Claves: solo la anon pública de Supabase (por diseño). Sin service_role, ni sk-, ni tokens.
+   - Nombres de clientes: 0 en el árbol, 9 en el historial publicado (un solo término de los tres; los otros dos, 0).
+   - Commits con coincidencias: d658256 13cd2ed 6f09977 32aac2e 3aadb13 142153e 9c58d5e dba63f1 eec95e3 (el último es el commit raíz).
+   - No lo arreglé: decide Miguel. Ojo: el término es corto y puede ser una coincidencia dentro de otra palabra (revisar
+     con la lista privada); con búsqueda de palabra completa también da 9.
+6. Sesiones recientes (48 h): ninguna.
+Cola: en pausa por chequeo ROJO (no se hizo tarea).
 Arreglos: ninguno necesario.
-Decisiones para Miguel: ninguna. Para que el guardián vuelva a producir hace falta rellenar la cola.
+Necesita decisión de Miguel: revisar esos 9 commits del historial público y decidir si es falso positivo.
