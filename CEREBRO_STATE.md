@@ -91,6 +91,12 @@
 - **Mudanza del Chrome principal hecha y comprobada** (163/163 keys, IndexedDB idéntico). Falta: otros equipos, repo privado y
   quitar datos personales de los archivos. Plan y pasos: `docs/plan-candado.md`.
 
+## 📡 10-SYS · Parte `26V05-S11` (Bloque II, semana 3) — miércoles 9-dic (noche)
+- Revisión nocturna: al arrancar, CDigital y Google CUN pedían sesión. Miguel volvió a iniciar sesión y se leyeron las 4 aulas, los libros de calificaciones, los mensajes, el PDF de TI y el correo CUN.
+- Parte `26V05-S11` inyectado: 10 actividades, ruta, plan de cada día del 9 al 13-dic y los 9 ACA. ACA de PNA con la rúbrica del aula paso a paso. ACA de IO y de Animación bloqueados hasta la Evaluación Docente 3. Animación con las fechas de su calendario oficial (ACA del 28-dic al 3-ene).
+- Dos checks de PNA desmarcados porque CDigital no los registra. Quiz 1 de Animación e IO cargados en el cronograma y en las notas.
+- Verificado: `sys_week_live` en Supabase contiene S11 (`updated_at` 9-dic 23:06 UTC), outbox y cola en 0. Sin cambios de código.
+
 ## 🪟 10-SYS · Tarjetas cortas con ventana emergente — miércoles 2-dic (noche, 3.ª parte)
 - Pedido de Miguel: «no quiero una lista larga, quiero tarjetas desplegables con ventanas emergentes con toda la información
   que necesito para ejecutar cada tarea, tanto en el dashboard como en las materias» + «el cronograma… más pequeño, que no
