@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garaje · Mecánica</title>
+<meta name="description" content="20-MEC · Tu Honda XR 125 L pieza por pieza: qué es cada parte, cómo falla y qué hacerle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/mecanica.css?v=4">
+</head>
+<body>
+<header class="cabeza">
+  <a class="volver" href="index.html">Volver al Cerebro</a>
+  <div class="titulo">
+    <h1>Garaje</h1>
+    <p>Tu Honda XR 125 L 2014, con kit de 190 cc. Toca una pieza para saber qué es y qué hacerle.</p>
+  </div>
+</header>
+
+<nav class="mandos" aria-label="Vista y color">
+  <div class="vistas" role="tablist" aria-label="Vista de la moto">
+    <button role="tab" aria-selected="true" data-vista="izquierda">Lado izquierdo</button>
+    <button role="tab" aria-selected="false" data-vista="derecha" disabled title="En camino">Lado derecho</button>
+    <button role="tab" aria-selected="false" data-vista="manubrio" disabled title="En camino">Manubrio</button>
+  </div>
+  <button class="rayos-btn" id="rayos" type="button" aria-pressed="false">Ver lo escondido</button>
+  <div class="probador" role="group" aria-label="Color del motor">
+    <span>Motor</span>
+    <button data-motor="plateado" aria-pressed="true">Plateado, como está</button>
+    <button data-motor="negro" aria-pressed="false">Negro</button>
+  </div>
+</nav>
+
+<main class="taller">
+  <section class="escenario" id="escenario" aria-label="Tu moto, lado izquierdo">
+    <div class="lienzo" id="lienzo"><p class="cargando">Sacando la moto…</p></div>
+    <div class="cinta" id="cinta" hidden></div>
+    <p class="pista" id="pista">Pasa el dedo o el mouse por la moto: cada pieza se ilumina.</p>
+  </section>
+
+  <aside class="ficha" id="ficha" aria-live="polite" hidden>
+    <button class="cerrar" id="cerrar" type="button">Ver toda la moto</button>
+    <div id="fichaCuerpo"></div>
+  </aside>
+</main>
+
+<section class="bloque diag" aria-labelledby="diagTit">
+  <h2 id="diagTit">Por qué no desarrolla</h2>
+  <p class="sintoma" id="sintoma"></p>
+  <div class="dos">
+    <div><h3>Lo que ya sabemos</h3><ul id="comprobado"></ul><p class="pista" id="pistaDiag"></p></div>
+    <div><h3>Las pruebas, de la más barata a la más cara</h3><ol class="pruebas" id="pruebas"></ol></div>
+  </div>
+</section>
+
+<section class="bloque" aria-labelledby="necTit">
+  <h2 id="necTit">Lo que tu moto necesita</h2>
+  <p class="nota">Qué comprar, con marcas, precios en pesos y tiendas, lo armamos juntos: cada pieza está por investigar.</p>
+  <ul class="necesita" id="necesita"></ul>
+</section>
+
+<section class="bloque" aria-labelledby="tuTit">
+  <h2 id="tuTit">Tu moto: lo original y lo cambiado</h2>
+  <div class="dos"><div><h3>De fábrica</h3><ul id="original"></ul></div><div><h3>Cambiado</h3><ul id="cambiado"></ul></div></div>
+  <p class="nota" id="tuFuente"></p>
+</section>
+
+<section class="indice" aria-labelledby="indTit">
+  <h2 id="indTit">Todas las piezas a la vista</h2>
+  <div id="indice"></div>
+</section>
+
+<script src="js/mecanica.js?v=5"></script>
+</body>
+</html>

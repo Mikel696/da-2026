@@ -14,6 +14,8 @@
       "como": "La fábrica lleva una idea a canción vendible, con teoría que suena y el ADN de cada género."},
     "12FIN": {"nivel": 5, "aporte": 4, "sirve": ["Día a día"], "ver": "Úsalo más: muy desarrollado y casi sin uso",
       "como": "Dólar, tasas, usura y calculadoras con datos oficiales para decidir un crédito o un ahorro; tus cuentas mes a mes."},
+    "20MEC": {"nivel": 3, "aporte": 4, "sirve": ["Día a día"], "ver": "Nuevo: úsalo con la moto al lado",
+      "como": "Tu XR 125 L dibujada pieza por pieza (también lo escondido: CDI, batería, bobina). Cada ficha dice qué es, cómo falla y qué hacerle, con datos del manual de Honda. El diagnóstico ordena las pruebas de la más barata a la más cara."},
     "19JUE": {"nivel": 4, "aporte": 3, "sirve": ["Día a día"], "ver": "Mantener",
       "como": "Descanso con tu control: una misión completa por un camino báltico."}
   },

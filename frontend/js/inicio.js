@@ -84,6 +84,10 @@ const INICIO = (() => {
      info(){ const D = DATOS.macro;
        if (D === undefined) return {stats:[['…','dólar hoy (TRM)'],['…','tasa BanRep']], hueco:true};   // reserva el sitio: sin saltos al llegar
        return D && D.trm ? {stats:[['$ '+num(D.trm.value,0),'dólar hoy (TRM)'],[num(D.policy.value,2)+' %','tasa BanRep']], spark:D.trm.series} : null; }},
+    {n:'20',s:'MEC',fam:'vida',nombre:'Garaje',c:'Garaje',url:'mecanica.html',id:'mecanica',pre:['mec_'],grande:'',
+     d:'Tu Honda XR pieza por pieza: qué es, cómo falla y qué hacerle; diagnóstico de por qué no desarrolla.',
+     info(){ let h = {}; try { h = JSON.parse(localStorage.getItem('mec_diag')) || {}; } catch {} const n = Object.keys(h).length;
+       return n ? {stats:[[n+'/8','pruebas del diagnóstico hechas']]} : null; }},
     {n:'19',s:'JUE',fam:'vida',nombre:'Juegos',c:'Juegos',url:'juegos.html',id:'juegos',pre:['jue_'],grande:'',
      d:'Corredor: una misión de 6,3 km para jugar con control o teclado.',
      info(){ const r = LS.json('jue_records'); if (!r) return null; let n = 0; Object.values(r).forEach(j => Object.values(j||{}).forEach(a => n += len(a))); return {stats:[[n,'récords guardados']]}; }},

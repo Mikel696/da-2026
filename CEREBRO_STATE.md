@@ -1,6 +1,6 @@
 # ESTADO DEL CEREBRO DA-2026
 
-- **Última actualización:** 2026-12-09 (limpieza: de 19 módulos a 7; 5-JOB unido a 14-WORK; el Dojo, dentro de las rutas)
+- **Última actualización:** 2026-12-10 (módulo nuevo 20-MEC · Garaje: su XR 125 L pieza por pieza)
 - **Estado global:** 🟢 PRODUCCIÓN — Todos los módulos críticos online en GitHub Pages
 - **Live URL:** https://mikel696.github.io/da-2026/frontend/
 - **Modo de trabajo:** 🛠 Mantenimiento continuo — ver `MANDATO DE INGENIERÍA` en CLAUDE.md
@@ -10,6 +10,31 @@
   Cuando termines una tarea, cambiá su `estado` ahí: las dos vistas se actualizan solas.
 
 ---
+
+## 🔧 20-MEC · Garaje (módulo nuevo) — jueves 10-dic
+- Pedido de Miguel: módulo de **mecánica** sobre su **Honda XR 125 L 2014** comprada ya modificada: kit de cilindro a 190 cc,
+  culata modificada, barras invertidas doradas, rines de supermoto, doble escape, CDI genérico, tacómetro agregado. «El más
+  completo». Síntoma: no desarrolla, se queda al acelerar, suena duro y bota fuego por los dos mofles.
+- Camino: se propuso 3D (three.js ya está vendorizado en 19-JUE); Miguel lo cambió a **2D** («no debe ser 360») y luego pidió que
+  las fotos **no** vayan al sitio, solo como referencia. Resultado: **dibujo vectorial generado** (`scripts/mecanica/dibujar-xr-izq.py`
+  → `data/mecanica/xr-izquierda.svg`), 41 grupos tocables; se dibujó primero una muestra y Miguel siguió («crea el mejor diseño posible»).
+- Página `mecanica.html` + `css/mecanica.css` + `js/mecanica.js`; datos en `data/mecanica/piezas.json` (39 fichas, diagnóstico con 8
+  pruebas, lista de 9 piezas que necesita, original contra cambiado). Pieza → se ilumina, zoom, ficha (qué es, analogía, para qué,
+  cómo falla, Arreglar/Mejorar/Modificar, «en tu moto», datos de fábrica con fuente y página). **«Ver lo escondido»**: CDI, batería,
+  fusibles, relés, bobina, regulador, pito, estator, bujía y filtro, ubicados con el manual de taller (págs. 1-20/1-21, 4-6, 5-7,
+  17-5, 17-7, 18-11, 3-4). Probador de motor plateado/negro. Tarjeta y botón en la portada (`inicio.js?v=7`, `modulos.json`).
+- Fuentes: manual de taller Honda XR125LK/LEK 2012 (incluye tipo CO = Colombia) y manual del propietario 2012. **No hay ficha
+  oficial de 2014**: la página lo dice. Lo general va marcado «explicación general», sin cifras.
+- Hallazgo clave para el diagnóstico (taller pág. 6-3): «fuego/explosiones al acelerar = mezcla pobre o falla de encendido». Encaja
+  con el carburador pegado (chiclés tapados) y el CDI genérico (la XR usa DC-CDI; los genéricos AC no le sirven). No se recomienda
+  buscar «más fuego» mientras no desarrolle.
+- `contraparte` (subagente, 24 cifras cotejadas con el manual): **CORREGIR**. Se corrigió: el diagnóstico decía «bujía negra explica el
+  fuego» (Honda dice mezcla pobre), avisos de seguridad en gasolina, escape, cadena, freno trasero y líquido DOT 3/4, batería por
+  versión (YTX5L-BS eléctrico / YTX4L-BS patada, pág. 1-9), fusible 1-9, rayos X que no volvía a su estado.
+- No toca `cloud-sync.js`: `mec_motor` y `mec_diag` son locales. Sus fotos quedan fuera del repo (`.claude/mecanica/fotos-miguel/`).
+- **Pendiente:** regla `.claude/rules/20-mec.md` (esta sesión no puede escribir en `.claude/`; el texto está en las notas de la sesión
+  `20-MEC-regla-para-.claude-rules-20-mec.md`); vistas **lado derecho** y **manubrio**; **fase 2 de compras** (en curso: mejor opción
+  para cada pieza con enlaces de compra en Colombia, tutoriales y foros).
 
 ## 🧹 Limpieza del Cerebro: de 19 módulos a 7 — miércoles 9-dic
 - Pedido de Miguel: «limpia el cerebro de todo lo que no sirva», antes de crear un módulo nuevo grande. Primero `analisis-profundo`

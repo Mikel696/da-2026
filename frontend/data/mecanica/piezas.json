@@ -1,0 +1,1618 @@
+{
+ "nota": "20-MEC. Cada dato numérico lleva fuente. «general: true» marca explicación general de mecánica, sin cifras. Lo que contó Miguel va en en_tu_moto.",
+ "fuentes": {
+  "taller": {
+   "nombre": "Manual de taller Honda XR125LK/LEK (mayo 2012; incluye la versión para Colombia)",
+   "url": "https://offroadvietnam.com/download/Honda-XR125LEK-Service-Manual-Eng.pdf"
+  },
+  "propietario": {
+   "nombre": "Manual del propietario Honda XR125L (2012, Latinoamérica)",
+   "url": "https://en.enduro.team/images/d/dc/Xr125l_om.pdf"
+  },
+  "comotos": {
+   "nombre": "Comotos.co, ficha Honda XR 125L (fuente secundaria, sin año)",
+   "url": "https://comotos.co/honda-xr-125l/"
+  },
+  "foro_atv": {
+   "nombre": "Foro ATVConnection (reporte de usuarios, no verificado)",
+   "url": "https://atvconnection.com/forums/1-engine-problems/387304-bashan-200cc-engine-doesnit-rev-up.html"
+  }
+ },
+ "sistemas": {
+  "motor": "Motor",
+  "combustible": "Combustible",
+  "electrico": "Luces y eléctrico",
+  "transmision": "Transmisión",
+  "frenos": "Frenos",
+  "suspension": "Suspensión y ruedas",
+  "carroceria": "Chasis y carrocería"
+ },
+ "piezas": {
+  "carburador": {
+   "nombre": "Carburador",
+   "sistema": "combustible",
+   "que": "El que mezcla la gasolina con el aire antes de que entren al motor.",
+   "analogia": "Es como la llave de una ducha que mezcla agua fría y caliente: si se tapa un huequito, la mezcla sale mal aunque abras toda la llave.",
+   "sirve": "Cuando giras el acelerador abres una compuerta (el pistón del carburador). Entra más aire, y ese aire arrastra gasolina por unos huequitos calibrados que se llaman chiclés.",
+   "falla": [
+    {
+     "t": "Cuesta prender en frío o se apaga en mínimo: suele ser el chiclé de baja tapado.",
+     "general": true
+    },
+    {
+     "t": "Acelera hasta cierto punto y no sube más, o pierde fuerza a fondo: chiclés tapados, nivel del flotador mal, filtro de aire sucio o entrada de aire por la admisión. Así lo lista Honda en el diagnóstico de bajo rendimiento.",
+     "fuente": "taller",
+     "pag": "cap. 6, «Troubleshooting»"
+    },
+    {
+     "t": "Gotea gasolina o se inunda: la aguja del flotador quedó pegada.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Limpieza completa: desarmarlo, limpiar chiclés y conductos con limpiador de carburador y aire a presión, y cambiar los empaques. Es lo primero si estuvo meses guardada.",
+     "general": true
+    },
+    {
+     "t": "Honda pide vaciar la cubeta del carburador si la moto se va a guardar más de un mes: la gasolina quieta tapa los chiclés.",
+     "fuente": "taller",
+     "pag": "cap. 6"
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Con un kit de 190 cc el motor traga más mezcla que el de 125, así que un carburador de fábrica de 20 mm puede quedarse corto. Qué medida y qué marca te sirven lo vemos juntos en la lista de compras.",
+     "general": true
+    }
+   ],
+   "modificar": [
+    {
+     "t": "Cambiar chiclés (número más alto = más gasolina) y la altura de la aguja. Se ajusta probando y mirando el color de la bujía.",
+     "general": true
+    }
+   ],
+   "en_tu_moto": "Se pegó por estar meses sin prender. Tu kit es de 190 cc y no sabemos qué carburador ni qué chiclés tiene hoy: el número viene grabado en cada chiclé, anótalo cuando lo destapen.",
+   "fabrica": [
+    {
+     "dato": "Tipo",
+     "valor": "De pistón, garganta de 20 mm",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    },
+    {
+     "dato": "Código para Colombia",
+     "valor": "PDN2K",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    },
+    {
+     "dato": "Chiclé principal / de baja",
+     "valor": "#98 / #38 (la tabla no dice si vale igual para el de Colombia)",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    },
+    {
+     "dato": "Nivel del flotador",
+     "valor": "14 mm",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    },
+    {
+     "dato": "Mínimo (ralentí)",
+     "valor": "1.500 ± 100 rpm",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    },
+    {
+     "dato": "Marca",
+     "valor": null
+    }
+   ],
+   "seguridad": "Gasolina: trabaja con el motor frío, en un lugar ventilado, lejos de chispas y sin fumar. Cierra la llave de gasolina antes de destapar el carburador."
+  },
+  "cilindro": {
+   "nombre": "Cilindro (con tu kit de 190)",
+   "sistema": "motor",
+   "que": "El tubo donde sube y baja el pistón. Ahí explota la mezcla y nace la fuerza de la moto.",
+   "analogia": "Es como una jeringa: el pistón es el émbolo. Entre más grande la jeringa, más mezcla cabe en cada explosión y más fuerza sale.",
+   "sirve": "La explosión empuja el pistón hacia abajo, el pistón mueve el cigüeñal y eso termina moviendo la rueda. Las aletas sacan el calor al aire: tu moto se enfría por aire, no tiene radiador.",
+   "falla": [
+    {
+     "t": "Humo azul por el escape: se está quemando aceite (anillos o cilindro gastados).",
+     "general": true
+    },
+    {
+     "t": "Pierde fuerza en todas las velocidades: compresión baja. Se mide con un compresómetro en la bujía.",
+     "general": true
+    },
+    {
+     "t": "Golpeteo metálico al acelerar: puede ser detonación o piezas flojas; no hay que seguirla exigiendo.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Prueba de compresión. De fábrica, Honda da 1.275 kPa (13,0 kgf/cm²) a 300 rpm; con tu kit el valor es otro y no tenemos el dato del fabricante del kit.",
+     "fuente": "taller",
+     "pag": "pág. 1-6"
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Ya está modificado. Lo que cuida un kit grande: aceite a tiempo, aire limpio (filtro) y una mezcla bien ajustada, para que no se recaliente.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "No es el original: tiene un kit de 190 cc y la culata modificada (lo contaste tú). Para llegar a 190 cc con el recorrido de fábrica (57,8 mm), el pistón mediría unos 64,7 mm de diámetro. Esa es una cuenta, no una medida: confírmalo con quien lo armó o con un calibrador.",
+   "fabrica": [
+    {
+     "dato": "Cilindrada de fábrica",
+     "valor": "124,7 cc",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    },
+    {
+     "dato": "Diámetro × carrera",
+     "valor": "52,4 × 57,8 mm",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    },
+    {
+     "dato": "Compresión",
+     "valor": "9,2 : 1",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    },
+    {
+     "dato": "Tipo",
+     "valor": "Un cilindro, 4 tiempos, árbol de levas arriba (OHC), 2 válvulas, enfriado por aire",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    },
+    {
+     "dato": "Medida de tu kit",
+     "valor": null
+    }
+   ]
+  },
+  "escape": {
+   "nombre": "Escape y mofles",
+   "sistema": "motor",
+   "que": "El tubo que saca los gases quemados del motor. Tu moto tiene dos silenciadores (mofles) del lado derecho.",
+   "analogia": "Es la chimenea del motor: si se tapa, el motor se ahoga; si queda muy abierta, suena más y cambia cómo respira.",
+   "sirve": "Saca los gases, baja el ruido y ayuda a que el cilindro se vacíe bien entre explosión y explosión.",
+   "falla": [
+    {
+     "t": "Fuego o explosiones en el escape al acelerar: Honda lo atribuye a mezcla pobre (poca gasolina) o a una falla del encendido. Al soltar el acelerador (frenando con motor), a mezcla pobre en baja, a la válvula de aire del escape (PAIR) o al encendido.",
+     "fuente": "taller",
+     "pag": "pág. 6-3"
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "pendiente": "En investigación: por qué bota fuego tu moto, cómo se hace para que bote más, qué le cuesta en fuerza y en desgaste, y qué dice la ley en Colombia sobre el ruido.",
+   "en_tu_moto": "Suena duro y al acelerar bota algo de fuego por los dos mofles. Según Honda, eso apunta a mezcla pobre o a falla de encendido: justo el carburador que se pegó y el CDI genérico. Es la mejor pista del diagnóstico.",
+   "fabrica": [
+    {
+     "dato": "Escape de fábrica",
+     "valor": null
+    }
+   ],
+   "seguridad": "Los mofles queman: deja que se enfríen antes de tocarlos o de trabajar cerca, y no dejes trapos ni plásticos pegados a ellos."
+  },
+  "tablero": {
+   "nombre": "Tablero y tacómetro",
+   "sistema": "electrico",
+   "que": "Los relojes del manubrio. El tacómetro cuenta las vueltas por minuto del motor (rpm).",
+   "analogia": "El velocímetro te dice qué tan rápido va la moto; el tacómetro, qué tan rápido gira el motor. Es como saber si vas rápido porque pedaleas fuerte o porque vas en bajada.",
+   "sirve": "Con el tacómetro sabes cuándo cambiar de velocidad y no pasarte de vueltas, cosa que importa más en un motor modificado.",
+   "falla": [
+    {
+     "t": "Enciende pero no marca: el reloj tiene corriente, pero no le llega la señal de las vueltas del motor. Lo primero es revisar el cable de señal y su conexión.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Seguir el cable de señal del tacómetro hasta donde se conecta (bobina o CDI, según el modelo del tablero) y revisar que no esté suelto ni roto.",
+     "general": true
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Un tablero digital con tacómetro, velocímetro y medidor de gasolina en una pieza. Lo vemos en la lista de compras.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "El que tienes enciende pero no marca nada. Como la XR de fábrica no traía tacómetro, el tuyo se lo instalaron después: hay que ver de dónde toma la señal.",
+   "fabrica": [
+    {
+     "dato": "Trae tacómetro de fábrica",
+     "valor": "No: velocímetro por cable, odómetro, parcial y testigos",
+     "fuente": "propietario",
+     "pag": "sección de instrumentos"
+    }
+   ]
+  },
+  "cadena": {
+   "nombre": "Cadena y piñones",
+   "sistema": "transmision",
+   "que": "La cadena lleva la fuerza del motor (piñón de adelante) a la rueda de atrás (corona).",
+   "analogia": "Es la misma idea de la cadena de una bicicleta: el piñón pequeño es tu pedal y la corona grande es la rueda.",
+   "sirve": "Transmite la fuerza. El tamaño del piñón y de la corona decide si la moto arranca con más fuerza o llega más rápido arriba.",
+   "falla": [
+    {
+     "t": "Suena, golpea o salta: está floja o estirada.",
+     "general": true
+    },
+    {
+     "t": "Dientes de la corona en punta o torcidos: corona y cadena gastadas; se cambian juntas.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Tensarla hasta la holgura de fábrica y lubricarla. Si los dientes están en punta, cambiar el kit completo (cadena, piñón y corona).",
+     "fuente": "taller",
+     "pag": "pág. 1-8"
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Una cadena con retenes (o-ring) dura más porque guarda la grasa adentro.",
+     "general": true
+    }
+   ],
+   "modificar": [
+    {
+     "t": "Más dientes en la corona (o menos en el piñón) = más fuerza al arrancar y menos velocidad final; al revés, más velocidad final.",
+     "general": true
+    }
+   ],
+   "en_tu_moto": "Revisa la holgura con la moto en la pata: empuja la cadena hacia arriba en la mitad de su recorrido de abajo.",
+   "fabrica": [
+    {
+     "dato": "Cadena",
+     "valor": "428, de 130 eslabones",
+     "fuente": "taller",
+     "pag": "pág. 1-8"
+    },
+    {
+     "dato": "Holgura",
+     "valor": "20 a 30 mm",
+     "fuente": "taller",
+     "pag": "pág. 1-8"
+    },
+    {
+     "dato": "Piñón / corona",
+     "valor": "16 / 51 dientes",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    }
+   ],
+   "seguridad": "Nunca acerques las manos a la cadena con el motor prendido. Una cadena muy floja se puede salir y trabar la rueda de atrás."
+  },
+  "freno-delantero": {
+   "nombre": "Freno delantero",
+   "sistema": "frenos",
+   "que": "Un disco que gira con la rueda y una pinza (caliper) que lo aprieta con unas pastillas.",
+   "analogia": "Es como frenar una bicicleta apretando la rueda con la mano, pero con líquido que multiplica la fuerza de tus dedos.",
+   "sirve": "Hace casi todo el frenado de la moto, porque al frenar el peso se va hacia adelante.",
+   "seguridad": "Es un freno: si la palanca se siente esponjosa, llega hasta el puño o se oye metal con metal, no la ruedes hasta revisarlo.",
+   "falla": [
+    {
+     "t": "Palanca esponjosa: aire en el líquido de frenos.",
+     "general": true
+    },
+    {
+     "t": "Chirrido metálico: pastillas acabadas, ya está rayando el disco.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Cambio de pastillas, purga y cambio del líquido de frenos. Que no caiga líquido ni grasa sobre el disco ni las pastillas.",
+     "general": true
+    },
+    {
+     "t": "Líquido de frenos: Honda DOT 3 o DOT 4, de un envase sellado.",
+     "fuente": "propietario",
+     "pag": "sección de frenos"
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Manguera de malla metálica (no se infla con la presión) y pastillas de mejor compuesto.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "Tu rueda es de supermoto: confirma que el disco y la pinza que tiene sean los que corresponden a ese rin.",
+   "fabrica": [
+    {
+     "dato": "Tipo",
+     "valor": "Disco hidráulico adelante, tambor atrás",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    },
+    {
+     "dato": "Diámetro del disco",
+     "valor": null
+    }
+   ]
+  },
+  "culata": {
+   "nombre": "Culata (cabeza del cilindro)",
+   "sistema": "motor",
+   "que": "La tapa de arriba del cilindro. Ahí están las válvulas, que dejan entrar la mezcla y salir los gases, y la bujía.",
+   "analogia": "Es como la tapa de una olla a presión con dos válvulas: una deja entrar y otra deja salir.",
+   "sirve": "Cierra el cilindro y controla cuándo entra la mezcla y cuándo salen los gases. Las aletas botan el calor.",
+   "falla": [
+    {
+     "t": "Tic-tic metálico que sube con las revoluciones: válvulas sin la luz correcta.",
+     "general": true
+    },
+    {
+     "t": "Pierde fuerza y prende mal: válvulas que no cierran bien (compresión baja).",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Calibrar las válvulas en frío. De fábrica: admisión 0,08 ± 0,02 mm y escape 0,12 ± 0,02 mm. Con tu culata modificada, la medida la debe dar quien la modificó.",
+     "fuente": "taller",
+     "pag": "pág. 1-6"
+    }
+   ],
+   "mejorar": [],
+   "modificar": [
+    {
+     "t": "Tu culata ya está modificada. Lo usual en esos trabajos: agrandar y pulir los conductos, o poner válvulas más grandes y un árbol de levas más bravo.",
+     "general": true
+    }
+   ],
+   "en_tu_moto": "Está modificada (lo contaste tú). No sabemos qué se le hizo: pregúntale a quien la trabajó si cambió válvulas, resortes o el árbol de levas, porque eso cambia la luz de las válvulas y el carburador que necesita.",
+   "fabrica": [
+    {
+     "dato": "Válvulas",
+     "valor": "2, árbol de levas arriba (OHC), mando por cadena",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    },
+    {
+     "dato": "Luz de válvulas en frío",
+     "valor": "Admisión 0,08 ± 0,02 mm; escape 0,12 ± 0,02 mm",
+     "fuente": "taller",
+     "pag": "pág. 1-6"
+    },
+    {
+     "dato": "Qué se le modificó",
+     "valor": null
+    }
+   ]
+  },
+  "carter": {
+   "nombre": "Motor: cárter y tapa del volante",
+   "sistema": "motor",
+   "que": "La caja de metal que guarda el cigüeñal, la caja de cambios y el aceite. La tapa redonda grande del lado izquierdo cubre el generador.",
+   "analogia": "Es el tronco del motor: todo lo que gira vive adentro.",
+   "sirve": "Sostiene el motor, guarda el aceite y protege las piezas que giran.",
+   "falla": [
+    {
+     "t": "Manchas de aceite debajo: empaque o retén que bota.",
+     "general": true
+    },
+    {
+     "t": "Golpe en la tapa: si se fisura, se sale el aceite.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Cambio de aceite: 1,0 L al drenar (1,2 L si se desarma el motor). Honda pide SAE 10W-30, API SG o superior, JASO MA.",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Pintar el motor de negro: se desarma, se lija, se limpia de grasa y se pinta con pintura para alta temperatura. Prueba cómo queda con el botón «Negro» de arriba. Qué pintura comprar lo vemos en la lista de compras.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "Es plateado y se ve viejo; lo quieres negro como los modelos nuevos. Usas Motul 7100: cumple las normas de Honda; la diferencia es el grosor (10W-40 contra el 10W-30 que pide Honda).",
+   "fabrica": [
+    {
+     "dato": "Aceite",
+     "valor": "SAE 10W-30, API SG o superior, JASO MA",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    },
+    {
+     "dato": "Cantidad al cambio",
+     "valor": "1,0 L",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    },
+    {
+     "dato": "Peso del motor en seco",
+     "valor": "28,5 kg",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    }
+   ]
+  },
+  "amortiguador": {
+   "nombre": "Amortiguador trasero",
+   "sistema": "suspension",
+   "que": "El resorte con amortiguador de la suspensión de atrás.",
+   "analogia": "Es como el resorte de un colchón: recibe el golpe; el aceite de adentro evita que rebote.",
+   "sirve": "Mantiene la rueda trasera pegada al piso y absorbe los huecos.",
+   "falla": [
+    {
+     "t": "Rebota varias veces después de un hueco: perdió el aceite.",
+     "general": true
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Su resorte es rojo, como el de la foto.",
+   "fabrica": [
+    {
+     "dato": "Recorrido de la rueda",
+     "valor": "151 mm",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    }
+   ]
+  },
+  "chasis": {
+   "nombre": "Chasis (marco)",
+   "sistema": "carroceria",
+   "que": "El esqueleto de la moto: los tubos donde se sujeta todo.",
+   "analogia": "Es la columna vertebral.",
+   "sirve": "Sostiene el motor, la suspensión y a ti.",
+   "falla": [
+    {
+     "t": "Fisuras en soldaduras o tubos torcidos después de una caída.",
+     "general": true
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "",
+   "fabrica": [
+    {
+     "dato": "Distancia entre ejes",
+     "valor": "1.361 mm",
+     "fuente": "taller",
+     "pag": "pág. 1-3"
+    },
+    {
+     "dato": "Peso en orden de marcha",
+     "valor": "129 kg",
+     "fuente": "taller",
+     "pag": "pág. 1-3"
+    }
+   ]
+  },
+  "rueda-trasera": {
+   "nombre": "Rueda trasera",
+   "sistema": "suspension",
+   "que": "Rin, rayos, llanta y corona de atrás. La tuya es de supermoto con llanta mixta.",
+   "analogia": "Es la rueda que empuja: toda la fuerza del motor termina aquí.",
+   "sirve": "Lleva la fuerza al piso. Atrás frena con un tambor (al otro lado).",
+   "falla": [
+    {
+     "t": "La moto se mueve de lado al acelerar: llanta lisa o presión baja.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Presión en frío: 150 kPa (22 psi) solo; 200 kPa (29 psi) con pasajero.",
+     "fuente": "taller",
+     "pag": "págs. 1-7 y 1-8"
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Rin de supermoto con llanta mixta (para calle y destapado).",
+   "fabrica": [
+    {
+     "dato": "Llanta de fábrica",
+     "valor": "110/90-17",
+     "fuente": "propietario",
+     "pag": "pág. 128"
+    },
+    {
+     "dato": "Freno trasero",
+     "valor": "Tambor",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    }
+   ],
+   "seguridad": "Atrás frena un tambor (al otro lado): si el pedal baja mucho o la moto no frena atrás, ajústalo antes de rodar."
+  },
+  "rueda-delantera": {
+   "nombre": "Rueda delantera",
+   "sistema": "suspension",
+   "que": "Rin, rayos y llanta de adelante. El tuyo es de supermoto, más pequeño y con llanta de calle.",
+   "analogia": "Las ruedas son los zapatos de la moto: unos tenis de calle agarran en el pavimento; unos guayos, en el barro.",
+   "sirve": "Sostiene la moto, frena y dirige.",
+   "seguridad": "Revisa la presión en frío y que la llanta no tenga cortes ni esté lisa: es lo único que toca el piso.",
+   "falla": [
+    {
+     "t": "Vibra o «baila»: rin torcido o rayos flojos.",
+     "general": true
+    },
+    {
+     "t": "Desgaste disparejo: presión mal o barras con problema.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Presión en frío de fábrica: 150 kPa (22 psi), adelante y atrás, con el conductor solo.",
+     "fuente": "taller",
+     "pag": "págs. 1-7 y 1-8"
+    },
+    {
+     "t": "Templar los rayos: un rayo flojo suena distinto al tocarlo con una llave.",
+     "general": true
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Rines de supermoto: adelante llanta de calle. La medida de tus llantas no la sabemos: viene escrita en el costado de la llanta.",
+   "fabrica": [
+    {
+     "dato": "Llanta de fábrica",
+     "valor": "90/90-19 (rin de 19 pulgadas)",
+     "fuente": "propietario",
+     "pag": "pág. 128"
+    },
+    {
+     "dato": "Tu llanta",
+     "valor": null
+    }
+   ]
+  },
+  "corona": {
+   "nombre": "Corona",
+   "sistema": "transmision",
+   "que": "El piñón grande de la rueda de atrás. La cadena lo hace girar.",
+   "analogia": "Es el plato grande de la bicicleta, pero en la rueda.",
+   "sirve": "Junto con el piñón de adelante decide si la moto tiene más arranque o más velocidad final.",
+   "falla": [
+    {
+     "t": "Dientes en punta o en gancho: gastada; se cambia con la cadena.",
+     "general": true
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [
+    {
+     "t": "Corona con más dientes = más fuerza al salir y menos velocidad arriba. Con tu motor de 190, cambiar la relación es una decisión de gusto: arranque o velocidad.",
+     "general": true
+    }
+   ],
+   "en_tu_moto": "No sabemos cuántos dientes tiene la tuya: viene grabado en la corona.",
+   "fabrica": [
+    {
+     "dato": "Dientes de fábrica",
+     "valor": "51",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    }
+   ]
+  },
+  "tijera": {
+   "nombre": "Tijera (brazo oscilante)",
+   "sistema": "suspension",
+   "que": "El brazo que une la rueda de atrás con el chasis y sube y baja con la suspensión.",
+   "analogia": "Es la bisagra de la rueda de atrás.",
+   "sirve": "Deja que la rueda suba y baje en línea recta. Atrás tiene los tensores de la cadena.",
+   "falla": [
+    {
+     "t": "Juego de lado a lado: bujes del eje gastados.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Engrasar el eje y revisar los bujes.",
+     "general": true
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "",
+   "fabrica": []
+  },
+  "horquilla": {
+   "nombre": "Barras invertidas (suspensión delantera)",
+   "sistema": "suspension",
+   "que": "Las barras de la suspensión delantera. Las tuyas son invertidas: el tubo grueso (dorado) va arriba y la barra delgada abajo, en la rueda.",
+   "analogia": "Son como las rodillas cuando saltas: se doblan para que el golpe no te llegue entero.",
+   "sirve": "Absorben los huecos y mantienen la llanta pegada al piso, que es lo que te deja frenar y girar.",
+   "seguridad": "Son suspensión y dirección: si botan aceite o la moto se siente floja al frenar, revísalas antes de seguir rodando rápido.",
+   "falla": [
+    {
+     "t": "Aceite en la barra o en el disco: retenes dañados. Si cae aceite en el disco, el freno pierde fuerza.",
+     "general": true
+    },
+    {
+     "t": "Golpea al final del recorrido: le falta aceite o los resortes están vencidos.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Cambio de retenes y de aceite de barras, en un taller que conozca barras invertidas.",
+     "general": true
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Las invertidas son más rígidas que las de fábrica. Lo que más ayuda después: aceite de la viscosidad correcta y protectores para la barra delgada.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "No son las originales: son invertidas, con el tubo exterior dorado.",
+   "fabrica": [
+    {
+     "dato": "De fábrica",
+     "valor": "Horquilla telescópica convencional, 160 mm de recorrido",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    },
+    {
+     "dato": "Las tuyas (marca y medida)",
+     "valor": null
+    }
+   ]
+  },
+  "guardabarro-delantero": {
+   "nombre": "Guardabarro delantero",
+   "sistema": "carroceria",
+   "que": "El plástico rojo sobre la rueda de adelante.",
+   "analogia": "Es el paraguas de la rueda.",
+   "sirve": "Que el barro y el agua no te lleguen.",
+   "falla": [],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Es alto, como el de las XR, aunque el rin sea de supermoto.",
+   "fabrica": []
+  },
+  "tapa-lateral": {
+   "nombre": "Tapa lateral",
+   "sistema": "carroceria",
+   "que": "El plástico de los lados, debajo del sillín.",
+   "analogia": "Es la puerta del cuarto eléctrico: detrás de la izquierda están la batería, el CDI y los fusibles.",
+   "sirve": "Tapar y proteger la parte eléctrica y el filtro de aire.",
+   "falla": [],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Para ver lo de adentro, usa «Ver lo escondido».",
+   "fabrica": [
+    {
+     "dato": "Detrás de la izquierda",
+     "valor": "Batería, relé de arranque y caja de fusibles",
+     "fuente": "taller",
+     "pag": "págs. 5-7, 17-5 y 1-21"
+    }
+   ]
+  },
+  "guardabarro-trasero": {
+   "nombre": "Guardabarro trasero (colín)",
+   "sistema": "carroceria",
+   "que": "El plástico de atrás donde van el stop, las direccionales y la placa.",
+   "analogia": "Es la cola de la moto.",
+   "sirve": "Protege y sostiene las luces traseras.",
+   "falla": [],
+   "arreglar": [],
+   "mejorar": [
+    {
+     "t": "Un porta placa corto con stop LED integrado le da el aspecto de las motos nuevas.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "",
+   "fabrica": []
+  },
+  "sillin": {
+   "nombre": "Sillín",
+   "sistema": "carroceria",
+   "que": "El asiento.",
+   "sirve": "Sentarte. Debajo están el filtro de aire y parte de lo eléctrico.",
+   "falla": [
+    {
+     "t": "Forro roto: entra agua a la espuma.",
+     "general": true
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "",
+   "fabrica": [
+    {
+     "dato": "Altura del asiento (fábrica)",
+     "valor": "825 mm",
+     "fuente": "taller",
+     "pag": "pág. 1-3"
+    }
+   ]
+  },
+  "tanque": {
+   "nombre": "Tanque y aletas",
+   "sistema": "combustible",
+   "que": "El tanque de gasolina con sus aletas (los plásticos rojos de los lados, con el «XR»).",
+   "analogia": "Es la cantimplora de la moto.",
+   "sirve": "Guarda la gasolina; las aletas protegen y le dan la cara a la moto.",
+   "falla": [
+    {
+     "t": "Óxido adentro (si estuvo vacío mucho tiempo): el óxido tapa el filtro y el carburador.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Si estuvo meses quieta, revisa que no tenga óxido ni mugre adentro antes de limpiar el carburador; si no, se vuelve a tapar.",
+     "general": true
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Kit de gráficas (calcomanías) nuevo para las aletas: es lo que más cambia cómo se ve la moto por poco dinero.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "Plásticos rojos con gráficas «Honda» y «XR».",
+   "fabrica": [
+    {
+     "dato": "Capacidad",
+     "valor": "12 L",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    }
+   ],
+   "seguridad": "Gasolina: trabaja con el motor frío, en un lugar ventilado, lejos de chispas y sin fumar. Cierra la llave de gasolina antes de destapar el carburador."
+  },
+  "farola": {
+   "nombre": "Farola (luz delantera)",
+   "sistema": "electrico",
+   "que": "La máscara delantera con la luz.",
+   "analogia": "Son los ojos de la moto.",
+   "sirve": "Ver y que te vean. Adentro va el relé de direccionales.",
+   "falla": [
+    {
+     "t": "Luz débil o amarilla: bombillo viejo, batería baja o conexión sucia.",
+     "general": true
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [
+    {
+     "t": "Farola o bombillo LED: más luz y menos consumo. Lo vemos en la lista de compras.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "",
+   "fabrica": []
+  },
+  "manubrio": {
+   "nombre": "Manubrio, puños y espejo",
+   "sistema": "carroceria",
+   "que": "El manubrio con los puños, las palancas (manigueta del clutch y del freno) y los espejos.",
+   "analogia": "Es el timón.",
+   "sirve": "Dirigir y tener a mano clutch, freno, acelerador y comandos.",
+   "falla": [
+    {
+     "t": "Puño del acelerador que no regresa solo: cable seco o pegado. Es peligroso.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Lubricar los cables del acelerador y del clutch.",
+     "general": true
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Puños rojos y espejos negros.",
+   "fabrica": []
+  },
+  "palanca-cambios": {
+   "nombre": "Palanca de cambios",
+   "sistema": "transmision",
+   "que": "La palanca del pie izquierdo para cambiar de velocidad.",
+   "analogia": "Es la palanca de cambios de un carro, pero con el pie.",
+   "sirve": "Una abajo y cuatro arriba: 5 velocidades.",
+   "falla": [
+    {
+     "t": "Se salta un cambio o queda entre dos: varilla floja o embrague que no suelta.",
+     "general": true
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "",
+   "fabrica": [
+    {
+     "dato": "Velocidades",
+     "valor": "5",
+     "fuente": "taller",
+     "pag": "pág. 1-4"
+    }
+   ]
+  },
+  "estribo": {
+   "nombre": "Estribo (posapié)",
+   "sistema": "carroceria",
+   "que": "Donde apoyas los pies.",
+   "sirve": "Apoyo y control con las piernas.",
+   "falla": [],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "",
+   "fabrica": []
+  },
+  "pata": {
+   "nombre": "Pata lateral",
+   "sistema": "carroceria",
+   "que": "La pata lateral.",
+   "sirve": "Parquear la moto.",
+   "falla": [
+    {
+     "t": "Si queda floja, la moto puede caerse sola: revisa el resorte.",
+     "general": true
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "",
+   "fabrica": []
+  },
+  "stop": {
+   "nombre": "Stop (luz trasera)",
+   "sistema": "electrico",
+   "que": "La luz de atrás: se prende al andar y brilla más al frenar.",
+   "analogia": "Es la forma en que la moto le avisa al de atrás que vas a frenar.",
+   "sirve": "Que te vean y sepan cuándo frenas.",
+   "seguridad": "Es seguridad y es obligatoria: si falla la luz de freno, arréglala antes de andar de noche.",
+   "falla": [
+    {
+     "t": "No prende al frenar: bombillo, suiche del freno o cable.",
+     "general": true
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [
+    {
+     "t": "Stop LED integrado (luz, freno y a veces direccionales en una sola pieza): se ve más moderno y gasta menos. Lo escogemos en la lista de compras.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "Le adaptaste uno, pero quieres uno que se vea muy bien.",
+   "fabrica": []
+  },
+  "direccionales": {
+   "nombre": "Direccionales",
+   "sistema": "electrico",
+   "que": "Las luces que titilan para avisar que vas a girar.",
+   "analogia": "Son tu brazo estirado, pero de noche y a lo lejos.",
+   "sirve": "Avisar los giros.",
+   "falla": [
+    {
+     "t": "Titilan rápido: bombillo quemado o direccionales LED sin el relé para LED.",
+     "general": true
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [
+    {
+     "t": "Direccionales LED de buena marca. Si las pones, cambia también el relé por uno para LED.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "Las que tienes son de mala calidad y sin diseño.",
+   "fabrica": []
+  },
+  "placa": {
+   "nombre": "Porta placa",
+   "sistema": "carroceria",
+   "que": "El soporte de la placa.",
+   "sirve": "Llevar la placa a la vista, como exige la ley.",
+   "falla": [],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "",
+   "fabrica": []
+  },
+  "cdi": {
+   "nombre": "CDI (módulo de encendido)",
+   "sistema": "electrico",
+   "oculta": true,
+   "que": "El cerebro del encendido: decide en qué momento salta la chispa en la bujía.",
+   "analogia": "Es como el director de una banda que marca el ritmo: si marca tarde, o corta la canción antes de tiempo, el motor suena mal aunque el pistón y la gasolina estén bien.",
+   "sirve": "Recibe una señal del motor (el generador de pulsos, en la tapa izquierda) que le dice dónde va el pistón, y le da la orden a la bobina, que convierte los 12 voltios en el chispazo de la bujía.",
+   "falla": [
+    {
+     "t": "No prende o no hay chispa: CDI dañado, o conector suelto.",
+     "general": true
+    },
+    {
+     "t": "Se apaga cuando se calienta y vuelve a prender al enfriarse.",
+     "general": true
+    },
+    {
+     "t": "Sube bien y de pronto se corta seco, siempre a las mismas revoluciones, como contra una pared: puede ser un límite de revoluciones del CDI. Un carburador tapado, en cambio, hace que simplemente deje de acelerar.",
+     "fuente": "foro_atv",
+     "pag": "reporte de usuarios"
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Honda no deja ajustar el avance de la chispa: viene fijo en el módulo. Si se daña, se cambia completo; y se daña si se cae o si se desconecta con corriente.",
+     "fuente": "taller",
+     "pag": "cap. 4"
+    },
+    {
+     "t": "Para saber si el genérico es el culpable: probar con uno de la referencia correcta y comparar si la moto sube de vueltas.",
+     "general": true
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Un CDI de buena marca, de corriente continua (DC), con la curva de chispa para tu motor y sin un límite de revoluciones bajo. Lo escogemos juntos en la lista de compras.",
+     "general": true
+    }
+   ],
+   "modificar": [
+    {
+     "t": "Los CDI programables dejan mover el avance de la chispa. Mucho avance hace que el motor «cascabelee» (detonación) y puede dañar el pistón.",
+     "general": true
+    }
+   ],
+   "en_tu_moto": "El original se dañó y le pusiste uno genérico. La XR de fábrica usa un CDI de corriente continua (DC: se alimenta de la batería). Hay CDI genéricos de corriente alterna (AC) que no son para esta moto. Si el tuyo no es DC, o trae un límite de revoluciones bajo, puede explicar que no desarrolle. Mira la etiqueta: debe decir DC.",
+   "fabrica": [
+    {
+     "dato": "Tipo",
+     "valor": "DC-CDI (lo alimenta la batería)",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    },
+    {
+     "dato": "Avance en mínimo",
+     "valor": "8° antes del punto muerto superior (marca «F»)",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    },
+    {
+     "dato": "Dónde va",
+     "valor": "Detrás del cilindro, debajo del sillín, delante de la batería",
+     "fuente": "taller",
+     "pag": "págs. 1-20 y 1-21"
+    }
+   ]
+  },
+  "bateria": {
+   "nombre": "Batería",
+   "sistema": "electrico",
+   "oculta": true,
+   "que": "Guarda la electricidad para prender la moto, las luces y el CDI.",
+   "analogia": "Es la pila de un control remoto: si está floja, todo responde a medias.",
+   "sirve": "Da corriente al arranque eléctrico, a las luces y al pito. En tu moto también alimenta el CDI, así que una batería mala puede afectar la chispa.",
+   "falla": [
+    {
+     "t": "El arranque eléctrico suena lento o «tac-tac».",
+     "general": true
+    },
+    {
+     "t": "Las luces bajan al pitar o al frenar.",
+     "general": true
+    },
+    {
+     "t": "Se descarga de un día para otro: batería vieja, regulador dañado o algo que consume con la moto apagada.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Medir el voltaje de carga con la moto prendida a 5.000 rpm: debe quedar por encima del de la batería y por debajo de 15,5 V.",
+     "fuente": "taller",
+     "pag": "pág. 17-6"
+    },
+    {
+     "t": "Limpiar los bornes y apretar los cables.",
+     "general": true
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Una batería de gel o de litio del mismo tamaño pesa menos y no necesita agua. Lo vemos en la lista de compras.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "Está detrás de la tapa lateral izquierda. Si tu moto prende con botón, es la versión de arranque eléctrico (YTX5L-BS). Si estuvo meses quieta, la batería pudo quedar débil: vale la pena medirla.",
+   "fabrica": [
+    {
+     "dato": "Referencia (arranque eléctrico, XR125LEK)",
+     "valor": "YTX5L-BS, 12 V, 4 Ah",
+     "fuente": "taller",
+     "pag": "pág. 1-9"
+    },
+    {
+     "dato": "Referencia (solo patada, XR125LK)",
+     "valor": "YTX4L-BS, 12 V, 3 Ah",
+     "fuente": "taller",
+     "pag": "pág. 1-9"
+    },
+    {
+     "dato": "Dónde va",
+     "valor": "Detrás de la tapa lateral izquierda",
+     "fuente": "taller",
+     "pag": "pág. 17-5"
+    }
+   ]
+  },
+  "fusible": {
+   "nombre": "Caja de fusibles",
+   "sistema": "electrico",
+   "oculta": true,
+   "que": "Un fusible es un hilo que se quema a propósito para proteger los cables cuando hay un corto.",
+   "analogia": "Es el taco (breaker) de la casa: se baja para que no se queme la instalación.",
+   "sirve": "Si algo hace corto, el fusible se quema primero y la moto queda sin corriente, en vez de quemarse un cable.",
+   "falla": [
+    {
+     "t": "La moto queda muerta de un momento a otro, sin luces ni arranque: revisar el fusible antes que nada.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Cambiarlo por uno del mismo amperaje. Uno más grande no protege; si se vuelve a quemar, hay un corto que buscar.",
+     "general": true
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Junto a la batería, detrás de la tapa izquierda.",
+   "fabrica": [
+    {
+     "dato": "Fusible principal",
+     "valor": "15 A",
+     "fuente": "taller",
+     "pag": "pág. 1-9"
+    },
+    {
+     "dato": "Dónde va",
+     "valor": "Junto a la batería, detrás de la tapa lateral izquierda",
+     "fuente": "taller",
+     "pag": "pág. 1-21"
+    }
+   ]
+  },
+  "rele-arranque": {
+   "nombre": "Relé de arranque",
+   "sistema": "electrico",
+   "oculta": true,
+   "que": "Un interruptor grande que conecta la batería con el motor de arranque cuando oprimes el botón.",
+   "analogia": "Es como el portero de una discoteca: tu botón le avisa, y él abre la puerta grande para que pase toda la corriente.",
+   "sirve": "El botón del manubrio no aguanta la corriente del motor de arranque; el relé sí.",
+   "falla": [
+    {
+     "t": "Oprimes el arranque y solo suena un «clic»: relé, batería débil o cable flojo.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Revisar bornes y el conector; probarlo con la batería bien cargada.",
+     "general": true
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Detrás de la tapa lateral izquierda, sujeto a la caja del filtro de aire.",
+   "fabrica": [
+    {
+     "dato": "Dónde va",
+     "valor": "En los soportes de la caja del filtro de aire, lado izquierdo",
+     "fuente": "taller",
+     "pag": "pág. 5-7"
+    }
+   ]
+  },
+  "bobina": {
+   "nombre": "Bobina de encendido",
+   "sistema": "electrico",
+   "oculta": true,
+   "que": "Convierte los 12 voltios en los miles de voltios que necesita la chispa.",
+   "analogia": "Es como una lupa que concentra el sol en un punto: toma poca fuerza y la vuelve un rayo.",
+   "sirve": "Cuando el CDI da la orden, la bobina manda el chispazo por el cable hasta la bujía.",
+   "falla": [
+    {
+     "t": "Chispa débil: falla en altas o con lluvia.",
+     "general": true
+    },
+    {
+     "t": "Capuchón de la bujía mojado o roto: la chispa se escapa.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Medir el voltaje pico del primario: mínimo 100 V.",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    },
+    {
+     "t": "Cambiar el capuchón si está cuarteado.",
+     "general": true
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Bobina de alto rendimiento y cable de bujía de silicona: ayudan cuando la chispa original es débil.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "Debajo del tanque: para verla hay que quitarlo.",
+   "fabrica": [
+    {
+     "dato": "Dónde va",
+     "valor": "Debajo del tanque de gasolina",
+     "fuente": "taller",
+     "pag": "pág. 4-6"
+    }
+   ]
+  },
+  "regulador": {
+   "nombre": "Regulador rectificador",
+   "sistema": "electrico",
+   "oculta": true,
+   "que": "Convierte la corriente que genera el motor en la que sirve para cargar la batería, y no deja que se pase.",
+   "analogia": "Es el cargador del celular: sin él, la corriente llega en el formato equivocado o demasiado fuerte.",
+   "sirve": "Carga la batería y protege las luces y el CDI de un voltaje muy alto.",
+   "falla": [
+    {
+     "t": "La batería se descarga aunque andes la moto.",
+     "general": true
+    },
+    {
+     "t": "Se queman bombillos seguido: está dejando pasar demasiado voltaje.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Medir el voltaje de carga a 5.000 rpm: debe quedar por debajo de 15,5 V.",
+     "fuente": "taller",
+     "pag": "pág. 17-6"
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Debajo del tanque.",
+   "fabrica": [
+    {
+     "dato": "Dónde va",
+     "valor": "Debajo del tanque de gasolina",
+     "fuente": "taller",
+     "pag": "pág. 17-7"
+    }
+   ]
+  },
+  "rele-direccionales": {
+   "nombre": "Relé de direccionales",
+   "sistema": "electrico",
+   "oculta": true,
+   "que": "El que hace titilar las direccionales.",
+   "analogia": "Es como alguien prendiendo y apagando un interruptor a un ritmo fijo.",
+   "sirve": "Prende y apaga las direccionales al ritmo correcto.",
+   "falla": [
+    {
+     "t": "Titilan muy rápido: un bombillo quemado, o direccionales LED con un relé que no es para LED.",
+     "general": true
+    },
+    {
+     "t": "No titilan: relé dañado o fusible.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Si cambias a direccionales LED, cambia también el relé por uno para LED, o titilarán rápido.",
+     "general": true
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Importa para tus direccionales nuevas: si son LED, este relé también se cambia.",
+   "fabrica": [
+    {
+     "dato": "Dónde va",
+     "valor": "Detrás de la máscara delantera (farola)",
+     "fuente": "taller",
+     "pag": "pág. 18-11"
+    }
+   ]
+  },
+  "pito": {
+   "nombre": "Pito",
+   "sistema": "electrico",
+   "oculta": true,
+   "que": "La bocina.",
+   "sirve": "Avisar. Es obligatorio que funcione.",
+   "analogia": "La voz de la moto.",
+   "falla": [
+    {
+     "t": "No suena: fusible, botón o cable suelto.",
+     "general": true
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Adelante, en el chasis, frente a la culata.",
+   "fabrica": [
+    {
+     "dato": "Dónde va",
+     "valor": "En el chasis, adelante del motor, lado izquierdo",
+     "fuente": "taller",
+     "pag": "pág. 1-20"
+    }
+   ]
+  },
+  "estator": {
+   "nombre": "Estator y generador de pulsos",
+   "sistema": "electrico",
+   "oculta": true,
+   "que": "El generador de la moto: produce electricidad mientras el motor gira. A su lado está el sensor que le avisa al CDI dónde va el pistón.",
+   "analogia": "Es como el dínamo de una bicicleta que prende el bombillo cuando pedaleas.",
+   "sirve": "Carga la batería y le da al CDI la señal para la chispa.",
+   "falla": [
+    {
+     "t": "La batería no carga: bobinas del estator quemadas.",
+     "general": true
+    },
+    {
+     "t": "No hay chispa aunque el CDI esté bueno: generador de pulsos dañado.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Voltaje pico del generador de pulsos: mínimo 0,7 V.",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Dentro de la tapa izquierda del motor (la redonda grande del dibujo).",
+   "fabrica": [
+    {
+     "dato": "Potencia del generador",
+     "valor": "0,12 kW a 5.000 rpm",
+     "fuente": "propietario",
+     "pag": "pág. 129"
+    },
+    {
+     "dato": "Dónde va",
+     "valor": "Dentro de la tapa izquierda del cárter; por su tapón se ve la marca «F» del punto",
+     "fuente": "taller",
+     "pag": "pág. 4-6"
+    }
+   ]
+  },
+  "bujia": {
+   "nombre": "Bujía",
+   "sistema": "electrico",
+   "oculta": true,
+   "que": "La pieza que hace saltar la chispa dentro del cilindro.",
+   "analogia": "Es el fósforo que prende la estufa: si está sucio o gastado, la llama no prende bien.",
+   "sirve": "Enciende la mezcla en el momento exacto. Su color, además, da una pista de cómo está la mezcla.",
+   "falla": [
+    {
+     "t": "Negra y con hollín seco: mezcla con mucha gasolina.",
+     "general": true
+    },
+    {
+     "t": "Blanca o muy clara: mezcla con poca gasolina; el motor se calienta de más.",
+     "general": true
+    },
+    {
+     "t": "Color café claro: mezcla bien ajustada.",
+     "general": true
+    },
+    {
+     "t": "Ojo: el color engaña si la chispa es débil (un CDI o una bobina malos también la ensucian). Léelo junto con las demás pruebas.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Calibración (espacio entre los electrodos): de 0,80 a 0,90 mm.",
+     "fuente": "propietario",
+     "pag": "pág. 127"
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Honda indica una bujía más fría (CPR8EA-9) para andar mucho tiempo a alta velocidad.",
+     "fuente": "propietario",
+     "pag": "pág. 127"
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "Con un kit de 190 cc y fuego en el escape, sacar la bujía y mirar su color es la primera prueba, y la más barata, del diagnóstico.",
+   "fabrica": [
+    {
+     "dato": "Referencia de serie",
+     "valor": "NGK CPR7EA-9",
+     "fuente": "propietario",
+     "pag": "pág. 127"
+    },
+    {
+     "dato": "Para alta velocidad sostenida",
+     "valor": "NGK CPR8EA-9",
+     "fuente": "propietario",
+     "pag": "pág. 127"
+    },
+    {
+     "dato": "Calibración",
+     "valor": "0,80 – 0,90 mm",
+     "fuente": "propietario",
+     "pag": "pág. 127"
+    }
+   ]
+  },
+  "comando": {
+   "nombre": "Comando izquierdo (direccionales, luces y pito)",
+   "sistema": "electrico",
+   "que": "La caja de botones del puño izquierdo: direccionales, cambio de luces y pito.",
+   "analogia": "Es el control remoto de las luces.",
+   "sirve": "Desde ahí avisas los giros, cambias a luz alta y pitas sin soltar el manubrio.",
+   "falla": [
+    {
+     "t": "Botones flojos o que no regresan; direccionales que no prenden de un lado: contactos sucios o rotos por dentro.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Limpiar los contactos por dentro con limpiador de contactos; si la carcasa está rota, cambiar el comando completo.",
+     "general": true
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "pendiente": "En investigación: el mejor comando que se le pueda adaptar.",
+   "en_tu_moto": "Está en muy malas condiciones (lo contaste tú).",
+   "fabrica": []
+  },
+  "filtro-aire": {
+   "nombre": "Filtro de aire",
+   "sistema": "combustible",
+   "oculta": true,
+   "que": "Limpia el aire que entra al carburador.",
+   "analogia": "Es el tapabocas del motor: si está sucio, el motor respira mal.",
+   "sirve": "Que el polvo no entre al cilindro, donde raya el pistón y las paredes.",
+   "falla": [
+    {
+     "t": "Filtro sucio: la moto pierde fuerza y gasta más. Honda lo pone en la lista de causas de bajo rendimiento.",
+     "fuente": "taller",
+     "pag": "cap. 6"
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "El filtro de fábrica es de papel con un aceite pegajoso: no se lava, se cambia. Se llega a él quitando las tapas laterales y el sillín.",
+     "fuente": "taller",
+     "pag": "pág. 3-4"
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Un filtro lavable de alto flujo deja pasar más aire. Ojo: más aire pide reajustar el carburador; si no, la mezcla queda pobre.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "Con el kit de 190 el motor pide más aire: revisa que el filtro esté limpio y bien sellado.",
+   "fabrica": [
+    {
+     "dato": "Tipo",
+     "valor": "Elemento de papel viscoso, no lavable",
+     "fuente": "taller",
+     "pag": "pág. 3-4"
+    },
+    {
+     "dato": "Dónde va",
+     "valor": "Debajo del sillín; se quitan las tapas laterales y el sillín",
+     "fuente": "taller",
+     "pag": "pág. 3-4"
+    }
+   ]
+  }
+ },
+ "tu_moto": {
+  "original": [
+   "Chasis, tanque, sillín y caja de 5 velocidades de la XR 125 L 2014"
+  ],
+  "cambiado": [
+   "Kit de cilindro a 190 cc",
+   "Culata modificada",
+   "Barras invertidas con tubo dorado",
+   "Rines de supermoto (adelante llanta de calle, atrás mixta)",
+   "Doble escape (dos mofles)",
+   "CDI genérico",
+   "Tacómetro agregado (la XR no lo traía)",
+   "Stop adaptado",
+   "Plásticos rojos con gráficas «Honda XR»"
+  ],
+  "fuente": "Lo contó Miguel y se ve en sus fotos; la compró ya modificada en una tienda de motos."
+ },
+ "necesita": [
+  {
+   "pieza": "cdi",
+   "que": "CDI",
+   "por_que": "El original se dañó; tiene uno genérico."
+  },
+  {
+   "pieza": "carburador",
+   "que": "Carburador",
+   "por_que": "Se pegó por meses sin prender; quieres el adecuado para 190 cc."
+  },
+  {
+   "pieza": "tablero",
+   "que": "Tacómetro",
+   "por_que": "Enciende pero no marca."
+  },
+  {
+   "pieza": "stop",
+   "que": "Stop",
+   "por_que": "Uno adaptado; quieres uno que se vea muy bien."
+  },
+  {
+   "pieza": "direccionales",
+   "que": "Direccionales",
+   "por_que": "De mala calidad y sin diseño."
+  },
+  {
+   "pieza": "carter",
+   "que": "Pintura del motor",
+   "por_que": "Plateado y viejo; lo quieres negro."
+  },
+  {
+   "pieza": "comando",
+   "que": "Comando izquierdo",
+   "por_que": "En muy malas condiciones."
+  },
+  {
+   "pieza": "manubrio",
+   "que": "Acelerador",
+   "por_que": "Quieres lo mejor que se le pueda adaptar."
+  },
+  {
+   "pieza": "pito",
+   "que": "Pito",
+   "por_que": "Quieres lo mejor que se le pueda adaptar."
+  }
+ ],
+ "diagnostico": {
+  "sintoma": "No desarrolla todas las velocidades y se queda al acelerar. Suena duro y al acelerar bota fuego por los dos mofles.",
+  "comprobado": [
+   "La compraste ya modificada (kit de 190 cc y culata modificada) y al principio rendía muy bien.",
+   "Estuvo varios meses sin prender y el carburador se pegó.",
+   "El CDI original se dañó y tiene uno genérico.",
+   "Al acelerar bota fuego por los dos mofles y suena duro.",
+   "El tacómetro no marca, así que hoy no se puede ver a cuántas revoluciones se corta."
+  ],
+  "pista": "Honda dice que el fuego o las explosiones al acelerar vienen de mezcla pobre (poca gasolina) o de una falla del encendido. Las dos encajan con lo tuyo: el carburador que se pegó y el CDI genérico. Una forma de separarlas, que reportan usuarios en foros: si sube bien y de pronto se corta seco, siempre a la misma altura, apunta al CDI; si se ahoga o pierde fuerza poco a poco, apunta a la mezcla.",
+  "pista_fuente": "taller",
+  "pruebas": [
+   {
+    "id": "bujia",
+    "t": "Saca la bujía y mira su color",
+    "por": "Es gratis. El color da una pista de la mezcla (explicación general): negra con hollín = mucha gasolina; blanca = poca gasolina, que según Honda es una de las causas del fuego al acelerar; café claro = bien. Revisa también que la calibración esté entre 0,80 y 0,90 mm.",
+    "fuente": "propietario",
+    "pag": "pág. 127 (calibración)",
+    "costo": "Gratis",
+    "pieza": "bujia"
+   },
+   {
+    "id": "filtro",
+    "t": "Revisa el filtro de aire",
+    "por": "Un filtro sucio ahoga el motor y Honda lo pone en la lista de causas de bajo rendimiento. El de fábrica es de papel: no se lava, se cambia.",
+    "fuente": "taller",
+    "pag": "cap. 6 y pág. 3-4",
+    "costo": "Barato",
+    "pieza": "filtro-aire"
+   },
+   {
+    "id": "carb",
+    "t": "Destapa y limpia el carburador",
+    "por": "Estuvo meses quieto: la gasolina vieja tapa los chiclés, y un chiclé tapado deja la mezcla pobre, que Honda señala como causa del fuego al acelerar y del bajo rendimiento. Anota el número de los chiclés que tiene. Con el motor frío y la llave de gasolina cerrada.",
+    "fuente": "taller",
+    "pag": "cap. 6 (pág. 6-3)",
+    "costo": "Barato",
+    "pieza": "carburador"
+   },
+   {
+    "id": "cdi",
+    "t": "Mira la etiqueta del CDI genérico",
+    "por": "La XR de fábrica usa CDI de corriente continua (DC) y Honda pone la falla de encendido entre las causas del fuego al acelerar. Si el genérico no es DC o trae un límite de revoluciones bajo, la moto se corta arriba. Si se puede, prueba con uno de la referencia correcta.",
+    "fuente": "taller",
+    "pag": "págs. 1-5 y 6-3",
+    "costo": "Gratis mirar; medio si hay que cambiarlo",
+    "pieza": "cdi"
+   },
+   {
+    "id": "bateria",
+    "t": "Mide la batería y la carga",
+    "por": "El CDI de tu moto se alimenta de la batería: si está débil, la chispa también. Con la moto a 5.000 rpm el voltaje debe quedar por encima del de la batería y por debajo de 15,5 V.",
+    "fuente": "taller",
+    "pag": "pág. 17-6",
+    "costo": "Barato con un multímetro",
+    "pieza": "bateria"
+   },
+   {
+    "id": "aire",
+    "t": "Busca entradas de aire en la admisión y en el escape",
+    "por": "Aire que se cuela entre el carburador y el motor desajusta la mezcla (Honda lo lista); aire que entra por las uniones del escape ayuda a que salga fuego.",
+    "fuente": "taller",
+    "pag": "cap. 6",
+    "costo": "Barato",
+    "pieza": "escape"
+   },
+   {
+    "id": "clutch",
+    "t": "Prueba si el clutch patina",
+    "por": "En 3.ª o 4.ª acelera a fondo: si el motor sube de vueltas pero la moto no gana velocidad igual, patina. Honda lo diagnostica por discos gastados, resortes débiles o falta de juego en la palanca.",
+    "fuente": "taller",
+    "pag": "pág. 10-3",
+    "costo": "Gratis probar; medio si hay que cambiar discos",
+    "pieza": "carter"
+   },
+   {
+    "id": "valvulas",
+    "t": "Revisa válvulas y compresión (taller)",
+    "por": "Con la culata modificada, una válvula descalibrada o que no cierra bien quita fuerza. Ojo: las cifras de fábrica (luz de válvulas y compresión) no sirven de referencia para tu culata; las debe dar quien la modificó. Va al final porque es la más cara y la hace un mecánico.",
+    "fuente": "taller",
+    "pag": "pág. 1-6",
+    "costo": "Medio a alto",
+    "pieza": "culata"
+   }
+  ],
+  "pista_pag": "pág. 6-3 (lo de los foros es reporte de usuarios, sin verificar)"
+ },
+ "nota_fabrica": "Los datos de fábrica vienen de los manuales Honda de 2012 de la XR 125 L, que incluyen la versión para Colombia. No encontramos una ficha oficial del modelo 2014: si Honda cambió algo ese año, aquí no aparece."
+}
