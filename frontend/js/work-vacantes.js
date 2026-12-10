@@ -118,7 +118,7 @@ const WorkVacantes = (() => {
       ${lista.length ? `<ol class="vb-lista">${lista.slice(0, VISIBLES).map(tarjeta).join('')}</ol>
       ${lista.length > VISIBLES ? `<details class="wk-plegado" data-k="vac:resto"><summary>Ver las otras ${lista.length - VISIBLES}</summary><ol class="vb-lista" start="${VISIBLES + 1}">${lista.slice(VISIBLES).map((v, i) => tarjeta(v, i + VISIBLES)).join('')}</ol></details>` : ''}`
       : '<p class="wk-fold-nota">Hoy no hay vacantes del rol en las fuentes. Usa las búsquedas de LinkedIn de abajo.</p>'}
-      <p class="wk-fold-nota">Salen de ${fuentes}. Solo entran cargos de implementación, automatización de procesos o IA en operaciones.</p>
+      <p class="wk-fold-nota">Fuentes: ${fuentes}. Solo entran cargos de implementación, automatización de procesos o IA en operaciones.</p>
       <details class="wk-plegado" data-k="vac:como"><summary>Cómo se ordenan</summary>
         <p class="wk-fold-nota">Encaje = (habilidades que ya tienes + la mitad de las que estás aprendiendo) ÷ habilidades que pide la oferta. Si la oferta nombra menos de ${MIN_PIDE}, se divide entre ${MIN_PIDE}: un texto corto no te hace encajar al 100 %. A igual encaje van primero las que no son senior y las más nuevas.
         «Ya la tienes» es lo que el mapa del rol anota en tu perfil o una ruta terminada; «la estás aprendiendo», una ruta empezada (o el inglés, en progreso). En el radar, las habilidades se buscan con reglas en el texto que publica la fuente: pueden faltar algunas. En LinkedIn se leyeron a mano el ${M ? fecha(M.fecha) : '—'}.</p>
