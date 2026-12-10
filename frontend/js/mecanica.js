@@ -6,7 +6,7 @@ const MEC = (() => {
     plateado: ['#f1f3f5', '#b3b9c0', '#6c737b'],
     negro:    ['#5d6066', '#27292d', '#0a0a0b'],
   };
-  let D = null, svg = null, vbBase = null, anim = 0, elegida = null, rayosAntes = null;
+  let D = null, C = null, svg = null, vbBase = null, anim = 0, elegida = null, rayosAntes = null;
 
   function motor(color){
     const c = MOTOR[color] || MOTOR.plateado, r = document.documentElement.style;
@@ -69,6 +69,13 @@ const MEC = (() => {
       ['arreglar', 'mejorar', 'modificar'].forEach((k, i) => {
         h += `<div class="panel" data-panel="${k}" ${i ? 'hidden' : ''}>${lista(p[k], p.pendiente || 'Nada que agregar por ahora.')}</div>`;
       });
+      const compra = comprasDe(id);
+      if (compra.length){
+        h += `<h3>Dónde comprar</h3><ul class="comprar">${compra.map(it => {
+          const b = it.ops[0];
+          return `<li><b>${esc(it.nombre)}</b>${b ? ` · ${esc(b.nivel)}: <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.precio)} en ${esc(b.tienda)}</a>` : ''}</li>`;
+        }).join('')}</ul><button type="button" class="ir-comprar" data-comprar="${esc(id)}">Ver todas las opciones</button>`;
+      }
       if (p.fabrica && p.fabrica.length){
         h += `<h3>Datos de fábrica</h3><p class="fuente">${esc(D.nota_fabrica || '')}</p><table class="fabrica"><tbody>${p.fabrica.map(f =>
           `<tr><th>${esc(f.dato)}</th><td>${f.valor == null ? '<span class="vacio">Sin fuente todavía</span>' : esc(f.valor) + fuente(f.fuente, f.pag)}</td></tr>`).join('')}</tbody></table>`;
@@ -131,6 +138,7 @@ const MEC = (() => {
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && elegida) soltar(); });
     $('#cerrar').addEventListener('click', soltar);
     $('#ficha').addEventListener('click', e => {
+      const c = e.target.closest('[data-comprar]'); if (c){ irComprar(c.dataset.comprar); return; }
       const b = e.target.closest('[data-tab]'); if (!b) return;
       $('#ficha').querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
       $('#ficha').querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab);
@@ -152,6 +160,60 @@ const MEC = (() => {
     });
   }
 
+  const comprasDe = id => C ? C.grupos.flatMap(g => g.items).filter(it => it.pieza === id) : [];
+  const nivCls = n => n === 'Mejor' ? 'mejor' : n === 'Tipo original' ? 'orig' : '';
+  const video = v => v ? `<span class="video">Tutorial: <a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.t)}</a> (${esc(v.canal)}, YouTube)</span>` : '';
+
+  function tienda(grupo){
+    $('#compFiltros').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.g === grupo)));
+    const g = C.grupos.find(x => x.id === grupo) || C.grupos[0];
+    $('#compLista').innerHTML = g.items.map(it => `<article class="etiqueta">
+      <h3>${esc(it.nombre)}</h3><p class="buscar">${esc(it.buscar)}</p>
+      ${it.ops.length ? it.ops.map(o => `<div class="op"><span class="niv ${nivCls(o.nivel)}">${esc(o.nivel)}</span>
+        <span class="tit">${esc(o.t)}</span><span class="pre">${esc(o.precio)}</span>
+        <span class="donde">${esc(o.tienda)} · ${esc(C.corte)}</span>
+        <a href="${esc(o.url)}" target="_blank" rel="noopener">Ver y comprar</a>
+        ${o.nota ? `<span class="nt">${esc(o.nota)}</span>` : ''}</div>`).join('')
+        : '<p class="sin">Sin opción publicada en línea: pídela en un almacén Honda.</p>'}
+      ${it.ojo ? `<p class="ojo">${esc(it.ojo)}</p>` : ''}${video(it.tutorial)}
+      ${it.pieza ? `<button type="button" data-ir="${esc(it.pieza)}">Ver la pieza en la moto</button>` : ''}</article>`).join('');
+  }
+
+  function mantenimiento(){
+    const M = C.mantenimiento, hechas = (() => { try { return JSON.parse(localStorage.getItem('mec_mant')) || {}; } catch { return {}; } })();
+    $('#mantNota').textContent = M.nota + ' ' + M.marcas;
+    const fila = (t, k) => { const id = k + ':' + t.tarea, f = hechas[id];
+      return `<li class="${f ? 'hecha' : ''}" data-id="${esc(id)}"><input type="checkbox" aria-label="Hecho: ${esc(t.tarea)}" ${f ? 'checked' : ''}>
+        <b>${esc(t.tarea)}</b><span class="cada">${esc(t.cada)}</span>${t.honda ? `<span class="cada honda">Honda: ${esc(t.honda)}</span>` : ''}
+        <p>${esc(t.como)}</p>${t.ojo ? `<p class="ojo">${esc(t.ojo)}</p>` : ''}
+        <span class="fuente">${/general|propietario/i.test(t.pag) ? esc(t.pag) : 'Manual de taller Honda, ' + esc(t.pag)}${f ? ' · hecho el ' + esc(f) : ''}</span>
+        ${video(t.video)}${t.pieza ? `<button type="button" data-ir="${esc(t.pieza)}">Ver la pieza</button>` : ''}</li>`; };
+    $('#mantTu').innerHTML = M.tu.map(t => fila(t, 'tu')).join('');
+    $('#mantMec').innerHTML = M.mecanico.map(t => fila(t, 'mec')).join('');
+    $('#mant').addEventListener('change', e => {
+      const li = e.target.closest('li'); if (!li) return;
+      if (e.target.checked) hechas[li.dataset.id] = new Date().toLocaleDateString('es-CO'); else delete hechas[li.dataset.id];
+      try { localStorage.setItem('mec_mant', JSON.stringify(hechas)); } catch {}
+      mantenimiento();
+    }, { once: true });
+  }
+
+  function irComprar(pieza){
+    const g = C.grupos.find(x => x.items.some(it => it.pieza === pieza));
+    if (!g) return; tienda(g.id);
+    const art = [...$('#compLista').children].find(a => a.querySelector(`[data-ir="${CSS.escape(pieza)}"]`));
+    (art || $('#comprar')).scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+
+  function compras(){
+    if (!C){ $('#comprar').hidden = true; $('#mant').hidden = true; return; }
+    $('#compFuente').textContent = C.fuente;
+    $('#compFiltros').innerHTML = C.grupos.map(g => `<button type="button" role="tab" data-g="${esc(g.id)}">${esc(g.nombre)}</button>`).join('');
+    $('#compFiltros').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) tienda(b.dataset.g); });
+    tienda(C.grupos[0].id);
+    mantenimiento();
+  }
+
   function bloques(){
     const g = D.diagnostico, hechas = (() => { try { return JSON.parse(localStorage.getItem('mec_diag')) || {}; } catch { return {}; } })();
     $('#sintoma').textContent = g.sintoma;
@@ -168,12 +230,14 @@ const MEC = (() => {
       li.classList.toggle('hecha', e.target.checked);
       try { localStorage.setItem('mec_diag', JSON.stringify(hechas)); } catch {}
     });
-    $('#necesita').innerHTML = D.necesita.map(n => `<li><b>${esc(n.que)}</b><span>${esc(n.por_que)}</span><em>Por investigar</em>
-      <button type="button" data-ir="${esc(n.pieza)}">Ver la pieza</button></li>`).join('');
+    $('#necesita').innerHTML = D.necesita.map(n => { const k = comprasDe(n.pieza).reduce((a, it) => a + it.ops.length, 0);
+      return `<li><b>${esc(n.que)}</b><span>${esc(n.por_que)}</span><em>${k ? k + ' opciones de compra' : 'Sin opción en línea todavía'}</em>
+      <button type="button" data-ir="${esc(n.pieza)}">Ver la pieza</button>${k ? ` · <button type="button" data-comprar="${esc(n.pieza)}">Ver opciones</button>` : ''}</li>`; }).join('');
     $('#original').innerHTML = D.tu_moto.original.map(x => `<li>${esc(x)}</li>`).join('');
     $('#cambiado').innerHTML = D.tu_moto.cambiado.map(x => `<li>${esc(x)}</li>`).join('');
     $('#tuFuente').textContent = D.tu_moto.fuente;
     document.querySelectorAll('.bloque').forEach(b => b.addEventListener('click', e => {
+      const c = e.target.closest('[data-comprar]'); if (c){ irComprar(c.dataset.comprar); return; }
       const x = e.target.closest('[data-ir]'); if (!x) return;
       elegir(x.dataset.ir); $('#escenario').scrollIntoView({behavior: 'smooth', block: 'start'});
     }));
@@ -187,11 +251,12 @@ const MEC = (() => {
         fetch('data/mecanica/piezas.json').then(r => { if (!r.ok) throw new Error('json ' + r.status); return r.json(); }),
       ]);
       D = datos;
+      C = await fetch('data/mecanica/compras.json').then(r => r.ok ? r.json() : null).catch(() => null);
       $('#lienzo').innerHTML = txt;
       svg = $('#lienzo svg');
       vbBase = svg.getAttribute('viewBox').split(' ').map(Number);
       svg.querySelectorAll('.pieza').forEach(g => g.setAttribute('aria-label', (D.piezas[g.dataset.pieza] || {}).nombre || g.dataset.pieza));
-      cablear(); indice(); bloques();
+      cablear(); indice(); compras(); bloques();
     } catch (err){
       $('#lienzo').innerHTML = `<p class="cargando">No se pudo cargar la moto (${esc(err.message)}). Recarga la página.</p>`;
     }

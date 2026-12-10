@@ -32,6 +32,12 @@
   fuego» (Honda dice mezcla pobre), avisos de seguridad en gasolina, escape, cadena, freno trasero y líquido DOT 3/4, batería por
   versión (YTX5L-BS eléctrico / YTX4L-BS patada, pág. 1-9), fusible 1-9, rayos X que no volvía a su estado.
 - No toca `cloud-sync.js`: `mec_motor` y `mec_diag` son locales. Sus fotos quedan fuera del repo (`.claude/mecanica/fotos-miguel/`).
+- **Fase 2 (misma tarde):** `data/mecanica/compras.json` + secciones **«Qué comprar y dónde»** (6 grupos, 40 piezas, 64 opciones
+  con nivel Mejor / Calidad-precio / Tipo original, precio en pesos, tienda, enlace directo y tutorial de YouTube) y **«Mantenimiento»**
+  (16 tareas «Lo haces tú» y 12 «Lo hace un mecánico», con intervalos del plan Honda pág. 3-2 y las marcas * y ** de Honda; casillas
+  en `mec_mant`, local). La ficha de cada pieza muestra «Dónde comprar». Los subagentes de compras chocaron con 403 en Mercado Libre:
+  los precios se sacaron **del Chrome de Miguel** (resultados de búsqueda de ML del 10-dic, compatibilidad según el vendedor). Sin
+  opción en línea: comando izquierdo y empaque de escape para XR 125 L; guayas «mejores que la original» no publicadas.
 - **Pendiente:** regla `.claude/rules/20-mec.md` (esta sesión no puede escribir en `.claude/`; el texto está en las notas de la sesión
   `20-MEC-regla-para-.claude-rules-20-mec.md`); vistas **lado derecho** y **manubrio**; **fase 2 de compras** (en curso: mejor opción
   para cada pieza con enlaces de compra en Colombia, tutoriales y foros).

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/mecanica.css?v=4">
+<link rel="stylesheet" href="css/mecanica.css?v=5">
 </head>
 <body>
 <header class="cabeza">
@@ -61,6 +61,22 @@
   <ul class="necesita" id="necesita"></ul>
 </section>
 
+<section class="bloque" id="comprar" aria-labelledby="compTit">
+  <h2 id="compTit">Qué comprar y dónde</h2>
+  <p class="nota" id="compFuente"></p>
+  <div class="filtros" id="compFiltros" role="tablist" aria-label="Grupos de repuestos"></div>
+  <div class="tienda" id="compLista"></div>
+</section>
+
+<section class="bloque" id="mant" aria-labelledby="mantTit">
+  <h2 id="mantTit">Mantenimiento</h2>
+  <p class="nota" id="mantNota"></p>
+  <div class="dos mant">
+    <div><h3>Lo haces tú</h3><ul class="tareas" id="mantTu"></ul></div>
+    <div><h3>Lo hace un mecánico</h3><ul class="tareas" id="mantMec"></ul></div>
+  </div>
+</section>
+
 <section class="bloque" aria-labelledby="tuTit">
   <h2 id="tuTit">Tu moto: lo original y lo cambiado</h2>
   <div class="dos"><div><h3>De fábrica</h3><ul id="original"></ul></div><div><h3>Cambiado</h3><ul id="cambiado"></ul></div></div>
@@ -72,6 +88,6 @@
   <div id="indice"></div>
 </section>
 
-<script src="js/mecanica.js?v=5"></script>
+<script src="js/mecanica.js?v=6"></script>
 </body>
 </html>

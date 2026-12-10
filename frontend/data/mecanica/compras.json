@@ -1,0 +1,1085 @@
+{
+ "corte": "10-dic-2026",
+ "fuente": "Precios y títulos tal como aparecían en los resultados de Mercado Libre Colombia (y Homecenter en un caso) el 10-dic-2026. La compatibilidad la declara cada vendedor: confírmala antes de pagar. Los precios cambian. Lo que dice qué hace mejor a cada tipo de pieza es explicación general; las medidas y referencias de tu moto vienen del manual Honda.",
+ "grupos": [
+  {
+   "id": "electrico",
+   "nombre": "Encendido y eléctrico",
+   "items": [
+    {
+     "pieza": "cdi",
+     "nombre": "CDI",
+     "buscar": "Que diga DC (de corriente continua, alimentado por la batería) y que sea para XR 125 L con arranque eléctrico. Un CDI «racing» sin límite de revoluciones deja subir más el motor; uno AC no le sirve a tu moto.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "CDI racing ajustable XR 125 / CBF 150",
+       "precio": "$170.199",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/cdi-racing-cb/p/MCO2120272471",
+       "nota": "Pregúntale al vendedor si es DC antes de comprar."
+      },
+      {
+       "nivel": "Mejor",
+       "t": "CDI racing ajustable XR 125",
+       "precio": "$185.822",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/cdi-racing-ajustable-xr-125/up/MCOU2406083013",
+       "nota": "Pregúntale al vendedor si es DC antes de comprar."
+      }
+     ],
+     "ojo": "Un CDI ajustable permite adelantar la chispa. Si se adelanta de más, el motor «cascabelea» y se puede dañar el pistón: ajústalo con un mecánico."
+    },
+    {
+     "pieza": "bobina",
+     "nombre": "Bobina de alta",
+     "buscar": "Una bobina racing da una chispa más fuerte; sirve sobre todo con el kit 190 y un CDI racing.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Bobina racing 2 pines CB190R / XR 150 L",
+       "precio": "$83.214",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/bobina-racing-2-pin-cb190r-cb110-wawe-c125-xr-150l/up/MCOU2686601230"
+      },
+      {
+       "nivel": "Tipo original",
+       "t": "Bobina de alta Honda XR 125 L",
+       "precio": "$45.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/bobina-de-alta-honda-xr125l-xr125-xr-125/up/MCOU2987237763"
+      }
+     ]
+    },
+    {
+     "pieza": "bujia",
+     "nombre": "Bujía",
+     "buscar": "Iridio de NGK: el electrodo fino de iridio da una chispa más fuerte y dura más que la de níquel. CPR7 es la normal de fábrica; CPR8 es más fría, para uso exigente (manual del propietario).",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "NGK CPR8EAIX-9 Iridium",
+       "precio": "$39.900",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/bujia-cpr8eaix-9-iridium-honda-nxr150-cg125-cg150/up/MCOU2406159987"
+      },
+      {
+       "nivel": "Mejor",
+       "t": "NGK CPR7EAIX-9 Iridium IX",
+       "precio": "$136.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/bujia-ngk-cpr7eaix-9-iridium-ix-alto-rendimiento/up/MCOU2427411675",
+       "nota": "El precio varía mucho entre vendedores; compara."
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "NGK CPR8EA-9 (níquel)",
+       "precio": "$12.900",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/bujia-ngk-cpr8ea-honda-nxr150-cg150-honda-190-yamaha/up/MCOU5253899963"
+      }
+     ],
+     "tutorial": null
+    },
+    {
+     "pieza": "bateria",
+     "nombre": "Batería",
+     "buscar": "Si tu moto prende con botón, la referencia es YTX5L-BS. Las de litio (LiFePO4) pesan menos y aguantan más tiempo quietas; las de gel no se riegan.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Hibari litio LFPX5L (equivale a YTX5L-BS), anunciada para XR 150 L",
+       "precio": "$204.700",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/bateria-hibari-litio-ytx5l-bs-lfpx5l-honda-xr-150l/up/MCOU2476545193"
+      },
+      {
+       "nivel": "Mejor",
+       "t": "Yuasa YTX5L-BS",
+       "precio": "$443.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/bateria-yuasa-ytx5l-bs-para-motocicletas/up/MCOU2658279162",
+       "nota": "Precio alto en este vendedor: compara antes."
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Tessla Ion Ultra (para motos con YTX5L)",
+       "precio": "$123.165",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/bateria-tvs-raider-125-fi-carburada-tessla-ion-ultra/up/MCOU3250754792",
+       "nota": "Confirma con el vendedor que trae la medida YTX5L-BS."
+      }
+     ],
+     "ojo": "Litio: antes de ponerla, mide con un multímetro que el regulador cargue a no más de unos 15 V. Un regulador dañado mata una batería de litio."
+    },
+    {
+     "pieza": "regulador",
+     "nombre": "Regulador rectificador",
+     "buscar": "Los reguladores MOSFET se calientan menos y cargan más parejo que los de diodos de fábrica.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Regulador MOSFET mejorado (tipo Shindengen) ×2",
+       "precio": "$136.758",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/2x-regulatorrectifier-upgraded-version-for-shindengen-mosfe/p/MCO2063120595",
+       "nota": "Universal: hay que adaptar el conector. Trabajo de mecánico o electricista."
+      },
+      {
+       "nivel": "Tipo original",
+       "t": "Regulador rectificador Honda XR 125 L",
+       "precio": "$74.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/regulador-rectificador-honda-xr-125l/up/MCOU2666802413"
+      }
+     ]
+    },
+    {
+     "pieza": "rele-direccionales",
+     "nombre": "Relé de direccionales para LED",
+     "buscar": "Con direccionales LED el relé de fábrica parpadea muy rápido. Uno electrónico «para LED» lo corrige.",
+     "ops": [
+      {
+       "nivel": "Calidad-precio",
+       "t": "Relé flasher 2 pines para LED, ajustable",
+       "precio": "$9.889",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/rele-flasher-2-pines-moto-direccionales-led-ajustable/up/MCOU3110927305"
+      }
+     ],
+     "tutorial": {
+      "t": "Cómo instalar flasher o relé para direccionales LED",
+      "url": "https://www.youtube.com/watch?v=3rpdzQVqyZQ",
+      "canal": "Traveliando y Bayron & Juli"
+     }
+    },
+    {
+     "pieza": "pito",
+     "nombre": "Pito",
+     "buscar": "Los pitos de caracol suenan más fuerte y más claro que el de disco de fábrica. Si pones dos, conviene un relé para no forzar el comando.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Par de cornetas Hella para moto",
+       "precio": "$65.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/pitos-cornetas-hella-par-moto/up/MCOU2435375872"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Kit pito caracol doble 12 V, 115 dB",
+       "precio": "$68.900",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/kit-pito-caracol-claxon-dobles-bocinas-12v-115db-carro-moto/up/MCOU5699234062"
+      }
+     ]
+    },
+    {
+     "pieza": "comando",
+     "nombre": "Comando izquierdo (luces, direccionales, pito)",
+     "buscar": "No encontré en Mercado Libre un comando izquierdo publicado para XR 125 L. Pídelo en un almacén Honda con la referencia de tu moto, o pregunta por el de XR 150 L.",
+     "ops": []
+    },
+    {
+     "pieza": "tablero",
+     "nombre": "Tablero digital (velocímetro y tacómetro)",
+     "buscar": "Tu moto no traía tacómetro. Los tableros digitales de XR 150 L traen las dos cosas; para que el tacómetro marque, necesita la señal del cable de la bobina o del CDI.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Tacómetro-velocímetro digital XR 150 con medidor XR 190",
+       "precio": "$191.646",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/tacometro-velocimetro-digital-honda-xr150-con-medidor-xr190/up/MCOU2483814827"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Tablero velocímetro-tacómetro Honda XR 150 L",
+       "precio": "$129.950",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/tablero-velocimetro-tacometro-honda-xr150l-xr150-xr-150/up/MCOU2515043293"
+      }
+     ],
+     "ojo": "Es de XR 150 L: la base y el conector pueden necesitar adaptación en una XR 125 L."
+    }
+   ]
+  },
+  {
+   "id": "motor",
+   "nombre": "Motor y gasolina",
+   "items": [
+    {
+     "pieza": "carburador",
+     "nombre": "Carburador",
+     "buscar": "Para un kit 190 los foros usan carburadores más grandes que el de fábrica (20 mm): PZ27 o Keihin PE28. Más grande no es mejor solo: hay que cambiar chiclés y a veces la toma (manifold).",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Carburador Nibbi PE28 (28 mm) con brida",
+       "precio": "$405.742",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/carburador-nibbi-pe28-28-mm-para-motores-de-motocicletas/up/MCOU5009552764"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Carburador PZ27 tipo original XR 150 L",
+       "precio": "$129.199",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/carburador-xr150l-xr-150-l-azul-pz27-pz-27-tipo-original/up/MCOU5756672150"
+      }
+     ],
+     "ojo": "Un carburador grande con chiclés pequeños deja la mezcla pobre: más fuego y más calor. La carburación del kit hazla con un mecánico.",
+     "tutorial": {
+      "t": "Honda XR 125 / XR 150: sacar y limpiar carburador (moto parada mucho tiempo)",
+      "url": "https://www.youtube.com/watch?v=zX_mfko6KV8",
+      "canal": "Pablo Vinci Motos"
+     }
+    },
+    {
+     "pieza": "filtro-aire",
+     "nombre": "Filtro de aire",
+     "buscar": "El de fábrica es de papel viscoso: no se lava, se cambia (manual de taller pág. 3-4). Un filtro original nuevo es la opción segura.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Filtro de aire original Honda XR 150 L / XR 125",
+       "precio": "$52.217",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/filtro-aire-original-honda-xr-150l-xr150-xr-125-brio/up/MCOU3427486951",
+       "nota": "Confirma con el vendedor que encaja en la XR 125 L."
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Filtro de aire XR 125 / XR 150 L tipo original",
+       "precio": "$40.755",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/filtro-de-aire-xr125-xr-150l-tipo-original/up/MCOU2431290361"
+      }
+     ]
+    },
+    {
+     "pieza": "carter",
+     "nombre": "Aceite de motor",
+     "buscar": "Honda pide 10W-30, API SG o superior, JASO MA; 1,0 L al cambiar (manual de taller pág. 1-5). Motul 7100 es sintético y cumple JASO MA2.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Motul 7100 10W-30 sintético, 1 L",
+       "precio": "$65.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/motul-7100-aceite-motor-10w30-1l-fs/p/MCO66445045"
+      },
+      {
+       "nivel": "Mejor",
+       "t": "Motul 7100 10W-30, 2 L",
+       "precio": "$154.500",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/aceite-moto-4t-7100-10w30-100-sintetico-motul-2-litros/p/MCO72067684"
+      }
+     ],
+     "tutorial": {
+      "t": "Cambio de aceite Honda XR 125 L (2014)",
+      "url": "https://www.youtube.com/watch?v=xU2R55zNKhc",
+      "canal": "J.C."
+     }
+    },
+    {
+     "pieza": "cilindro",
+     "nombre": "Pintura negra para el motor",
+     "buscar": "Pintura de alta temperatura para motor, no la de exosto. El acabado satinado o mate disimula mejor las imperfecciones.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "VHT pintura de motor alta temperatura, negro satinado",
+       "precio": "$582.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/pintura-motor-vht-alta-temperatura-negro-satinado-11-oz-aer/up/MCOU2411572211",
+       "nota": "Importada; precio muy alto en este vendedor."
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Uduke aerosol negro mate alta temperatura, 400 ml",
+       "precio": "$47.096",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/aerosol-uduke-negro-mate-alta-temperatura-400ml-secado-rapido-resistente/p/MCO37123305"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Montana Colors alta temperatura negro BBQ, 400 ml",
+       "precio": "$41.900",
+       "tienda": "Homecenter",
+       "url": "https://www.homecenter.com.co/homecenter-co/product/909002/aerosol-alta-temperatura-negro-bbq/909002/",
+       "nota": "Es de parrilla; la página no dice cuánta temperatura aguanta."
+      }
+     ],
+     "ojo": "Desengrasa bien, lija suave, tapa con cinta lo que no se pinta y aplica capas delgadas. Deja curar según la lata antes de prender la moto.",
+     "tutorial": {
+      "t": "Pintar motor con aerosol: pintura de alta temperatura",
+      "url": "https://www.youtube.com/watch?v=M7wFmz1i06Y",
+      "canal": "Armando Ovalle"
+     }
+    },
+    {
+     "pieza": "escape",
+     "nombre": "Empaque del escape",
+     "buscar": "Si entra aire por la unión del escape con el motor, aumentan las explosiones y el fuego. Un empaque nuevo es barato y se cambia en minutos.",
+     "ops": [],
+     "ojo": "No encontré en Mercado Libre el empaque publicado para XR 125 L (salió el de XR 250). Pídelo en un almacén Honda."
+    }
+   ]
+  },
+  {
+   "id": "arrastre",
+   "nombre": "Arrastre, clutch y guayas",
+   "items": [
+    {
+     "pieza": "cadena",
+     "nombre": "Cadena",
+     "buscar": "Una cadena con o-ring guarda la grasa adentro y dura más que la sencilla de fábrica. Tu moto usa 428 de 130 eslabones (manual pág. 1-8); las de 132 se cortan a la medida.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Cadena DID O-ring 428V × 132, dorada",
+       "precio": "$260.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/cadena-did-oring-428v-132-dorada/up/MCOU2961599261"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Cadena Regina Urban 428 × 132 Honda XR 125 L",
+       "precio": "$148.889",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/cadena-arrastre-regina-urban-428-x-132-honda-xr-125-l/up/MCOU3052000453"
+      }
+     ],
+     "tutorial": {
+      "t": "Cómo tensar y ajustar la cadena Honda XR 150 / XR 125",
+      "url": "https://www.youtube.com/watch?v=W9KuaBtHExM",
+      "canal": "Pablo Vinci Motos"
+     }
+    },
+    {
+     "pieza": "corona",
+     "nombre": "Kit de arrastre (cadena, piñón y corona)",
+     "buscar": "Piñón, corona y cadena se cambian juntos. De fábrica es 16/51 (manual pág. 1-4). Los kits publicados traen otras relaciones (17/52, 17/54): cambian la fuerza y la velocidad final.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Kit arrastre Choho XR 125 – XR 150, 428HS-132",
+       "precio": "$120.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/kit-arrastre-choho-honda-xr125-xr150-speed48t17t-428hs-132l/up/MCOU3722943221",
+       "nota": "Relación 48/17: más velocidad, menos fuerza al arrancar."
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Kit arrastre XR 150 L / XR 125 L Spartan 17×52",
+       "precio": "$56.100",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/kit-arrastre-xr-150l-xr-125l-17x52-428h-132-spartan/up/MCOU2418159226"
+      }
+     ]
+    },
+    {
+     "pieza": "manubrio",
+     "nombre": "Guaya del acelerador",
+     "buscar": "No encontré guayas de mejor calidad (con funda de teflón) publicadas para XR 125 L: las que hay son de reemplazo. Pídela en un almacén Honda si quieres la original.",
+     "ops": [
+      {
+       "nivel": "Tipo original",
+       "t": "Guaya acelerador XR 125 L / XR 150 L",
+       "precio": "$38.855",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/cable-guaya-acelerador-xr125l-xr-150l/up/MCOU2430348048"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Guaya acelerador Cassarella Honda XR 125 L",
+       "precio": "$11.435",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/guaya-cassarella-acelerador-honda-xr125l/up/MCOU3797396820"
+      }
+     ],
+     "ojo": "Juego del acelerador: de 2 a 6 mm (manual de taller pág. 3-3). Gira el manubrio a los dos lados con el motor prendido: si sube el ralentí, la guaya está mal puesta."
+    },
+    {
+     "pieza": "manubrio",
+     "nombre": "Guaya del clutch",
+     "buscar": "Igual que la del acelerador: no encontré una versión mejorada para XR 125 L.",
+     "ops": [
+      {
+       "nivel": "Tipo original",
+       "t": "Guaya de clutch XR 125 L",
+       "precio": "$50.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/guaya-de-clutch-xr125l-ws/up/MCOU3827892491"
+      }
+     ]
+    },
+    {
+     "pieza": "carter",
+     "nombre": "Discos de clutch",
+     "buscar": "Con el kit 190 el clutch trabaja más. Si al acelerar sube el motor pero la moto no avanza, el clutch está patinando.",
+     "ops": [
+      {
+       "nivel": "Calidad-precio",
+       "t": "Discos de clutch Endurance XR 125 L (×5)",
+       "precio": "$63.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/discos-clutch-xr-125l-xr125l-endurance-x5/up/MCOU3361682171"
+      }
+     ]
+    },
+    {
+     "pieza": "cadena",
+     "nombre": "Guía de la cadena",
+     "buscar": "El plástico que protege el basculante del roce de la cadena. Se revisa en cada mantenimiento (manual pág. 3-11).",
+     "ops": [
+      {
+       "nivel": "Tipo original",
+       "t": "Guía protectora de cadena XR 125 L / XR 150 L",
+       "precio": "$40.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/guia-protector-cadena-honda-xr125l-xr150l-xr125-xr150-xr/up/MCOU2385998501"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frenos",
+   "nombre": "Frenos, suspensión y llantas",
+   "items": [
+    {
+     "pieza": "freno-delantero",
+     "nombre": "Pastillas del freno delantero",
+     "buscar": "Las sinterizadas (metálicas) frenan mejor en mojado y duran más. No encontré EBC publicadas para XR 125 L; las que hay son de reemplazo.",
+     "ops": [
+      {
+       "nivel": "Calidad-precio",
+       "t": "Pastillas freno delantero XR 125 L / XR 150 L",
+       "precio": "$46.160",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/pastillas-freno-delantero-xr-125l-xr-150l/p/MCO2106831819"
+      }
+     ],
+     "tutorial": {
+      "t": "Cambiar pastillas de freno (Honda XR 125 – 150)",
+      "url": "https://www.youtube.com/watch?v=iXZRvZ_jF2M",
+      "canal": "Moto Raider ArG"
+     }
+    },
+    {
+     "pieza": "freno-delantero",
+     "nombre": "Líquido de frenos",
+     "buscar": "Honda pide DOT 3 o DOT 4 de un envase sellado. El Motul RBF 660 es de competencia: aguanta más calor que un DOT 4 normal.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Motul RBF 660 Factory Line DOT 4",
+       "precio": "$269.800",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/847205-motul-rbf-660-factory-line-dot-4-100-sintetico-racing/up/MCOU4370349786",
+       "nota": "Para una moto de calle basta un DOT 4 de buena marca y envase sellado."
+      }
+     ]
+    },
+    {
+     "pieza": "freno-delantero",
+     "nombre": "Manguera de freno en malla de acero",
+     "buscar": "No se infla con la presión como la de caucho: el freno se siente más firme. Hay que comprarla con el largo exacto de tu moto.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Manguera de freno trenzada en acero inoxidable",
+       "precio": "$126.559",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/manguera-de-freno-de-moto-y-bicicleta-freno-trenzado-de-acero-inoxidable/up/MCOU5709671507",
+       "nota": "Universal: mide tu manguera antes."
+      }
+     ]
+    },
+    {
+     "pieza": "rueda-trasera",
+     "nombre": "Bandas del freno trasero",
+     "buscar": "Tu freno trasero es de tambor: lleva bandas, no pastillas.",
+     "ops": [
+      {
+       "nivel": "Calidad-precio",
+       "t": "Bandas freno trasero XR 125 L",
+       "precio": "$47.475",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/bandas-de-freno-trasera-xr125-l-xr-125-l/up/MCOU3723127264"
+      }
+     ]
+    },
+    {
+     "pieza": "rueda-delantera",
+     "nombre": "Llantas para rin 17",
+     "buscar": "Con rines de supermoto, la medida la dice el costado de tu llanta actual: mírala antes de comprar. 110/70-17 es una medida común adelante.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Pirelli Diablo Rosso Sport 110/70-17",
+       "precio": "$274.957",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/llanta-11070-17-diablo-rosso-sport-pirelli-tl-54s/p/MCO45430669"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Dunlop GT601 110/70-17",
+       "precio": "$192.077",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/llanta-moto-dunlop-gt601-11070-r17-m-54h/p/MCO53294960"
+      }
+     ],
+     "ojo": "La medida y el ancho deben coincidir con tu rin. Una llanta que no corresponde puede salirse del rin."
+    },
+    {
+     "pieza": "amortiguador",
+     "nombre": "Amortiguador trasero",
+     "buscar": "Los de marca de repuesto para XR 150 L se publican también para otras Honda; confirma que el largo coincide con el tuyo.",
+     "ops": [
+      {
+       "nivel": "Calidad-precio",
+       "t": "Monoshock Vitrix Honda XR 150 L",
+       "precio": "$338.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/monoshock-amortiguador-honda-xr150l-xr-150-l-vitrix/up/MCOU2433273724",
+       "nota": "Es de XR 150 L: confirma el largo y los anclajes de tu XR 125 L."
+      }
+     ]
+    },
+    {
+     "pieza": "horquilla",
+     "nombre": "Rodamientos de la dirección",
+     "buscar": "Si el manubrio «se queda» en el centro o golpea al frenar, están gastados. Honda recomienda que los cambie un taller (pág. 3-17).",
+     "ops": [
+      {
+       "nivel": "Calidad-precio",
+       "t": "Pistas de dirección Revo Honda XR 125 L",
+       "precio": "$71.933",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/revo-pistas-direccion-honda-xr125-xr-125l/up/MCOU2429342563"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "luces",
+   "nombre": "Luces y estética",
+   "items": [
+    {
+     "pieza": "stop",
+     "nombre": "Stop LED",
+     "buscar": "Un stop LED integrado al guardabarros prende más rápido y se ve moderno. La ley exige luz trasera encendida siempre (Ley 769 de 2002, art. 96).",
+     "ops": [
+      {
+       "nivel": "Calidad-precio",
+       "t": "Stop LED integrado guardabarro trasero enduro",
+       "precio": "$45.900",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/stop-led-integrado-guardabarro-trasero-enduro-moto/up/MCOU3069662535"
+      },
+      {
+       "nivel": "Tipo original",
+       "t": "Stop Honda XR 150 L",
+       "precio": "$44.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/stop-honda-xr-150-l-nxr-125-bros-xr150-nxr125/up/MCOU2433492294"
+      }
+     ]
+    },
+    {
+     "pieza": "direccionales",
+     "nombre": "Direccionales LED",
+     "buscar": "Las secuenciales se ven modernas. Con LED necesitas el relé para LED.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Direccionales LED de lujo, doble color, secuenciales (par)",
+       "precio": "$24.900",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/direccionales-led-de-lujo-par-doble-color-secuencial/up/MCOU2411196136"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Direccionales LED lineales (×4)",
+       "precio": "$43.900",
+       "tienda": "Mercado Libre",
+       "url": "https://articulo.mercadolibre.com.co/MCO-600421056-direccionales-led-lineal-x4-unidades--_JM"
+      }
+     ],
+     "tutorial": {
+      "t": "Cómo instalar tus direccionales LED fácil",
+      "url": "https://www.youtube.com/watch?v=mTnoSl1tRFM",
+      "canal": "MOTOSERVICIO MENDOZA"
+     }
+    },
+    {
+     "pieza": "farola",
+     "nombre": "Farola LED",
+     "buscar": "Una farola LED alumbra más y gasta menos. Las de XR 150 L son las más cercanas a tu moto.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Farola XR 150 L LED",
+       "precio": "$190.400",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/farola-xr-150l-led/up/MCOU5157917084"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Bombillo LED H4 Philips para moto",
+       "precio": "$82.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/bombillo-led-h4-philips-original-moto/up/MCOU3273463425",
+       "nota": "Confirma que tu farola usa bombillo H4."
+      }
+     ],
+     "ojo": "Alinea la luz después de cambiarla (manual pág. 3-15): una luz muy alta encandila a los demás."
+    },
+    {
+     "pieza": "placa",
+     "nombre": "Porta placa y sliders",
+     "buscar": "Kits hechos para XR 125 – 150 que ya traen soporte de placa.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Kit porta placa, sliders, pechera y quilla XR 125-150",
+       "precio": "$314.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/xr-125-150-kit-porta-placa-sliders-pechera-quilla/up/MCOU3905088636"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Kit sliders y porta placa XR 125-150",
+       "precio": "$150.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/xr-125-150-kit-sliders-porta-placa/up/MCOU3893777179"
+      }
+     ]
+    },
+    {
+     "pieza": "tanque",
+     "nombre": "Calcomanías",
+     "buscar": "Las laminadas aguantan más el sol y la gasolina.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Calcomanías tipo original Honda XR 125 L laminadas",
+       "precio": "$60.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/calcomanias-tipo-original-honda-xr-125l-laminadas/up/MCOU3967204333"
+      }
+     ]
+    },
+    {
+     "pieza": "manubrio",
+     "nombre": "Maniguetas abatibles",
+     "buscar": "Si la moto cae, la manigueta abatible se dobla en vez de partirse; las ajustables acomodan la distancia a tu mano.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Maniguetas ajustables para Honda XR 125",
+       "precio": "$125.000",
+       "tienda": "Mercado Libre",
+       "url": "https://articulo.mercadolibre.com.co/MCO-554898304-maniguetas-ecualizables-para-honda-xr-125-_JM"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Maniguetas de lujo abatibles Honda XR 150",
+       "precio": "$120.000",
+       "tienda": "Mercado Libre",
+       "url": "https://articulo.mercadolibre.com.co/MCO-951186592-maniguetas-de-lujo-honda-xr-150-abatibles-_JM"
+      }
+     ]
+    },
+    {
+     "pieza": "manubrio",
+     "nombre": "Puño acelerador rápido",
+     "buscar": "Gira menos para abrir todo el acelerador. Es para pista; en ciudad exige más cuidado.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Puño acelerador rápido Four-Stroke para Honda XR",
+       "precio": "$118.296",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/puno-acelerador-rapido-four-stroke-para-honda-xr-tornado-circuit/up/MCOU4194702834",
+       "nota": "Anunciado para XR Tornado: confirma que encaja en tu manubrio."
+      }
+     ]
+    },
+    {
+     "pieza": "manubrio",
+     "nombre": "Cortavientos (protectores de manos)",
+     "buscar": "Protegen las maniguetas y las manos en una caída.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Hand saver XR 125 L con base",
+       "precio": "$119.880",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/hand-saver-para-moto-xr-125l-cinta-roja-con-base/up/MCOU5271839870"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Cortavientos Nitrus XR 125 L con base",
+       "precio": "$115.990",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/cortavientos-nitrus-xr-125l-cinta-roja-con-base/up/MCOU5271669216"
+      }
+     ]
+    },
+    {
+     "pieza": "manubrio",
+     "nombre": "Espejos",
+     "buscar": "La ley exige usarlos (art. 96). Los abatibles se doblan en vez de romperse.",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Espejo abatible tipo enduro con base metálica",
+       "precio": "$128.900",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/espejo-abatible-tipo-enduro-con-base-metalica/p/MCO2094074364"
+      },
+      {
+       "nivel": "Calidad-precio",
+       "t": "Espejo tipo enduro triangular (par)",
+       "precio": "$77.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/espejo-tipo-enduro-triangular-par-para-moto/up/MCOU6219159115"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "herramientas",
+   "nombre": "Herramientas para hacerlo tú",
+   "items": [
+    {
+     "pieza": null,
+     "nombre": "Juego de copas y rachet",
+     "buscar": "Lo básico para casi todo el mantenimiento.",
+     "ops": [
+      {
+       "nivel": "Calidad-precio",
+       "t": "Juego de copas y rachet Doberman, 40 piezas",
+       "precio": "$25.704",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/juego-de-raches-y-copas-doberman-40-piezas-acero-cromado-mecanica/p/MCO39130447"
+      },
+      {
+       "nivel": "Mejor",
+       "t": "Juego de copas, 108 piezas",
+       "precio": "$112.126",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/juego-de-crique-108-piezas-copas-reparacion-carro-moto-color-plateado/p/MCO37243387"
+      }
+     ]
+    },
+    {
+     "pieza": null,
+     "nombre": "Multímetro",
+     "buscar": "Para medir la batería y la carga del regulador.",
+     "ops": [
+      {
+       "nivel": "Calidad-precio",
+       "t": "Multímetro UNI-T UT33C+",
+       "precio": "$61.050",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/multimetro-digital-uni-t-ut33c-600v-acdc-medicion-de-temperatura-cat-ii-600v/p/MCO22558819"
+      }
+     ]
+    },
+    {
+     "pieza": null,
+     "nombre": "Lubricante de cadena",
+     "buscar": "Para cadena con o-ring usa lubricante de cadena para o-ring o aceite de transmisión 80-90 (manual pág. 3-9).",
+     "ops": [
+      {
+       "nivel": "Mejor",
+       "t": "Lubricante de cadena Motul C1 / Elf Chain Lube",
+       "precio": "$113.208",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/lubricante-de-cadena-moto-elf-chain-lube-y-motul-c1/up/MCOU3206652621"
+      }
+     ]
+    },
+    {
+     "pieza": null,
+     "nombre": "Limpiador de carburador",
+     "buscar": "En aerosol; úsalo con el motor frío y en un lugar ventilado.",
+     "ops": [
+      {
+       "nivel": "Calidad-precio",
+       "t": "Limpiador de carburador Simoniz",
+       "precio": "$28.557",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/aerosol-limpiador-partes-carburador-cuerpo-mariposa-simoniz/up/MCOU5878051344"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "mantenimiento": {
+  "nota": "Plan de mantenimiento de Honda (manual de taller XR125L 2012, pág. 3-2). Honda pide hacerlo más seguido si andas en lluvia, polvo, a fondo o fuera de carretera, y con el kit 190 el motor trabaja más: toma los kilómetros como un máximo.",
+  "marcas": "Honda marca con * lo que debe hacer un taller salvo que tengas herramientas y conocimiento, y con ** lo que por seguridad recomienda dejarle siempre al taller.",
+  "tu": [
+   {
+    "tarea": "Revisión antes de salir",
+    "cada": "Cada vez que la vayas a usar",
+    "como": "Mira llantas, frenos, luces, pito, aceite y cadena. Toma 5 minutos.",
+    "pag": "Manual del propietario, revisión antes de conducir",
+    "pieza": null
+   },
+   {
+    "tarea": "Lubricar y tensionar la cadena",
+    "cada": "Cada 1.000 km",
+    "como": "Holgura de 20 a 30 mm en el punto medio. Lubricante para o-ring o aceite de transmisión 80-90.",
+    "pag": "Págs. 1-8 y 3-9",
+    "pieza": "cadena",
+    "video": {
+     "t": "Cómo tensar y ajustar la cadena Honda XR 150 / XR 125",
+     "url": "https://www.youtube.com/watch?v=W9KuaBtHExM",
+     "canal": "Pablo Vinci Motos"
+    }
+   },
+   {
+    "tarea": "Cambiar el aceite",
+    "cada": "A los 1.000 km y luego cada 4.000 km",
+    "como": "1,0 L de 10W-30 JASO MA. Sácalo con el motor tibio, no caliente.",
+    "pag": "Págs. 1-5 y 3-7",
+    "pieza": "carter",
+    "video": {
+     "t": "Cambio de aceite Honda XR 125 L (2014)",
+     "url": "https://www.youtube.com/watch?v=xU2R55zNKhc",
+     "canal": "J.C."
+    }
+   },
+   {
+    "tarea": "Revisar y cambiar la bujía",
+    "cada": "Revisar a los 4.000 km, cambiar a los 8.000 km",
+    "como": "Calibración de 0,80 a 0,90 mm. Mira su color: es tu primera pista del diagnóstico.",
+    "pag": "Págs. 1-5 y 3-5",
+    "pieza": "bujia"
+   },
+   {
+    "tarea": "Limpiar el respiradero del cárter",
+    "cada": "A los 1.000, 4.000 y 8.000 km",
+    "como": "Es la manguera de drenaje del respiradero: se quita el tapón, se vacía lo acumulado y se vuelve a poner.",
+    "pag": "Pág. 3-5",
+    "pieza": "filtro-aire"
+   },
+   {
+    "tarea": "Cambiar el filtro de aire",
+    "cada": "Cada 16.000 km (más seguido con polvo)",
+    "como": "Es de papel: no se lava, se cambia.",
+    "pag": "Pág. 3-4",
+    "pieza": "filtro-aire"
+   },
+   {
+    "tarea": "Limpiar la malla de la gasolina",
+    "cada": "A los 1.000, 4.000 y 8.000 km",
+    "como": "Cierra la llave de gasolina, quita el vasito bajo la llave, lava la malla y revisa el empaque.",
+    "pag": "Pág. 3-3",
+    "pieza": "tanque",
+    "ojo": "Gasolina: motor frío, lugar ventilado, sin chispas.",
+    "honda": "*"
+   },
+   {
+    "tarea": "Revisar y lubricar el acelerador",
+    "cada": "A los 1.000, 4.000 y 8.000 km",
+    "como": "Juego de 2 a 6 mm. Debe volver solo a cerrar con el manubrio girado a ambos lados.",
+    "pag": "Pág. 3-3",
+    "pieza": "manubrio",
+    "honda": "*"
+   },
+   {
+    "tarea": "Ajustar el clutch",
+    "cada": "A los 1.000, 4.000, 8.000 y 12.000 km",
+    "como": "Juego de la manigueta de 10 a 20 mm.",
+    "pag": "Págs. 1-6 y 3-15",
+    "pieza": "carter"
+   },
+   {
+    "tarea": "Revisar los frenos",
+    "cada": "A los 1.000, 4.000, 8.000 y 12.000 km",
+    "como": "Pastillas: mira el indicador de desgaste. Pedal trasero: juego de 15 a 25 mm. Líquido: que esté sobre la marca.",
+    "pag": "Págs. 1-8, 3-12 y 3-13",
+    "pieza": "freno-delantero",
+    "video": {
+     "t": "Cambiar pastillas de freno (Honda XR 125 – 150)",
+     "url": "https://www.youtube.com/watch?v=iXZRvZ_jF2M",
+     "canal": "Moto Raider ArG"
+    },
+    "ojo": "Si después de cambiar pastillas el freno no se siente firme, no ruedes: llévala al taller."
+   },
+   {
+    "tarea": "Revisar luces, interruptor del stop y alineación de la farola",
+    "cada": "A los 1.000, 4.000 y 8.000 km",
+    "como": "El stop debe prender con la manigueta y con el pedal.",
+    "pag": "Págs. 3-14 y 3-15",
+    "pieza": "stop"
+   },
+   {
+    "tarea": "Revisar la pata lateral y la suspensión",
+    "cada": "A los 1.000, 4.000 y 8.000 km",
+    "como": "La pata debe volver sola; las barras no deben botar aceite.",
+    "pag": "Pág. 3-16",
+    "pieza": "pata"
+   },
+   {
+    "tarea": "Medir la batería",
+    "cada": "Cada mes, y si estuvo quieta",
+    "como": "Con multímetro, apagada: más de 12,8 V está cargada; menos de 12,3 V necesita carga. Con el motor a 5.000 rpm debe cargar sin pasar de 15,5 V.",
+    "pag": "Págs. 1-9 y 17-6",
+    "pieza": "bateria"
+   },
+   {
+    "tarea": "Cambiar stop, direccionales y relé LED",
+    "cada": "Cuando quieras",
+    "como": "Desconecta la batería, conecta color con color y prueba antes de cerrar.",
+    "pag": "Explicación general",
+    "pieza": "direccionales",
+    "video": {
+     "t": "Cómo instalar tus direccionales LED fácil",
+     "url": "https://www.youtube.com/watch?v=mTnoSl1tRFM",
+     "canal": "MOTOSERVICIO MENDOZA"
+    }
+   },
+   {
+    "tarea": "Pintar el motor de negro",
+    "cada": "Una vez",
+    "como": "Desengrasar, lijar suave, tapar con cinta, capas delgadas de pintura de alta temperatura y dejar curar.",
+    "pag": "Explicación general",
+    "pieza": "cilindro",
+    "video": {
+     "t": "Pintar motor con aerosol: pintura de alta temperatura",
+     "url": "https://www.youtube.com/watch?v=M7wFmz1i06Y",
+     "canal": "Armando Ovalle"
+    }
+   },
+   {
+    "tarea": "Limpiar el carburador",
+    "cada": "Ahora (estuvo meses quieta) y cuando falle",
+    "como": "Desarmarlo, limpiar chiclés y pasos con limpiador y aire, sin alambres que agranden los huecos.",
+    "pag": "Pág. 6-3 y explicación general",
+    "pieza": "carburador",
+    "video": {
+     "t": "Honda XR 125 / XR 150: sacar y limpiar carburador",
+     "url": "https://www.youtube.com/watch?v=zX_mfko6KV8",
+     "canal": "Pablo Vinci Motos"
+    },
+    "ojo": "Anota el número de los chiclés antes de desarmar.",
+    "honda": "*"
+   }
+  ],
+  "mecanico": [
+   {
+    "tarea": "Carburar el kit 190 (chiclés y aguja)",
+    "cada": "Una vez, y al cambiar carburador o escape",
+    "como": "Es lo que más puede explicar que no desarrolle y el fuego. Necesita pruebas en vía y experiencia.",
+    "pag": "Pág. 6-3",
+    "pieza": "carburador",
+    "video": {
+     "t": "Modifiqué mi XR 125 a 190",
+     "url": "https://www.youtube.com/watch?v=FSFHChY91dA",
+     "canal": "Ser humano"
+    }
+   },
+   {
+    "tarea": "Calibrar las válvulas",
+    "cada": "A los 1.000, 4.000, 8.000 y 12.000 km",
+    "como": "De fábrica 0,08 mm admisión y 0,12 mm escape, pero tu culata es modificada: usa los valores de quien la modificó.",
+    "pag": "Págs. 1-6 y 3-6",
+    "pieza": "culata",
+    "video": {
+     "t": "Regulando válvulas del XR 125",
+     "url": "https://www.youtube.com/watch?v=NKyvwhDiVsc",
+     "canal": "MFR-29"
+    },
+    "honda": "*"
+   },
+   {
+    "tarea": "Prueba de compresión",
+    "cada": "Una vez, para el diagnóstico",
+    "como": "Dice si anillos y válvulas sellan. El valor de fábrica no aplica a tu kit.",
+    "pag": "Pág. 1-6",
+    "pieza": "cilindro"
+   },
+   {
+    "tarea": "Limpiar la malla y el filtro centrífugo del aceite",
+    "cada": "A los 12.000 km",
+    "como": "Hay que abrir la tapa derecha del motor.",
+    "pag": "Págs. 3-7 y 3-8",
+    "pieza": "carter",
+    "honda": "**"
+   },
+   {
+    "tarea": "Revisar el sistema de aire secundario (PAIR)",
+    "cada": "A los 12.000 km; su filtro cada 24.000 km",
+    "como": "Honda lo nombra entre las causas del fuego al soltar el acelerador.",
+    "pag": "Págs. 3-9 y 6-3",
+    "pieza": "escape",
+    "honda": "*"
+   },
+   {
+    "tarea": "Ajustar el ralentí",
+    "cada": "A los 1.000, 4.000, 8.000 y 12.000 km",
+    "como": "De fábrica 1.500 ± 100 rpm, con el motor caliente.",
+    "pag": "Págs. 1-5 y 3-8",
+    "pieza": "carburador",
+    "honda": "*"
+   },
+   {
+    "tarea": "Cambiar el líquido de frenos y purgar",
+    "cada": "Según desgaste y tiempo",
+    "como": "DOT 3 o DOT 4 de envase sellado. Si queda aire, el freno falla.",
+    "pag": "Pág. 3-12",
+    "pieza": "freno-delantero",
+    "honda": "Requiere habilidad mecánica"
+   },
+   {
+    "tarea": "Cambiar discos de clutch",
+    "cada": "Cuando patine",
+    "como": "Hay que abrir el motor por el lado derecho.",
+    "pag": "Explicación general",
+    "pieza": "carter"
+   },
+   {
+    "tarea": "Ruedas, llantas y rodamientos",
+    "cada": "A los 1.000, 4.000, 8.000 y 12.000 km",
+    "como": "Rines, radios, rodamientos y montaje de llantas.",
+    "pag": "Pág. 3-16",
+    "pieza": "rueda-delantera",
+    "honda": "**"
+   },
+   {
+    "tarea": "Rodamientos de la dirección",
+    "cada": "A los 4.000 y 12.000 km",
+    "como": "Si el manubrio golpea o se queda en el centro.",
+    "pag": "Pág. 3-17",
+    "pieza": "horquilla",
+    "honda": "**"
+   },
+   {
+    "tarea": "Retenes y aceite de las barras invertidas",
+    "cada": "Cuando boten aceite",
+    "como": "Tus barras no son originales: el mecánico debe medir el diámetro antes de pedir retenes.",
+    "pag": "Explicación general",
+    "pieza": "horquilla"
+   },
+   {
+    "tarea": "Diagnóstico eléctrico (regulador, estator, CDI)",
+    "cada": "Si la batería se descarga o la moto se corta arriba",
+    "como": "Con multímetro y el diagrama eléctrico.",
+    "pag": "Caps. 16 y 17",
+    "pieza": "estator"
+   }
+  ]
+ }
+}
