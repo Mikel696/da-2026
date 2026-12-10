@@ -203,6 +203,36 @@ const MEC = (() => {
     }, { once: true });
   }
 
+  function listaAmazon(){
+    const dlg = $('#amz'), abrir = $('#amzAbrir');
+    if (!dlg || !abrir) return;
+    let D = null;
+    const pintar = () => {
+      $('#amzAviso').textContent = D.aviso;
+      let grupo = '';
+      $('#amzLista').innerHTML = D.items.map(it => {
+        const cab = it.grupo !== grupo ? `<h3 class="amz-grupo">${esc(grupo = it.grupo)}</h3>` : '';
+        return `${cab}<article class="amz-item"><h4>${esc(it.nombre)}</h4><p class="amz-por">${esc(it.por_que)}</p>
+          <ul class="amz-ops">${it.ops.map(o => `<li class="amz-op ${esc(o.estado)}">
+            <span class="amz-est">${esc(D.estados[o.estado])}</span>
+            <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.t)}</a>
+            <span class="amz-precio">${o.precio ? esc(o.precio) : 'Precio: ábrelo en Amazon'}</span>
+            <span class="amz-specs">${esc(o.specs)}</span>${o.nota ? `<span class="amz-nota">${esc(o.nota)}</span>` : ''}</li>`).join('')}</ul>
+          <details class="amz-revisa"><summary>Antes de pagar, revisa</summary><ul>${it.revisa.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details></article>`;
+      }).join('') + `<p class="amz-corte">Fichas de Amazon vistas por buscador el ${esc(D.corte)}. Los precios cambian.</p>`;
+    };
+    abrir.addEventListener('click', async () => {
+      if (!D) {
+        D = await fetch('data/mecanica/amazon.json').then(r => r.ok ? r.json() : null).catch(() => null);
+        if (!D) { $('#amzLista').textContent = 'No se pudo cargar la lista. Revisa la conexión y vuelve a abrirla.'; dlg.showModal(); return; }
+        pintar();
+      }
+      dlg.showModal();
+    });
+    $('#amzCerrar').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  }
+
   function irComprar(pieza){
     const g = C.grupos.find(x => x.items.some(it => it.pieza === pieza));
     if (!g) return; tienda(g.id);
@@ -262,7 +292,7 @@ const MEC = (() => {
       svg = $('#lienzo svg');
       vbBase = svg.getAttribute('viewBox').split(' ').map(Number);
       svg.querySelectorAll('.pieza').forEach(g => g.setAttribute('aria-label', (D.piezas[g.dataset.pieza] || {}).nombre || g.dataset.pieza));
-      cablear(); indice(); compras(); bloques();
+      cablear(); indice(); compras(); bloques(); listaAmazon();
     } catch (err){
       $('#lienzo').innerHTML = `<p class="cargando">No se pudo cargar la moto (${esc(err.message)}). Recarga la página.</p>`;
     }

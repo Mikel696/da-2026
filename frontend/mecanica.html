@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/mecanica.css?v=7">
+<link rel="stylesheet" href="css/mecanica.css?v=8">
 </head>
 <body>
 <header class="cabeza">
@@ -17,6 +17,7 @@
     <h1>Garaje</h1>
     <p>Tu Honda XR 125 L 2014, con kit de 190 cc. Toca una pieza para saber qué es y qué hacerle.</p>
   </div>
+  <button class="amz-abrir" id="amzAbrir" type="button">Lista de Amazon</button>
 </header>
 
 <nav class="mandos" aria-label="Vista y color">
@@ -84,11 +85,20 @@
   <p class="nota" id="tuFuente"></p>
 </section>
 
+<dialog class="amz" id="amz" aria-labelledby="amzTit">
+  <div class="amz-cab">
+    <h2 id="amzTit">Lista de compras en Amazon</h2>
+    <button type="button" class="amz-cerrar" id="amzCerrar" aria-label="Cerrar la lista">Cerrar</button>
+  </div>
+  <p class="amz-aviso" id="amzAviso"></p>
+  <div id="amzLista"></div>
+</dialog>
+
 <section class="indice" aria-labelledby="indTit">
   <h2 id="indTit">Todas las piezas a la vista</h2>
   <div id="indice"></div>
 </section>
 
-<script src="js/mecanica.js?v=8"></script>
+<script src="js/mecanica.js?v=9"></script>
 </body>
 </html>

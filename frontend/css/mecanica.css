@@ -198,3 +198,32 @@ button{font:inherit;color:inherit;cursor:pointer}
 .etiqueta .guia li{margin:6px 0;font-size:14px}
 .etiqueta .guia li b{display:block;font:700 16px var(--cond)}
 .etiqueta .guia .fuente{color:#6a6c70}
+
+.amz-abrir{align-self:flex-end;background:var(--cinta);color:var(--cinta-osc);border:0;border-radius:3px;padding:9px 16px 8px;font:700 19px/1 var(--cond);cursor:pointer}
+.amz-abrir:focus-visible,.amz-cerrar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.amz{width:min(760px,94vw);max-height:88vh;padding:0;border:0;border-top:6px solid var(--cinta);background:#f1ede4;color:#1c1d1f;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.amz::backdrop{background:rgba(15,16,18,.72)}
+.amz-cab{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f1ede4;padding:14px 18px 10px;border-bottom:1px solid #d6d0c2}
+.amz-cab h2{font:800 30px/1 var(--cond);margin:0}
+.amz-cerrar{background:#1d1f22;color:var(--tiza);border:0;border-radius:3px;padding:7px 12px;font:600 16px/1 var(--cond);cursor:pointer}
+.amz-aviso{margin:12px 18px 0;font-size:14px;background:#fff6d6;border-left:3px solid var(--honda);padding:8px 10px}
+#amzLista{padding:4px 18px 18px}
+.amz-grupo{font:700 15px var(--cond);color:#6a6c70;margin:18px 0 4px}
+.amz-item{border-top:1px solid #d6d0c2;padding:10px 0 8px}
+.amz-item h4{font:800 24px/1 var(--cond);margin:4px 0 6px}
+.amz-por{font-size:14px;color:#3d3f43;margin:0 0 8px}
+.amz-ops{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.amz-op{background:#fff;border:1px solid #d6d0c2;border-left:5px solid #9a958a;padding:8px 10px;display:grid;gap:2px}
+.amz-op.ok{border-left-color:#1f8a4c}.amz-op.revisa{border-left-color:var(--cinta)}.amz-op.evita{border-left-color:var(--honda)}
+.amz-est{font:700 13px var(--cond);color:#55585d}
+.amz-op.evita .amz-est{color:var(--honda)}
+.amz-op a{font:700 18px/1.15 var(--cond);color:#1c1d1f}
+.amz-op a:focus-visible{outline:2px solid var(--honda);outline-offset:2px}
+.amz-precio{font:700 16px var(--cond)}
+.amz-specs{font-size:13px;color:#3d3f43}
+.amz-nota{font-size:13px;color:#1c1d1f;font-style:italic}
+.amz-revisa{margin-top:8px;font-size:14px}
+.amz-revisa summary{font:700 16px var(--cond);cursor:pointer}
+.amz-revisa ul{margin:6px 0 0;padding-left:20px}
+.amz-corte{font-size:13px;color:#6a6c70;margin:14px 0 0}
+@media (max-width:600px){.amz-cab h2{font-size:24px}}

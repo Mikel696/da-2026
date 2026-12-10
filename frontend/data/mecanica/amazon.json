@@ -1,0 +1,239 @@
+{
+ "corte": "10-dic-2026",
+ "aviso": "Amazon no deja que las herramientas de Claude abran sus páginas. Los productos, títulos y medidas salen de las fichas de Amazon que muestra el buscador; casi ningún precio se pudo ver. Abre cada enlace y mira el total con envío e impuestos de importación a Colombia antes de pagar.",
+ "estados": {
+  "ok": "Coincide con tu moto",
+  "revisa": "Revisa antes de pagar",
+  "evita": "Mejor no"
+ },
+ "items": [
+  {
+   "nombre": "Carburador PZ27",
+   "grupo": "Lo que le quita fuerza",
+   "por_que": "Es lo más probable: tu motor ahora es de 190 cc y la carburación sigue siendo la de un 125. Honda trae chiclé de alta #98 y de baja #38 (manual de taller, pág. 1-5). Es una deducción, no una medición: confírmalo con el mecánico.",
+   "ops": [
+    {
+     "t": "YOXUFA PZ27 de 27 mm, choke por cable",
+     "url": "https://www.amazon.com/dp/B0CNT5NDY1",
+     "estado": "revisa",
+     "specs": "27 mm, choke por cable, para motores de 125 a 250 cc, 4,2 estrellas (anuncio).",
+     "precio": "US$18,99 según el buscador, 10-dic-2026",
+     "nota": "No nombra la XR: compara la boca y los tornillos con tu toma."
+    },
+    {
+     "t": "KELKONG PZ27, choke por cable",
+     "url": "https://www.amazon.com/dp/B0FR8F6T54",
+     "estado": "revisa",
+     "specs": "Nombra la XR150. 30 días para devolverlo y 1 año de garantía (anuncio).",
+     "precio": null,
+     "nota": "Es la opción que nombra tu familia de moto."
+    },
+    {
+     "t": "GOOFIT PZ27 con cable",
+     "url": "https://www.amazon.com/dp/B01L8OUOHA",
+     "estado": "revisa",
+     "specs": "Entrada de 27 mm y 48 mm entre los huecos de los tornillos (anuncio).",
+     "precio": null,
+     "nota": "Es el que da las medidas para comparar."
+    },
+    {
+     "t": "El que encontraste: PZ27 con conjunto de acelerador",
+     "url": "https://www.amazon.com/dp/B0FMJFPYZ8",
+     "estado": "revisa",
+     "specs": "No se pudo leer su ficha.",
+     "precio": null,
+     "nota": "Mira si trae el puño y el cable, y que diga choke por cable."
+    },
+    {
+     "t": "KELKONG PZ27, choke automático",
+     "url": "https://www.amazon.com/dp/B0FGNQZKTH",
+     "estado": "evita",
+     "specs": "Choke automático, con manguera de gasolina; entrada de 27 mm, aire de 40 mm, 48 mm entre tornillos (anuncio).",
+     "precio": null,
+     "nota": "El choke automático suele llevar un cable eléctrico que hay que conectar: el de cable es más sencillo."
+    }
+   ],
+   "revisa": [
+    "Entrada de 27 mm y 48 mm entre los tornillos: mídelo en tu toma (manifold) o pregunta si hay que cambiarla.",
+    "Choke por cable o de palanca, no automático.",
+    "Que el cable del acelerador le encaje.",
+    "Después hay que carburarlo para el kit 190: eso lo hace el mecánico."
+   ]
+  },
+  {
+   "nombre": "Kit de chiclés",
+   "grupo": "Lo que le quita fuerza",
+   "por_que": "Con el kit 190 casi siempre hay que subir el chiclé. Tener varios números deja que el mecánico pruebe sin esperar otro pedido.",
+   "ops": [
+    {
+     "t": "YGQ, 24 chiclés de alta y de baja",
+     "url": "https://www.amazon.com/dp/B0DFXQ49YP",
+     "estado": "revisa",
+     "specs": "Alta: 90 a 150. Baja: 30 a 55. Para carburadores Keihin, Nibbi y PWK (anuncio).",
+     "precio": null,
+     "nota": "Tu original es #98 de alta y #38 de baja: el kit trae el 38 y de alta va de 90 a 150 (sin el 98), para subir desde 100."
+    },
+    {
+     "t": "XUYISOQ, 1 de alta y 1 de baja «para PZ27»",
+     "url": "https://www.amazon.com/dp/B0GC2X32PD",
+     "estado": "evita",
+     "specs": "Un chiclé de cada uno; el anuncio no dice el número.",
+     "precio": null,
+     "nota": "Sin número no sabes qué compras."
+    }
+   ],
+   "revisa": [
+    "Que la rosca sea la de tu carburador: llévalo al mecánico con el kit.",
+    "El número lo elige el mecánico probando, no tú a ojo."
+   ]
+  },
+  {
+   "nombre": "CDI",
+   "grupo": "Lo que le quita fuerza",
+   "por_que": "Tu CDI es genérico. Si tiene limitador de revoluciones, corta el motor arriba. Tu moto usa encendido DC-CDI (corriente continua) con conector de 4 pines (manual de taller, pág. 1-5 y capítulo de encendido).",
+   "ops": [
+    {
+     "t": "CDI digital para Honda XR150L",
+     "url": "https://www.amazon.com/dp/B0DPN6ZTRJ",
+     "estado": "revisa",
+     "specs": "Para XR150L. El anuncio no dice cuántos pines tiene.",
+     "precio": null,
+     "nota": "Mira las fotos: debe tener 4 pines como el tuyo."
+    },
+    {
+     "t": "KWFBMDM CDI para XR 150 L 2014-2018",
+     "url": "https://www.amazon.com/dp/B0F6X7HMQ5",
+     "estado": "revisa",
+     "specs": "Dice «CDI box ignition trigger» para XR150L 2014-2018 (anuncio).",
+     "precio": null,
+     "nota": "Confirma en las fotos que sea la cajita de 4 pines y no otra pieza."
+    },
+    {
+     "t": "CDI racing de 6 pines «para XR125L»",
+     "url": "https://www.amazon.com/dp/B0DD3YJQDV",
+     "estado": "evita",
+     "specs": "Ajustable, de 6 pines (anuncio).",
+     "precio": null,
+     "nota": "Tu conector es de 4 pines: no encaja sin cambiar cables."
+    }
+   ],
+   "revisa": [
+    "Que diga DC (corriente continua), no AC.",
+    "Que tenga 4 pines y la misma forma de enchufe que el tuyo.",
+    "Desconecta la batería antes de cambiarlo: Honda advierte que se daña si se desconecta con corriente."
+   ]
+  },
+  {
+   "nombre": "Combo de acelerador (puño + cable)",
+   "grupo": "Manubrio",
+   "por_que": "Si el puño o el cable no abren completo, el carburador nunca llega a fondo. Honda pide un juego libre de 2 a 6 mm (pág. 1-5).",
+   "ops": [
+    {
+     "t": "QAZAKY puño de acelerador con cable",
+     "url": "https://www.amazon.com/dp/B00MWXCLTG",
+     "estado": "revisa",
+     "specs": "Para manubrio de 22 mm (7/8\"), motores de 50 a 250 cc (anuncio).",
+     "precio": null,
+     "nota": "Mide el largo de tu cable antes de pedirlo."
+    },
+    {
+     "t": "ZSDTRP puño CNC de aluminio con cable y puños",
+     "url": "https://www.amazon.com/dp/B0CRYWT291",
+     "estado": "revisa",
+     "specs": "Para manubrio de 22 mm (7/8\"), trae cable y puños (anuncio).",
+     "precio": null,
+     "nota": "Cuerpo de aluminio: más firme que el plástico."
+    },
+    {
+     "t": "TC-Motor de 1/4 de vuelta",
+     "url": "https://www.amazon.com/dp/B07JH8N1LN",
+     "estado": "evita",
+     "specs": "Acelerador rápido: abre todo con un cuarto de vuelta (anuncio).",
+     "precio": null,
+     "nota": "Con tan poco giro es difícil dosificar en la calle."
+    }
+   ],
+   "revisa": [
+    "Mide tu manubrio: debe ser de 22 mm (7/8\").",
+    "Mide el largo de tu cable actual y compáralo con el del anuncio.",
+    "Que la punta del cable encaje en tu carburador (o en el PZ27 si lo cambias).",
+    "Al montarlo, deja 2 a 6 mm de juego libre."
+   ]
+  },
+  {
+   "nombre": "Stop trasero con direccionales",
+   "grupo": "Luces",
+   "por_que": "Tu moto trae stop de 12 V 21/5 W con conector de 3 pines y direccionales de 12 V 16 W (manual de taller, pág. 1-9).",
+   "ops": [
+    {
+     "t": "Guardafango trasero LED con stop, direccionales y luz de placa",
+     "url": "https://www.amazon.com/dp/B0B4DJJGSS",
+     "estado": "revisa",
+     "specs": "Stop, direccionales, luz de posición y luz de placa en el guardafango; 5 cables; para motos off-road y enduro (anuncio).",
+     "precio": null,
+     "nota": "El que más parece de enduro."
+    },
+    {
+     "t": "FEIFEIER stop LED con direccionales y porta placa",
+     "url": "https://www.amazon.com/dp/B08MF2KJLW",
+     "estado": "revisa",
+     "specs": "12 V, 16 LED, porta placa de aluminio (anuncio).",
+     "precio": null,
+     "nota": "Más de calle que de enduro."
+    }
+   ],
+   "revisa": [
+    "Que sea de 12 V.",
+    "Las direccionales LED gastan menos que tus bombillos de 16 W: el relé original puede hacerlas titilar rápido. Pide también un relé para LED.",
+    "Los colores de los cables cambian por marca: conéctalos según el anuncio, no por color."
+   ]
+  },
+  {
+   "nombre": "Pintura para el motor",
+   "grupo": "Estética",
+   "por_que": "Debe ser pintura de alta temperatura; la normal se pela con el calor.",
+   "ops": [
+    {
+     "t": "VHT SP139 negro satinado, 550 °F (288 °C)",
+     "url": "https://www.amazon.com/dp/B003TQ6CAO",
+     "estado": "evita",
+     "specs": "Esmalte de motor en aerosol, 11 oz (anuncio).",
+     "precio": null,
+     "nota": "Amazon clasifica la pintura en aerosol como mercancía peligrosa: lo normal es que no la envíe fuera de EE. UU. Si no llega a Colombia, compra la Pintuco Aerocolor Altas Temperaturas (hasta 350 °C, $34.000 en Mercado Libre)."
+    }
+   ],
+   "revisa": [
+    "Si Amazon dice que no envía a Colombia, no insistas: usa la Pintuco.",
+    "La guía para pintarlo está en «Qué comprar y dónde», pieza «Pintura negra para el motor»."
+   ]
+  },
+  {
+   "nombre": "Calcas de enduro",
+   "grupo": "Estética",
+   "por_que": "Las buenas son de vinilo grueso con laminado UV. Las únicas que encontramos para tu modelo en Amazon son de Kalair GFX.",
+   "ops": [
+    {
+     "t": "Kalair GFX XR150L / XR 125L, diseño SPEAR azul, 16 mil",
+     "url": "https://www.amazon.com/dp/B0CQ6H1VCQ",
+     "estado": "revisa",
+     "specs": "Vinilo de 6,2 mil más laminado UV de 10 mil, hecho en EE. UU.; no trae plásticos (anuncio).",
+     "precio": "Unos US$132,99 según el buscador, 10-dic-2026",
+     "nota": "Dice 2023 en adelante: tu moto es 2014. Hay otros diseños y colores al mismo precio."
+    },
+    {
+     "t": "Kalair GFX XR150L / XR 125L, diseño VIPER rojo, 21 mil (Pro)",
+     "url": "https://www.amazon.com/dp/B0CQ6M89TW",
+     "estado": "revisa",
+     "specs": "Versión más gruesa, 21 mil (anuncio).",
+     "precio": "Unos US$153,99 según el buscador, 10-dic-2026",
+     "nota": "Más resistente a las ramas y al barro."
+    }
+   ],
+   "revisa": [
+    "Están hechas para la XR150L y XR 125L 2023 en adelante. Antes de pagar, escríbele al vendedor con fotos de tus plásticos de 2014.",
+    "Si cambiaste algún plástico (guardabarros, tapas), dilo en el mensaje.",
+    "Lava y desengrasa los plásticos antes de pegarlas."
+   ]
+  }
+ ]
+}
