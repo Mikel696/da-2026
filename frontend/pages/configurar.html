@@ -71,47 +71,12 @@
         <button class="btn" style="background:var(--rose);color:#fff;" onclick="resetAll()">🗑️ Borrar todo el progreso</button>
       </div>
 
-      <!-- PROMPT RECUPERACIÓN -->
-      <div class="dash-card span-3">
-        <div class="dc-header"><h3>🔄 Prompt de Recuperación</h3><span class="dc-badge">Guárdalo en Google Drive</span></div>
-        <p style="font-size:.85rem;color:var(--txt2);margin-bottom:14px;">Si necesitas que Claude reconstruya o mejore cualquier parte del sistema, usa este prompt:</p>
-        <div class="pod-wrap" id="recovery-prompt">Necesito reconstruir/mejorar mi "Sistema DA-2026" — app web multi-página desplegada en GitHub Pages.
-
-URL del sitio: https://cerebro.migueiro69.workers.dev/da-2026/
-
-Stack técnico:
-  - HTML/CSS/JS puro (sin frameworks)
-  - LocalStorage con namespace 'da2026_'
-  - GitHub Pages (estático)
-
-Design System:
-  - Dark neon: --acid:#c8ff00, --sky:#38bfff, --mint:#00e5b0, --ember:#ff6b35
-  - Fuentes: Bricolage Grotesque + Fira Code + DM Sans (Google Fonts)
-
-Estructura de archivos:
-  - index.html (Dashboard con APIs en vivo: empleos RemoteOK, noticias KDNuggets)
-  - css/main.css (todos los estilos)
-  - js/core.js (motor: BASE_URL, CURRICULUM, HACKS, VOCAB, PROMPTS_DATA + funciones)
-  - pages/ruta.html, sesion.html, prompts.html, ingles.html
-  - pages/proyectos.html, tacticas.html, recursos.html, configurar.html
-
-Sistemas implementados:
-  - XP/nivel, racha diaria, sesiones cronometradas (timer 70/20/10)
-  - Notas con tag, colección personal de prompts
-  - Exportar/importar backup JSON (cross-device)
-  - BASE_URL fija que resuelve el bug de links rotos
-
-BUG CRÍTICO RESUELTO: todos los links usan url() helper que construye rutas
-desde BASE_URL = 'https://cerebro.migueiro69.workers.dev/da-2026'
-
-[Describe aquí qué página o función necesitas mejorar o añadir]<button class="cp-btn" onclick="cp('recovery-prompt',this)">Copiar</button></div>
-      </div>
 
     </div>
   </div>
 </main>
 <div id="toast"></div>
-<script src="../js/core.js?v=p16"></script>
+<script src="../js/core.js?v=p17"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   loadProfile();

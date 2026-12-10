@@ -77,6 +77,8 @@ const WorkRutas = (function(){
     if (p.recurso) h += `<h3>Recurso</h3><p><a href="${esc(p.recurso.url)}" target="_blank" rel="noopener">${esc(p.recurso.nombre)}</a> · ${esc(p.recurso.proveedor)}</p>`;
     if (p.video) h += `<h3>Video</h3><p><a href="${esc(p.video.url)}" target="_blank" rel="noopener">${esc(p.video.titulo)}</a> · ${esc(p.video.canal)}</p>`;
     if (p.enlace) h += `<h3>En el Cerebro</h3><p><a href="${esc(p.enlace.url)}" target="_blank" rel="noopener">${esc(p.enlace.texto)}</a></p>`;
+    if (p.ejercicios) h += `<h3>Ejercicios con Claude</h3>` + p.ejercicios.map(m =>
+      `<p><b>${esc(m.titulo)}</b> · ${esc(m.para)} (${esc(m.minutos)} min)</p><ol>${m.pasos.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>Listo cuando: ${esc(m.listo)}</p>`).join('');
     if (p.hazlo) h += `<h3>Hazlo</h3><ol>${p.hazlo.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`;
     if (p.codigo) h += `<pre>${esc(p.codigo.texto)}</pre>`;
     if (p.comprueba) h += `<h3>Compruébalo</h3><p>${esc(p.comprueba.texto)}${p.comprueba.valores ? ' ' + p.comprueba.valores.map(v => v.join(': ')).map(esc).join(' · ') : ''}</p>`;

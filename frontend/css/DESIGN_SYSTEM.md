@@ -1,7 +1,7 @@
 # 🎨 DA-2026 · Design System
 
 > v1.0 · 2026-05-15 · creado en Fase 1 del Master UX Sprint.
-> Live showcase: [`/pages/design-system.html`](../pages/design-system.html).
+> Showcase: la página `pages/design-system.html` se retiró el 9-dic-2026 (limpieza de módulos); este documento es la referencia.
 
 Sistema de diseño centralizado para los 16 módulos del Cerebro. Dos archivos canónicos:
 

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   DA-2026 · 5-JOB · Radar de vacantes
+   DA-2026 · 14-WORK · Radar de vacantes (era de 5-JOB; unido a 14-WORK el 9-dic-2026)
    ─────────────────────────────────────────────────────────────
    Lee data/jobs-feed.json del MISMO origen, generado a diario por
    scripts/fetch-jobs.mjs desde GitHub Actions.

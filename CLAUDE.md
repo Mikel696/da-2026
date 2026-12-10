@@ -54,7 +54,7 @@ leyendo, no adivinando.
 6. **Nunca prometer asesoría financiera.** El módulo 12-FIN da datos oficiales, herramientas y marcos
    de decisión. No dice qué comprar. Eso no es una limitación: es lo que lo hace confiable.
 7. **Cache-bust en lockstep.** Si se toca `cloud-sync.js` o `nb-shared.js`, sube la versión en TODAS
-   las páginas (28 cargan cloud-sync y 4 nb-shared, mindmap incluida; contar con `grep` antes). La deriva de motor entre pestañas es la causa raíz del clobber del 15-jul.
+   las páginas (al 9-dic: 9 cargan cloud-sync y 3 nb-shared; contar con `grep` antes). La deriva de motor entre pestañas es la causa raíz del clobber del 15-jul.
 
 ### Rutina de arranque de sesión
 Ver `PROMPT_MANTENIMIENTO.md` — trae el contexto completo, el chequeo de salud y la cola priorizada.
@@ -132,26 +132,15 @@ Todos los módulos del proyecto se identifican con un Número y las 3 primeras l
 | Código | Archivo | Descripción |
 |---|---|---|
 | `1-IND` | `index.html` | Portada «Cerebro 2» (24-nov): tarjetas con datos vivos, rail + router en iframe, Ctrl+K. **Solo lectura**; CSS/JS en `inicio.css`/`inicio.js`, evaluación en `data/modulos.json` |
-| `2-APP` | `apply.html` | Application Command Center (ATS, CV Weaver, Cover, Interview, Prompts) |
 | `3-ENG` | `english.html` | English Academy & Interview Dojo (TTS + STT) |
-| `4-RUT` | `ruta.html` | Ruta Data Analyst & Excel Tech Test Simulator |
-| `5-JOB` | `jobs.html` | Job Tracker (Kanban, Master-Detail, Analytics) |
-| `6-TOO` | `tools.html` | Herramientas & Ventajas |
-| `7-NEW` | `news.html` | Noticias Data & IA (Live RSS) |
-| `8-PRO` | `prompts.html` | Prompt Lab |
-| `9-GOA` | `goals.html` | Objetivos & Hábitos |
 | `10-SYS` | `systems.html` | 🟢 Ingeniería de Sistemas (CUN 9no Sem · 26V05) — **PRODUCCIÓN** |
-| `11-ACC` | `accounting.html` | Accounting Associate |
 | `12-FIN` | `finance.html` | Finanzas Personales — **PRODUCCIÓN** |
 | `13-NOT` | `notes.html` | Notas, Journal, SRS Leitner — **PRODUCCIÓN** |
-| `14-WORK` | `work.html` | 💼 Trabajo · cuadernos + **Mapa del rol** (39 vacantes reales y las habilidades que piden) + **rutas de estudio para las 25 habilidades**, didácticas por estaciones (idea con Excel, video con capítulos, hazlo, compruébalo; 25-nov) y certificación de referencia y oficial gratis comprobada, cuaderno y % (avance en `work_rutas`) + **centro de mando** (temporada, rango y XP, misiones, disciplinas, logros y actividad; 25-nov) — Coach de trabajo en construcción |
-| `15-MM` | `mindmap.html` | Mind Map Studio (jsMind + Free Canvas Miro-style) |
-| `16-APA` | `apa.html` | APA Document Studio (Student Paper APA 7 + multi-page preview + Word toolbar) |
-| `17-IA` | `pages/ai-dojo.html` | 🟢 **AI Dojo** — el taller: proyectos multi-IA, misiones, criterio — **PRODUCCIÓN** |
-| `17-IA.b` | `pages/ai-engine.html` | 📚 AI Engine — la biblioteca de consulta (términos, catálogo, prompts) |
+| `14-WORK` | `work.html` | 💼 Trabajo · cuadernos + **Mapa del rol** (39 vacantes reales y las habilidades que piden) + **rutas de estudio para las 25 habilidades**, didácticas por estaciones (idea con Excel, video con capítulos, hazlo, compruébalo; 25-nov) y certificación de referencia y oficial gratis comprobada, cuaderno y % (avance en `work_rutas`) + **centro de mando** (temporada, rango y XP, misiones, disciplinas, logros y actividad; 25-nov) + **Vacantes** (5-JOB unido el 9-dic: tablero `da_vacancies` vía `js/vdb.js`, búsquedas de LinkedIn del rol y radar diario `jobs-radar.js`; `work-vacantes.js`) — Coach de trabajo en construcción |
 | `19-JUE` | `juegos.html` | 🎮 Sala de juegos: **Corredor** (vehículo táctico con suministros por un camino báltico: **misión completa** de 6,3 km con bases, 5 puestos, minas, drones (también FPV de fibra), lanzacohetes, heridos, reparación, erizos, trincheras, restos quemados y túneles de red antidrones; misiones de tarde, noche y lluvia), **Atalaya** (shooter de defensa de un puesto: torreta contra drones y lanzacohetes, misiles de alto alcance contra aviones y misiles de crucero, antimisil automático, puesto de mando con mesa táctica 3D del radar; `atalaya.js`, `at-aereo.js`, `at-mando.js`) y arcade en camino |
 | `18-MUS` | `music.html` | 🟢 **Cerebro Musical** — teoría que suena, ADN de 10 géneros, fábrica idea→canción, arsenal, legal y negocio — **PRODUCCIÓN** |
-| `99-TAC` | `SistemaDA2026_Tactico.html` | Sistema Táctico DA-2026 (legacy) |
+
+**Limpieza del 9-dic-2026 (decisión de Miguel, uso medido en sus datos):** se retiraron 2-APP, 4-RUT, 6-TOO, 7-NEW, 8-PRO, 9-GOA, 11-ACC, 15-MM, 16-APA, 17-IA (sus ejercicios viven ahora en los pasos de las rutas de 14-WORK, campo `ejercicios`), 17-IA.b, 99-TAC, las páginas viejas de `pages/` (queda `configurar.html`: respaldo y restaurar), `scraper/` y archivos sueltos. 5-JOB se unió a 14-WORK. Sus datos siguen en localStorage y Supabase (no se tocó `cloud-sync.js`); el código se recupera del historial de git.
 
 ## 📚 PROTOCOLOS POR MÓDULO · se cargan solos al tocar sus archivos
 
@@ -163,7 +152,6 @@ o edita** un archivo que coincide con su `paths`. Con `Grep`, con Chrome o sin t
 | 3-ENG (build) | `.claude/rules/3-eng.md` | `src/english-engine/**`, `pages/english-engine.html` · **el HTML construido no se edita a mano** |
 | 10-SYS | `.claude/rules/10-sys.md` | `systems.html`, `systems_logic.js`, `academic-*.json`, `PROMPT_10-SYS_SEMANA.md` · **el trabajo por Chrome (CDigital, Semana en vivo) no toca estos archivos: léelo explícitamente** |
 | 14-WORK | `.claude/rules/14-work.md` | `work.html`, `work.js`, `work.css` · la regla de «nada interno» vale para todo el repo y está más abajo |
-| 17-IA | `.claude/rules/17-ia.md` | `pages/ai-dojo.html`, `pages/ai-engine.html` |
 | 18-MUS | `.claude/rules/18-mus.md` | `music.html`, `js/music*.js`, `css/music.css`, `data/music-kb.json` |
 | 19-JUE | `.claude/rules/19-jue.md` | `juegos.html`, `juegos/**`, `scripts/prueba-*.mjs`, `scripts/hornear-impostores/**` |
 

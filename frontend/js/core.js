@@ -236,15 +236,7 @@ function injectSidebar() {
   </div>
   <div class="sb-nav">
     <a href="${url('')}"                     class="nav-link"><span>🏠</span>Dashboard</a>
-    <a href="${url('pages/ruta.html')}"      class="nav-link"><span>🗺️</span>Ruta 6 Meses</a>
-    <a href="${url('pages/sesion.html')}"    class="nav-link"><span>⏱️</span>Sesión de Estudio</a>
-    <a href="${url('pages/recursos.html')}"  class="nav-link"><span>📦</span>Recursos Gratis</a>
-    <a href="${url('pages/empleos.html')}"   class="nav-link"><span>💼</span>Empleos & Mercado</a>
-    <a href="${url('pages/prompts.html')}"   class="nav-link"><span>🤖</span>Biblioteca de IA</a>
-    <a href="${url('pages/ingles.html')}"    class="nav-link"><span>🇺🇸</span>Inglés Técnico</a>
-    <a href="${url('pages/proyectos.html')}" class="nav-link"><span>🔬</span>Proyectos</a>
     <a href="${url('frontend/systems.html')}" class="nav-link"><span>⚙️</span>Ing. de Sistemas</a>
-    <a href="${url('pages/tacticas.html')}"  class="nav-link"><span>⚡</span>Tácticas Ocultas</a>
     <a href="${url('pages/configurar.html')}"class="nav-link"><span>⚙️</span>Mi Perfil</a>
   </div>
   <div class="sb-bottom">
@@ -350,7 +342,6 @@ function renderJobs(el, jobs, src) {
     </div>`).join('') +
     `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:8px;">
       <span style="font-family:var(--fm);font-size:.62rem;color:var(--txt3);">Fuente: ${src}</span>
-      <a href="${url('pages/empleos.html')}" class="btn btn-ghost" style="font-size:.75rem;padding:7px 14px;">Ver todos →</a>
     </div>`;
 }
 

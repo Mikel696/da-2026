@@ -43,7 +43,9 @@ for (const r of rutas.rutas || []) {
     if (!p.titulo) mal(`${donde}: falta el título`);
     if (!Array.isArray(p.aprender) || !p.aprender.length) mal(`${donde}: falta «aprender»`);
     if (!p.practica) mal(`${donde}: falta la práctica`);
-    if (!p.recurso && !p.enlace) mal(`${donde}: necesita un recurso o un enlace interno`);
+    // 9-dic: los ejercicios del AI Dojo (retirado) viven en el paso; `sinRecurso` es la excepción escrita, con su razón.
+    if (!p.recurso && !p.enlace && !(p.ejercicios || []).length && !p.sinRecurso) mal(`${donde}: necesita un recurso, un enlace interno, ejercicios o «sinRecurso» con la razón`);
+    (p.ejercicios || []).forEach((m, k) => { if (!m.titulo || !m.para || !Array.isArray(m.pasos) || !m.pasos.length || !m.listo) mal(`${donde}: al ejercicio ${k + 1} le falta título, para qué, pasos o «listo»`); });
     if (p.recurso) {
       if (!p.recurso.nombre || !p.recurso.proveedor) mal(`${donde}: al recurso le falta nombre o proveedor`);
       // «gratis» solo donde la propia fuente lo dice (comprobado el 24-nov): UiPath Academy («free online Academy

@@ -14,6 +14,9 @@ const WorkRutaPuntos = (function(){
   const seg = t => t.split(':').map(Number).reduce((a, b) => a * 60 + b, 0);
   const idYT = url => (url.match(/[?&]v=([\w-]{11})/) || [])[1];
   const pesoTxt = t => t.pesoRango ? `${t.pesoRango[0]}–${t.pesoRango[1]} %` : `${t.peso} %`;
+  // Los ejercicios vienen del AI Dojo (17-IA, retirado el 9-dic): se hacen aquí con Claude.
+  const ejercicios = p => (p.ejercicios || []).length ? `<details class="wk-plegado" data-k="${esc(p.id)}:ejercicios"><summary>Ejercicios con Claude (${p.ejercicios.length})</summary>${p.ejercicios.map(m =>
+    `<p class="wk-nota"><b>${esc(m.titulo)}</b> · ${esc(m.para)} (${esc(m.minutos)} min)</p><ol class="wk-lista">${m.pasos.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="wk-nota">Listo cuando: ${esc(m.listo)}</p>`).join('')}</details>` : '';
   const ext = 'target="_blank" rel="noopener"';
 
   function elegido(r, sel, R){
@@ -92,7 +95,7 @@ const WorkRutaPuntos = (function(){
         ${(p.aprender || []).length ? `<details class="wk-plegado" data-k="${esc(p.id)}:aprende"><summary>Lo que aprendes (${p.aprender.length})</summary><ul class="wk-lista wk-aprende">${p.aprender.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
         ${ts.length ? `<p class="wk-tema"><span aria-hidden="true">🎯</span> Examen ${esc(e.codigo)}: ${ts.map(t => `tema ${t.n} (${pesoTxt(t)} del puntaje)`).join(' y ')}</p>` : ''}
         <div class="wk-accion"><span class="wk-accion-n" aria-hidden="true">1</span><div class="wk-accion-c"><p class="wk-accion-t">Mira</p>${p.video ? video(p.video, p, r) : `<p class="wk-nota">${esc(p.sinVideo || 'Este paso no tiene video.')}</p>`}</div></div>
-        <div class="wk-accion"><span class="wk-accion-n" aria-hidden="true">2</span><div class="wk-accion-c"><p class="wk-accion-t">Practica</p>${p.recurso ? curso(p.recurso, p) : p.practica ? `<p class="wk-nota">${esc(p.practica)}</p>` : ''}${p.enlace ? `<a class="wk-curso" href="${esc(p.enlace.url)}"><b>${esc(p.enlace.texto)}</b><small>En el Cerebro</small></a>` : ''}</div></div>
+        <div class="wk-accion"><span class="wk-accion-n" aria-hidden="true">2</span><div class="wk-accion-c"><p class="wk-accion-t">Practica</p>${p.recurso ? curso(p.recurso, p) : p.practica ? `<p class="wk-nota">${esc(p.practica)}</p>` : ''}${p.enlace ? `<a class="wk-curso" href="${esc(p.enlace.url)}"><b>${esc(p.enlace.texto)}</b><small>En el Cerebro</small></a>` : ''}${ejercicios(p)}</div></div>
         <div class="wk-accion"><span class="wk-accion-n" aria-hidden="true">3</span><div class="wk-accion-c"><p class="wk-accion-t">Hazlo</p><ol class="rv-tareas">${tareas}</ol>${practicaCompleta(p)}</div></div>
         <label class="wk-listo${ok ? ' hecha' : ''}"><input type="checkbox" data-paso="${esc(p.id)}" data-de="${esc(r.id)}"${ok ? ' checked' : ''}><span>${ok ? `Paso ${i + 1} aprendido` : `Ya lo aprendí${i < n - 1 ? `: pasar al paso ${i + 2}` : ''}`}</span></label>
         ${otras.length ? `<details class="wk-plegado" data-k="${esc(p.id)}:otras"><summary>Otras opciones (${otras.length})</summary><ul class="wk-otras">${otras.join('')}</ul></details>` : ''}

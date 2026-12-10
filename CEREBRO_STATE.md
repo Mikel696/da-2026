@@ -1,15 +1,44 @@
 # ESTADO DEL CEREBRO DA-2026
 
-- **Última actualización:** 2026-12-04 (3-ENG: candado del orden de las ★ y racha en hora de Colombia)
+- **Última actualización:** 2026-12-09 (limpieza: de 19 módulos a 7; 5-JOB unido a 14-WORK; el Dojo, dentro de las rutas)
 - **Estado global:** 🟢 PRODUCCIÓN — Todos los módulos críticos online en GitHub Pages
 - **Live URL:** https://mikel696.github.io/da-2026/frontend/
 - **Modo de trabajo:** 🛠 Mantenimiento continuo — ver `MANDATO DE INGENIERÍA` en CLAUDE.md
   y `PROMPT_MANTENIMIENTO.md` para arrancar sesión.
 - **📍 El plan vive en `frontend/data/plan-cerebro.json`** — no en este archivo, no en un `.md`.
-  Se lee desde 13-NOT (pestaña 🗺️ Plan) y desde 8-PRO (pestaña 🚀 Plan, un prompt listo por tarea).
+  Se lee desde 13-NOT (pestaña 🗺️ Plan). 8-PRO se retiró el 9-dic.
   Cuando termines una tarea, cambiá su `estado` ahí: las dos vistas se actualizan solas.
 
 ---
+
+## 🧹 Limpieza del Cerebro: de 19 módulos a 7 — miércoles 9-dic
+- Pedido de Miguel: «limpia el cerebro de todo lo que no sirva», antes de crear un módulo nuevo grande. Primero `analisis-profundo`
+  y uso **medido** en sus datos (su Chrome con sesión: claves por módulo, tamaño y último sello `_cloud_ts`; solo nombres, tamaños y fechas).
+  Hallazgo: usa 10-SYS (cambios ese día), 3-ENG (ese día), 14-WORK (26-nov) y 13-NOT (25-nov); el resto, sin cambios desde jun-ago.
+  Cambió de idea a mitad («enumera los módulos… los que yo marque los eliminas o unificas»): se deshizo lo borrado (nada publicado) y
+  marcó él en una ficha.
+- **Retirados (su marca):** 2-APP, 4-RUT, 6-TOO (+ `pages/coach-sistemas.html`), 7-NEW, 8-PRO (+ `module-prompts.js`, `prompts-plan.*`),
+  9-GOA, 11-ACC, 15-MM (+ `canvas.js`), 16-APA, 17-IA (AI Dojo), 17-IA.b (AI Engine), 99-TAC, 9 páginas viejas de `pages/`
+  (queda `configurar.html`: es la única que **restaura** un respaldo), `interview-pi3.html`, `scraper/` (1.589 archivos con
+  `node_modules`), 5 `refactor_*.py`, 3 archivos sin referencia, 13 JSON de datos sin uso y el diagnóstico del PC (estaba en el repo
+  público). **Conservados:** 12-FIN, 18-MUS, 19-JUE y los 4 núcleos. `cloud-sync.js` **no se tocó**: las claves de lo retirado siguen
+  sincronizando y sus datos siguen en localStorage y Supabase; el código vuelve desde git en minutos.
+- **17-IA → rutas de 14-WORK.** 13 pasos de las rutas mandaban a misiones del Dojo: ahora el paso trae `ejercicios` (texto real de
+  cada misión: título, para qué, minutos, pasos, listo) y se pinta plegado «Ejercicios con Claude» (no «misiones»: la vista no lleva
+  gamificación). Los pasos que iban a 4-RUT, 8-PRO u 11-ACC perdieron el enlace; 2 llevan `sinRecurso` con la razón (el verificador lo exige).
+- **5-JOB → 14-WORK (sección plegada «Vacantes», `#vacantes`).** Su tablero (`da_vacancies`: 12 vacantes del 25-mar al 20-abr, 4
+  postuladas, 1 entrevista, 7 guardadas) se lee con `VDB` copiado tal cual a `js/vdb.js`; las 5 búsquedas de LinkedIn del rol y el
+  radar diario (`jobs-radar.js`, se carga al abrir). No se pasó lo del perfil anterior (Computrabajo, portales, estrategia de cuentas
+  por pagar). El radar del servidor (`fetch-jobs.mjs`) sigue: alimenta el Mapa del rol.
+- Portada: 7 tarjetas, sin «Más módulos» vacío; `modulos.json` reevaluado. Configurar: sin el menú a páginas muertas ni el «prompt de
+  recuperación» que describía el sistema viejo. Hoy cargan `cloud-sync` 9 páginas (antes 31) y `nb-shared` 3.
+- Verificado en preview: portada con 7 tarjetas y 0 errores; Vacantes abre con `#vacantes`, 5 búsquedas, radar con 60 tarjetas,
+  «+ A mi tablero» suma y el cambio de estado se guarda (datos de prueba borrados; la preview no tiene sesión); el paso «Encargar bien»
+  muestra 7 ejercicios y ningún enlace al Dojo.
+- `contraparte`: CORREGIR menor. (1) Su cuaderno «Ruta · Python» › «3. Tablas con pandas» se creó antes y guarda un enlace a
+  `ruta.html` (4-RUT): `ensureNotebook` no reescribe cuadernos, así que ese enlace queda muerto; se le avisó. (2) El tablero de
+  Vacantes muestra estado, empresa y fecha; las notas y fechas de seguimiento de cada vacante siguen guardadas pero no tienen vista.
+  Sin riesgo de datos: `fullSyncAll` baja la tabla `vacancies` en cualquier página con sesión.
 
 ## 🔒 3-ENG · Tus ★ y tu racha, a salvo — viernes 4-dic
 - Pedido de Miguel: hacer aquí las dos tareas que dejó la revisión del 3-dic: «★ y Práctica con clave estable, no por

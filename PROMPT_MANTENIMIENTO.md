@@ -65,10 +65,10 @@ Miguel Barros · Colombia · Reconciliations Analyst en Simetrik · Ing. de Sist
 
 Módulos que dependen de nb-shared: 10-SYS · 13-NOT · 14-WORK. Cambio ahí = probar los 3.
 
-═══════════ 16 MÓDULOS ═══════════
-1-IND index · 2-APP apply · 3-ENG english · 4-RUT ruta · 5-JOB jobs · 6-TOO tools
-7-NEW news · 8-PRO prompts · 9-GOA goals · 10-SYS systems · 11-ACC accounting
-12-FIN finance · 13-NOT notes · 14-WORK work · 15-MM mindmap · 16-APA apa
+═══════════ 7 MÓDULOS (limpieza del 9-dic-2026) ═══════════
+1-IND index · 3-ENG english · 10-SYS systems · 12-FIN finance · 13-NOT notes
+14-WORK work (con Vacantes: 5-JOB unido) · 18-MUS music · 19-JUE juegos
+Retirados el 9-dic (sin uso medido): 2-APP, 4-RUT, 6-TOO, 7-NEW, 8-PRO, 9-GOA, 11-ACC, 15-MM, 16-APA, 17-IA, 17-IA.b, 99-TAC.
 
 ═══════════ CHEQUEO DE SALUD (corré esto al arrancar) ═══════════
 git -C "<repo>" status --short && git -C "<repo>" log --oneline -3
@@ -177,11 +177,10 @@ Si algo está roto, proponé el arreglo pero NO lo apliques sin luz verde.
 **7 criterios que definen "terminado"**. Es la misma fuente que ve Miguel — no hay copia en `.md`.
 
 - **Para elegir qué sigue:** leé ese JSON y tomá un `estado: "pendiente"` con la prioridad más alta.
-- **Para arrancar la tarea:** el prompt ya está escrito en `frontend/data/prompts-plan.json`
-  (uno por tarea, con problema real + entrega + verificación). Miguel también los copia desde
-  **8-PRO → pestaña 🚀 Plan**.
+- **Para arrancar la tarea:** cada tarea de `plan-cerebro.json` trae su problema real, entrega y
+  verificación. (`prompts-plan.json` y 8-PRO se retiraron el 9-dic-2026.)
 - **Al cerrarla:** cambiá su `estado` a `"hecho"` en `plan-cerebro.json` y sumá el hito al array
-  `hecho`. Las vistas de 13-NOT y 8-PRO se actualizan solas — no hay nada más que editar.
+  `hecho`. La vista de 13-NOT (pestaña 🗺️ Plan) se actualiza sola — no hay nada más que editar.
 
 Los planes de abril están en `docs/archivo/` con un índice de qué pasó con cada uno. Son historia:
 no son cola de trabajo.
@@ -192,7 +191,6 @@ no son cola de trabajo.
 
 | Archivo | Para qué |
 |---|---|
-| `frontend/data/prompts-plan.json` | **Un prompt por tarea del plan** — se copian desde 8-PRO → 🚀 Plan |
 | `PROMPT_RUNS.md` | Bitácora de ejecuciones — **grep antes de correr un prompt** |
 
 ---

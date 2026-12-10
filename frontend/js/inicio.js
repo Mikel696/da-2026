@@ -47,8 +47,8 @@ const INICIO = (() => {
   const DATOS = {};   // macro: undefined = leyendo, null = no se pudo
   let EVAL = null, LAZOS = [], NOTA_EVAL = '', evalEstado = 'leyendo';
 
-  // ── Los 19 módulos: qué son, qué leen de tus datos y dónde abren. `id` es el hash del router (#systems…).
-  //    Los 7 con `grande` van en tarjeta; el resto, a un clic en «Más módulos».
+  // ── Los 7 módulos (limpieza del 9-dic-2026: se retiraron 12 sin uso y 5-JOB se unió a 14-WORK): qué son, qué leen de tus datos y dónde abren. `id` es el hash del router (#systems…).
+  //    Los que traen `grande` van en tarjeta; el resto, a un clic en «Más módulos» (hoy todos van en tarjeta).
   const MODS = [
     {n:'10',s:'SYS',fam:'estudio',nombre:'Ingeniería de Sistemas',c:'Sistemas',url:'systems.html',id:'systems',pre:['sys_'],grande:'g5',
      d:'Tus materias de la CUN en el 9.º semestre: actividades, notas y el bloque en curso.',
@@ -69,16 +69,13 @@ const INICIO = (() => {
        const v = Object.values(tp).filter(x => x && x.viewed).length, dm = Object.values(tp).filter(x => x && x.mastered).length;
        if (!len(deck) && !v) return null;
        return {stats:[[num(len(deck)),'tarjetas en tu mazo'],[dm+'/'+v,'tiempos dominados']], linea: sk && sk.last ? 'Última práctica: '+dia(sk.last)+'.' : ''}; }},
-    {n:'14',s:'WOR',fam:'carrera',nombre:'Trabajo',c:'Trabajo',url:'work.html',id:'work',pre:['work_'],grande:'',
-     d:'El mapa del rol con rutas de estudio, y tus cuadernos de trabajo.',
+    {n:'14',s:'WOR',fam:'carrera',nombre:'Trabajo',c:'Trabajo',url:'work.html',id:'work',pre:['work_','jt_','da_vacancies'],grande:'',
+     d:'El mapa del rol con rutas de estudio, vacantes y tus cuadernos de trabajo.',
      info(){ const r = LS.json('work_rutas');
        const em = len(r) ? r.filter(x => x && x.tipo === 'ruta' && x.empezada).length : 0, ph = len(r) ? r.filter(x => x && x.tipo === 'paso' && x.hecho).length : 0;
        if (em || ph) return {stats:[[em, em === 1 ? 'ruta empezada' : 'rutas empezadas'],[ph, ph === 1 ? 'paso hecho' : 'pasos hechos']]};
        const d = LS.json('work_nb_data'); if (!len(d)) return null;
        return {stats:[[len(d),'cuadernos'],[Object.values(d).reduce((k,x) => k + len(x && x.pages), 0),'páginas']]}; }},
-    {n:'17',s:'IA',fam:'ia',nombre:'AI Dojo',c:'Dojo IA',url:'pages/ai-dojo.html',id:'aidojo',pre:['ia_'],grande:'',
-     d:'El taller: proyectos con varias IA, misiones por cinturones y criterio.',
-     info(){ const s = LS.json('ia_streak'); return s && s.last ? {stats:[], linea:'Última práctica: '+dia(s.last)+'.'} : null; }},
     {n:'18',s:'MUS',fam:'ia',nombre:'Cerebro Musical',c:'Música',url:'music.html',id:'music',pre:['mus_'],grande:'',
      d:'Teoría que suena, el ADN de 10 géneros y la fábrica de canciones.',
      info(){ const p = LS.json('mus_proy'); return p && p.titulo ? {stats:[[p.bpm||'—','BPM'],[len(p.pistas),'pistas']], linea:'Proyecto abierto: «'+p.titulo+'».'} : null; }},
@@ -87,37 +84,9 @@ const INICIO = (() => {
      info(){ const D = DATOS.macro;
        if (D === undefined) return {stats:[['…','dólar hoy (TRM)'],['…','tasa BanRep']], hueco:true};   // reserva el sitio: sin saltos al llegar
        return D && D.trm ? {stats:[['$ '+num(D.trm.value,0),'dólar hoy (TRM)'],[num(D.policy.value,2)+' %','tasa BanRep']], spark:D.trm.series} : null; }},
-    {n:'5',s:'JOB',fam:'carrera',nombre:'Job Tracker',c:'Vacantes',url:'jobs.html',id:'jobs',pre:['jt_','da_vacancies'],
-     d:'El radar diario de vacantes y tu tablero de postulaciones.',
-     info(){ const v = LS.json('da_vacancies'), j = DATOS.jobs; return len(v) || j ? {stats:[[len(v),'vacantes en tu tablero'], ...(j ? [[j.relevantes,'relevantes en el radar del '+dia(j.fecha)]] : [])]} : null; }},
-    {n:'2',s:'APP',fam:'carrera',nombre:'Application Center',c:'Postular',url:'apply.html',id:'apply',pre:['app_','apply_'],
-     d:'Analiza una vacante y arma la hoja de vida, la carta y la entrevista.',
-     info(){ const a = LS.json('app_analyses'); return len(a) ? {stats:[[len(a),'vacantes analizadas']]} : null; }},
-    {n:'16',s:'APA',fam:'info',nombre:'APA Document Studio',c:'APA 7',url:'apa.html',id:'apa',pre:['apa_','tools_apa_docs'],
-     d:'Trabajos académicos en APA 7 con vista previa por páginas.',
-     info(){ const a = LS.json('tools_apa_docs'); return len(a) ? {stats:[[len(a),'documentos']]} : null; }},
-    {n:'15',s:'MM',fam:'info',nombre:'Mind Map Studio',c:'Mapas',url:'mindmap.html',id:'mindmap',pre:['tools_mindmaps','tools_canvases'],
-     d:'Mapas mentales y un lienzo libre para ordenar ideas.',
-     info(){ const m = LS.json('tools_mindmaps'), c = LS.json('tools_canvases'); return len(m) || len(c) ? {stats:[[len(m),'mapas'],[len(c),'lienzos']]} : null; }},
-    {n:'4',s:'RUT',fam:'estudio',nombre:'Ruta Data Analyst',c:'Ruta datos',url:'ruta.html',id:'ruta',pre:['ruta','excel_','atlas_'],
-     d:'De Excel a Power BI en 7 fases, con simulador de pruebas técnicas de Excel.'},
-    {n:'8',s:'PRO',fam:'ia',nombre:'Prompt Lab',c:'Prompts',url:'prompts.html',id:'prompts',pre:['plab_'],
-     d:'Prompts listos por tarea y el plan del Cerebro.',
-     info(){ const h = LS.json('plab_h'); return len(h) ? {stats:[[len(h),'prompts optimizados']]} : null; }},
-    {n:'17',s:'IA',sub:'b',fam:'ia',nombre:'AI Engine',c:'Biblioteca IA',url:'pages/ai-engine.html',id:'aiengine',pre:[],
-     d:'La biblioteca: términos, catálogo de herramientas y prompts.'},
-    {n:'19',s:'JUE',fam:'vida',nombre:'Juegos',c:'Juegos',url:'juegos.html',id:'juegos',pre:['jue_'],
+    {n:'19',s:'JUE',fam:'vida',nombre:'Juegos',c:'Juegos',url:'juegos.html',id:'juegos',pre:['jue_'],grande:'',
      d:'Corredor: una misión de 6,3 km para jugar con control o teclado.',
      info(){ const r = LS.json('jue_records'); if (!r) return null; let n = 0; Object.values(r).forEach(j => Object.values(j||{}).forEach(a => n += len(a))); return {stats:[[n,'récords guardados']]}; }},
-    {n:'6',s:'TOO',fam:'estudio',nombre:'Hub de Sistemas',c:'Hub',url:'tools.html',id:'tools',pre:[],
-     d:'Temas de la carrera con casos reales, y mantenimiento del PC.'},
-    {n:'7',s:'NEW',fam:'info',nombre:'Noticias',c:'Noticias',url:'news.html',id:'news',pre:['news_'],
-     d:'Noticias de datos, IA y tecnología.'},
-    {n:'11',s:'ACC',fam:'carrera',nombre:'Contabilidad',c:'Contabilidad',url:'accounting.html',id:'accounting',pre:[],
-     d:'Ruta de contabilidad, ADP y entrevistas con el método STAR.'},
-    {n:'9',s:'GOA',fam:'vida',nombre:'Objetivos',c:'Objetivos',url:'goals.html',id:'goals',pre:['sb_goals'],
-     d:'Metas a 30, 60 y 90 días, y hábitos.',
-     info(){ const g = LS.json('sb_goals'); return len(g) ? {stats:[[len(g),'metas'],[g.filter(x => x.done).length,'cumplidas']]} : null; }}
   ];
   const FAM = {estudio:'Estudio', carrera:'Trabajo y carrera', ia:'IA y creación', vida:'Vida', info:'Escribir, pensar, leer'};
   MODS.forEach(m => m.k = m.n+m.s+(m.sub||''));
@@ -220,7 +189,8 @@ const INICIO = (() => {
         '<a class="ir" href="'+esc(m.url)+'"><span class="oculto">Abrir '+esc(m.nombre)+'</span></a></article>';
     }).join('');
     if ($('bento').innerHTML !== html) $('bento').innerHTML = html;
-    const mas = '<h2>Más módulos</h2>'+MODS.filter(m => m.grande === undefined).map(m =>
+    const resto = MODS.filter(m => m.grande === undefined);
+    const mas = !resto.length ? '' : '<h2>Más módulos</h2>'+resto.map(m =>
       '<a class="chip f-'+m.fam+(m.ult && Date.now()-m.ult > 45*864e5 ? ' dormido' : '')+'" href="'+esc(m.url)+'" data-k="'+m.k+'"><b aria-hidden="true">'+sim(m)+'</b><span>'+esc(m.c)+'<small>'+(m.ult ? esc(hace(m.ult)) : esc(codigo(m)))+'</small></span></a>').join('');
     if ($('mas').innerHTML !== mas) $('mas').innerHTML = mas;
     primera = false;
@@ -247,7 +217,7 @@ const INICIO = (() => {
   }
 
   // ── Pulso de Colombia (foto diaria de 12-FIN) ──
-  function pulso(macro, jobs){
+  function pulso(macro){
     const el = $('pulso'), out = [], D = macro && macro.d && macro.d.data, ahora = Date.now();
     DATOS.macro = D || null;
     if (D) {
@@ -259,8 +229,6 @@ const INICIO = (() => {
       f('cpi', v => num(v,2)+' %', a => 'Anual, a '+mes(a), 365, '12 meses');
       f('unemp', v => num(v,1)+' %', a => 'A '+mes(a), 365, '12 meses');
     }
-    const J = jobs && jobs.d && jobs.d.resumen;
-    if (J) DATOS.jobs = {relevantes:J.relevantes, revisadas:J.revisadas, fecha:jobs.d.generatedAt};
     el.innerHTML = out.length ? out.join('') : '<p class="vacio">No se pudo leer la foto diaria y no hay copia guardada en este navegador. Los módulos funcionan igual; vuelve a cargar con internet.</p>';
     tarjetas();
   }
@@ -317,7 +285,7 @@ const INICIO = (() => {
       else evalEstado = 'falla';
       const det = $('detalle'); if (det.open && det.dataset.k) detalle(porK(det.dataset.k));
     });
-    Promise.all([traer('data/macro-co.json'), traer('data/jobs-feed.json')]).then(([m, j]) => pulso(m, j));
+    traer('data/macro-co.json').then(pulso);
     traer('data/ofertas-directorio.json').then(ofertas);
 
     // Luz que sigue al mouse dentro de cada tarjeta (una variable CSS; sin repintar nada).
@@ -359,7 +327,7 @@ const INICIO = (() => {
 })();
 
 // ═══ Cerebro Router · cada módulo abre dentro de #stageFrame sin salir de la portada ═══
-// El hash (#systems, #apply…) deja enlazar un módulo directo. cloud-sync.js, dentro del iframe, esconde el
+// El hash (#systems, #work…) deja enlazar un módulo directo. cloud-sync.js, dentro del iframe, esconde el
 // «← Cerebro» y el botón de sesión duplicado, y llama a parent.Cerebro.go('home').
 const Cerebro = (() => {
   const $ = id => document.getElementById(id);
@@ -377,7 +345,7 @@ const Cerebro = (() => {
   function rail(){
     const boton = m => '<button class="rail-btn f-'+m.fam+'" data-mod="'+m.id+'" aria-label="'+INICIO.esc(m.nombre)+'">'+INICIO.sim(m)+'</button>';
     const grandes = MODS.filter(m => m.grande !== undefined), resto = MODS.filter(m => m.grande === undefined);
-    $('railMods').innerHTML = grandes.map(boton).join('') + '<span class="rail-sep" aria-hidden="true"></span>' + resto.map(boton).join('');
+    $('railMods').innerHTML = grandes.map(boton).join('') + (resto.length ? '<span class="rail-sep" aria-hidden="true"></span>' + resto.map(boton).join('') : '');
     const nav = $('rail');
     nav.addEventListener('click', e => { const b = e.target.closest('[data-mod]'); if (b) { ocultarTip(); go(b.dataset.mod); } });
     $('railInicio').addEventListener('click', () => { ocultarTip(); if (document.body.classList.contains('in-frame')) go('home'); else scrollTo({top:0, behavior:'smooth'}); });

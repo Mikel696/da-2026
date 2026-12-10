@@ -1,6 +1,6 @@
 /* 14-WORK · Mapa del rol (24-nov-2026). Lee data/rol-objetivo.json (muestra fechada de vacantes reales) y
-   data/jobs-feed.json (radar de 5-JOB). Él no escribe en localStorage: marcar pasos y crear cuadernos lo hace
-   WorkRutas (work-rutas.js). Las vacantes son de 5-JOB: aquí solo se cuentan y se enlaza allá. Sin red, usa la
+   data/jobs-feed.json (radar diario de vacantes). Él no escribe en localStorage: marcar pasos y crear cuadernos lo hace
+   WorkRutas (work-rutas.js). Las vacantes se cuentan aquí; el tablero y el radar completo están en la sección Vacantes (work-vacantes.js, 9-dic). Sin red, usa la
    última copia buena (Cache Storage) y lo dice. */
 const WorkRol = (function(){
   const CACHE = 'work-datos';
@@ -44,12 +44,12 @@ const WorkRol = (function(){
 
 
   function renderRadar(){
-    if (radar === undefined) return '<p class="rol-radar">Leyendo el radar de 5-JOB…</p>';
-    if (!radar) return '<p class="rol-radar">No se pudo leer el radar de 5-JOB ni hay copia guardada en este navegador.</p>';
+    if (radar === undefined) return '<p class="rol-radar">Leyendo el radar de vacantes…</p>';
+    if (!radar) return '<p class="rol-radar">No se pudo leer el radar de vacantes ni hay copia guardada en este navegador.</p>';
     const j = radar.d.jobs || [];
     const n = j.filter(x => esDelRol(x.titulo || '')).length;
     const cuando = radar.d.generatedAt ? `${fecha(radar.d.generatedAt)}, ${hora(radar.d.generatedAt)}` : 'fecha desconocida';
-    return `<p class="rol-radar">El radar de 5-JOB trae <b>${n}</b> vacante${n === 1 ? '' : 's'} del rol entre las ${j.length} que muestra (datos del ${esc(cuando)}${radar.guardado ? ', copia guardada sin conexión' : ''}). El radar no lee LinkedIn, que es de donde salió la muestra de este mapa: para eso están las búsquedas del rol en 5-JOB.</p>`;
+    return `<p class="rol-radar">El radar de vacantes trae <b>${n}</b> vacante${n === 1 ? '' : 's'} del rol entre las ${j.length} que muestra (datos del ${esc(cuando)}${radar.guardado ? ', copia guardada sin conexión' : ''}). El radar no lee LinkedIn, que es de donde salió la muestra de este mapa: para eso están las búsquedas de LinkedIn en la sección Vacantes.</p>`;
   }
 
   /* La ruta abierta (26-nov): todas las rutas traen `medido` (el verificador lo exige), así que hay una sola vista. */
@@ -83,11 +83,11 @@ const WorkRol = (function(){
         <p>${mod.remoto || 0} remotas, ${mod.hibrido || 0} híbridas y ${mod.presencial || 0} presenciales${mod['sin dato'] ? `; ${mod['sin dato']} no lo dice` : ''}.</p>
         <p>${niv.senior || 0} piden perfil senior o de liderazgo y ${niv.junior || 0} dicen junior; las otras ${n - (niv.senior || 0) - (niv.junior || 0)} no lo dicen en el título.</p>
       </div>
-      <p class="rol-nota">Cómo se cuenta: ${esc(M.metodo || 'una habilidad cuenta si la descripción la nombra.')} «En tu perfil» es lo que el radar de 5-JOB anota que ya manejas; el inglés está en progreso. Que algo no figure no quiere decir que no lo sepas: quiere decir que tu perfil todavía no lo muestra. Las 25 habilidades, con su ruta, están arriba.</p>
+      <p class="rol-nota">Cómo se cuenta: ${esc(M.metodo || 'una habilidad cuenta si la descripción la nombra.')} «En tu perfil» es lo que el radar de vacantes anota que ya manejas; el inglés está en progreso. Que algo no figure no quiere decir que no lo sepas: quiere decir que tu perfil todavía no lo muestra. Las 25 habilidades, con su ruta, están arriba.</p>
       <section class="rol-donde" aria-labelledby="rolDondeT">
         <h3 id="rolDondeT">Dónde verlas hoy</h3>
         ${renderRadar()}
-        <p class="rol-links"><a class="btn bo bs" href="jobs.html">Abrir el radar de 5-JOB</a> <a class="btn bo bs" href="jobs.html#linkedin">Buscar el rol en LinkedIn desde 5-JOB</a></p>
+        <p class="rol-links"><a class="btn bo bs" href="#vacantes">Ver el radar, las búsquedas de LinkedIn y tu tablero</a></p>
       </section>
       <details class="rol-muestra"${abierta ? ' open' : ''}>
         <summary>Ver las ${n} vacantes de la muestra</summary>
