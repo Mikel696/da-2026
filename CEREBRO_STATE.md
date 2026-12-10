@@ -51,6 +51,15 @@
   La pestaña Plan de 13-NOT pintaba «pendiente» a lo descartado (O1.1 desde agosto): ahora dice «✕ descartada» y va atenuada.
 - Miguel aclaró después que el módulo nuevo «es de una cosa diferente a las que tengo» y que hoy solo quería limpiar: el
   diseño del módulo queda para una sesión nueva, cuando él diga de qué trata.
+- **Vacantes del rol** (pedido de Miguel: «las vacantes dicen Guardadas… quiero una sección de solo vacantes para este tipo de
+  trabajos, las mejores», medidas contra un conjunto de habilidades y no una lista por habilidad). Medido antes: el radar de hoy
+  traía 60 vacantes y solo 6 eran del rol; el resto, del perfil anterior (conciliaciones, contabilidad, analítica), y el tablero
+  tenía 12 de mar-abr. Ahora la sección abre con «Las mejores para tu rol»: radar diario (`jobs-feed.json → rol`, nueva en
+  `fetch-jobs.mjs`, 4 hoy) + muestra de LinkedIn del 24-nov (39), medidas contra el perfil proyectado (11 de 25 habilidades ya
+  las tiene, 1 en curso: inglés); las 10 mejores arriba. «+ Guardar en mi tablero» las lleva a `da_vacancies`; las 12 viejas van
+  plegadas («de hace más de 3 meses»), nada se borró. Se retiró el radar completo (`jobs-radar.js`). Las descripciones del radar
+  ahora se leen hasta 6.000 caracteres (antes 900). **Límite:** la parte que se renueva sola trae pocas de Colombia; la muestra de
+  LinkedIn deja de mostrarse el 24-dic (30 días) si nadie la relee.
 
 ## 🔒 3-ENG · Tus ★ y tu racha, a salvo — viernes 4-dic
 - Pedido de Miguel: hacer aquí las dos tareas que dejó la revisión del 3-dic: «★ y Práctica con clave estable, no por

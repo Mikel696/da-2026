@@ -16,7 +16,7 @@
 
 <link rel="stylesheet" href="css/nb-shared.css?v=p21">
 <link rel="stylesheet" href="css/work.css?v=p44">
-<link rel="stylesheet" href="css/vacantes.css?v=1">
+<link rel="stylesheet" href="css/vacantes.css?v=2">
 </head>
 <body>
 <nav class="nv">
@@ -56,15 +56,15 @@
 
   <!-- ═══ VACANTES · 5-JOB unido a 14-WORK el 9-dic-2026 ═══ -->
   <details class="wk-fold" id="vacantes">
-    <summary><span class="wk-fold-t">🎯 Vacantes <span class="wk-cnt" id="sVac">0</span></span></summary>
+    <summary><span class="wk-fold-t">🎯 Vacantes del rol <span class="wk-cnt" id="sVac">0</span></span></summary>
     <div class="wk-fold-c">
+      <h3 class="vac-t">Las mejores para tu rol</h3>
+      <div id="workMejores"></div>
       <h3 class="vac-t">Tu tablero</h3>
       <div id="workTablero"></div>
       <h3 class="vac-t">Buscar el rol en LinkedIn</h3>
       <p class="wk-fold-nota">Colombia, publicadas en los últimos 30 días, las más nuevas primero: las búsquedas con que se armó el mapa del rol.</p>
       <p class="rol-links" id="workBusquedas"></p>
-      <h3 class="vac-t">Radar diario</h3>
-      <div id="p-radar-jobs"></div>
     </div>
   </details>
 
@@ -103,10 +103,9 @@
 <script src="js/work-rutas.js?v=4"></script>
 <script src="js/work-juego.js?v=5"></script>
 <script src="js/work-ruta-puntos.js?v=6"></script>
-<script src="js/work-rol.js?v=15"></script>
-<!-- 14-WORK · Vacantes (5-JOB unido aquí): tablero en da_vacancies y radar diario -->
+<script src="js/work-rol.js?v=16"></script>
+<!-- 14-WORK · Vacantes (5-JOB unido aquí): las mejores del rol (radar + muestra de LinkedIn) y el tablero en da_vacancies -->
 <script src="js/vdb.js?v=1"></script>
-<script src="js/jobs-radar.js?v=2"></script>
-<script src="js/work-vacantes.js?v=1"></script>
+<script src="js/work-vacantes.js?v=2"></script>
 </body>
 </html>

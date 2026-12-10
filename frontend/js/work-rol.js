@@ -1,6 +1,6 @@
 /* 14-WORK · Mapa del rol (24-nov-2026). Lee data/rol-objetivo.json (muestra fechada de vacantes reales) y
    data/jobs-feed.json (radar diario de vacantes). Él no escribe en localStorage: marcar pasos y crear cuadernos lo hace
-   WorkRutas (work-rutas.js). Las vacantes se cuentan aquí; el tablero y el radar completo están en la sección Vacantes (work-vacantes.js, 9-dic). Sin red, usa la
+   WorkRutas (work-rutas.js). Las vacantes se cuentan aquí; las mejores del rol y el tablero están en la sección Vacantes (work-vacantes.js, 9-dic). Sin red, usa la
    última copia buena (Cache Storage) y lo dice. */
 const WorkRol = (function(){
   const CACHE = 'work-datos';
@@ -46,10 +46,10 @@ const WorkRol = (function(){
   function renderRadar(){
     if (radar === undefined) return '<p class="rol-radar">Leyendo el radar de vacantes…</p>';
     if (!radar) return '<p class="rol-radar">No se pudo leer el radar de vacantes ni hay copia guardada en este navegador.</p>';
-    const j = radar.d.jobs || [];
-    const n = j.filter(x => esDelRol(x.titulo || '')).length;
+    // Desde el 9-dic el radar trae aparte la lista del rol (`rol`); un feed viejo sin ella se cuenta como antes.
+    const n = Array.isArray(radar.d.rol) ? radar.d.rol.length : (radar.d.jobs || []).filter(x => esDelRol(x.titulo || '')).length;
     const cuando = radar.d.generatedAt ? `${fecha(radar.d.generatedAt)}, ${hora(radar.d.generatedAt)}` : 'fecha desconocida';
-    return `<p class="rol-radar">El radar de vacantes trae <b>${n}</b> vacante${n === 1 ? '' : 's'} del rol entre las ${j.length} que muestra (datos del ${esc(cuando)}${radar.guardado ? ', copia guardada sin conexión' : ''}). El radar no lee LinkedIn, que es de donde salió la muestra de este mapa: para eso están las búsquedas de LinkedIn en la sección Vacantes.</p>`;
+    return `<p class="rol-radar">El radar de vacantes trae hoy <b>${n}</b> vacante${n === 1 ? '' : 's'} del rol (datos del ${esc(cuando)}${radar.guardado ? ', copia guardada sin conexión' : ''}). El radar no lee LinkedIn, que es de donde salió la muestra de este mapa: las mejores de las dos fuentes, medidas contra tu perfil, están en la sección Vacantes.</p>`;
   }
 
   /* La ruta abierta (26-nov): todas las rutas traen `medido` (el verificador lo exige), así que hay una sola vista. */
@@ -87,7 +87,7 @@ const WorkRol = (function(){
       <section class="rol-donde" aria-labelledby="rolDondeT">
         <h3 id="rolDondeT">Dónde verlas hoy</h3>
         ${renderRadar()}
-        <p class="rol-links"><a class="btn bo bs" href="#vacantes">Ver el radar, las búsquedas de LinkedIn y tu tablero</a></p>
+        <p class="rol-links"><a class="btn bo bs" href="#vacantes">Ver las mejores vacantes del rol</a></p>
       </section>
       <details class="rol-muestra"${abierta ? ' open' : ''}>
         <summary>Ver las ${n} vacantes de la muestra</summary>
@@ -216,7 +216,7 @@ const WorkRol = (function(){
     render();
   }
 
-  return { init, render, esDelRol, abrir, cerrar, rutaHtml, abierta: () => rutaAbierta };
+  return { init, render, esDelRol, traer, abrir, cerrar, rutaHtml, abierta: () => rutaAbierta };
 })();
 window.WorkRol = WorkRol;
 document.addEventListener('DOMContentLoaded', () => WorkRol.init());

@@ -131,27 +131,27 @@ const PARSERS = {
     titulo: j.position, empresa: j.company, url: j.url || `https://remoteok.com/l/${j.id}`,
     fecha: j.date ? new Date(j.date).toISOString() : null,
     ubicacion: j.location || '', tags: j.tags || [],
-    desc: limpia(j.description).slice(0, 900),
+    desc: limpia(j.description).slice(0, 6000),
     salario: j.salary_min ? `US$${Math.round(j.salary_min / 1000)}k a ${Math.round(j.salary_max / 1000)}k` : null
   })),
   remotive: raw => (raw?.jobs || []).map(j => ({
     titulo: j.title, empresa: j.company_name, url: j.url,
     fecha: j.publication_date ? new Date(j.publication_date).toISOString() : null,
     ubicacion: j.candidate_required_location || '', tags: j.tags || [],
-    desc: limpia(j.description).slice(0, 900), salario: j.salary || null
+    desc: limpia(j.description).slice(0, 6000), salario: j.salary || null
   })),
   jobicy: raw => (raw?.jobs || []).map(j => ({
     titulo: j.jobTitle, empresa: j.companyName, url: j.url,
     fecha: j.pubDate ? new Date(j.pubDate).toISOString() : null,
     ubicacion: j.jobGeo || '', tags: [].concat(j.jobIndustry || [], j.jobLevel || []),
-    desc: limpia(j.jobExcerpt).slice(0, 900),
+    desc: limpia(j.jobExcerpt).slice(0, 6000),
     salario: j.annualSalaryMin ? `US$${Math.round(j.annualSalaryMin / 1000)}k+` : null
   })),
   arbeitnow: raw => (raw?.data || []).map(j => ({
     titulo: j.title, empresa: j.company_name, url: j.url,
     fecha: j.created_at ? new Date(j.created_at * 1000).toISOString() : null,
     ubicacion: j.location || '', tags: j.tags || [],
-    desc: limpia(j.description).slice(0, 900), salario: null
+    desc: limpia(j.description).slice(0, 6000), salario: null
   })),
   greenhouse: (raw, emp) => (raw?.jobs || []).map(j => ({
     titulo: j.title, empresa: emp.nombre, url: j.absolute_url,
@@ -165,14 +165,14 @@ const PARSERS = {
     fecha: j.createdAt ? new Date(j.createdAt).toISOString() : null,
     ubicacion: j.categories?.location || '',
     tags: [j.categories?.team, j.categories?.commitment].filter(Boolean),
-    desc: limpia(j.descriptionPlain || '').slice(0, 900), salario: null, esAts: true
+    desc: limpia(j.descriptionPlain || '').slice(0, 6000), salario: null, esAts: true
   })),
   ashby: (raw, emp) => (raw?.jobs || []).map(j => ({
     titulo: j.title, empresa: emp.nombre, url: j.jobUrl || j.applyUrl,
     fecha: j.publishedAt ? new Date(j.publishedAt).toISOString() : null,
     ubicacion: [j.location, ...(j.secondaryLocations || []).map(l => l.location || l)].filter(Boolean).join(', '),
     tags: [j.department, j.team, j.employmentType].filter(Boolean),
-    desc: limpia(j.descriptionPlain || '').slice(0, 900), salario: null, esAts: true
+    desc: limpia(j.descriptionPlain || '').slice(0, 6000), salario: null, esAts: true
   }))
 };
 
@@ -260,6 +260,81 @@ function puntuar(j) {
   return { score, tieneRol, motivos: motivos.slice(0, 5), peros: peros.slice(0, 3), dias };
 }
 
+/* ═══ VACANTES DEL ROL (9-dic-2026) ═══
+   Miguel: «quiero una sección de solo vacantes para este tipo de trabajos, las mejores». Lista aparte de `jobs`
+   (que mezcla el perfil anterior y se corta en 60): solo cargos de implementación, automatización de procesos o IA
+   en operaciones. El CARGO decide, con el criterio del mapa del rol (frontend/js/work-rol.js · esDelRol): si cambias
+   uno, cambia el otro. Aquí además entran «automation engineer» y RPA, que son del rol aunque digan engineer o developer.
+   De cada una se anotan las habilidades del mapa que nombra su texto (las mismas 25 de data/rol-objetivo.json): el
+   encaje con el perfil de Miguel lo calcula la página, porque depende de sus rutas de estudio. */
+const ROL_FAM = {
+  implementacion: /implementa|onboarding|deployment|despliegue|professional services|solutions? consultant/i,
+  automatizacion: /automat|\brpa\b|low.?code|no.?code|power (platform|automate|apps)|workflow|process(es)? (analyst|owner|improvement|excellence|optimi)|procesos|business process|mejora continua|transformaci[oó]n/i,
+  ia: /\bai\b|\bia\b|inteligencia artificial|artificial intelligence|gen ?ai|generative|\bllm|agentic|copilot/i
+};
+const ROL_FUERA = /engineer|developer|desarrollador|programador|software|devops|\bqa\b|tester|testing|scientist|cient[ií]fic|designer|dise[ñn]ador|marketing|sales|ventas|growth|recruit|front.?end|back.?end|full.?stack/i;
+const ROL_SI_ING = /automation engineer|\brpa\b|power (platform|automate|apps)/i;
+const ROL_INDUSTRIAL = /\bplc\b|scada|industrial|mec[aá]nic|el[eé]ctric|instrumentaci|manufactur|hardware|measurement|\blab\b|laborator/i;
+// Automatización de otro oficio aunque diga «automation engineer»: marketing, redes, pruebas, nube, seguridad.
+const ROL_OTRO_OFICIO = /marketing|sales|ventas|growth|network|redes|\btest|\bqa\b|quality assurance|devops|security|seguridad|cloud|infra|site reliability|\bsre\b|designer|front.?end|back.?end|full.?stack/i;
+const ROL_IA = /operations|operaciones|process|procesos|transformaci|efficiency|eficiencia|adoption|adopci|enablement|consultant|consultor|analyst|analista|specialist|especialista|lead|l[ií]der|jefe|manager/i;
+const ROL_OTRA_REGION = /\b(emea|apac|uk|europe|india|germany|france|spain|españa)\b/i;
+// Miguel trabaja desde Colombia: entra lo remoto, lo de Colombia o LatAm, y lo que no dice dónde. Ámsterdam o Suiza, no.
+const ROL_DONDE = /latam|latin ?am[eé]rica|south america|am[eé]ricas|colombia|bogot|medell|barranquilla|\bcali\b|m[eé]xico|mexico|cdmx|argentin|buenos aires|brasil|brazil|s[aã]o paulo|chile|santiago|per[uú]|\blima\b|ecuador|uruguay|montevideo|costa rica|panam|guatemala|remote|remoto|anywhere|worldwide|global/i;
+const NIVEL_ALTO = /\b(senior|sr\.?|staff|principal|lead|head|director|gerente|jefe)\b/i;
+const NIVEL_BAJO = /\b(junior|jr\.?|associate|trainee|intern|practicante|aprendiz)\b/i;
+
+function familiasRol(t) {
+  t = String(t || '');
+  if (ROL_INDUSTRIAL.test(t) || ROL_OTRO_OFICIO.test(t)) return [];
+  if (ROL_FUERA.test(t) && !ROL_SI_ING.test(t)) return [];
+  const f = [];
+  if (ROL_FAM.implementacion.test(t)) f.push('implementacion');
+  if (ROL_FAM.automatizacion.test(t)) f.push('automatizacion');
+  if (ROL_FAM.ia.test(t) && (f.length || ROL_IA.test(t))) f.push('ia');
+  return f;
+}
+
+/* Las 25 habilidades del mapa, con el nombre exacto de rol-objetivo.json. Reglas estrictas: una palabra suelta y
+   ambigua («requerimientos», «casos de uso») no cuenta; el 24-nov inflaba habilidades. */
+const COMPETENCIAS = [
+  ['Inglés', /\b(english|ingl[eé]s|bilingual|biling[üu]e)\b/i],
+  ['Documentación', /\b(documentation|document (processes|workflows|requirements|solutions)|documentaci[oó]n|documentar)\b/i],
+  ['APIs e integraciones', /\b(apis?|integrations?|integraci[oó]n(es)?|webhooks?)\b/i],
+  ['Mejora y optimización de procesos (Lean, Six Sigma)', /(process improvement|process optimi[sz]ation|continuous improvement|\blean\b|six sigma|mejora (continua|de procesos)|optimizaci[oó]n de procesos|optimi[sz]e (processes|workflows|operations))/i],
+  ['Gestión del cambio y capacitación a usuarios', /(change management|gesti[oó]n del cambio|user training|train(ing)? (users|teams|customers|clients|end users)|capacitaci[oó]n|capacitar|enablement|user adoption|adopci[oó]n)/i],
+  ['Trato con clientes y áreas (stakeholders)', /(stakeholders?|cross-functional|client-facing|customer-facing|partes interesadas|relacionamiento)/i],
+  ['Python', /\bpython\b/i],
+  ['Power BI u otra herramienta BI', /(power ?bi|tableau|looker|qlik|metabase)/i],
+  ['Indicadores y ROI', /(\bkpis?\b|\broi\b|\bokrs?\b|indicadores)/i],
+  ['IA generativa (LLM, ChatGPT, Copilot)', /(generative ai|gen ?ai|\bllms?\b|large language models?|chatgpt|openai|\bgpt\b|gpt-\d|copilot|\bclaude\b|gemini|ia generativa)/i],
+  ['Gestión de proyectos (Agile, Scrum)', /(project management|gesti[oó]n de proyectos|\bagile\b|\bscrum\b|kanban|\bpmp\b)/i],
+  ['Levantamiento de requerimientos (discovery)', /(requirements? gathering|gather(ing)? (business )?requirements|business requirements|levantamiento de requerimientos|levantar requerimientos|discovery (sessions?|workshops?|calls?|phase))/i],
+  ['Power Automate / Power Platform', /(power automate|power platform|power ?apps)/i],
+  ['RPA (UiPath, Automation Anywhere)', /(\brpa\b|uipath|automation anywhere|blue ?prism|robotic process automation)/i],
+  ['SQL', /(\bsql\b|postgres|mysql)/i],
+  ['Agentes de IA o chatbots', /(ai agents?|agentic|agentes? de ia|chatbots?|conversational ai|virtual assistants?|asistentes? virtuales?)/i],
+  ['Excel', /(\bexcel\b|spreadsheets?|google sheets|hojas? de c[aá]lculo)/i],
+  ['Finanzas, contabilidad o conciliaciones', /(reconcil|conciliaci|accounting|contabil|accounts (payable|receivable)|finance operations)/i],
+  ['Low-code / no-code', /(low-?code|no-?code|bajo c[oó]digo)/i],
+  ['Mapeo de procesos (BPMN, AS-IS / TO-BE)', /(\bbpmn\b|process mapping|map(ping)? (business |the )?processes|mapeo de procesos|diagramas? de flujo|flowcharts?)/i],
+  ['ERP (SAP, NetSuite, Oracle)', /(\berp\b|\bsap\b|netsuite|\boracle\b|dynamics 365|\bodoo\b)/i],
+  ['n8n, Zapier o Make', /(\bn8n\b|zapier|make\.com|integromat)/i],
+  ['CRM (Salesforce, HubSpot)', /(\bcrm\b|salesforce|hubspot|zoho)/i],
+  ['Prompts', /(prompt engineering|prompting|\bprompts?\b)/i],
+  ['Machine learning', /(machine learning|aprendizaje autom[aá]tico)/i]
+];
+// Oferta escrita en inglés: trabajar en ese idioma es parte del puesto, aunque no lo diga.
+const EN_INGLES = t => (String(t || '').match(/\b(the|and|with|you|our|will|for|your)\b/gi) || []).length >= 12;
+const PIDE_CARRERA = /(ingenier[ií]a (de sistemas|inform[aá]tica|de software|industrial)|systems engineering|computer science|information systems|degree in (engineering|computer|information|technology)|bachelor'?s (degree )?in (engineering|computer|information))/i;
+
+function competenciasDe(j) {
+  const t = `${j.titulo} ${j.desc || ''}`;
+  const c = COMPETENCIAS.filter(([, re]) => re.test(t)).map(([n]) => n);
+  if (!c.includes('Inglés') && EN_INGLES(j.desc)) c.unshift('Inglés');
+  return c;
+}
+
 /* ═══════════════════════ Main ═══════════════════════ */
 
 const errors = [];
@@ -341,6 +416,25 @@ const relevantes = evaluadas
     tambienEn: [...new Set(j.tambienEn)]
   }));
 
+const rol = evaluadas
+  .filter(j => !esAleman(j))
+  .filter(j => j.dias <= MAX_DIAS)
+  .filter(j => j.elegibilidad !== 'cerrada')
+  .filter(j => !ROL_OTRA_REGION.test(j.titulo) && (!j.ubicacion || j.elegibilidad === 'abierta' || ROL_DONDE.test(j.ubicacion)))
+  .map(j => ({ j, fam: familiasRol(j.titulo) }))
+  .filter(x => x.fam.length)
+  .sort((a, b) => a.j.dias - b.j.dias)
+  .slice(0, 40)
+  .map(({ j, fam }) => ({
+    titulo: j.titulo, empresa: j.empresa || '—', url: j.url, fuente: j.fuente,
+    fecha: j.fecha, dias: j.dias, ubicacion: j.ubicacion, salario: j.salario,
+    familias: fam,
+    nivel: NIVEL_ALTO.test(j.titulo) ? 'senior' : NIVEL_BAJO.test(j.titulo) ? 'junior' : 'sin dato',
+    competencias: competenciasDe(j), enIngles: EN_INGLES(j.desc), pideCarrera: PIDE_CARRERA.test(j.desc || ''),
+    elegibilidad: j.elegibilidad, elegibilidadNota: j.elegibilidadNota,
+    tambienEn: [...new Set(j.tambienEn)]
+  }));
+
 const conRol = evaluadas.filter(j => j.tieneRol);
 const descartadasPorRegion = conRol.filter(j => j.elegibilidad === 'cerrada').length;
 
@@ -353,12 +447,14 @@ const payload = {
     unicas: vistos.size,
     conRol: conRol.length,
     relevantes: relevantes.length,
+    rol: rol.length,
     descartadasPorRegion,
     abiertas: relevantes.filter(j => j.elegibilidad === 'abierta').length,
     dudosas: relevantes.filter(j => j.elegibilidad === 'dudosa').length
   },
   fuentes: FUENTES.map(f => f.n).concat(empresas.map(e => e.nombre)),
-  jobs: relevantes
+  jobs: relevantes,
+  rol
 };
 
 /* Si el feed nuevo sale vacío y el anterior tenía algo, se conserva el
@@ -376,4 +472,6 @@ console.log(`✓ ${OUT} · ${r.revisadas} revisadas → ${r.unicas} únicas → 
 console.log(`   elegibilidad: ${r.abiertas} abiertas · ${r.dudosas} dudosas · ${r.descartadasPorRegion} descartadas por región`);
 relevantes.slice(0, 10).forEach(j =>
   console.log(`   [${String(j.score).padStart(3)}] ${j.elegibilidad.padEnd(11)} ${(j.titulo || '').slice(0, 40).padEnd(42)} ${(j.motivos || []).slice(0, 3).join(', ')}`));
+console.log(`   del rol (implementación, automatización, IA): ${rol.length}`);
+rol.slice(0, 10).forEach(j => console.log(`   ${String(j.dias).padStart(3)} d ${j.elegibilidad.padEnd(11)} ${(j.titulo || '').slice(0, 44).padEnd(46)} ${j.competencias.length} hab. · ${j.familias.join('+')}`));
 if (errors.length) console.log('   errores: ' + errors.join(' · '));
