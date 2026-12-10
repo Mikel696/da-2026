@@ -169,6 +169,9 @@ const MEC = (() => {
     const g = C.grupos.find(x => x.id === grupo) || C.grupos[0];
     $('#compLista').innerHTML = g.items.map(it => `<article class="etiqueta">
       <h3>${esc(it.nombre)}</h3><p class="buscar">${esc(it.buscar)}</p>
+      ${it.pedir ? `<p class="pedir"><b>Cómo pedirla</b>${esc(it.pedir)}</p>` : ''}
+      ${it.tambien ? `<p class="tambien"><b>También sirve la de</b>${esc(it.tambien.motos)} <span>(${esc(it.tambien.fuente)})</span></p>` : ''}
+      ${it.verificar ? `<details class="revisa"><summary>Antes de pagar, revisa</summary><ul>${it.verificar.map(v => `<li>${esc(v)}</li>`).join('')}</ul></details>` : ''}
       ${it.ops.length ? it.ops.map(o => `<div class="op"><span class="niv ${nivCls(o.nivel)}">${esc(o.nivel)}</span>
         <span class="tit">${esc(o.t)}</span><span class="pre">${esc(o.precio)}</span>
         <span class="donde">${esc(o.tienda)} · ${esc(C.corte)}</span>
@@ -208,6 +211,7 @@ const MEC = (() => {
   function compras(){
     if (!C){ $('#comprar').hidden = true; $('#mant').hidden = true; return; }
     $('#compFuente').textContent = C.fuente;
+    $('#compAlmacen').innerHTML = (C.almacen || []).map(x => `<li>${esc(x)}</li>`).join('');
     $('#compFiltros').innerHTML = C.grupos.map(g => `<button type="button" role="tab" data-g="${esc(g.id)}">${esc(g.nombre)}</button>`).join('');
     $('#compFiltros').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) tienda(b.dataset.g); });
     tienda(C.grupos[0].id);

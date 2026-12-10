@@ -46,6 +46,11 @@
   en `mec_mant`, local). La ficha de cada pieza muestra «Dónde comprar». Los subagentes de compras chocaron con 403 en Mercado Libre:
   los precios se sacaron **del Chrome de Miguel** (resultados de búsqueda de ML del 10-dic, compatibilidad según el vendedor). Sin
   opción en línea: comando izquierdo y empaque de escape para XR 125 L; guayas «mejores que la original» no publicadas.
+- **Para el almacén (10-dic, tarde):** cada pieza de «Qué comprar» trae **«Cómo pedirla»** (la frase para el mostrador), **«Antes de
+  pagar, revisa»** (medidas y referencias del manual: CPR7EA-9, YTX5L-BS, 428×130, 16/51, 10W-30 JASO MA, DOT 3/4, bombillos 35/35 W y
+  21/5 W, 150 kPa) y, en 16, **«También sirve la de»** (XR 150 L, NXR Bros, XL 125 L; según vendedores, sin comprobar), más 8 consejos
+  «Antes de ir al almacén». Diagnóstico corregido: Miguel aclaró que el fuego sale **al soltar y al cambiar** (pág. 6-3: mezcla pobre en
+  baja, PAIR o encendido; común con escape modificado) y no es lo que le quita fuerza.
 - **Pendiente:** regla `.claude/rules/20-mec.md` (esta sesión no puede escribir en `.claude/`; el texto está en las notas de la sesión
   `20-MEC-regla-para-.claude-rules-20-mec.md`); vistas **lado derecho** y **manubrio**; **fase 2 de compras** (en curso: mejor opción
   para cada pieza con enlaces de compra en Colombia, tutoriales y foros).

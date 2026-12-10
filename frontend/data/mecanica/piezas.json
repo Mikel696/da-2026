@@ -185,16 +185,25 @@
    "sirve": "Saca los gases, baja el ruido y ayuda a que el cilindro se vacíe bien entre explosión y explosión.",
    "falla": [
     {
-     "t": "Fuego o explosiones en el escape al acelerar: Honda lo atribuye a mezcla pobre (poca gasolina) o a una falla del encendido. Al soltar el acelerador (frenando con motor), a mezcla pobre en baja, a la válvula de aire del escape (PAIR) o al encendido.",
+     "t": "Fuego o estallidos al soltar el acelerador (frenando con motor): Honda lo atribuye a mezcla pobre en el circuito de baja, a la válvula o la manguera del sistema de aire del escape (PAIR) o al encendido.",
      "fuente": "taller",
      "pag": "pág. 6-3"
+    },
+    {
+     "t": "Fuego o explosiones al acelerar: mezcla pobre o falla de encendido.",
+     "fuente": "taller",
+     "pag": "pág. 6-3"
+    },
+    {
+     "t": "Con un escape más libre los estallidos al soltar se oyen y se ven más.",
+     "general": true
     }
    ],
    "arreglar": [],
    "mejorar": [],
    "modificar": [],
    "pendiente": "En investigación: por qué bota fuego tu moto, cómo se hace para que bote más, qué le cuesta en fuerza y en desgaste, y qué dice la ley en Colombia sobre el ruido.",
-   "en_tu_moto": "Suena duro y al acelerar bota algo de fuego por los dos mofles. Según Honda, eso apunta a mezcla pobre o a falla de encendido: justo el carburador que se pegó y el CDI genérico. Es la mejor pista del diagnóstico.",
+   "en_tu_moto": "Suena duro y bota fuego por los dos mofles al soltar el acelerador y al cambiar. Con un escape modificado eso es común y no es lo que le quita fuerza. Si quieres menos estallidos, el mecánico puede revisar la mezcla en baja (tornillo de aire y chiclé de baja) y que no entre aire por la unión del escape.",
    "fabrica": [
     {
      "dato": "Escape de fábrica",
@@ -1528,21 +1537,21 @@
   }
  ],
  "diagnostico": {
-  "sintoma": "No desarrolla todas las velocidades y se queda al acelerar. Suena duro y al acelerar bota fuego por los dos mofles.",
+  "sintoma": "No desarrolla todas las velocidades y se queda al acelerar. Suena duro y bota fuego por los dos mofles al soltar el acelerador y al cambiar de marcha.",
   "comprobado": [
    "La compraste ya modificada (kit de 190 cc y culata modificada) y al principio rendía muy bien.",
    "Estuvo varios meses sin prender y el carburador se pegó.",
    "El CDI original se dañó y tiene uno genérico.",
-   "Al acelerar bota fuego por los dos mofles y suena duro.",
+   "El fuego sale al soltar el acelerador y al cambiar de marcha, no al acelerar.",
    "El tacómetro no marca, así que hoy no se puede ver a cuántas revoluciones se corta."
   ],
-  "pista": "Honda dice que el fuego o las explosiones al acelerar vienen de mezcla pobre (poca gasolina) o de una falla del encendido. Las dos encajan con lo tuyo: el carburador que se pegó y el CDI genérico. Una forma de separarlas, que reportan usuarios en foros: si sube bien y de pronto se corta seco, siempre a la misma altura, apunta al CDI; si se ahoga o pierde fuerza poco a poco, apunta a la mezcla.",
+  "pista": "Son dos cosas distintas. El fuego al soltar el acelerador es común en motos con escape modificado, como la tuya: Honda lo explica por mezcla pobre en baja (el circuito de ralentí), por la válvula de aire del escape (PAIR) o por el encendido, y no es por sí solo lo que le quita fuerza. Lo que sí hay que resolver es que no desarrolle y se quede: eso apunta al carburador que se pegó, a la carburación del kit 190 y al CDI genérico. Una forma de separarlas, que reportan usuarios en foros: si sube bien y se corta seco siempre a la misma altura, apunta al CDI; si se ahoga o pierde fuerza poco a poco, apunta a la mezcla.",
   "pista_fuente": "taller",
   "pruebas": [
    {
     "id": "bujia",
     "t": "Saca la bujía y mira su color",
-    "por": "Es gratis. El color da una pista de la mezcla (explicación general): negra con hollín = mucha gasolina; blanca = poca gasolina, que según Honda es una de las causas del fuego al acelerar; café claro = bien. Revisa también que la calibración esté entre 0,80 y 0,90 mm.",
+    "por": "Es gratis. El color da una pista de la mezcla (explicación general): negra con hollín = mucha gasolina; blanca = poca gasolina, que según Honda explica el fuego al soltar el acelerador si es en baja; café claro = bien. Revisa también que la calibración esté entre 0,80 y 0,90 mm.",
     "fuente": "propietario",
     "pag": "pág. 127 (calibración)",
     "costo": "Gratis",
@@ -1560,7 +1569,7 @@
    {
     "id": "carb",
     "t": "Destapa y limpia el carburador",
-    "por": "Estuvo meses quieto: la gasolina vieja tapa los chiclés, y un chiclé tapado deja la mezcla pobre, que Honda señala como causa del fuego al acelerar y del bajo rendimiento. Anota el número de los chiclés que tiene. Con el motor frío y la llave de gasolina cerrada.",
+    "por": "Estuvo meses quieto: la gasolina vieja tapa los chiclés, y un chiclé tapado deja la mezcla pobre, que Honda señala como causa del bajo rendimiento y, en baja, del fuego al soltar el acelerador. Anota el número de los chiclés que tiene. Con el motor frío y la llave de gasolina cerrada.",
     "fuente": "taller",
     "pag": "cap. 6 (pág. 6-3)",
     "costo": "Barato",
@@ -1569,7 +1578,7 @@
    {
     "id": "cdi",
     "t": "Mira la etiqueta del CDI genérico",
-    "por": "La XR de fábrica usa CDI de corriente continua (DC) y Honda pone la falla de encendido entre las causas del fuego al acelerar. Si el genérico no es DC o trae un límite de revoluciones bajo, la moto se corta arriba. Si se puede, prueba con uno de la referencia correcta.",
+    "por": "La XR de fábrica usa CDI de corriente continua (DC) y Honda pone la falla de encendido entre las causas del fuego y del bajo rendimiento. Si el genérico no es DC o trae un límite de revoluciones bajo, la moto se corta arriba. Si se puede, prueba con uno de la referencia correcta.",
     "fuente": "taller",
     "pag": "págs. 1-5 y 6-3",
     "costo": "Gratis mirar; medio si hay que cambiarlo",

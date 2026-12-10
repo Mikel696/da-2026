@@ -28,7 +28,14 @@
        "nota": "Pregúntale al vendedor si es DC antes de comprar."
       }
      ],
-     "ojo": "Un CDI ajustable permite adelantar la chispa. Si se adelanta de más, el motor «cascabelea» y se puede dañar el pistón: ajústalo con un mecánico."
+     "ojo": "Un CDI ajustable permite adelantar la chispa. Si se adelanta de más, el motor «cascabelea» y se puede dañar el pistón: ajústalo con un mecánico.",
+     "pedir": "«Necesito un CDI de corriente continua (DC) para Honda XR 125 L 2014, de arranque eléctrico. Tiene kit de 190.»",
+     "verificar": [
+      "La etiqueta o la caja debe decir DC. Si dice AC, no le sirve a tu moto.",
+      "Compara el conector con el de tu CDI actual: mismo número de pines y misma forma.",
+      "Si es «racing» o ajustable, pregunta si trae limitador de revoluciones y cómo se ajusta el avance.",
+      "Pide garantía: un CDI malo no se nota hasta que lo montas."
+     ]
     },
     {
      "pieza": "bobina",
@@ -49,7 +56,17 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/bobina-de-alta-honda-xr125l-xr125-xr-125/up/MCOU2987237763"
       }
-     ]
+     ],
+     "pedir": "«Una bobina de alta para Honda XR 125 L 2014, de arranque eléctrico, o una racing que le sirva.»",
+     "verificar": [
+      "Mismo número de pines o cables que la tuya (la de fábrica es de 2).",
+      "Que traiga capuchón de bujía o que el tuyo le encaje.",
+      "Lleva la vieja para comparar los soportes."
+     ],
+     "tambien": {
+      "motos": "XR 150 L, CB 190R (versión racing)",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
+     }
     },
     {
      "pieza": "bujia",
@@ -79,7 +96,17 @@
        "url": "https://www.mercadolibre.com.co/bujia-ngk-cpr8ea-honda-nxr150-cg150-honda-190-yamaha/up/MCOU5253899963"
       }
      ],
-     "tutorial": null
+     "tutorial": null,
+     "pedir": "«Bujía NGK CPR7EA-9, o la de iridio CPR7EAIX-9.» (La CPR8 es una más fría, para uso exigente.)",
+     "verificar": [
+      "La referencia debe empezar por CPR y terminar en -9. Una bujía de otra rosca no entra o daña la culata.",
+      "Que venga en caja sellada de NGK: hay bujías falsificadas.",
+      "Calibración: 0,80 a 0,90 mm (manual de taller pág. 1-5). Pide que la midan si no traes calibrador."
+     ],
+     "tambien": {
+      "motos": "NXR 150 Bros, CG 125, CG 150 y otras Honda de 150 que usan CPR8EA-9",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
+     }
     },
     {
      "pieza": "bateria",
@@ -110,7 +137,18 @@
        "nota": "Confirma con el vendedor que trae la medida YTX5L-BS."
       }
      ],
-     "ojo": "Litio: antes de ponerla, mide con un multímetro que el regulador cargue a no más de unos 15 V. Un regulador dañado mata una batería de litio."
+     "ojo": "Litio: antes de ponerla, mide con un multímetro que el regulador cargue a no más de unos 15 V. Un regulador dañado mata una batería de litio.",
+     "pedir": "«Batería YTX5L-BS de 12 V para Honda XR 125 L 2014, de arranque eléctrico.» Si es de patada sin botón, es la YTX4L-BS.",
+     "verificar": [
+      "Mismas medidas y los bornes en el mismo lado que la tuya (lleva la vieja o una foto).",
+      "Pregunta la fecha de fabricación: que no tenga muchos meses en bodega.",
+      "Si es de litio, que diga «equivalente YTX5L-BS» y pregunta si necesita cargador especial.",
+      "Al recibirla, que la midan: más de 12,8 V está cargada (manual pág. 1-9)."
+     ],
+     "tambien": {
+      "motos": "XR 150 L, NXR 150 Bros, CB 160F (todas con YTX5L-BS)",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
+     }
     },
     {
      "pieza": "regulador",
@@ -132,7 +170,17 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/regulador-rectificador-honda-xr-125l/up/MCOU2666802413"
       }
-     ]
+     ],
+     "pedir": "«Regulador rectificador para Honda XR 125 L 2014, de arranque eléctrico, o uno MOSFET compatible.»",
+     "verificar": [
+      "Mismo conector y mismo número de cables que el tuyo.",
+      "Que sea de 12 V y para sistema de corriente alterna monofásica, como el de fábrica.",
+      "Con la moto en marcha a 5.000 rpm, la batería no debe pasar de 15,5 V (manual pág. 17-6): pide que lo midan al montarlo."
+     ],
+     "tambien": {
+      "motos": "XL 125 L y XR 150 L",
+      "fuente": "el manual de taller trae XL 125 L y XR 125 L juntas; XR 150 L según vendedores en Mercado Libre, sin comprobar"
+     }
     },
     {
      "pieza": "rele-direccionales",
@@ -151,7 +199,13 @@
       "t": "Cómo instalar flasher o relé para direccionales LED",
       "url": "https://www.youtube.com/watch?v=3rpdzQVqyZQ",
       "canal": "Traveliando y Bayron & Juli"
-     }
+     },
+     "pedir": "«Un relé de direccionales (flasher) electrónico para LED, de 12 V y 2 pines.»",
+     "verificar": [
+      "Mismo número de pines que el tuyo (lleva el viejo).",
+      "Que diga «para LED» o «electrónico»: el de fábrica parpadea rápido con LED.",
+      "Pruébalo en el almacén con una batería si te dejan."
+     ]
     },
     {
      "pieza": "pito",
@@ -172,13 +226,30 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/kit-pito-caracol-claxon-dobles-bocinas-12v-115db-carro-moto/up/MCOU5699234062"
       }
+     ],
+     "pedir": "«Un pito de 12 V para moto, de caracol, que suene más que el original.»",
+     "verificar": [
+      "Que sea de 12 V.",
+      "Si llevas dos, pide también un relé de pito para no quemar el comando.",
+      "Mira que tenga espacio donde va el tuyo (detrás de la farola o en el chasis)."
      ]
     },
     {
      "pieza": "comando",
      "nombre": "Comando izquierdo (luces, direccionales, pito)",
      "buscar": "No encontré en Mercado Libre un comando izquierdo publicado para XR 125 L. Pídelo en un almacén Honda con la referencia de tu moto, o pregunta por el de XR 150 L.",
-     "ops": []
+     "ops": [],
+     "pedir": "«El comando izquierdo (suiche de luces, direccionales y pito) de la Honda XR 125 L 2014, de arranque eléctrico.» Si no hay, pregunta por el de XR 150 L.",
+     "verificar": [
+      "Que el conector sea igual al de tu moto: compara con el viejo o con una foto.",
+      "Que traiga los mismos botones: luces alta/baja, direccionales, pito y paso (si el tuyo lo tiene).",
+      "Que el diámetro del manubrio sea el mismo (si cambiaste manubrio, mídelo).",
+      "Pide probarlo antes de pagar: todas las luces y el pito."
+     ],
+     "tambien": {
+      "motos": "XR 150 L o XL 125 L",
+      "fuente": "pregunta; no lo encontré publicado"
+     }
     },
     {
      "pieza": "tablero",
@@ -200,7 +271,18 @@
        "url": "https://www.mercadolibre.com.co/tablero-velocimetro-tacometro-honda-xr150l-xr150-xr-150/up/MCOU2515043293"
       }
      ],
-     "ojo": "Es de XR 150 L: la base y el conector pueden necesitar adaptación en una XR 125 L."
+     "ojo": "Es de XR 150 L: la base y el conector pueden necesitar adaptación en una XR 125 L.",
+     "pedir": "«Un tablero digital con tacómetro para XR 150 L; mi moto es Honda XR 125 L 2014, de arranque eléctrico.»",
+     "verificar": [
+      "Pregunta cómo toma la señal de revoluciones: cable de la bobina o del CDI, y si viene el diagrama.",
+      "Mira si trae su propio sensor de velocidad o usa la guaya de la rueda.",
+      "Compara los soportes con tu base actual: puede necesitar adaptación.",
+      "Pide que venga con el diagrama de conexión."
+     ],
+     "tambien": {
+      "motos": "XR 150 L (con adaptación)",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
+     }
     }
    ]
   },
@@ -233,6 +315,18 @@
       "t": "Honda XR 125 / XR 150: sacar y limpiar carburador (moto parada mucho tiempo)",
       "url": "https://www.youtube.com/watch?v=zX_mfko6KV8",
       "canal": "Pablo Vinci Motos"
+     },
+     "pedir": "«Un carburador PZ27 (o PE28) para kit 190 en XR 125 L, con los chiclés.»",
+     "verificar": [
+      "Que traiga su toma (manifold) o pregunta si encaja en la tuya: el de fábrica es de 20 mm y estos son más grandes.",
+      "Pregunta qué chiclés trae (alta y baja) y anota los números.",
+      "Mira que el cable del acelerador y el de la choke le sirvan.",
+      "Revisa que el filtro de aire le encaje, o pide el adaptador.",
+      "Recuerda: después hay que carburarlo con un mecánico."
+     ],
+     "tambien": {
+      "motos": "XR 150 L (PZ27), CG 150",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
      }
     },
     {
@@ -255,7 +349,17 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/filtro-de-aire-xr125-xr-150l-tipo-original/up/MCOU2431290361"
       }
-     ]
+     ],
+     "pedir": "«Filtro de aire para Honda XR 125 L 2014, de arranque eléctrico.»",
+     "verificar": [
+      "Que tenga la misma forma y medida que el tuyo (lleva el viejo).",
+      "El original es de papel con aceite pegajoso: no se lava, se cambia.",
+      "Si te ofrecen uno de espuma lavable, pregunta con qué aceite se impregna."
+     ],
+     "tambien": {
+      "motos": "XR 150 L, NXR 125 Bros",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
+     }
     },
     {
      "pieza": "carter",
@@ -281,7 +385,14 @@
       "t": "Cambio de aceite Honda XR 125 L (2014)",
       "url": "https://www.youtube.com/watch?v=xU2R55zNKhc",
       "canal": "J.C."
-     }
+     },
+     "pedir": "«Aceite 10W-30 para moto de 4 tiempos, JASO MA o MA2, API SG o mejor. Necesito 1 litro.»",
+     "verificar": [
+      "Que diga JASO MA o MA2: el aceite de carro hace patinar el clutch.",
+      "Que sea para moto 4T (4 tiempos).",
+      "Envase sellado; desconfía de precios muy por debajo del resto.",
+      "Al cambiar van 1,0 L (manual de taller pág. 1-5)."
+     ]
     },
     {
      "pieza": "cilindro",
@@ -317,14 +428,25 @@
       "t": "Pintar motor con aerosol: pintura de alta temperatura",
       "url": "https://www.youtube.com/watch?v=M7wFmz1i06Y",
       "canal": "Armando Ovalle"
-     }
+     },
+     "pedir": "«Pintura en aerosol de alta temperatura para motor, negra, mate o satinada.»",
+     "verificar": [
+      "Que diga en la lata para qué temperatura sirve (que sea para motor o alta temperatura).",
+      "No sirve pintura normal: se pela con el calor.",
+      "Lleva desengrasante, lija fina y cinta de enmascarar."
+     ]
     },
     {
      "pieza": "escape",
      "nombre": "Empaque del escape",
      "buscar": "Si entra aire por la unión del escape con el motor, aumentan las explosiones y el fuego. Un empaque nuevo es barato y se cambia en minutos.",
      "ops": [],
-     "ojo": "No encontré en Mercado Libre el empaque publicado para XR 125 L (salió el de XR 250). Pídelo en un almacén Honda."
+     "ojo": "No encontré en Mercado Libre el empaque publicado para XR 125 L (salió el de XR 250). Pídelo en un almacén Honda.",
+     "pedir": "«El empaque del exosto (de la unión con la culata) para Honda XR 125 L 2014, de arranque eléctrico.»",
+     "verificar": [
+      "Que el diámetro sea igual al del tubo de tu escape: si tu culata es modificada, lleva el viejo.",
+      "Pide también las tuercas si las tuyas están oxidadas."
+     ]
     }
    ]
   },
@@ -356,7 +478,14 @@
       "t": "Cómo tensar y ajustar la cadena Honda XR 150 / XR 125",
       "url": "https://www.youtube.com/watch?v=W9KuaBtHExM",
       "canal": "Pablo Vinci Motos"
-     }
+     },
+     "pedir": "«Cadena 428 de 130 eslabones para Honda XR 125 L 2014, de arranque eléctrico, ojalá con o-ring.»",
+     "verificar": [
+      "Paso 428 (está grabado en la cadena vieja).",
+      "130 eslabones; si viene de 132, que la corten y le pongan el candado.",
+      "Si es con o-ring, usa lubricante para o-ring.",
+      "Lo ideal es cambiarla junto con piñón y corona."
+     ]
     },
     {
      "pieza": "corona",
@@ -378,7 +507,18 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/kit-arrastre-xr-150l-xr-125l-17x52-428h-132-spartan/up/MCOU2418159226"
       }
-     ]
+     ],
+     "pedir": "«Kit de arrastre para Honda XR 125 L 2014, de arranque eléctrico: cadena 428, piñón de 16 y corona de 51.»",
+     "verificar": [
+      "De fábrica es 16/51 (manual pág. 1-4). Otra relación cambia la fuerza y la velocidad.",
+      "Más dientes atrás (o menos adelante) = más fuerza y menos velocidad final.",
+      "Que el número de huecos de la corona coincida con tu rin.",
+      "Que la cadena venga del largo correcto o la ajusten."
+     ],
+     "tambien": {
+      "motos": "XR 150 L (ojo: cambia la relación)",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
+     }
     },
     {
      "pieza": "manubrio",
@@ -400,7 +540,17 @@
        "url": "https://www.mercadolibre.com.co/guaya-cassarella-acelerador-honda-xr125l/up/MCOU3797396820"
       }
      ],
-     "ojo": "Juego del acelerador: de 2 a 6 mm (manual de taller pág. 3-3). Gira el manubrio a los dos lados con el motor prendido: si sube el ralentí, la guaya está mal puesta."
+     "ojo": "Juego del acelerador: de 2 a 6 mm (manual de taller pág. 3-3). Gira el manubrio a los dos lados con el motor prendido: si sube el ralentí, la guaya está mal puesta.",
+     "pedir": "«Guaya del acelerador para Honda XR 125 L 2014, de arranque eléctrico.» Si cambiaste el carburador, dilo.",
+     "verificar": [
+      "Compara el largo y las puntas con la vieja: lleva la vieja.",
+      "Que se mueva suave dentro de la funda, sin trabarse.",
+      "Después: juego de 2 a 6 mm en el puño (manual pág. 3-3)."
+     ],
+     "tambien": {
+      "motos": "XR 150 L",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
+     }
     },
     {
      "pieza": "manubrio",
@@ -414,6 +564,12 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/guaya-de-clutch-xr125l-ws/up/MCOU3827892491"
       }
+     ],
+     "pedir": "«Guaya del clutch para Honda XR 125 L 2014, de arranque eléctrico.»",
+     "verificar": [
+      "Mismo largo y puntas que la vieja.",
+      "Que corra suave.",
+      "Después: juego de 10 a 20 mm en la manigueta (manual pág. 1-6)."
      ]
     },
     {
@@ -428,7 +584,17 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/discos-clutch-xr-125l-xr125l-endurance-x5/up/MCOU3361682171"
       }
-     ]
+     ],
+     "pedir": "«Discos de clutch para Honda XR 125 L 2014, de arranque eléctrico.» Pregunta también por los resortes.",
+     "verificar": [
+      "Cuántos discos trae el juego y que coincida con el tuyo.",
+      "Si tu kit 190 hace patinar el clutch, pregunta por resortes reforzados.",
+      "Es trabajo de abrir el motor: mejor con mecánico."
+     ],
+     "tambien": {
+      "motos": "XR 150 L, XR 125 Brío, CB 125",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
+     }
     },
     {
      "pieza": "cadena",
@@ -442,6 +608,11 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/guia-protector-cadena-honda-xr125l-xr150l-xr125-xr150-xr/up/MCOU2385998501"
       }
+     ],
+     "pedir": "«La guía de cadena (deslizador del basculante) para Honda XR 125 L 2014, de arranque eléctrico.»",
+     "verificar": [
+      "Que encaje en tu basculante: compara con la vieja.",
+      "Revisa si viene con los tornillos."
      ]
     }
    ]
@@ -467,6 +638,16 @@
       "t": "Cambiar pastillas de freno (Honda XR 125 – 150)",
       "url": "https://www.youtube.com/watch?v=iXZRvZ_jF2M",
       "canal": "Moto Raider ArG"
+     },
+     "pedir": "«Pastillas del freno delantero para Honda XR 125 L 2014, de arranque eléctrico, sinterizadas si hay.»",
+     "verificar": [
+      "Misma forma que las tuyas: lleva las viejas o una foto de la mordaza.",
+      "Si tus barras son invertidas, la mordaza puede no ser la original: compara con las tuyas.",
+      "Sinterizadas frenan mejor y duran más; orgánicas son más suaves con el disco."
+     ],
+     "tambien": {
+      "motos": "XR 150 L",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
      }
     },
     {
@@ -482,6 +663,12 @@
        "url": "https://www.mercadolibre.com.co/847205-motul-rbf-660-factory-line-dot-4-100-sintetico-racing/up/MCOU4370349786",
        "nota": "Para una moto de calle basta un DOT 4 de buena marca y envase sellado."
       }
+     ],
+     "pedir": "«Líquido de frenos DOT 4 (o DOT 3), envase sellado.»",
+     "verificar": [
+      "Honda pide DOT 3 o DOT 4 de envase sellado (manual del propietario).",
+      "No uses DOT 5 (de silicona): no se mezcla.",
+      "Envase pequeño: el líquido abierto absorbe humedad."
      ]
     },
     {
@@ -497,6 +684,12 @@
        "url": "https://www.mercadolibre.com.co/manguera-de-freno-de-moto-y-bicicleta-freno-trenzado-de-acero-inoxidable/up/MCOU5709671507",
        "nota": "Universal: mide tu manguera antes."
       }
+     ],
+     "pedir": "«Manguera de freno en malla de acero, del largo de mi moto, con sus arandelas.»",
+     "verificar": [
+      "Mide tu manguera actual de punta a punta (o llévala).",
+      "Que traiga los terminales y arandelas de cobre nuevas.",
+      "La instalación y la purga, con mecánico."
      ]
     },
     {
@@ -511,6 +704,11 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/bandas-de-freno-trasera-xr125-l-xr-125-l/up/MCOU3723127264"
       }
+     ],
+     "pedir": "«Bandas del freno trasero (tambor) para Honda XR 125 L 2014, de arranque eléctrico.»",
+     "verificar": [
+      "Que coincidan con las tuyas en forma y ancho.",
+      "Si el tambor está rayado, pregunta si se puede rectificar."
      ]
     },
     {
@@ -533,7 +731,14 @@
        "url": "https://www.mercadolibre.com.co/llanta-moto-dunlop-gt601-11070-r17-m-54h/p/MCO53294960"
       }
      ],
-     "ojo": "La medida y el ancho deben coincidir con tu rin. Una llanta que no corresponde puede salirse del rin."
+     "ojo": "La medida y el ancho deben coincidir con tu rin. Una llanta que no corresponde puede salirse del rin.",
+     "pedir": "«Llanta [la medida que está escrita en el costado de tu llanta] para rin 17.»",
+     "verificar": [
+      "Lee la medida en el costado de tu llanta actual (por ejemplo 110/70-17) y pide esa.",
+      "Revisa la fecha: un número de 4 cifras en el costado (semana y año). Que no sea vieja.",
+      "Mira la flecha de sentido de giro al montarla.",
+      "Presión de fábrica: 150 kPa (22 psi), medida en frío (manual de taller pág. 1-8)."
+     ]
     },
     {
      "pieza": "amortiguador",
@@ -548,7 +753,17 @@
        "url": "https://www.mercadolibre.com.co/monoshock-amortiguador-honda-xr150l-xr-150-l-vitrix/up/MCOU2433273724",
        "nota": "Es de XR 150 L: confirma el largo y los anclajes de tu XR 125 L."
       }
-     ]
+     ],
+     "pedir": "«Amortiguador trasero (monoshock) para Honda XR 125 L 2014, de arranque eléctrico.» Si no hay, pregunta por el de XR 150 L y si sirve.",
+     "verificar": [
+      "Mide tu amortiguador de ojo a ojo (centro de un tornillo al otro) y pide el mismo largo.",
+      "Que los anclajes sean iguales a los tuyos.",
+      "Si es más largo, la moto queda más alta y cambia cómo gira."
+     ],
+     "tambien": {
+      "motos": "XR 150 L, NXR 125 Bros (mide el largo)",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
+     }
     },
     {
      "pieza": "horquilla",
@@ -562,6 +777,11 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/revo-pistas-direccion-honda-xr125-xr-125l/up/MCOU2429342563"
       }
+     ],
+     "pedir": "«Pistas (cunas) de dirección para Honda XR 125 L 2014, de arranque eléctrico.»",
+     "verificar": [
+      "Que sean para XR 125 L (las de XR 250 son distintas).",
+      "Instalación con mecánico: Honda lo recomienda (manual pág. 3-17)."
      ]
     }
    ]
@@ -589,7 +809,18 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/stop-honda-xr-150-l-nxr-125-bros-xr150-nxr125/up/MCOU2433492294"
       }
-     ]
+     ],
+     "pedir": "«Un stop LED para moto enduro, que sirva en Honda XR 125 L 2014, de arranque eléctrico.»",
+     "verificar": [
+      "Que traiga luz de freno y luz trasera (dos intensidades), como el de fábrica (12 V, 21/5 W).",
+      "Si trae direccionales integradas, pide el relé para LED.",
+      "Que tenga luz para la placa o trae aparte una: es obligatoria.",
+      "Pruébalo en el almacén con una batería."
+     ],
+     "tambien": {
+      "motos": "XR 150 L, NXR 125 Bros",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
+     }
     },
     {
      "pieza": "direccionales",
@@ -615,7 +846,14 @@
       "t": "Cómo instalar tus direccionales LED fácil",
       "url": "https://www.youtube.com/watch?v=mTnoSl1tRFM",
       "canal": "MOTOSERVICIO MENDOZA"
-     }
+     },
+     "pedir": "«Direccionales LED de 12 V para moto, el par (o los cuatro).»",
+     "verificar": [
+      "Que sean de 12 V.",
+      "Con LED necesitas el relé para LED, o parpadean rápido.",
+      "Mira el largo del tornillo y la rosca para que encajen en tus soportes.",
+      "Que sean de color ámbar al prender (es lo que exige la norma de direccionales)."
+     ]
     },
     {
      "pieza": "farola",
@@ -638,7 +876,18 @@
        "nota": "Confirma que tu farola usa bombillo H4."
       }
      ],
-     "ojo": "Alinea la luz después de cambiarla (manual pág. 3-15): una luz muy alta encandila a los demás."
+     "ojo": "Alinea la luz después de cambiarla (manual pág. 3-15): una luz muy alta encandila a los demás.",
+     "pedir": "«Farola LED para XR (125 o 150 L)» o «Bombillo LED para la farola de mi XR 125 L».",
+     "verificar": [
+      "Mira qué bombillo tiene tu farola (de fábrica es de 12 V 35/35 W, alta y baja: manual pág. 1-9). Lleva el bombillo viejo.",
+      "Que tenga luz alta y baja.",
+      "Pide que no encandile: un LED en una farola hecha para halógeno puede regar la luz.",
+      "Alinea la luz después de cambiarla."
+     ],
+     "tambien": {
+      "motos": "XR 150 L",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
+     }
     },
     {
      "pieza": "placa",
@@ -659,7 +908,17 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/xr-125-150-kit-sliders-porta-placa/up/MCOU3893777179"
       }
-     ]
+     ],
+     "pedir": "«Porta placa (y sliders) para XR 125 – 150 L.»",
+     "verificar": [
+      "Que traiga luz de placa o soporte para la tuya.",
+      "Que tenga huecos para tus direccionales.",
+      "Mira los puntos de anclaje en tu chasis."
+     ],
+     "tambien": {
+      "motos": "XR 150 L",
+      "fuente": "según vendedores en Mercado Libre, sin comprobar"
+     }
     },
     {
      "pieza": "tanque",
@@ -673,6 +932,12 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/calcomanias-tipo-original-honda-xr-125l-laminadas/up/MCOU3967204333"
       }
+     ],
+     "pedir": "«Kit de calcomanías para Honda XR 125 L 2014, de arranque eléctrico, laminadas.»",
+     "verificar": [
+      "Que sean para tu modelo y tus colores (lleva una foto de la moto).",
+      "Laminadas: aguantan más el sol y la gasolina.",
+      "Pregunta si incluye el tanque y las tapas laterales."
      ]
     },
     {
@@ -694,6 +959,12 @@
        "tienda": "Mercado Libre",
        "url": "https://articulo.mercadolibre.com.co/MCO-951186592-maniguetas-de-lujo-honda-xr-150-abatibles-_JM"
       }
+     ],
+     "pedir": "«Maniguetas abatibles o ajustables para Honda XR 125 L 2014, de arranque eléctrico.»",
+     "verificar": [
+      "La del freno debe ser para tu bomba de freno (lleva una foto).",
+      "La del clutch, para tu soporte izquierdo.",
+      "Que muevan suave y no tengan juego de más."
      ]
     },
     {
@@ -709,6 +980,12 @@
        "url": "https://www.mercadolibre.com.co/puno-acelerador-rapido-four-stroke-para-honda-xr-tornado-circuit/up/MCOU4194702834",
        "nota": "Anunciado para XR Tornado: confirma que encaja en tu manubrio."
       }
+     ],
+     "pedir": "«Un puño acelerador rápido para Honda XR.»",
+     "verificar": [
+      "Que sea para manubrio de 7/8 (22 mm) o del diámetro del tuyo.",
+      "Que le sirva tu guaya del acelerador.",
+      "Pruébalo con el manubrio girado: debe volver solo a cerrar."
      ]
     },
     {
@@ -730,6 +1007,11 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/cortavientos-nitrus-xr-125l-cinta-roja-con-base/up/MCOU5271669216"
       }
+     ],
+     "pedir": "«Cortavientos (hand guards) para Honda XR 125 L 2014, de arranque eléctrico, con su base.»",
+     "verificar": [
+      "Que traiga la base para tu manubrio.",
+      "Si tus maniguetas son largas, que no las tape."
      ]
     },
     {
@@ -751,6 +1033,12 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/espejo-tipo-enduro-triangular-par-para-moto/up/MCOU6219159115"
       }
+     ],
+     "pedir": "«Espejos para moto enduro, con rosca de Honda.»",
+     "verificar": [
+      "Rosca de 10 mm; la de Honda suele ser derecha en los dos lados, pero pruébalos en tu moto (explicación general).",
+      "Que se puedan doblar sin romperse.",
+      "Son obligatorios (Ley 769 de 2002, art. 96)."
      ]
     }
    ]
@@ -778,6 +1066,11 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/juego-de-crique-108-piezas-copas-reparacion-carro-moto-color-plateado/p/MCO37243387"
       }
+     ],
+     "pedir": "«Juego de copas y rachet con medidas de 8 a 17 mm.»",
+     "verificar": [
+      "Que traiga 8, 10, 12, 14 y 17 mm, las más usadas en motos (explicación general).",
+      "Copas de 6 puntas aprietan mejor y no redondean los tornillos."
      ]
     },
     {
@@ -792,6 +1085,11 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/multimetro-digital-uni-t-ut33c-600v-acdc-medicion-de-temperatura-cat-ii-600v/p/MCO22558819"
       }
+     ],
+     "pedir": "«Multímetro digital que mida voltaje DC.»",
+     "verificar": [
+      "Que mida voltaje DC (para la batería) y continuidad (para cables).",
+      "Uno básico basta para la moto."
      ]
     },
     {
@@ -806,6 +1104,11 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/lubricante-de-cadena-moto-elf-chain-lube-y-motul-c1/up/MCOU3206652621"
       }
+     ],
+     "pedir": "«Lubricante de cadena para cadena con o-ring.»",
+     "verificar": [
+      "Que diga que sirve para o-ring si tu cadena lo tiene.",
+      "El manual también acepta aceite de transmisión 80-90 (manual pág. 3-9)."
      ]
     },
     {
@@ -820,6 +1123,11 @@
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/aerosol-limpiador-partes-carburador-cuerpo-mariposa-simoniz/up/MCOU5878051344"
       }
+     ],
+     "pedir": "«Limpiador de carburador en aerosol.»",
+     "verificar": [
+      "Úsalo con el motor frío, en un lugar ventilado.",
+      "No uses alambres para destapar los chiclés: agrandan el hueco."
      ]
     }
    ]
@@ -1081,5 +1389,15 @@
     "pieza": "estator"
    }
   ]
- }
+ },
+ "almacen": [
+  "Si no tienen la de XR 125 L, pregunta por la de XR 150 L: comparten muchas piezas (cada etiqueta dice cuáles, según los vendedores). Confírmalo comparando con tu pieza vieja.",
+  "El manual de taller de Honda es el mismo para la XL 125 L y la XR 125 L: muchas piezas de motor son iguales, pero no las luces ni los plásticos.",
+  "Lleva la pieza vieja o una foto de ella y de dónde va. Es la forma más segura de que te den la correcta.",
+  "Di siempre: «Honda XR 125 L 2014, de arranque eléctrico, con kit de 190». La moto se vende igual en varios países y años: ese dato evita confusiones.",
+  "Pregunta si es original Honda, «tipo original» o de otra marca, y compara precio entre las tres.",
+  "Pide factura y garantía, sobre todo en partes eléctricas (CDI, regulador, batería).",
+  "Si es eléctrica, pide probarla en el almacén antes de pagar.",
+  "Desconfía de lo «universal»: casi siempre hay que adaptar algo."
+ ]
 }
