@@ -11,6 +11,14 @@
 
 ---
 
+## 🔑 Portero: «Olvidé mi contraseña» — jueves 10-dic
+- Miguel no recordaba la contraseña y Chrome no la tenía guardada. `/entrar` ahora tiene **«Olvidé mi contraseña»**
+  (`resetPasswordForEmail` con vuelta a `/entrar`) y una pantalla **«Contraseña nueva»** que aparece al abrir el enlace del correo
+  (`type=recovery` / `PASSWORD_RECOVERY` → `updateUser` → cookie del portero). Mensaje neutro: no dice si el correo existe.
+  `node scripts/prueba-portero.mjs` en verde.
+- **Falta para que el enlace sirva:** Supabase → Authentication → URL Configuration: Site URL y Redirect URLs con
+  `https://cerebro.migueiro69.workers.dev/entrar` (hoy apunta a la dirección cerrada de GitHub Pages; ya estaba pendiente en `docs/plan-candado.md`).
+
 ## 🔧 20-MEC · Garaje (módulo nuevo) — jueves 10-dic
 - Pedido de Miguel: módulo de **mecánica** sobre su **Honda XR 125 L 2014** comprada ya modificada: kit de cilindro a 190 cc,
   culata modificada, barras invertidas doradas, rines de supermoto, doble escape, CDI genérico, tacómetro agregado. «El más
