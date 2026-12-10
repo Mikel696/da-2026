@@ -88,7 +88,7 @@ Hay datos personales en archivos públicos (4 archivos; ver `git grep` con la li
   El resto son cachés y preferencias de pantalla (no importan). `karen_*` es de Sistema Karen (otro proyecto), no del Cerebro.
 - **Riesgo iPhone/Safari:** borra el localStorage de un sitio tras 7 días sin abrirlo (ITP); lo que no viaja a la nube se perdería.
 - **Arreglado hoy:** el chequeo de salud del guardián leía `macro-co.json` del sitio (ahora daría 302 → rojo); lee el repo y exige 302 sin sesión.
-- **Pendiente (Miguel):** Supabase → Authentication → URL Configuration: Site URL y Redirect URLs a
+- **Hecho 10-dic:** Site URL en workers.dev y `/entrar` en Redirect URLs. Antes decía: Supabase → Authentication → URL Configuration: Site URL y Redirect URLs a
   `https://cerebro.migueiro69.workers.dev/da-2026/frontend/` (hoy los correos de «olvidé mi contraseña» llevarían a la dirección cerrada).
   No se pudo leer: el panel de Supabase pedía iniciar sesión.
 - **Siguiente sesión recomendada:** sumar a la nube las keys de la lista «se queda en el navegador» que son datos de Miguel

@@ -16,8 +16,8 @@
   (`resetPasswordForEmail` con vuelta a `/entrar`) y una pantalla **«Contraseña nueva»** que aparece al abrir el enlace del correo
   (`type=recovery` / `PASSWORD_RECOVERY` → `updateUser` → cookie del portero). Mensaje neutro: no dice si el correo existe.
   `node scripts/prueba-portero.mjs` en verde.
-- **Falta para que el enlace sirva:** Supabase → Authentication → URL Configuration: Site URL y Redirect URLs con
-  `https://cerebro.migueiro69.workers.dev/entrar` (hoy apunta a la dirección cerrada de GitHub Pages; ya estaba pendiente en `docs/plan-candado.md`).
+- Supabase → URL Configuration (10-dic, con permiso de Miguel y su sesión): Site URL ya era `cerebro…/da-2026/frontend/`; se agregó
+  `https://cerebro.migueiro69.workers.dev/entrar` a Redirect URLs. Correo de recuperación enviado y comprobado: llegó y su enlace vuelve a `/entrar`.
 
 ## 🔧 20-MEC · Garaje (módulo nuevo) — jueves 10-dic
 - Pedido de Miguel: módulo de **mecánica** sobre su **Honda XR 125 L 2014** comprada ya modificada: kit de cilindro a 190 cc,
