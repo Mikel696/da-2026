@@ -52,7 +52,7 @@ const NOTPLAN = (() => {
         <span class="np-id">${esc(it.id)}</span>
         <span class="np-mod">${esc(it.modulo)}</span>
         <span class="np-prio np-${esc(it.prioridad)}">${esc(PRIO[it.prioridad] || it.prioridad)}</span>
-        <span class="np-estado">${hecho ? '✓ hecho' : it.estado === 'a-decidir' ? '? por decidir' : '○ pendiente'}</span>
+        <span class="np-estado">${hecho ? '✓ hecho' : it.estado === 'a-decidir' ? '? por decidir' : it.estado === 'descartada' ? '✕ descartada' : '○ pendiente'}</span>
       </div>
       <div class="np-titulo">${esc(it.titulo)}</div>
       <div class="np-campo"><b>El problema:</b> ${esc(it.problema)}</div>

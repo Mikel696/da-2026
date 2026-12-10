@@ -105,6 +105,7 @@ body{line-height:var(--leading-normal)}
 .np-pendiente{border-left-color:var(--bd2)}
 .np-hecho{border-left-color:var(--gn)}
 .np-a-decidir{border-left-color:var(--am)}
+.np-descartada{border-left-color:var(--t3);opacity:.6}
 .np-i-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .np-id{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--a2)}
 .np-mod{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--t2);background:var(--el);padding:2px 6px;border-radius:3px}
@@ -346,7 +347,7 @@ renderNotes();renderJournal();updateStats();
 <script src="js/notes-nb.js?v=p22"></script>
 <!-- 13-NOT Second Brain Layer (5 phases · CLI/Daily · Wiki-links · SRS pipeline · Graph · Organizer) -->
 <script src="js/notes-brain.js"></script>
-<script src="js/notes-plan.js?v=p1"></script>
+<script src="js/notes-plan.js?v=p2"></script>
 <script>document.addEventListener("DOMContentLoaded",()=>{const t=document.querySelector('[data-p="plan"]');if(t)t.addEventListener("click",()=>{if(window.NOTPLAN)NOTPLAN.init();});});</script>
 </body>
 </html>

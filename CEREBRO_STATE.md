@@ -45,6 +45,12 @@
   tarjetas; el paso ia-generativa-3 muestra «Ejercicios con Claude (7)» y 0 enlaces al Dojo; 0 pendientes de subir. Sus claves:
   166 antes y 166 después. Verificador de rutas: 7 avisos de páginas externas que cambiaron solas (Power Automate, Low-code,
   Power BI: frase de Microsoft, nombre de canal, capítulos de un video), ninguno de esta limpieza; queda pendiente volver a medirlos.
+- **Plan (`plan-cerebro.json`) al día con la limpieza:** descartadas O1.2 (2-APP), O1.3 (9-GOA), O2.1 (7-NEW) y O3.1 (4-RUT);
+  hechas O3.3 (Miguel decidió retirar 11-ACC), O2.2 y O4.5 (rss2json y el JS muerto se fueron con lo borrado) y O5.4; hito H16.
+  **srs.js se borró** aunque O4.5 pedía esperar a O2.5: vuelve con `git show b7116cf:frontend/js/srs.js` (anotado en O2.5).
+  La pestaña Plan de 13-NOT pintaba «pendiente» a lo descartado (O1.1 desde agosto): ahora dice «✕ descartada» y va atenuada.
+- Miguel aclaró después que el módulo nuevo «es de una cosa diferente a las que tengo» y que hoy solo quería limpiar: el
+  diseño del módulo queda para una sesión nueva, cuando él diga de qué trata.
 
 ## 🔒 3-ENG · Tus ★ y tu racha, a salvo — viernes 4-dic
 - Pedido de Miguel: hacer aquí las dos tareas que dejó la revisión del 3-dic: «★ y Práctica con clave estable, no por

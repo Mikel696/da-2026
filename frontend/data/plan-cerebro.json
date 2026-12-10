@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "actualizado": "2026-11-26",
+  "actualizado": "2026-12-09",
   "titulo": "Plan de desarrollo del Cerebro",
   "premisa": "Llevar los 16 módulos al nivel de 12-FIN y 5-JOB. Ese nivel tiene una definición concreta, no es una sensación — está en los 7 criterios de abajo. Un módulo 'terminado' es el que los cumple todos.",
   "criterios": [
@@ -76,22 +76,22 @@
         {
           "id": "O1.2",
           "modulo": "2-APP",
-          "estado": "pendiente",
+          "estado": "descartada",
           "prioridad": "P0",
           "titulo": "Del radar a la postulación, sin copiar y pegar",
           "problema": "5-JOB ya extrae las palabras que cada vacante busca en tu CV. 2-APP tiene el analizador ATS y el tejedor de CV. No se conocen.",
-          "entrega": "Botón en cada tarjeta del radar: «Preparar postulación» → abre 2-APP con la vacante cargada, las palabras clave ya puestas y el CV adaptado a esa oferta.",
+          "entrega": "Retirado el 9-dic-2026 por decisión de Miguel (limpieza con el uso medido en sus datos). 2-APP ya no existe; las vacantes viven en 14-WORK › Vacantes (#vacantes).",
           "verificacion": "Una vacante del radar llega a 2-APP con título, empresa, descripción y palabras clave, sin re-teclear nada.",
           "reusa": "jobs-feed.json ya trae `kw.tenes` y `kw.faltan` por vacante."
         },
         {
           "id": "O1.3",
           "modulo": "9-GOA",
-          "estado": "a-decidir",
+          "estado": "descartada",
           "prioridad": "P1",
           "titulo": "Hábitos verificados por evidencia, no por honor",
           "problema": "[EN DUDA tras descartar O1.1] Automatizar el marcado de hábitos cae en la misma categoría que la Vista HOY: gestión de tareas personales, que Miguel dijo que prefiere manejar él. Preguntarle antes de invertir en esto.",
-          "entrega": "Los hábitos que el sistema PUEDE comprobar se marcan solos: «apliqué a un empleo» (5-JOB), «escribí una tesis» (12-FIN), «practiqué inglés» (3-ENG), «registré un gasto» (12-FIN). Los que no se pueden comprobar siguen manuales y se dicen manuales.",
+          "entrega": "Retirado el 9-dic-2026 por decisión de Miguel (limpieza con el uso medido en sus datos). 9-GOA ya no existe, y la idea ya estaba en duda desde O1.1.",
           "verificacion": "Guardar una vacante en el tablero marca el hábito del día sin tocar nada."
         }
       ]
@@ -104,22 +104,22 @@
         {
           "id": "O2.1",
           "modulo": "7-NEW",
-          "estado": "pendiente",
+          "estado": "descartada",
           "prioridad": "P0",
           "titulo": "Noticias del lado servidor, con criterio",
           "problema": "Depende de un proxy público y muestra un volcado de RSS sin filtrar por lo que a vos te sirve.",
-          "entrega": "Recolector en la Action (mismo patrón que fetch-world.mjs), fuentes de datos e IA verificadas una por una, puntuación por relevancia con el motivo visible, y aviso de frescura.",
+          "entrega": "Retirado el 9-dic-2026 por decisión de Miguel (limpieza con el uso medido en sus datos). 7-NEW ya no existe.",
           "verificacion": "Cero llamadas a rss2json desde el navegador. Consola limpia.",
           "reusa": "scripts/fetch-world.mjs ya hace exactamente esto para prensa financiera."
         },
         {
           "id": "O2.2",
           "modulo": "1-IND",
-          "estado": "pendiente",
+          "estado": "hecho",
           "prioridad": "P0",
           "titulo": "Sacar rss2json del dashboard",
           "problema": "api.rss2json.com devuelve 422 AHORA MISMO — verificado el 17-ago desde el navegador. El feed de noticias del dashboard está roto en producción, no es un riesgo futuro. Además hay código muerto (ver O4.5).",
-          "entrega": "El dashboard lee los archivos que ya generan los recolectores. Se borra el código muerto.",
+          "entrega": "Resuelto con la limpieza del 9-dic-2026: dashboard.js y 7-NEW se borraron y la portada «Cerebro 2» lee solo archivos propios. `git grep rss2json` en frontend, worker y scripts = 0.",
           "verificacion": "Cero llamadas a rss2json desde el navegador (mirá la pestaña Red, no el código) y el dashboard sigue mostrando novedades. Antes de borrar loadLiveJobs: `grep -rn loadLiveJobs` en todo el repo y confirmar que no lo usa nadie."
         },
         {
@@ -153,7 +153,7 @@
           "problema": "Verificado el 17-ago. La pestaña 🃏 Flashcards de english.html NO usa eng_srs_deck. js/eng.js:_buildFC arma un mazo en memoria desde el JSON (vocabulary + professional), lo baraja, y rateFC() solo suma XP. Sin cajas, sin fechas, sin persistencia. El motor Leitner real (js/srs.js, 392 líneas, con boxes 1-5 e intervalos 1/3/7/14/30) es HUÉRFANO: ninguna página lo carga. Resultado: las tarjetas que Miguel crea desde 13-NOT o importa no se pueden repasar en ningún lado, y el contador de la sesión diaria apunta a un mazo inaccesible.",
           "entrega": "Decidir y ejecutar: (a) cablear srs.js a english.html con la UI de repaso que ya trae, usando SRSCORE como capa de datos; o (b) si el repaso espaciado no le sirve a Miguel, borrar srs.js y quitar el contador de la sesión diaria. Lo que no vale es el estado actual, donde el número existe y la práctica no.",
           "verificacion": "Crear una tarjeta desde 13-NOT, repasarla en 3-ENG, calificarla, y confirmar que cambia de caja y NO vuelve a aparecer hasta su fecha. Hoy eso es imposible.",
-          "reusa": "js/srs-core.js ya normaliza el mazo y define el vencimiento. js/srs.js ya tiene el algoritmo y el render."
+          "reusa": "js/srs-core.js ya normaliza el mazo y define el vencimiento. js/srs.js ya tiene el algoritmo y el render. (9-dic-2026: js/srs.js ya no está en el árbol; se recupera con `git show b7116cf:frontend/js/srs.js`.)"
         }
       ]
     },
@@ -165,11 +165,11 @@
         {
           "id": "O3.1",
           "modulo": "4-RUT",
-          "estado": "pendiente",
+          "estado": "descartada",
           "prioridad": "P1",
           "titulo": "ATLAS detecta el desvío",
           "problema": "La Fase 1 estaba planeada para julio; estamos en agosto y el progreso marca 0%. El módulo muestra el plan pero no dice que el plan se corrió. Una ruta que no detecta el desvío es un póster.",
-          "entrega": "Comparación entre fase planeada y avance real, con el desfase en días y una pregunta honesta: ¿se reprograma o se retoma?",
+          "entrega": "Retirado el 9-dic-2026 por decisión de Miguel (limpieza con el uso medido en sus datos). 4-RUT (ATLAS) ya no existe; las rutas de estudio viven en 14-WORK.",
           "verificacion": "Con progreso 0% y la fase vencida, el módulo lo dice en la primera pantalla — sin tener que abrir nada."
         },
         {
@@ -185,11 +185,11 @@
         {
           "id": "O3.3",
           "modulo": "11-ACC",
-          "estado": "a-decidir",
+          "estado": "hecho",
           "prioridad": "P3",
           "titulo": "Decidir qué hacer con Contabilidad",
           "problema": "Es estático y su función se superpone con 14-WORK ahora que trabajás en Simetrik. Antes de invertir esfuerzo hay que decidir si se levanta o se absorbe.",
-          "entrega": "Decisión tomada con Miguel. No se construye nada hasta eso.",
+          "entrega": "Miguel decidió el 9-dic-2026: 11-ACC se retira (no lo absorbe 14-WORK). Sus datos siguen en localStorage y Supabase.",
           "verificacion": "No aplica: es una decisión de Miguel, no una tarea de código. Se cierra cuando él elija si 11-ACC se levanta o lo absorbe 14-WORK."
         }
       ]
@@ -243,11 +243,11 @@
         {
           "id": "O4.5",
           "modulo": "infra",
-          "estado": "pendiente",
+          "estado": "hecho",
           "prioridad": "P1",
           "titulo": "951 líneas de JavaScript que no carga nadie",
           "problema": "Verificado el 17-ago. TRES archivos sin una sola referencia en el repo: js/index.js (425 líneas, un «mission control» que era un intento previo de la Vista HOY), js/dashboard.js (134) y js/srs.js (392, el motor Leitner completo). Y prompts.html:1791 y :1805 DOCUMENTAN que 3-ENG y 13-NOT usan srs.js — las dos cosas falsas, así que la próxima sesión vuelve a caer. Mismo patrón que css/notes.css.",
-          "entrega": "Barrer los tres. srs.js NO se borra hasta resolver O2.5 (puede que se rescate). Corregir las fichas de module-prompts.js y prompts.html. ⚠️ js/core.js SÍ se carga, desde pages/configurar.html, empleos.html e ingles.html.",
+          "entrega": "Barridos el 9-dic-2026 con la limpieza: js/index.js, js/dashboard.js y js/srs.js, y también prompts.html y module-prompts.js, que los documentaban mal. Ojo: srs.js se borró aunque esta tarea pedía esperar a O2.5; si se rescata, vuelve con `git show b7116cf:frontend/js/srs.js`.",
           "verificacion": "grep -rn del nombre de cada archivo en todo el repo antes de borrar. Después, index.html sigue funcionando igual.",
           "reusa": "Mismo barrido que O4.4, pero para .js: cruzar cada frontend/js/*.js contra los <script src> de las 28 páginas."
         }
@@ -305,11 +305,11 @@
         {
           "id": "O5.4",
           "modulo": "infra",
-          "estado": "pendiente",
+          "estado": "hecho",
           "prioridad": "P1",
           "titulo": "Lo roto y lo muerto primero: O2.2 y O4.5",
           "problema": "Llevan pendientes desde el 17-ago y son justo lo que hace sentir viejo el sitio: la portada depende de rss2json (falla con HTTP 422) y hay JS que no carga nadie.",
-          "entrega": "Hacer O2.2 (noticias de la portada sin rss2json, del lado servidor en la foto diaria) y O4.5 (barrer el JS muerto).",
+          "entrega": "O2.2 y O4.5 quedaron resueltos con la limpieza del 9-dic-2026.",
           "verificacion": "La de cada tarea.",
           "reusa": "scripts/fetch-world.mjs ya trae prensa del lado servidor."
         },
@@ -339,6 +339,12 @@
     }
   ],
   "hecho": [
+    {
+      "id": "H16",
+      "modulo": "todos",
+      "fecha": "2026-12-09",
+      "que": "Limpieza del Cerebro: de 19 módulos a 7 por decisión de Miguel, con el uso medido en sus datos. 5-JOB se unió a 14-WORK (Vacantes) y los ejercicios del AI Dojo pasaron a las rutas. Sin tocar cloud-sync: los datos de lo retirado siguen guardados."
+    },
     {
       "id": "H15",
       "modulo": "14-WORK",
