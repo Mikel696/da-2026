@@ -39,6 +39,12 @@
   `ruta.html` (4-RUT): `ensureNotebook` no reescribe cuadernos, así que ese enlace queda muerto; se le avisó. (2) El tablero de
   Vacantes muestra estado, empresa y fecha; las notas y fechas de seguimiento de cada vacante siguen guardadas pero no tienen vista.
   Sin riesgo de datos: `fullSyncAll` baja la tabla `vacancies` en cualquier página con sesión.
+- **Verificado en producción** (9-dic, `10bdf2e`, su Chrome con sesión): jobs, apply, ai-dojo, news y 99-TAC dan 404; configurar,
+  work e index dan 200. Portada: 7 tarjetas, «Más módulos» oculto, 7 botones en el riel, sincronización «Al día», 0 errores.
+  Vacantes: se abre con `#vacantes`, **sus 12 vacantes** (4 postuladas, 1 entrevista, 7 guardadas), 5 búsquedas, radar con 60
+  tarjetas; el paso ia-generativa-3 muestra «Ejercicios con Claude (7)» y 0 enlaces al Dojo; 0 pendientes de subir. Sus claves:
+  166 antes y 166 después. Verificador de rutas: 7 avisos de páginas externas que cambiaron solas (Power Automate, Low-code,
+  Power BI: frase de Microsoft, nombre de canal, capítulos de un video), ninguno de esta limpieza; queda pendiente volver a medirlos.
 
 ## 🔒 3-ENG · Tus ★ y tu racha, a salvo — viernes 4-dic
 - Pedido de Miguel: hacer aquí las dos tareas que dejó la revisión del 3-dic: «★ y Práctica con clave estable, no por
