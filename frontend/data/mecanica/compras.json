@@ -397,8 +397,16 @@
     {
      "pieza": "cilindro",
      "nombre": "Pintura negra para el motor",
-     "buscar": "Pintura de alta temperatura para motor, no la de exosto. El acabado satinado o mate disimula mejor las imperfecciones.",
+     "buscar": "Usa pintura en aerosol de alta temperatura, no pintura normal: con el calor del motor la normal se pela. La recomendada es Pintuco Aerocolor Altas Temperaturas, negro mate: es colombiana, se consigue en ferreterías y aguanta hasta 350 °C según su ficha técnica. El mate disimula mejor las imperfecciones que el brillante.",
      "ops": [
+      {
+       "nivel": "Recomendada",
+       "t": "Pintuco Aerocolor Altas Temperaturas, negro mate, 300 ml (hasta 350 °C)",
+       "precio": "$34.000",
+       "tienda": "Mercado Libre",
+       "url": "https://www.mercadolibre.com.co/aerosol-alta-temperatura-negro-mate-300-ml/up/MCOU5748706137",
+       "nota": "Compra 2 latas: si una se acaba a mitad del trabajo, no quedas con media pieza sin pintar."
+      },
       {
        "nivel": "Mejor",
        "t": "VHT pintura de motor alta temperatura, negro satinado",
@@ -413,14 +421,6 @@
        "precio": "$47.096",
        "tienda": "Mercado Libre",
        "url": "https://www.mercadolibre.com.co/aerosol-uduke-negro-mate-alta-temperatura-400ml-secado-rapido-resistente/p/MCO37123305"
-      },
-      {
-       "nivel": "Calidad-precio",
-       "t": "Montana Colors alta temperatura negro BBQ, 400 ml",
-       "precio": "$41.900",
-       "tienda": "Homecenter",
-       "url": "https://www.homecenter.com.co/homecenter-co/product/909002/aerosol-alta-temperatura-negro-bbq/909002/",
-       "nota": "Es de parrilla; la página no dice cuánta temperatura aguanta."
       }
      ],
      "ojo": "Desengrasa bien, lija suave, tapa con cinta lo que no se pinta y aplica capas delgadas. Deja curar según la lata antes de prender la moto.",
@@ -429,12 +429,69 @@
       "url": "https://www.youtube.com/watch?v=M7wFmz1i06Y",
       "canal": "Armando Ovalle"
      },
-     "pedir": "«Pintura en aerosol de alta temperatura para motor, negra, mate o satinada.»",
+     "pedir": "«Pintuco Aerocolor Altas Temperaturas, negro mate, dos latas.» En ferreterías y almacenes de pintura.",
      "verificar": [
-      "Que diga en la lata para qué temperatura sirve (que sea para motor o alta temperatura).",
-      "No sirve pintura normal: se pela con el calor.",
-      "Lleva desengrasante, lija fina y cinta de enmascarar."
-     ]
+      "Que la lata diga «Altas Temperaturas» y el color «negro mate».",
+      "Pintuco dice que no necesita base ni anticorrosivo: no compres imprimante.",
+      "Revisa la fecha de fabricación en el sticker de la lata.",
+      "Compra también: desengrasante, esponja abrasiva o lija de agua fina, cinta de enmascarar, bolsas o papel periódico, guantes y tapabocas para pintura."
+     ],
+     "guia": {
+      "titulo": "Cómo pintar el motor de negro, paso a paso",
+      "fuente": "Pasos 4, 6, 7 y 8: ficha técnica Pintuco Aerocolor Altas Temperaturas, versión 2024. Lo demás es explicación general.",
+      "url": "https://www.pintuco.com.co/wp-content/uploads/2019/12/ft-aerocolor-altas-temperaturas-v3.pdf",
+      "pasos": [
+       [
+        "Decide cómo lo vas a hacer",
+        "Con el motor puesto en la moto lo puedes hacer tú: es más rápido, pero hay que tapar mucho. Desmontando el motor queda mejor, y la opción más durable es la pintura electrostática u horneada en un taller de pintura, pero exige desarmar el motor: eso es trabajo de mecánico."
+       ],
+       [
+        "Prepara el lugar",
+        "Al aire libre o en un lugar muy ventilado, sin polvo y en un día cálido y seco. Cierra la llave de gasolina, deja el motor frío y aleja cualquier chispa. Ponte guantes y tapabocas para pintura."
+       ],
+       [
+        "Lava y desengrasa",
+        "Lava todo el motor con desengrasante y un cepillo, también entre las aletas del cilindro. Enjuaga y deja secar del todo, al sol o con aire."
+       ],
+       [
+        "Lija la pintura plateada",
+        "Pintuco dice que sobre una superficie ya pintada hay que lijar y quitar la pintura vieja para que la nueva agarre. Pasa esponja abrasiva o lija de agua fina por todo. Donde la pintura vieja esté suelta, quítala hasta el metal. Al final, otra pasada de desengrasante y deja secar."
+       ],
+       [
+        "Tapa lo que no se pinta",
+        "Con cinta y bolsas tapa el carburador y su toma, la bujía y su capuchón, los cables, el tubo del escape y su unión con la culata, la cadena y el piñón, la palanca de cambios, el pedal del freno, las mangueras, el chasis y la llanta de atrás que queden cerca. Tapa bien cualquier hueco por donde pueda entrar pintura al motor."
+       ],
+       [
+        "Haz una prueba",
+        "Pinta primero un pedazo de metal para ver el color y cómo sale el aerosol."
+       ],
+       [
+        "Agita la lata",
+        "Agítala 1 minuto, hasta que suene el balín, y vuelve a agitarla durante la aplicación."
+       ],
+       [
+        "Pinta en capas delgadas",
+        "A unos 30 cm del motor, en pasadas horizontales o verticales. Capas delgadas, esperando unos 10 minutos entre capa y capa. Dos capas bastan: una capa gruesa chorrea. Entra desde varios ángulos para cubrir las aletas."
+       ],
+       [
+        "Limpia la boquilla",
+        "Al terminar, voltea la lata y oprime hasta que salga solo gas. Así sirve la próxima vez."
+       ],
+       [
+        "Deja secar",
+        "Pintuco da máximo 10 minutos para el secado al tacto y 30 para el manejo. Quita la cinta con cuidado cuando ya no esté pegajosa."
+       ],
+       [
+        "Cura la pintura con calor",
+        "Pintuco pide someter la superficie a alta temperatura hasta que la pintura quede completamente seca. En una moto eso se hace prendiendo el motor: déjalo en ralentí unos minutos al aire libre, apágalo, deja que se enfríe y repite. La primera vez puede salir humo y olor: es normal (explicación general)."
+       ],
+       [
+        "Cuídala los primeros días",
+        "No la laves con hidrolavadora ni le eches desengrasante fuerte la primera semana (explicación general)."
+       ]
+      ],
+      "no_pintar": "El tubo del escape pegado a la culata es lo más caliente de la moto: si lo quieres negro, usa una pintura para exosto de más temperatura. Tampoco pintes la bujía, los cables, las mangueras ni las superficies donde van empaques."
+     }
     },
     {
      "pieza": "escape",
@@ -1262,8 +1319,8 @@
    {
     "tarea": "Pintar el motor de negro",
     "cada": "Una vez",
-    "como": "Desengrasar, lijar suave, tapar con cinta, capas delgadas de pintura de alta temperatura y dejar curar.",
-    "pag": "Explicación general",
+    "como": "Con Pintuco Aerocolor Altas Temperaturas negro mate: desengrasar, lijar la pintura vieja, tapar, dos capas delgadas a 30 cm con 10 minutos entre capas, y curar con el calor del motor. La guía completa está en «Qué comprar», pieza «Pintura negra para el motor».",
+    "pag": "Ficha técnica Pintuco 2024 y explicación general",
     "pieza": "cilindro",
     "video": {
      "t": "Pintar motor con aerosol: pintura de alta temperatura",

@@ -191,3 +191,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .etiqueta .revisa summary{font:700 15px var(--cond);cursor:pointer}
 .etiqueta .revisa ul{margin:6px 0 0;padding-left:18px}
 .etiqueta .revisa li{margin:3px 0}
+
+.etiqueta .guia{background:#fff;border:1px solid #d6d0c2;padding:8px 12px;margin:10px 0 0}
+.etiqueta .guia summary{font:700 18px var(--cond);cursor:pointer}
+.etiqueta .guia ol{padding-left:22px;margin:8px 0}
+.etiqueta .guia li{margin:6px 0;font-size:14px}
+.etiqueta .guia li b{display:block;font:700 16px var(--cond)}
+.etiqueta .guia .fuente{color:#6a6c70}

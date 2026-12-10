@@ -51,6 +51,7 @@
   21/5 W, 150 kPa) y, en 16, **«También sirve la de»** (XR 150 L, NXR Bros, XL 125 L; según vendedores, sin comprobar), más 8 consejos
   «Antes de ir al almacén». Diagnóstico corregido: Miguel aclaró que el fuego sale **al soltar y al cambiar** (pág. 6-3: mezcla pobre en
   baja, PAIR o encendido; común con escape modificado) y no es lo que le quita fuerza.
+- **Pintura del motor (10-dic):** guía de 12 pasos en la etiqueta «Pintura negra para el motor», con la ficha técnica de **Pintuco Aerocolor Altas Temperaturas** (versión 2024: hasta 350 °C, negro mate, sin base, 30 cm, capas delgadas cada 10 min, curar con calor) y opción recomendada a $34.000 (ML, página abierta: marca Pintuco, acabado mate). La ficha es un PDF escaneado: se leyó como imagen.
 - **Pendiente:** regla `.claude/rules/20-mec.md` (esta sesión no puede escribir en `.claude/`; el texto está en las notas de la sesión
   `20-MEC-regla-para-.claude-rules-20-mec.md`); vistas **lado derecho** y **manubrio**; **fase 2 de compras** (en curso: mejor opción
   para cada pieza con enlaces de compra en Colombia, tutoriales y foros).

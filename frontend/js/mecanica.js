@@ -161,7 +161,7 @@ const MEC = (() => {
   }
 
   const comprasDe = id => C ? C.grupos.flatMap(g => g.items).filter(it => it.pieza === id) : [];
-  const nivCls = n => n === 'Mejor' ? 'mejor' : n === 'Tipo original' ? 'orig' : '';
+  const nivCls = n => (n === 'Mejor' || n === 'Recomendada') ? 'mejor' : n === 'Tipo original' ? 'orig' : '';
   const video = v => v ? `<span class="video">Tutorial: <a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.t)}</a> (${esc(v.canal)}, YouTube)</span>` : '';
 
   function tienda(grupo){
@@ -178,6 +178,8 @@ const MEC = (() => {
         <a href="${esc(o.url)}" target="_blank" rel="noopener">Ver y comprar</a>
         ${o.nota ? `<span class="nt">${esc(o.nota)}</span>` : ''}</div>`).join('')
         : '<p class="sin">Sin opción publicada en línea: pídela en un almacén Honda.</p>'}
+      ${it.guia ? `<details class="guia" open><summary>${esc(it.guia.titulo)}</summary><ol>${it.guia.pasos.map(([a, b]) => `<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ol>
+        ${it.guia.no_pintar ? `<p class="ojo">${esc(it.guia.no_pintar)}</p>` : ''}<span class="fuente">${esc(it.guia.fuente)} <a href="${esc(it.guia.url)}" target="_blank" rel="noopener">Ver la ficha de Pintuco</a></span></details>` : ''}
       ${it.ojo ? `<p class="ojo">${esc(it.ojo)}</p>` : ''}${video(it.tutorial)}
       ${it.pieza ? `<button type="button" data-ir="${esc(it.pieza)}">Ver la pieza en la moto</button>` : ''}</article>`).join('');
   }
