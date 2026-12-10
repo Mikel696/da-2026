@@ -185,7 +185,7 @@
    "sirve": "Saca los gases, baja el ruido y ayuda a que el cilindro se vacíe bien entre explosión y explosión.",
    "falla": [
     {
-     "t": "Fuego o estallidos al soltar el acelerador (frenando con motor): Honda lo atribuye a mezcla pobre en el circuito de baja, a la válvula o la manguera del sistema de aire del escape (PAIR) o al encendido.",
+     "t": "Fuego o estallidos al soltar el acelerador o al cambiar (frenando con motor): Honda lo atribuye a mezcla pobre en el circuito de baja, a la válvula o la manguera del sistema de aire del escape (PAIR) o al encendido.",
      "fuente": "taller",
      "pag": "pág. 6-3"
     },
@@ -195,7 +195,7 @@
      "pag": "pág. 6-3"
     },
     {
-     "t": "Con un escape más libre los estallidos al soltar se oyen y se ven más.",
+     "t": "Con un escape más libre los estallidos al soltar y al cambiar se oyen y se ven más.",
      "general": true
     }
    ],
@@ -1545,13 +1545,13 @@
    "El fuego sale al soltar el acelerador y al cambiar de marcha, no al acelerar.",
    "El tacómetro no marca, así que hoy no se puede ver a cuántas revoluciones se corta."
   ],
-  "pista": "Son dos cosas distintas. El fuego al soltar el acelerador es común en motos con escape modificado, como la tuya: Honda lo explica por mezcla pobre en baja (el circuito de ralentí), por la válvula de aire del escape (PAIR) o por el encendido, y no es por sí solo lo que le quita fuerza. Lo que sí hay que resolver es que no desarrolle y se quede: eso apunta al carburador que se pegó, a la carburación del kit 190 y al CDI genérico. Una forma de separarlas, que reportan usuarios en foros: si sube bien y se corta seco siempre a la misma altura, apunta al CDI; si se ahoga o pierde fuerza poco a poco, apunta a la mezcla.",
+  "pista": "Son dos cosas distintas. El fuego al soltar el acelerador y al cambiar de marcha (al cambiar también sueltas el acelerador) es común en motos con escape modificado, como la tuya: Honda lo explica por mezcla pobre en baja (el circuito de ralentí), por la válvula de aire del escape (PAIR) o por el encendido, y no es por sí solo lo que le quita fuerza. Lo que sí hay que resolver es que no desarrolle y se quede: eso apunta al carburador que se pegó, a la carburación del kit 190 y al CDI genérico. Una forma de separarlas, que reportan usuarios en foros: si sube bien y se corta seco siempre a la misma altura, apunta al CDI; si se ahoga o pierde fuerza poco a poco, apunta a la mezcla.",
   "pista_fuente": "taller",
   "pruebas": [
    {
     "id": "bujia",
     "t": "Saca la bujía y mira su color",
-    "por": "Es gratis. El color da una pista de la mezcla (explicación general): negra con hollín = mucha gasolina; blanca = poca gasolina, que según Honda explica el fuego al soltar el acelerador si es en baja; café claro = bien. Revisa también que la calibración esté entre 0,80 y 0,90 mm.",
+    "por": "Es gratis. El color da una pista de la mezcla (explicación general): negra con hollín = mucha gasolina; blanca = poca gasolina, que según Honda explica el fuego al soltar y al cambiar si es en baja; café claro = bien. Revisa también que la calibración esté entre 0,80 y 0,90 mm.",
     "fuente": "propietario",
     "pag": "pág. 127 (calibración)",
     "costo": "Gratis",
@@ -1569,7 +1569,7 @@
    {
     "id": "carb",
     "t": "Destapa y limpia el carburador",
-    "por": "Estuvo meses quieto: la gasolina vieja tapa los chiclés, y un chiclé tapado deja la mezcla pobre, que Honda señala como causa del bajo rendimiento y, en baja, del fuego al soltar el acelerador. Anota el número de los chiclés que tiene. Con el motor frío y la llave de gasolina cerrada.",
+    "por": "Estuvo meses quieto: la gasolina vieja tapa los chiclés, y un chiclé tapado deja la mezcla pobre, que Honda señala como causa del bajo rendimiento y, en baja, del fuego al soltar y al cambiar. Anota el número de los chiclés que tiene. Con el motor frío y la llave de gasolina cerrada.",
     "fuente": "taller",
     "pag": "cap. 6 (pág. 6-3)",
     "costo": "Barato",
