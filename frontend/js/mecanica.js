@@ -203,6 +203,29 @@ const MEC = (() => {
     }, { once: true });
   }
 
+  function notaMecanico(){
+    const dlg = $('#mec'), abrir = $('#mecAbrir'), copiar = $('#mecCopiar');
+    if (!dlg || !abrir) return;
+    let texto = '';
+    abrir.addEventListener('click', async () => {
+      if (!texto) {
+        const N = await fetch('data/mecanica/mecanico.json').then(r => r.ok ? r.json() : null).catch(() => null);
+        if (!N) { $('#mecTexto').textContent = 'No se pudo cargar la nota. Revisa la conexión y vuelve a abrirla.'; dlg.showModal(); return; }
+        texto = N.texto.join('\n');
+        $('#mecTexto').textContent = texto;
+        $('#mecFuente').textContent = N.fuente;
+      }
+      dlg.showModal();
+    });
+    copiar.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(texto); copiar.textContent = 'Copiada'; }
+      catch { const r = document.createRange(); r.selectNodeContents($('#mecTexto')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); copiar.textContent = 'Seleccionada: Ctrl+C'; }
+      setTimeout(() => { copiar.textContent = 'Copiar la nota'; }, 2500);
+    });
+    $('#mecCerrar').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  }
+
   function listaAmazon(){
     const dlg = $('#amz'), abrir = $('#amzAbrir');
     if (!dlg || !abrir) return;
@@ -292,7 +315,7 @@ const MEC = (() => {
       svg = $('#lienzo svg');
       vbBase = svg.getAttribute('viewBox').split(' ').map(Number);
       svg.querySelectorAll('.pieza').forEach(g => g.setAttribute('aria-label', (D.piezas[g.dataset.pieza] || {}).nombre || g.dataset.pieza));
-      cablear(); indice(); compras(); bloques(); listaAmazon();
+      cablear(); indice(); compras(); bloques(); listaAmazon(); notaMecanico();
     } catch (err){
       $('#lienzo').innerHTML = `<p class="cargando">No se pudo cargar la moto (${esc(err.message)}). Recarga la página.</p>`;
     }

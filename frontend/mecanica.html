@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/mecanica.css?v=9">
+<link rel="stylesheet" href="css/mecanica.css?v=10">
 </head>
 <body>
 <header class="cabeza">
@@ -17,7 +17,7 @@
     <h1>Garaje</h1>
     <p>Tu Honda XR 125 L 2014, con kit de 190 cc. Toca una pieza para saber qué es y qué hacerle.</p>
   </div>
-  <button class="amz-abrir" id="amzAbrir" type="button">Lista de Amazon</button>
+  <div class="cab-botones"><button class="amz-abrir" id="amzAbrir" type="button">Lista de Amazon</button><button class="amz-abrir sec" id="mecAbrir" type="button">Nota para el mecánico</button></div>
 </header>
 
 <nav class="mandos" aria-label="Vista y color">
@@ -85,6 +85,16 @@
   <p class="nota" id="tuFuente"></p>
 </section>
 
+<dialog class="amz" id="mec" aria-labelledby="mecTit">
+  <div class="amz-cab">
+    <h2 id="mecTit">Nota para el mecánico</h2>
+    <div><button type="button" class="amz-cerrar copiar" id="mecCopiar">Copiar la nota</button> <button type="button" class="amz-cerrar" id="mecCerrar" aria-label="Cerrar la nota">Cerrar</button></div>
+  </div>
+  <p class="amz-aviso">Cópiala y pégala en WhatsApp: el mecánico no puede abrir el Cerebro.</p>
+  <pre class="mec-texto" id="mecTexto"></pre>
+  <p class="amz-corte" id="mecFuente" style="margin:0 18px 16px"></p>
+</dialog>
+
 <dialog class="amz" id="amz" aria-labelledby="amzTit">
   <div class="amz-cab">
     <h2 id="amzTit">Lista de compras en Amazon</h2>
@@ -99,6 +109,6 @@
   <div id="indice"></div>
 </section>
 
-<script src="js/mecanica.js?v=10"></script>
+<script src="js/mecanica.js?v=11"></script>
 </body>
 </html>
