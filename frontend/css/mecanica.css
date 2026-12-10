@@ -227,3 +227,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .amz-revisa ul{margin:6px 0 0;padding-left:20px}
 .amz-corte{font-size:13px;color:#6a6c70;margin:14px 0 0}
 @media (max-width:600px){.amz-cab h2{font-size:24px}}
+.amz-op.rec{border-width:2px 2px 2px 7px;border-color:#1c1d1f;border-left-color:#1f8a4c}
+.amz-op.rec .amz-est{color:#1f6b3d}
+.amz-rec{font-size:14px;font-weight:600;color:#1c1d1f}

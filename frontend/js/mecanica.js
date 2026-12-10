@@ -208,16 +208,16 @@ const MEC = (() => {
     if (!dlg || !abrir) return;
     let D = null;
     const pintar = () => {
-      $('#amzAviso').textContent = D.aviso;
+      $('#amzAviso').textContent = D.aviso + (D.criterio ? ' ' + D.criterio : '');
       let grupo = '';
       $('#amzLista').innerHTML = D.items.map(it => {
         const cab = it.grupo !== grupo ? `<h3 class="amz-grupo">${esc(grupo = it.grupo)}</h3>` : '';
         return `${cab}<article class="amz-item"><h4>${esc(it.nombre)}</h4><p class="amz-por">${esc(it.por_que)}</p>
-          <ul class="amz-ops">${it.ops.map(o => `<li class="amz-op ${esc(o.estado)}">
-            <span class="amz-est">${esc(D.estados[o.estado])}</span>
+          <ul class="amz-ops">${it.ops.map(o => `<li class="amz-op ${esc(o.estado)}${o.rec ? ' rec' : ''}">
+            <span class="amz-est">${o.rec ? 'Recomendada · ' : ''}${esc(D.estados[o.estado])}</span>
             <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.t)}</a>
             <span class="amz-precio">${o.precio ? esc(o.precio) : 'Precio: ábrelo en Amazon'}</span>
-            <span class="amz-specs">${esc(o.specs)}</span>${o.nota ? `<span class="amz-nota">${esc(o.nota)}</span>` : ''}</li>`).join('')}</ul>
+            <span class="amz-specs">${esc(o.specs)}</span>${o.rec ? `<span class="amz-rec">${esc(o.rec)}</span>` : ''}${o.nota ? `<span class="amz-nota">${esc(o.nota)}</span>` : ''}</li>`).join('')}</ul>
           <details class="amz-revisa"><summary>Antes de pagar, revisa</summary><ul>${it.revisa.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details></article>`;
       }).join('') + `<p class="amz-corte">Fichas de Amazon vistas por buscador el ${esc(D.corte)}. Los precios cambian.</p>`;
     };

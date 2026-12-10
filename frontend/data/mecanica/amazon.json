@@ -13,20 +13,21 @@
    "por_que": "Es lo más probable: tu motor ahora es de 190 cc y la carburación sigue siendo la de un 125. Honda trae chiclé de alta #98 y de baja #38 (manual de taller, pág. 1-5). Es una deducción, no una medición: confírmalo con el mecánico.",
    "ops": [
     {
+     "t": "KELKONG PZ27, choke por cable",
+     "url": "https://www.amazon.com/dp/B0FR8F6T54",
+     "estado": "revisa",
+     "specs": "Nombra la XR150. 30 días para devolverlo y 1 año de garantía (anuncio).",
+     "precio": null,
+     "nota": "Es la opción que nombra tu familia de moto.",
+     "rec": "Mi recomendación: es el único PZ27 que nombra la XR150 y trae 1 año de garantía. El YOXUFA es el más barato que se vio (US$18,99)."
+    },
+    {
      "t": "YOXUFA PZ27 de 27 mm, choke por cable",
      "url": "https://www.amazon.com/dp/B0CNT5NDY1",
      "estado": "revisa",
      "specs": "27 mm, choke por cable, para motores de 125 a 250 cc, 4,2 estrellas (anuncio).",
      "precio": "US$18,99 según el buscador, 10-dic-2026",
      "nota": "No nombra la XR: compara la boca y los tornillos con tu toma."
-    },
-    {
-     "t": "KELKONG PZ27, choke por cable",
-     "url": "https://www.amazon.com/dp/B0FR8F6T54",
-     "estado": "revisa",
-     "specs": "Nombra la XR150. 30 días para devolverlo y 1 año de garantía (anuncio).",
-     "precio": null,
-     "nota": "Es la opción que nombra tu familia de moto."
     },
     {
      "t": "GOOFIT PZ27 con cable",
@@ -71,7 +72,8 @@
      "estado": "revisa",
      "specs": "Alta: 90 a 150. Baja: 30 a 55. Para carburadores Keihin, Nibbi y PWK (anuncio).",
      "precio": null,
-     "nota": "Tu original es #98 de alta y #38 de baja: el kit trae el 38 y de alta va de 90 a 150 (sin el 98), para subir desde 100."
+     "nota": "Tu original es #98 de alta y #38 de baja: el kit trae el 38 y de alta va de 90 a 150 (sin el 98), para subir desde 100.",
+     "rec": "Mi recomendación: trae todos los números para que el mecánico pruebe hasta dar con la mezcla."
     },
     {
      "t": "XUYISOQ, 1 de alta y 1 de baja «para PZ27»",
@@ -98,7 +100,8 @@
      "estado": "revisa",
      "specs": "Para XR150L. El anuncio no dice cuántos pines tiene.",
      "precio": null,
-     "nota": "Mira las fotos: debe tener 4 pines como el tuyo."
+     "nota": "Mira las fotos: debe tener 4 pines como el tuyo.",
+     "rec": "Mi recomendación, solo si la foto muestra 4 pines: es para XR150L, la hermana de tu moto."
     },
     {
      "t": "KWFBMDM CDI para XR 150 L 2014-2018",
@@ -129,20 +132,21 @@
    "por_que": "Si el puño o el cable no abren completo, el carburador nunca llega a fondo. Honda pide un juego libre de 2 a 6 mm (pág. 1-5).",
    "ops": [
     {
+     "t": "ZSDTRP puño CNC de aluminio con cable y puños",
+     "url": "https://www.amazon.com/dp/B0CRYWT291",
+     "estado": "revisa",
+     "specs": "Para manubrio de 22 mm (7/8\"), trae cable y puños (anuncio).",
+     "precio": null,
+     "nota": "Cuerpo de aluminio: más firme que el plástico.",
+     "rec": "Mi recomendación: cuerpo de aluminio, más firme y duradero que el plástico, y trae cable y puños."
+    },
+    {
      "t": "QAZAKY puño de acelerador con cable",
      "url": "https://www.amazon.com/dp/B00MWXCLTG",
      "estado": "revisa",
      "specs": "Para manubrio de 22 mm (7/8\"), motores de 50 a 250 cc (anuncio).",
      "precio": null,
      "nota": "Mide el largo de tu cable antes de pedirlo."
-    },
-    {
-     "t": "ZSDTRP puño CNC de aluminio con cable y puños",
-     "url": "https://www.amazon.com/dp/B0CRYWT291",
-     "estado": "revisa",
-     "specs": "Para manubrio de 22 mm (7/8\"), trae cable y puños (anuncio).",
-     "precio": null,
-     "nota": "Cuerpo de aluminio: más firme que el plástico."
     },
     {
      "t": "TC-Motor de 1/4 de vuelta",
@@ -171,7 +175,8 @@
      "estado": "revisa",
      "specs": "Stop, direccionales, luz de posición y luz de placa en el guardafango; 5 cables; para motos off-road y enduro (anuncio).",
      "precio": null,
-     "nota": "El que más parece de enduro."
+     "nota": "El que más parece de enduro.",
+     "rec": "Mi recomendación: trae todo en una pieza (stop, direccionales y placa) y está hecho para enduro."
     },
     {
      "t": "FEIFEIER stop LED con direccionales y porta placa",
@@ -180,6 +185,14 @@
      "specs": "12 V, 16 LED, porta placa de aluminio (anuncio).",
      "precio": null,
      "nota": "Más de calle que de enduro."
+    },
+    {
+     "t": "Acerbis stop LED negro (marca italiana de enduro)",
+     "url": "https://www.amazon.com/dp/B0018EMYTM",
+     "estado": "revisa",
+     "specs": "Stop y luz de placa LED, porta placa pequeño (anuncio).",
+     "precio": null,
+     "nota": "Mejor marca, pero no trae direccionales: tendrías que comprarlas aparte."
     }
    ],
    "revisa": [
@@ -213,20 +226,21 @@
    "por_que": "Las buenas son de vinilo grueso con laminado UV. Las únicas que encontramos para tu modelo en Amazon son de Kalair GFX.",
    "ops": [
     {
+     "t": "Kalair GFX XR150L / XR 125L, diseño VIPER rojo, 21 mil (Pro)",
+     "url": "https://www.amazon.com/dp/B0CQ6M89TW",
+     "estado": "revisa",
+     "specs": "Versión más gruesa, 21 mil (anuncio).",
+     "precio": "Unos US$153,99 según el buscador, 10-dic-2026",
+     "nota": "Más resistente a las ramas y al barro.",
+     "rec": "Mi recomendación: el de 21 mil es más grueso y aguanta mejor ramas, barro y lavadas. Si quieres ahorrar, el de 16 mil."
+    },
+    {
      "t": "Kalair GFX XR150L / XR 125L, diseño SPEAR azul, 16 mil",
      "url": "https://www.amazon.com/dp/B0CQ6H1VCQ",
      "estado": "revisa",
      "specs": "Vinilo de 6,2 mil más laminado UV de 10 mil, hecho en EE. UU.; no trae plásticos (anuncio).",
      "precio": "Unos US$132,99 según el buscador, 10-dic-2026",
      "nota": "Dice 2023 en adelante: tu moto es 2014. Hay otros diseños y colores al mismo precio."
-    },
-    {
-     "t": "Kalair GFX XR150L / XR 125L, diseño VIPER rojo, 21 mil (Pro)",
-     "url": "https://www.amazon.com/dp/B0CQ6M89TW",
-     "estado": "revisa",
-     "specs": "Versión más gruesa, 21 mil (anuncio).",
-     "precio": "Unos US$153,99 según el buscador, 10-dic-2026",
-     "nota": "Más resistente a las ramas y al barro."
     }
    ],
    "revisa": [
@@ -235,5 +249,6 @@
     "Lava y desengrasa los plásticos antes de pegarlas."
    ]
   }
- ]
+ ],
+ "criterio": "Cómo elegí: primero que le sirva a tu moto (medidas del manual de Honda), luego rendimiento y calidad (marca, materiales, garantía) y al final el precio. En Amazon no encontré piezas de marca reconocida (Keihin, Mikuni, Motion Pro) hechas para la XR 125 L: casi todo es genérico, así que la garantía y las medidas pesan más que la marca."
 }
