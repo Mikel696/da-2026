@@ -60,6 +60,16 @@
   plegadas («de hace más de 3 meses»), nada se borró. Se retiró el radar completo (`jobs-radar.js`). Las descripciones del radar
   ahora se leen hasta 6.000 caracteres (antes 900). **Límite:** la parte que se renueva sola trae pocas de Colombia; la muestra de
   LinkedIn deja de mostrarse el 24-dic (30 días) si nadie la relee.
+- **Solo remotas desde Colombia, renovadas solas** (pedido de Miguel: «vacantes de Colombia, virtuales, aplicables desde casa…
+  actualizadas diariamente, no solo de LinkedIn, directamente con las empresas»). Se empezó releyendo LinkedIn a mano (139
+  vacantes remotas en Colombia en 10 búsquedas, 40 del rol) y Miguel lo frenó: «¿por qué te gastas los tokens en búsquedas
+  manuales?». Tenía razón: LinkedIn prohíbe que un programa lea sus ofertas (y frenó con 429 a la cuarta búsqueda seguida), así
+  que el programa diario lee las fuentes que sí lo permiten: **Himalayas** (solo las que aceptan Colombia), **Get on Board** y
+  las páginas de empleo de **19 empresas** (se sumaron Cloudbeds, ElevenLabs, Owner y AspenView, sacadas de las que ese día
+  contrataban el rol en LinkedIn y tienen tablero público). Regla nueva `desdeColombia`: fuera presencial, híbrido y remoto
+  atado a otro país. Resultado medido: **33 del rol remotas desde Colombia** (antes 4, ninguna desde Colombia), 2 de las
+  últimas 24 h con la marca «nueva». Romper a propósito: con Himalayas caído, la lista conserva sus 28 de la corrida anterior
+  con su fecha. LinkedIn queda en 8 botones (remoto, Colombia, últimas 24 h) y la alerta de empleo que Miguel activa allá.
 
 ## 🔒 3-ENG · Tus ★ y tu racha, a salvo — viernes 4-dic
 - Pedido de Miguel: hacer aquí las dos tareas que dejó la revisión del 3-dic: «★ y Práctica con clave estable, no por

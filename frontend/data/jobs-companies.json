@@ -21,7 +21,11 @@
     { "slug": "bold",            "nombre": "Bold",              "ats": "ashby",      "que": "Pagos · Colombia" },
     { "slug": "addi",            "nombre": "Addi",              "ats": "ashby",      "que": "Compra ahora, paga después · Colombia · rol objetivo (verificada 2026-11-24)" },
     { "slug": "biaenergy",       "nombre": "Bia Energy",        "ats": "lever",      "que": "Energía · Bogotá · publica CRM y automatización (verificada 2026-11-24)" },
-    { "slug": "coderio",         "nombre": "Coderio",           "ats": "lever",      "que": "Software · LatAm · publica RPA y transformación digital (verificada 2026-11-24)" }
+    { "slug": "coderio",         "nombre": "Coderio",           "ats": "lever",      "que": "Software · LatAm · publica RPA y transformación digital (verificada 2026-11-24)" },
+    { "slug": "cloudbeds",       "nombre": "Cloudbeds",         "ats": "greenhouse", "que": "Software para hoteles · remoto en LatAm · contrata onboarding e implementación (verificada 2026-12-09)" },
+    { "slug": "elevenlabs",      "nombre": "ElevenLabs",        "ats": "ashby",      "que": "IA de voz · Deployment Strategist remoto desde Colombia (verificada 2026-12-09)" },
+    { "slug": "owner",           "nombre": "Owner",             "ats": "ashby",      "que": "Software para restaurantes · onboarding remoto en Colombia (verificada 2026-12-09)" },
+    { "slug": "aspenviewtech",   "nombre": "AspenView",         "ats": "greenhouse", "que": "Consultora de IA · procesos con agentes, remoto en LatAm (verificada 2026-12-09)" }
   ],
   "retiradas": [
     { "slug": "bitso", "ats": "greenhouse", "fecha": "2026-11-24", "por": "HTTP 404 en Greenhouse; no aparece en Lever ni Ashby. Dejaba el radar «parcial» todos los días." }

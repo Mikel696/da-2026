@@ -1,21 +1,27 @@
 /* 14-WORK · Vacantes (9-dic-2026). Miguel: «quiero una sección de solo vacantes para este tipo de trabajos,
-   las mejores», medidas contra un solo conjunto de habilidades, no una lista por habilidad.
-   · Las mejores para tu rol: une las vacantes del rol del radar diario (data/jobs-feed.json → `rol`, se renueva
-     sola cada día) y las de la muestra de LinkedIn del mapa (data/rol-objetivo.json, leída a mano; lleva su fecha y
-     se esconde si pasa de 30 días). Cada una se mide contra el PERFIL PROYECTADO: lo que ya tienes (perfil del mapa
-     o ruta terminada) y lo que estás aprendiendo (ruta empezada o «en progreso»).
+   las mejores», medidas contra un solo conjunto de habilidades, no una lista por habilidad; y (9-dic) «de Colombia,
+   virtuales, aplicables desde casa», actualizadas cada día y no solo de LinkedIn.
+   · Las mejores para tu rol: une las vacantes del rol del radar (data/jobs-feed.json → `rol`, 6 veces al día:
+     Himalayas, Get on Board y las páginas de empleo de cada empresa; ya vienen filtradas a remoto desde Colombia) y
+     las REMOTAS de la muestra de LinkedIn del mapa (data/rol-objetivo.json, leída a mano; se esconde si pasa de 30
+     días). Cada una se mide contra el PERFIL PROYECTADO: lo que ya tienes (perfil del mapa o ruta terminada) y lo que
+     estás aprendiendo (ruta empezada o «en progreso»). Las de las últimas 24 h llevan la marca «nueva».
    · Tu tablero: 'da_vacancies' (VDB, js/vdb.js). Aquí solo se guarda y se cambia el estado: nada se borra.
-   · Las búsquedas de LinkedIn del rol: el radar no puede leer LinkedIn. */
+   · Las búsquedas de LinkedIn (remoto, Colombia, último día): LinkedIn prohíbe que un programa lea sus ofertas. */
 const WorkVacantes = (() => {
   const ESTADOS = [['saved', 'Guardada'], ['applied', 'Postulé'], ['interview', 'Entrevista'], ['finalist', 'Finalista']];
-  const LI = 'https://www.linkedin.com/jobs/search/?geoId=100876405&sortBy=DD&keywords=';
+  const LI = 'https://www.linkedin.com/jobs/search/?geoId=100876405&f_WT=2&f_TPR=r86400&sortBy=DD&keywords=';
   const BUSQUEDAS = [
-    ['AI automation', LI + 'AI%20automation&f_TPR=r2592000'],
-    ['Automatización de procesos', LI + 'automatizaci%C3%B3n%20de%20procesos&f_TPR=r2592000'],
-    ['Implementation specialist', LI + 'implementation%20specialist&f_TPR=r2592000'],
-    ['Analista de implementación', LI + 'analista%20de%20implementaci%C3%B3n&f_TPR=r2592000'],
-    ['Automatización de procesos · esta semana', LI + 'automatizaci%C3%B3n%20de%20procesos&f_TPR=r604800'],
+    ['Automatización de procesos', LI + 'automatizaci%C3%B3n%20de%20procesos'],
+    ['AI automation', LI + 'AI%20automation'],
+    ['Implementation specialist', LI + 'implementation%20specialist'],
+    ['Analista de implementación', LI + 'analista%20de%20implementaci%C3%B3n'],
+    ['RPA', LI + 'RPA'],
+    ['Power Automate', LI + 'power%20automate'],
+    ['AI operations', LI + 'AI%20operations'],
+    ['Onboarding specialist', LI + 'onboarding%20specialist'],
   ];
+  const DIA = 864e5;
   const FAM = { implementacion: 'implementación', automatizacion: 'automatización', ia: 'IA' };
   const VISIBLES = 10;        // las mejores; el resto va plegado
   const MIN_PIDE = 4;         // una oferta que nombra menos de 4 habilidades se cuenta como si pidiera 4
@@ -27,6 +33,7 @@ const WorkVacantes = (() => {
   const clave = (t, e) => (String(t || '') + '|' + String(e || '')).toLowerCase().replace(/[^a-z0-9|]/g, '');
   const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const fecha = iso => { const d = new Date(String(iso).length === 10 ? iso + 'T12:00:00' : iso); return isNaN(d) ? '' : `${d.getDate()}-${MES[d.getMonth()]}-${d.getFullYear()}`; };
+  const hora = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit' }); };
   const cuando = v => { const t = v.ts || Date.parse(v.updated_at || '') || 0; return t ? fecha(new Date(t).toISOString()) : ''; };
   const $ = id => document.getElementById(id);
   let mapa, radar;            // { d, guardado } de rol-objetivo.json y jobs-feed.json; null si no se pudo leer
@@ -55,13 +62,18 @@ const WorkVacantes = (() => {
     R.forEach(j => {
       const k = clave(j.titulo, j.empresa);
       if (vistas.has(k)) return; vistas.add(k);
+      // La edad se cuenta desde ahora, no desde la corrida del radar: «nueva» = publicada en las últimas 24 h.
+      const t = Date.parse(j.fecha || ''), ms = t ? Date.now() - t : NaN, d = Math.round(ms / DIA);
       todas.push({ titulo: j.titulo, empresa: j.empresa, url: j.url, lugar: j.ubicacion || 'remoto', nivel: j.nivel, familias: j.familias || [],
         competencias: j.competencias || [], enIngles: j.enIngles, pideCarrera: j.pideCarrera, origen: 'radar', fuente: j.fuente,
-        cuando: j.dias === 0 ? 'publicada hoy' : `publicada hace ${j.dias} día${j.dias === 1 ? '' : 's'}`, orden: Date.parse(j.fecha || '') || 0,
-        aviso: j.elegibilidad === 'abierta' ? 'acepta Colombia o LatAm' : j.ubicacion ? 'confirma si te dejan trabajar remoto desde Colombia' : 'no dice desde dónde: léela antes' });
+        nueva: ms <= DIA, orden: t || 0,
+        cuando: isNaN(ms) ? '' : (ms <= DIA ? 'publicada en las últimas 24 h' : `publicada hace ${d} día${d === 1 ? '' : 's'}`) +
+          (j.deCorrida ? ` (copia del ${fecha(j.deCorrida)}: ${j.fuente} no respondió)` : ''),
+        aviso: j.desdeColombiaNota || (j.elegibilidad === 'abierta' ? 'acepta Colombia o LatAm' : 'confirma si te dejan trabajar remoto desde Colombia') });
     });
-    const M = mapa && mapa.d.muestra, edad = M ? Math.round((Date.now() - Date.parse(M.fecha + 'T12:00:00')) / 864e5) : 999;
-    if (edad <= MUESTRA_MAX) ((mapa && mapa.d.vacantes) || []).forEach(v => {
+    const M = mapa && mapa.d.muestra, edad = M ? Math.round((Date.now() - Date.parse(M.fecha + 'T12:00:00')) / DIA) : 999;
+    // Miguel quiere solo trabajo virtual desde la casa: de la muestra entran las remotas (el mapa sigue contando todas).
+    if (edad <= MUESTRA_MAX) ((mapa && mapa.d.vacantes) || []).filter(v => v.modalidad === 'remoto').forEach(v => {
       const k = clave(v.titulo, v.empresa);
       if (vistas.has(k)) return; vistas.add(k);
       todas.push({ titulo: v.titulo, empresa: v.empresa, url: v.url, lugar: v.lugar, nivel: v.nivel, familias: v.familias || [],
@@ -83,7 +95,7 @@ const WorkVacantes = (() => {
     return `<li class="vb-item">
       <div class="vb-cab">
         <span class="vb-n">${i + 1}</span>
-        <div class="vb-q">${ok ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.titulo)}</a>` : `<b>${esc(v.titulo)}</b>`}
+        <div class="vb-q">${v.nueva ? '<em class="vb-nueva">nueva</em>' : ''}${ok ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.titulo)}</a>` : `<b>${esc(v.titulo)}</b>`}
           <span>${esc([v.empresa, v.lugar, v.cuando].filter(Boolean).join(' · '))}</span></div>
         <div class="vb-enc"><b>${v.pct} %</b><span>encaje</span></div>
       </div>
@@ -107,13 +119,16 @@ const WorkVacantes = (() => {
     const pr = comp.filter((c, i) => est[i] === 'pr').map(c => corto(c.nombre));
     const abiertos = [...el.querySelectorAll('details[open][data-k]')].map(d => d.dataset.k);
     const nRadar = lista.filter(v => v.origen === 'radar').length, nLi = lista.filter(v => v.origen === 'linkedin').length;
+    const nNuevas = lista.filter(v => v.nueva).length;
+    const nEmp = radar && Array.isArray(radar.d.fuentes) ? radar.d.fuentes.filter(f => !/^(RemoteOK|Remotive|Jobicy|Arbeitnow|Get on Board|Himalayas)$/.test(f)).length : 0;
     const fuentes = [
-      radar ? `el radar del ${fecha(radar.d.generatedAt)} (${nRadar} del rol; se renueva solo cada día${radar.guardado ? '; copia guardada sin conexión' : ''})` : 'el radar no se pudo leer',
-      M ? (edad <= MUESTRA_MAX ? `la muestra de LinkedIn en Colombia del ${fecha(M.fecha)} (${nLi}, leída a mano)` : `la muestra de LinkedIn del ${fecha(M.fecha)} ya tiene ${edad} días: hay que renovarla, por eso no sale`) : ''
+      radar ? `el radar del ${fecha(radar.d.generatedAt)}, ${hora(radar.d.generatedAt)} (${nRadar}; lee 6 veces al día Himalayas, Get on Board, las páginas de empleo de ${nEmp} empresas y 4 bolsas remotas${radar.d.partial ? '; en esta corrida alguna fuente no respondió' : ''}${radar.guardado ? '; copia guardada sin conexión' : ''})` : 'el radar no se pudo leer',
+      M ? (edad <= MUESTRA_MAX ? `las remotas de la muestra de LinkedIn del ${fecha(M.fecha)} (${nLi}, leída a mano)` : `la muestra de LinkedIn del ${fecha(M.fecha)} ya tiene ${edad} días: por eso no sale`) : ''
     ].filter(Boolean).join(' y ');
     el.innerHTML = `
       <p class="vb-perfil"><b>Tu perfil proyectado:</b> implementador de procesos con IA, con Ingeniería de Sistemas (cursando).
         De las ${comp.length} habilidades del rol ya tienes ${est.filter(s => s === 'si').length} y estás aprendiendo ${pr.length}${pr.length ? ` (${esc(pr.join(', '))})` : ''}.</p>
+      <p class="vb-perfil">Solo trabajo <b>remoto que se puede hacer desde Colombia</b>, publicado en los últimos 30 días. ${nNuevas ? `<b>${nNuevas} nueva${nNuevas === 1 ? '' : 's'}</b> en las últimas 24 h (marca <em class="vb-nueva">nueva</em>).` : 'Ninguna nueva en las últimas 24 h.'}</p>
       <p class="vb-ley"><span class="vb-c vb-si">ya la tienes</span><span class="vb-c vb-pr">la estás aprendiendo</span><span class="vb-c vb-no">te falta</span></p>
       ${lista.length ? `<ol class="vb-lista">${lista.slice(0, VISIBLES).map(tarjeta).join('')}</ol>
       ${lista.length > VISIBLES ? `<details class="wk-plegado" data-k="vac:resto"><summary>Ver las otras ${lista.length - VISIBLES}</summary><ol class="vb-lista" start="${VISIBLES + 1}">${lista.slice(VISIBLES).map((v, i) => tarjeta(v, i + VISIBLES)).join('')}</ol></details>` : ''}`

@@ -32,6 +32,8 @@
 .vb-pr{border-color:#8f6cf2;background:rgba(143,108,242,.14)}
 .vb-no{border-color:#bd860b;background:rgba(189,134,11,.12)}
 .vb-pie{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-left:30px;font-size:11.5px;color:var(--t2)}
+.vb-nueva{align-self:flex-start;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#0b0f14;background:#e5e7eb;border-radius:4px;padding:1px 6px;margin-bottom:2px}
+.vb-perfil .vb-nueva{display:inline-block;margin:0}
 .vb-ya{flex:none;color:#0aa2c0;font-size:12px}
 
 @media(max-width:600px){

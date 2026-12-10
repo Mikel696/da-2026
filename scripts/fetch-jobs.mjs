@@ -35,11 +35,19 @@ const OUT = 'frontend/data/jobs-feed.json';
 const EMPRESAS_FILE = 'frontend/data/jobs-companies.json';
 const UA = 'Mozilla/5.0 (compatible; da-2026-cerebro/1.0; +https://github.com/Mikel696/da-2026)';
 
+/* Get on Board (bolsa de LatAm) y Himalayas (remoto; `country=CO` = solo las que aceptan Colombia) se buscan
+   con las palabras del rol: sus listas generales traen sobre todo desarrollo. Sumadas el 9-dic-2026. */
+const Q_GOB = ['automatizacion', 'automation', 'implementacion', 'implementation', 'onboarding', 'procesos', 'rpa', 'power automate', 'inteligencia artificial', 'ai operations'];
+const Q_HIM = ['implementation', 'automation', 'onboarding', 'process improvement', 'ai operations', 'ai automation', 'rpa', 'power automate', 'solutions consultant'];
 const FUENTES = [
   { n: 'RemoteOK',  u: 'https://remoteok.com/api',                       parse: 'remoteok' },
   { n: 'Remotive',  u: 'https://remotive.com/api/remote-jobs',           parse: 'remotive' },
   { n: 'Jobicy',    u: 'https://jobicy.com/api/v2/remote-jobs?count=50', parse: 'jobicy' },
-  { n: 'Arbeitnow', u: 'https://www.arbeitnow.com/api/job-board-api',    parse: 'arbeitnow' }
+  { n: 'Arbeitnow', u: 'https://www.arbeitnow.com/api/job-board-api',    parse: 'arbeitnow' },
+  { n: 'Get on Board', parse: 'getonbrd',
+    us: Q_GOB.map(q => `https://www.getonbrd.com/api/v0/search/jobs?query=${encodeURIComponent(q)}&per_page=100&expand=${encodeURIComponent('["company"]')}`) },
+  { n: 'Himalayas', parse: 'himalayas',
+    us: Q_HIM.flatMap(q => [1, 2].map(p => `https://himalayas.app/jobs/api/search?q=${encodeURIComponent(q)}&country=CO&sort=recent&page=${p}`)) }
 ];
 
 /* Endpoints de los ATS, verificados con petición real el 2026-08-13.
@@ -111,7 +119,7 @@ const esAleman = j =>
   (/(deutschland|münchen|munich|berlin|hamburg|frankfurt|köln|stuttgart)/i.test(j.ubicacion || ''));
 
 /* ═══ ELEGIBILIDAD — el filtro que ahorra el tiempo de verdad ═══ */
-const ABIERTO = /latam|latin ?america|colombia|americas|worldwide|anywhere|global|south america/i;
+const ABIERTO = /latam|latin ?america|colombia|americas|worldwide|anywhere|global|south america|cualquier pa[ií]s/i;
 const CERRADO = /(usa only|us only|united states only|must be located in the us|eu only|europe only|uk only|canada only|india only|deutschland)/i;
 
 function elegibilidad(txt) {
@@ -130,32 +138,53 @@ const PARSERS = {
   remoteok: raw => (Array.isArray(raw) ? raw.slice(1) : []).map(j => ({
     titulo: j.position, empresa: j.company, url: j.url || `https://remoteok.com/l/${j.id}`,
     fecha: j.date ? new Date(j.date).toISOString() : null,
-    ubicacion: j.location || '', tags: j.tags || [],
+    ubicacion: j.location || '', tags: j.tags || [], remoto: true,
     desc: limpia(j.description).slice(0, 6000),
-    salario: j.salary_min ? `US$${Math.round(j.salary_min / 1000)}k a ${Math.round(j.salary_max / 1000)}k` : null
+    salario: j.salary_min ?`US$${Math.round(j.salary_min / 1000)}k a ${Math.round(j.salary_max / 1000)}k` : null
   })),
   remotive: raw => (raw?.jobs || []).map(j => ({
     titulo: j.title, empresa: j.company_name, url: j.url,
     fecha: j.publication_date ? new Date(j.publication_date).toISOString() : null,
-    ubicacion: j.candidate_required_location || '', tags: j.tags || [],
+    ubicacion: j.candidate_required_location || '', tags: j.tags || [], remoto: true,
     desc: limpia(j.description).slice(0, 6000), salario: j.salary || null
   })),
   jobicy: raw => (raw?.jobs || []).map(j => ({
     titulo: j.jobTitle, empresa: j.companyName, url: j.url,
     fecha: j.pubDate ? new Date(j.pubDate).toISOString() : null,
-    ubicacion: j.jobGeo || '', tags: [].concat(j.jobIndustry || [], j.jobLevel || []),
+    ubicacion: j.jobGeo || '', tags: [].concat(j.jobIndustry || [], j.jobLevel || []), remoto: true,
     desc: limpia(j.jobExcerpt).slice(0, 6000),
     salario: j.annualSalaryMin ? `US$${Math.round(j.annualSalaryMin / 1000)}k+` : null
   })),
   arbeitnow: raw => (raw?.data || []).map(j => ({
     titulo: j.title, empresa: j.company_name, url: j.url,
     fecha: j.created_at ? new Date(j.created_at * 1000).toISOString() : null,
-    ubicacion: j.location || '', tags: j.tags || [],
+    ubicacion: j.location || '', tags: j.tags || [], remoto: j.remote === true,
     desc: limpia(j.description).slice(0, 6000), salario: null
   })),
+  getonbrd: raw => (raw?.data || []).map(x => {
+    const a = x.attributes || {}, m = a.remote_modality || '';
+    return {
+      titulo: a.title, empresa: a.company?.data?.attributes?.name || '', url: x.links?.public_url,
+      fecha: a.published_at ? new Date(a.published_at * 1000).toISOString() : null,
+      // fully_remote: desde cualquier país; remote_local: remoto solo para quien vive en el país de la oferta
+      ubicacion: m === 'fully_remote' ? 'Remoto desde cualquier país' : m === 'remote_local' ? 'Remoto, solo residentes de un país' : (a.countries || []).join(', '),
+      remoto: /remote/.test(m), tags: [a.category_name].filter(Boolean),
+      desc: limpia([a.description, a.functions, a.desirable].join(' ')).slice(0, 6000), salario: null
+    };
+  }),
+  himalayas: raw => (raw?.jobs || []).map(j => {
+    const r = j.locationRestrictions || [];
+    return {
+      titulo: j.title, empresa: j.companyName, url: j.guid || j.applicationLink,
+      fecha: j.pubDate ? new Date(j.pubDate * 1000).toISOString() : null,
+      ubicacion: !r.length ? 'Remoto desde cualquier país' : r.includes('Colombia') ? 'Remoto desde Colombia' + (r.length > 1 ? ` y ${r.length - 1} ${r.length === 2 ? 'país' : 'países'} más` : '') : 'Remoto: ' + r.join(', '),
+      remoto: true, tags: j.categories || [],
+      desc: limpia(j.description).slice(0, 6000), salario: null
+    };
+  }),
   greenhouse: (raw, emp) => (raw?.jobs || []).map(j => ({
     titulo: j.title, empresa: emp.nombre, url: j.absolute_url,
-    fecha: j.updated_at ? new Date(j.updated_at).toISOString() : null,
+    fecha: (j.first_published || j.updated_at) ? new Date(j.first_published || j.updated_at).toISOString() : null,
     ubicacion: j.location?.name || '',
     tags: (j.metadata || []).map(m => m.value).filter(x => typeof x === 'string'),
     desc: limpia(j.content || '').slice(0, 6000), salario: null, esAts: true
@@ -163,7 +192,7 @@ const PARSERS = {
   lever: (raw, emp) => (Array.isArray(raw) ? raw : []).map(j => ({
     titulo: j.text, empresa: emp.nombre, url: j.hostedUrl,
     fecha: j.createdAt ? new Date(j.createdAt).toISOString() : null,
-    ubicacion: j.categories?.location || '',
+    ubicacion: j.categories?.location || '', remoto: /remote/i.test(j.workplaceType || ''),
     tags: [j.categories?.team, j.categories?.commitment].filter(Boolean),
     desc: limpia(j.descriptionPlain || '').slice(0, 6000), salario: null, esAts: true
   })),
@@ -171,6 +200,7 @@ const PARSERS = {
     titulo: j.title, empresa: emp.nombre, url: j.jobUrl || j.applyUrl,
     fecha: j.publishedAt ? new Date(j.publishedAt).toISOString() : null,
     ubicacion: [j.location, ...(j.secondaryLocations || []).map(l => l.location || l)].filter(Boolean).join(', '),
+    remoto: j.isRemote === true || /remote/i.test(j.workplaceType || ''),
     tags: [j.department, j.team, j.employmentType].filter(Boolean),
     desc: limpia(j.descriptionPlain || '').slice(0, 6000), salario: null, esAts: true
   }))
@@ -276,11 +306,26 @@ const ROL_FUERA = /engineer|developer|desarrollador|programador|software|devops|
 const ROL_SI_ING = /automation engineer|\brpa\b|power (platform|automate|apps)/i;
 const ROL_INDUSTRIAL = /\bplc\b|scada|industrial|mec[aá]nic|el[eé]ctric|instrumentaci|manufactur|hardware|measurement|\blab\b|laborator/i;
 // Automatización de otro oficio aunque diga «automation engineer»: marketing, redes, pruebas, nube, seguridad.
-const ROL_OTRO_OFICIO = /marketing|sales|ventas|growth|network|redes|\btest|\bqa\b|quality assurance|devops|security|seguridad|cloud|infra|site reliability|\bsre\b|designer|front.?end|back.?end|full.?stack/i;
+const ROL_OTRO_OFICIO = /marketing|sales|ventas|growth|network|redes|\btest|\bqa\b|quality assurance|devops|security|seguridad|cloud|infra|site reliability|\bsre\b|designer|front.?end|back.?end|full.?stack|\btrainer\b|ai training|annotat|labell?ing|customer (service|support|care)|servicio al cliente|soporte|\bsupport\b|sourcing/i;
 const ROL_IA = /operations|operaciones|process|procesos|transformaci|efficiency|eficiencia|adoption|adopci|enablement|consultant|consultor|analyst|analista|specialist|especialista|lead|l[ií]der|jefe|manager/i;
 const ROL_OTRA_REGION = /\b(emea|apac|uk|europe|india|germany|france|spain|españa)\b/i;
-// Miguel trabaja desde Colombia: entra lo remoto, lo de Colombia o LatAm, y lo que no dice dónde. Ámsterdam o Suiza, no.
-const ROL_DONDE = /latam|latin ?am[eé]rica|south america|am[eé]ricas|colombia|bogot|medell|barranquilla|\bcali\b|m[eé]xico|mexico|cdmx|argentin|buenos aires|brasil|brazil|s[aã]o paulo|chile|santiago|per[uú]|\blima\b|ecuador|uruguay|montevideo|costa rica|panam|guatemala|remote|remoto|anywhere|worldwide|global/i;
+/* Miguel pidió (9-dic) solo vacantes virtuales que se puedan hacer desde la casa en Colombia. Entra lo remoto
+   en Colombia, lo remoto para LatAm o cualquier país, y lo remoto que no dice países (con aviso). Fuera lo
+   presencial o híbrido y lo remoto atado a otro país («Remote - Mexico», «Remote, US only»). Una región entera
+   («Latin America») sin ciudad cuenta como remota: nadie va a una oficina del tamaño de un continente. */
+const RE_REMOTO = /remote|remoto|teletrabajo|virtual|work from home|desde casa/i;
+const RE_REGION = /latam|latin ?am[eé]rica|south america|am[eé]ricas|worldwide|anywhere|global|cualquier pa[ií]s/i;
+const RE_COLOMBIA = /colombia|bogot|medell|barranquilla|\bcali\b|bucaramanga|cartagena/i;
+const SIN_LUGAR = /remote|remoto|teletrabajo|virtual|work from home|desde casa|fully|full|time|only|solo|[^a-zà-ÿ]/gi;
+function desdeColombia(j) {
+  const u = String(j.ubicacion || '');
+  if (!(j.remoto || RE_REMOTO.test(u) || RE_REGION.test(u))) return null;
+  if (RE_COLOMBIA.test(u)) return { estado: 'colombia', nota: 'remoto desde Colombia' };
+  if (RE_REGION.test(u)) return { estado: 'region', nota: 'remoto para LatAm o cualquier país' };
+  if (/residentes de un pa/i.test(u)) return { estado: 'confirmar', nota: 'remoto solo para quien vive en el país de la oferta: confirma que sea Colombia' };
+  if (u.replace(SIN_LUGAR, '').length) return null;
+  return { estado: 'confirmar', nota: 'remoto, no dice desde qué países: confírmalo antes de postular' };
+}
 const NIVEL_ALTO = /\b(senior|sr\.?|staff|principal|lead|head|director|gerente|jefe)\b/i;
 const NIVEL_BAJO = /\b(junior|jr\.?|associate|trainee|intern|practicante|aprendiz)\b/i;
 
@@ -341,13 +386,22 @@ const errors = [];
 const previo = await leerPrevio(OUT);
 let crudas = [];
 
-const res = await Promise.allSettled(FUENTES.map(async f => {
-  const r = await fetch(f.u, {
-    headers: { 'User-Agent': UA, Accept: 'application/json' },
-    signal: AbortSignal.timeout(45000)
-  });
+const pedir = async u => {
+  const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(45000) });
   if (!r.ok) throw new Error('HTTP ' + r.status);
-  return PARSERS[f.parse](await r.json()).map(x => ({ ...x, fuente: f.n }));
+  return r.json();
+};
+const res = await Promise.allSettled(FUENTES.map(async f => {
+  if (!f.us) return PARSERS[f.parse](await pedir(f.u)).map(x => ({ ...x, fuente: f.n }));
+  // Varias búsquedas en la misma fuente: una tras otra, con pausa, para no cargarla. Basta con que responda una.
+  let out = [], fallos = 0, ultimo;
+  for (const u of f.us) {
+    try { out = out.concat(PARSERS[f.parse](await pedir(u))); } catch (e) { fallos++; ultimo = e; }
+    await new Promise(r => setTimeout(r, 400));
+  }
+  if (fallos === f.us.length) throw ultimo;
+  if (fallos) errors.push(`${f.n}: ${fallos} de ${f.us.length} búsquedas fallaron (${ultimo?.message})`);
+  return out.map(x => ({ ...x, fuente: f.n }));
 }));
 res.forEach((r, i) => {
   if (r.status === 'fulfilled') crudas = crudas.concat(r.value);
@@ -420,20 +474,30 @@ const rol = evaluadas
   .filter(j => !esAleman(j))
   .filter(j => j.dias <= MAX_DIAS)
   .filter(j => j.elegibilidad !== 'cerrada')
-  .filter(j => !ROL_OTRA_REGION.test(j.titulo) && (!j.ubicacion || j.elegibilidad === 'abierta' || ROL_DONDE.test(j.ubicacion)))
-  .map(j => ({ j, fam: familiasRol(j.titulo) }))
-  .filter(x => x.fam.length)
+  .filter(j => !ROL_OTRA_REGION.test(j.titulo))
+  .map(j => ({ j, fam: familiasRol(j.titulo), dc: desdeColombia(j) }))
+  .filter(x => x.fam.length && x.dc)
   .sort((a, b) => a.j.dias - b.j.dias)
-  .slice(0, 40)
-  .map(({ j, fam }) => ({
+  .slice(0, 60)
+  .map(({ j, fam, dc }) => ({
     titulo: j.titulo, empresa: j.empresa || '—', url: j.url, fuente: j.fuente,
-    fecha: j.fecha, dias: j.dias, ubicacion: j.ubicacion, salario: j.salario,
+    fecha: j.fecha, dias: j.dias, horas: j.horas, ubicacion: j.ubicacion, salario: j.salario,
+    desdeColombia: dc.estado, desdeColombiaNota: dc.nota,
     familias: fam,
     nivel: NIVEL_ALTO.test(j.titulo) ? 'senior' : NIVEL_BAJO.test(j.titulo) ? 'junior' : 'sin dato',
     competencias: competenciasDe(j), enIngles: EN_INGLES(j.desc), pideCarrera: PIDE_CARRERA.test(j.desc || ''),
     elegibilidad: j.elegibilidad, elegibilidadNota: j.elegibilidadNota,
     tambienEn: [...new Set(j.tambienEn)]
   }));
+
+/* Una fuente que se cae entera no vacía la lista: sus vacantes del rol de la corrida anterior siguen, con su fecha
+   original y `deCorrida` (cuándo se leyeron). Himalayas trae la mayoría: sin esto, un mal día dejaba 5. */
+const caidas = new Set(errors.filter(e => !/búsquedas fallaron/.test(e)).map(e => e.split(':')[0]));
+if (caidas.size) (previo?.rol || []).forEach(j => {
+  if (!caidas.has(j.fuente) || rol.some(x => x.url === j.url)) return;
+  const t = Date.parse(j.fecha || ''), dias = t ? Math.round((Date.now() - t) / 864e5) : 99;
+  if (dias <= MAX_DIAS) rol.push({ ...j, dias, horas: t ? Math.round((Date.now() - t) / 36e5) : null, deCorrida: j.deCorrida || previo.generatedAt });
+});
 
 const conRol = evaluadas.filter(j => j.tieneRol);
 const descartadasPorRegion = conRol.filter(j => j.elegibilidad === 'cerrada').length;
@@ -472,6 +536,7 @@ console.log(`✓ ${OUT} · ${r.revisadas} revisadas → ${r.unicas} únicas → 
 console.log(`   elegibilidad: ${r.abiertas} abiertas · ${r.dudosas} dudosas · ${r.descartadasPorRegion} descartadas por región`);
 relevantes.slice(0, 10).forEach(j =>
   console.log(`   [${String(j.score).padStart(3)}] ${j.elegibilidad.padEnd(11)} ${(j.titulo || '').slice(0, 40).padEnd(42)} ${(j.motivos || []).slice(0, 3).join(', ')}`));
-console.log(`   del rol (implementación, automatización, IA): ${rol.length}`);
-rol.slice(0, 10).forEach(j => console.log(`   ${String(j.dias).padStart(3)} d ${j.elegibilidad.padEnd(11)} ${(j.titulo || '').slice(0, 44).padEnd(46)} ${j.competencias.length} hab. · ${j.familias.join('+')}`));
+const porFuente = rol.reduce((m, j) => (m[j.fuente] = (m[j.fuente] || 0) + 1, m), {});
+console.log(`   del rol, remotas desde Colombia: ${rol.length} (últimas 24 h: ${rol.filter(j => j.horas != null && j.horas <= 24).length}) · ${Object.entries(porFuente).map(([f, n]) => f + ' ' + n).join(', ')}`);
+rol.forEach(j => console.log(`   ${String(j.dias).padStart(3)} d ${j.desdeColombia.padEnd(9)} ${(j.titulo || '').slice(0, 44).padEnd(46)} ${(j.empresa || '').slice(0, 18).padEnd(19)} ${String(j.fuente).slice(0, 12).padEnd(13)} ${j.competencias.length} hab. · ${(j.ubicacion || '').slice(0, 34)}`));
 if (errors.length) console.log('   errores: ' + errors.join(' · '));
