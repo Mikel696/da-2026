@@ -18,8 +18,8 @@
      "estado": "revisa",
      "specs": "Nombra la XR150. 30 días para devolverlo y 1 año de garantía (anuncio).",
      "precio": null,
-     "nota": "Es la opción que nombra tu familia de moto.",
-     "rec": "Mi recomendación: es el único PZ27 que nombra la XR150 y trae 1 año de garantía. El YOXUFA es el más barato que se vio (US$18,99)."
+     "nota": "Su ficha no dice qué trae en la caja: mira «Package includes» antes de pagar.",
+     "rec": "Tu elección: nombra la XR150 y trae 1 año de garantía. No trae filtro de cono: va con la caja del filtro original, que en tierra caliente protege del polvo y sostiene el CDI."
     },
     {
      "t": "YOXUFA PZ27 de 27 mm, choke por cable",
@@ -55,6 +55,7 @@
     }
    ],
    "revisa": [
+    "El KELKONG va con la caja del filtro original, no con filtro de cono: el mecánico une la boca de aire del PZ27 a la caja con su manguera o un acople de caucho.",
     "Entrada de 27 mm y 48 mm entre los tornillos: mídelo en tu toma (manifold) o pregunta si hay que cambiarla.",
     "Choke por cable o de palanca, no automático.",
     "Que el cable del acelerador le encaje.",
@@ -87,6 +88,35 @@
    "revisa": [
     "Que la rosca sea la de tu carburador: llévalo al mecánico con el kit.",
     "El número lo elige el mecánico probando, no tú a ojo."
+   ]
+  },
+  {
+   "nombre": "Para montar el KELKONG con la caja original",
+   "grupo": "Lo que le quita fuerza",
+   "por_que": "El combo completo es: carburador KELKONG + filtro original nuevo + kit de chiclés (arriba) + la toma solo si la tuya no recibe el PZ27. Honda usa un filtro de papel viscoso que no se limpia: se cambia (manual de taller, cap. 3).",
+   "ops": [
+    {
+     "t": "Filtro de aire 17211-KRH-780 para XR125 / XR150L (ver opciones)",
+     "url": "https://www.amazon.com/s?k=17211-KRH-780",
+     "estado": "revisa",
+     "specs": "Los vendedores lo dan para XR125 y XR150L; no encontré uno marca Honda en Amazon.",
+     "precio": null,
+     "nota": "Compara la forma con el filtro viejo: el número no aparece en tu manual.",
+     "rec": "Recomendado: con un PZ27 entra más aire y un filtro sucio ahoga el motor. Uno nuevo es lo más barato del combo."
+    },
+    {
+     "t": "Toma (manifold) PZ27 de 27 mm, 48 mm entre espárragos",
+     "url": "https://www.amazon.com/dp/B0DLH15YR9",
+     "estado": "revisa",
+     "specs": "27 mm por dentro; 48 mm entre espárragos del lado del carburador y 60 mm entre huecos del lado del motor (anuncio).",
+     "precio": null,
+     "nota": "Solo si tu toma actual no recibe el PZ27. Tu culata es modificada: el mecánico mide antes de pedirla."
+    }
+   ],
+   "revisa": [
+    "El mecánico une el PZ27 a la caja original: la boca de aire del PZ27 mide unos 35 mm por dentro y 38 mm por fuera según los anuncios; si la manguera de la caja no encaja, un acople de caucho de esa medida se consigue en el almacén del pueblo.",
+    "Plan B, si no se puede unir a la caja: filtro de cono de esa medida con un forro de espuma por encima para el polvo, reubicando el CDI lejos del agua.",
+    "Carburar con el filtro ya puesto, con la moto caliente y allá mismo."
    ]
   },
   {
