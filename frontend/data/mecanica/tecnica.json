@@ -54,7 +54,7 @@
    "filtro-aire"
   ],
   "corto": "Un motor más grande necesita más mezcla: con 190 cc, un carburador de 20 mm se queda corto.",
-  "texto": "El carburador de fábrica es de 20 mm de garganta (manual de taller, pág. 1-4). El kit de 190 cc traga más aire y gasolina por vuelta (explicación general). El PZ27 (27 mm) es el que se anuncia para motos de esta familia, como la XR150L (anuncios de Amazon vistos el 10-dic-2026).",
+  "texto": "El carburador de fábrica es de 20 mm de garganta para el motor de 125 cc (manual de taller, pág. 1-4). El manual no cubre el kit de 190 cc ni la culata modificada. Cuenta con el número de Honda: a las mismas revoluciones, el área del carburador crece con la cilindrada, así que 20 mm × √(190 ÷ 125) ≈ 24,7 mm (cálculo de proporción, explicación general). Con la culata modificada el motor puede pedir algo más, por eso de 25 a 27 mm es el rango razonable. El PZ27 (27 mm) queda en el borde alto de ese rango y es el que se anuncia para motos de esta familia, como la XR150L (anuncios de Amazon vistos el 10-dic-2026). Lo que más pesa después es la carburación con chiclés.",
   "si": [
    "PZ27 con la caja del filtro original y carburado con la moto caliente.",
    "Filtro de aire nuevo junto con el carburador."
