@@ -18,8 +18,7 @@
      "estado": "revisa",
      "specs": "Nombra la XR150. 30 días para devolverlo y 1 año de garantía (anuncio).",
      "precio": null,
-     "nota": "Su choke es por cable (anuncio: «Cable-actuated choke»): necesita cable y palanca de choke en el manubrio. Si no quieres instalarlos, elige el PZ27 de choke de mano, como el que tienes hoy. Mira también «Package includes» antes de pagar.",
-     "rec": "Tu elección: nombra la XR150 y trae 1 año de garantía. No trae filtro de cono: va con la caja del filtro original, que en tierra caliente protege del polvo y sostiene el CDI."
+     "nota": "Su choke es por cable (anuncio: «Cable-actuated choke»): necesita cable y palanca de choke en el manubrio. Si no quieres instalarlos, elige el PZ27 de choke de mano, como el que tienes hoy. Mira también «Package includes» antes de pagar."
     },
     {
      "t": "PZ27 de 27 mm con choke de mano (palanca en el carburador)",
@@ -27,7 +26,8 @@
      "estado": "revisa",
      "specs": "PZ27 de 27 mm, choke de mano; el anuncio nombra CB125 y XL125S, motos Honda de 125 (título del anuncio).",
      "precio": "",
-     "nota": "Choke como el de tu carburador de hoy: no hay que poner cable ni palanca. Su garantía y medidas no las pude leer: mira que diga 27 mm y 48 mm entre tornillos."
+     "nota": "Choke como el de tu carburador de hoy: no hay que poner cable ni palanca. Su garantía y medidas no las pude leer: mira que diga 27 mm y 48 mm entre tornillos.",
+     "rec": "Tu elección (10-dic): choke de mano como el de tu carburador de hoy, sin cable ni palanca extra. Va con la caja del filtro original, que en tierra caliente protege del polvo y sostiene el CDI."
     },
     {
      "t": "YOXUFA PZ27 de 27 mm, choke por cable",
@@ -64,7 +64,7 @@
    ],
    "revisa": [
     "Choke de mano (palanca en el carburador) si no quieres instalar cable y palanca en el manubrio; nunca automático.",
-    "El KELKONG va con la caja del filtro original, no con filtro de cono: el mecánico une la boca de aire del PZ27 a la caja con su manguera o un acople de caucho.",
+    "El PZ27 va con la caja del filtro original, no con filtro de cono: el mecánico une la boca de aire del PZ27 a la caja con su manguera o un acople de caucho.",
     "Entrada de 27 mm y 48 mm entre los tornillos: mídelo en tu toma (manifold) o pregunta si hay que cambiarla.",
     "Que el cable del acelerador le encaje.",
     "Después hay que carburarlo para el kit 190: eso lo hace el mecánico."
@@ -99,9 +99,9 @@
    ]
   },
   {
-   "nombre": "Para montar el KELKONG con la caja original",
+   "nombre": "Para montar el PZ27 con la caja original",
    "grupo": "Lo que le quita fuerza",
-   "por_que": "El combo es: carburador KELKONG + filtro original nuevo + kit de chiclés. La toma PZ27 de Amazon no envía a Colombia: si la tuya no recibe el PZ27, la compras en almacén en Bogotá (lleva las medidas). Honda usa un filtro de papel viscoso que no se limpia: se cambia (manual de taller, pág. 3-5).",
+   "por_que": "El combo es: carburador PZ27 de choke de mano + filtro original nuevo + kit de chiclés. La toma PZ27 de Amazon no envía a Colombia: si la tuya no recibe el PZ27, la compras en almacén en Bogotá (lleva las medidas). Honda usa un filtro de papel viscoso que no se limpia: se cambia (manual de taller, pág. 3-5).",
    "ops": [
     {
      "t": "Filtro de aire 17211-KRH-780 para XR125 / XR150L (ver opciones)",

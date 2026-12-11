@@ -8,9 +8,9 @@
    "por": "Piezas pequeñas y baratas que no hay que probar antes de pagar. Ábrelas apenas lleguen y compáralas con las medidas antes de mandarlas.",
    "items": [
     {
-     "que": "Carburador PZ27 de 27 mm: el KELKONG es de choke por cable (pide cable y palanca en el manubrio); el de choke de mano queda como el tuyo de hoy",
+     "que": "Carburador PZ27 de 27 mm con choke de mano (mira que diga 27 mm y 48 mm entre tornillos)",
      "pieza": "carburador",
-     "ref": "https://www.amazon.com/dp/B0FR8F6T54"
+     "ref": "https://www.amazon.com/dp/B0GHPXXFTM"
     },
     {
      "que": "Kit de chiclés YGQ (24)",
@@ -228,7 +228,7 @@
    ]
   },
   {
-   "t": "Montar el carburador KELKONG",
+   "t": "Montar el carburador PZ27",
    "pieza": "carburador",
    "nivel": "Media",
    "tiempo": "1 h",
@@ -237,7 +237,7 @@
     "Cierra la llave de gasolina y vacía la cubeta del carburador viejo.",
     "Toma fotos de los cables y mangueras antes de soltarlos.",
     "Monta el PZ27 en la toma y únelo a la caja del filtro.",
-    "Pasa el cable del acelerador y, si es de choke por cable, el cable y la palanca del choke. La carburación final la hace el mecánico."
+    "Pasa el cable del acelerador y revisa que la palanca del choke abra y cierre. La carburación final la hace el mecánico."
    ]
   }
  ],
