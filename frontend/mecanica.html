@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/mecanica.css?v=12">
+<link rel="stylesheet" href="css/mecanica.css?v=13">
 </head>
 <body>
 <header class="cabeza">
@@ -28,7 +28,8 @@
     </dl>
   </div>
   <div class="cab-botones">
-    <a class="btn" href="#plan" id="irPlan">Mi plan del viaje</a>
+    <a class="btn" href="#yo">Lo hago yo</a>
+    <a class="btn sec" href="#precios">Comprar en Mercado Libre</a>
     <button class="btn sec" id="amzAbrir" type="button">Lista de Amazon</button>
   </div>
 </header>
@@ -66,6 +67,31 @@
 </dialog>
 
 <div class="secciones">
+<details class="sec" id="yo" open>
+  <summary><span class="sec-t">Lo hago yo</span><span class="sec-s">Herramientas y el paso a paso de cada trabajo, con lo que hay que comprar</span></summary>
+  <div class="sec-c">
+    <details class="herr"><summary>Herramientas: qué necesitas y con qué reemplazarla</summary><ul class="herr-lista" id="yoHerr"></ul></details>
+    <h3>Los trabajos de este viaje</h3>
+    <p class="nota">Márcalos cuando los hagas: se guardan en este equipo.</p>
+    <div id="yoLista"></div>
+    <h3>Para más adelante</h3>
+    <div id="yoDespues"></div>
+  </div>
+</details>
+
+<details class="sec" id="precios">
+  <summary><span class="sec-t">Comprar en Mercado Libre</span><span class="sec-s">Lo que te falta, con calidad, referencia, precio y envío, y cuánto cuesta en Mundimotos y Todo Honda</span></summary>
+  <div class="sec-c">
+    <div class="prec-intro">
+      <div><h3>Por qué Mercado Libre</h3><ul id="precPorque"></ul></div>
+      <div><h3>Cómo pagar menos</h3><ul id="precAhorro"></ul></div>
+    </div>
+    <p class="prec-total" id="precTotal"></p>
+    <div class="prec-tabla"><table id="precTabla"></table></div>
+    <p class="fuente" id="precComo"></p>
+  </div>
+</details>
+
 <details class="sec" id="diag">
   <summary><span class="sec-t">Por qué no desarrolla</span><span class="sec-s">Lo que ya sabemos y las pruebas, de la más barata a la más cara</span></summary>
   <div class="sec-c">
@@ -83,12 +109,10 @@
     <p class="nota" id="planComo"></p>
     <div class="pestanas osc" role="tablist" aria-label="Partes del plan" id="planTabs">
       <button role="tab" aria-selected="true" data-p="comprar">Comprar</button>
-      <button role="tab" aria-selected="false" data-p="yo">Lo hago yo</button>
       <button role="tab" aria-selected="false" data-p="mec">Lo hace el mecánico</button>
       <button role="tab" aria-selected="false" data-p="decir">Qué decirle</button>
     </div>
     <div class="plan-p" data-pp="comprar"><div class="donde" id="planComprar"></div></div>
-    <div class="plan-p" data-pp="yo" hidden><p class="nota">De la más fácil a la más larga. Márcalas cuando las hagas: se guardan en este equipo.</p><div id="planYo"></div></div>
     <div class="plan-p" data-pp="mec" hidden><ul class="mec-lista" id="planMec"></ul></div>
     <div class="plan-p" data-pp="decir" hidden>
       <p class="nota">Cópialo y pégalo en WhatsApp: el mecánico no puede abrir el Cerebro.</p>
@@ -99,14 +123,6 @@
   </div>
 </details>
 
-<details class="sec" id="precios">
-  <summary><span class="sec-t">Dónde comprar en Bogotá</span><span class="sec-s">Lo que te falta, en Mundimotos de la 17, Todo Honda y Mercado Libre, y cuál conviene</span></summary>
-  <div class="sec-c">
-    <ul class="veredicto" id="precVeredicto"></ul>
-    <div class="prec-tabla"><table id="precTabla"></table></div>
-    <p class="fuente" id="precComo"></p>
-  </div>
-</details>
 
 <details class="sec" id="tecnica">
   <summary><span class="sec-t">Explicaciones técnicas</span><span class="sec-s">Cómo funciona cada cosa, y qué te conviene hacer y qué no</span></summary>
@@ -114,7 +130,7 @@
 </details>
 
 <details class="sec" id="comprar">
-  <summary><span class="sec-t">Catálogo de repuestos</span><span class="sec-s">Cómo pedir cada pieza, qué revisar antes de pagar y precios de Mercado Libre con fecha</span></summary>
+  <summary><span class="sec-t">Catálogo de repuestos</span><span class="sec-s">Todas las piezas de la moto, con más opciones (de calidad alta y económicas) y qué revisar antes de pagar. Para este viaje, compra con la lista de Mercado Libre</span></summary>
   <div class="sec-c">
     <p class="nota" id="compFuente"></p>
     <details class="almacen"><summary>Antes de ir al almacén</summary><ul id="compAlmacen"></ul></details>
@@ -158,6 +174,6 @@
   <div id="amzLista"></div>
 </dialog>
 
-<script src="js/mecanica.js?v=13"></script>
+<script src="js/mecanica.js?v=14"></script>
 </body>
 </html>

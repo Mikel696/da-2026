@@ -6,7 +6,7 @@ const MEC = (() => {
   const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const VISTAS = ['izquierda', 'derecha', 'manubrio'];
   const NOMBRE_VISTA = { izquierda: 'lado izquierdo', derecha: 'lado derecho', manubrio: 'manubrio' };
-  let D = null, C = null, PL = null, TEC = [], svg = null, vbBase = null, anim = 0, elegida = null, vista = 'izquierda', rayosOn = false;
+  let D = null, C = null, PL = null, PR = null, TEC = [], svg = null, vbBase = null, anim = 0, elegida = null, vista = 'izquierda', rayosOn = false;
   const SVG = {}, EN = {};                                   // texto de cada vista y las piezas que dibuja
 
   // ── dibujo y zoom
@@ -65,6 +65,7 @@ const MEC = (() => {
   };
   const item = x => `<li>${esc(x.t)}${x.general ? '<span class="general">explicación general</span>' : ''}${fuente(x.fuente, x.pag)}</li>`;
   const lista = (arr, vacio) => arr && arr.length ? `<ul>${arr.map(item).join('')}</ul>` : `<p class="vacio">${esc(vacio)}</p>`;
+  const peso = n => '$' + Number(n).toLocaleString('es-CO');
   const chip = id => { const p = D.piezas[id]; if (!p) return '';
     const v = EN[vista].has(id) ? vista : VISTAS.find(x => EN[x].has(id));
     return `<button type="button" class="chip" data-ir="${esc(id)}">${esc(p.nombre)}${v && v !== vista ? `<small>${esc(NOMBRE_VISTA[v])}</small>` : ''}</button>`; };
@@ -81,7 +82,7 @@ const MEC = (() => {
     let h = '';
     const yo = PL ? PL.yo.filter(t => t.pieza === id) : [];
     if (yo.length) h += `<div class="yo-ficha"><h3>Lo puedes hacer tú</h3>${yo.map(t => `<p><b>${esc(t.t)}</b> · ${esc(t.nivel)}, ${esc(t.tiempo)}</p>`).join('')}
-      <button type="button" class="enlace" data-plan="yo">Ver los pasos en Mi plan del viaje</button></div>`;
+      <button type="button" class="enlace" data-sec="yo">Ver el paso a paso en Lo hago yo</button></div>`;
     h += `<h3>Arreglar</h3>${lista(p.arreglar, p.pendiente || 'Nada que agregar por ahora.')}`;
     if (p.mejorar && p.mejorar.length) h += `<h3>Mejorar</h3>${lista(p.mejorar)}`;
     if (p.modificar && p.modificar.length) h += `<h3>Modificar</h3>${lista(p.modificar)}`;
@@ -96,8 +97,11 @@ const MEC = (() => {
     const plan = PL ? PL.comprar.map(c => [c, c.items.filter(i => i.pieza === id)]).filter(([, it]) => it.length) : [];
     if (plan.length) h += `<h3>En tu plan</h3><ul class="plan-ficha">${plan.map(([c, it]) => it.map(i =>
       `<li><span class="lugar d-${esc(c.donde)}">${esc(c.nombre)}</span>${esc(i.que)}${i.ref ? ` <a href="${esc(i.ref)}" target="_blank" rel="noopener">Ver en Amazon</a>` : ''}</li>`).join('')).join('')}</ul>`;
+    const ml = PR ? PR.filas.filter(r => r.pieza === id) : [];
+    if (ml.length) h += `<h3>En Mercado Libre</h3><ul class="plan-ficha">${ml.map(r => `<li><span class="lugar prio-${esc(r.prio)}">${esc(PR.prios[r.prio])}</span>${esc(r.r)}: <a href="${esc(r.ml.u)}" target="_blank" rel="noopener">${peso(r.ml.p)}</a></li>`).join('')}</ul>
+      <button type="button" class="enlace" data-sec="precios">Ver la lista de Mercado Libre</button>`;
     const cat = comprasDe(id);
-    if (cat.length) h += `<h3>En el catálogo</h3><ul class="comprar">${cat.map(it => { const b = it.ops[0];
+    if (cat.length) h += `<h3>${ml.length ? 'Más opciones en el catálogo general' : 'En el catálogo'}</h3><ul class="comprar">${cat.map(it => { const b = it.ops[0];
       return `<li><b>${esc(it.nombre)}</b>${b ? ` · ${esc(b.nivel)}: <a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.precio)} en ${esc(b.tienda)}</a>` : ''}</li>`; }).join('')}</ul>
       <button type="button" class="enlace" data-comprar="${esc(id)}">Ver cómo pedirla y qué revisar</button>`;
     return h || '<p class="vacio">No hay que comprarle nada por ahora.</p>';
@@ -161,19 +165,22 @@ const MEC = (() => {
       const r = e.target.closest('[data-ir]'); if (r){ elegir(r.dataset.ir); return; }
       const c = e.target.closest('[data-comprar]'); if (c){ irComprar(c.dataset.comprar); return; }
       const q = e.target.closest('[data-tec]'); if (q){ irTec(q.dataset.tec); return; }
-      const pl = e.target.closest('[data-plan]'); if (pl) irPlan(pl.dataset.plan);
+      const pl = e.target.closest('[data-plan]'); if (pl){ irPlan(pl.dataset.plan); return; }
+      const sc = e.target.closest('[data-sec]'); if (sc) irSec(sc.dataset.sec);
     });
     $('#rayos').addEventListener('click', () => { rayosOn = !svg.classList.contains('rayos'); rayos(rayosOn); });
     document.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => { soltar(); mostrar(b.dataset.vista); }));
     $('.secciones').addEventListener('click', e => {
       const c = e.target.closest('[data-comprar]'); if (c){ irComprar(c.dataset.comprar); return; }
       const q = e.target.closest('[data-tec]'); if (q){ irTec(q.dataset.tec); return; }
+      const sc = e.target.closest('[data-sec]'); if (sc){ irSec(sc.dataset.sec); return; }
       const x = e.target.closest('[data-ir]'); if (x) irDibujo(x.dataset.ir);
     });
   }
 
   const abrir = sel => { const d = $(sel); d.open = true; return d; };
   function irTec(id){ abrir('#tecnica'); const d = document.getElementById('tec-' + id); if (d){ d.open = true; d.scrollIntoView({behavior: 'smooth', block: 'start'}); } }
+  function irSec(id){ const d = abrir('#' + id); d.scrollIntoView({behavior: 'smooth', block: 'start'}); }
   function irPlan(p){ const d = abrir('#plan'); planTab(p); d.scrollIntoView({behavior: 'smooth', block: 'start'}); }
 
   // ── todas las piezas
@@ -270,23 +277,32 @@ const MEC = (() => {
     $('#planTabs').querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.p === p)));
     document.querySelectorAll('[data-pp]').forEach(x => x.hidden = x.dataset.pp !== p);
   }
-  function planYo(){
-    const h = leer('mec_yo', {}), abiertas = [...$('#planYo').querySelectorAll('details')].map(d => d.open);
-    $('#planYo').innerHTML = PL.yo.map(t => `<details class="yo${h[t.t] ? ' hecha' : ''}"><summary><b>${esc(t.t)}</b><span class="niv n-${esc(t.nivel.toLowerCase())}">${esc(t.nivel)}</span><span class="tiempo">${esc(t.tiempo)}</span>${h[t.t] ? `<span class="ok">Hecha el ${esc(h[t.t])}</span>` : ''}</summary>
-      <p class="con"><b>Necesitas:</b> ${esc(t.con)}</p><ol>${t.pasos.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
-      <div class="yo-pie"><button type="button" class="enlace" data-ir="${esc(t.pieza)}">Ver la pieza</button>
-      <label><input type="checkbox" data-yo="${esc(t.t)}" ${h[t.t] ? 'checked' : ''}> Ya la hice</label></div></details>`).join('');
-    $('#planYo').querySelectorAll('details').forEach((d, i) => d.open = !!abiertas[i]);
+  function yo(){
+    if (!PL || !PL.yo){ $('#yo').hidden = true; return; }
+    const h = leer('mec_yo', {});
+    const fila = id => PR && PR.filas.find(r => r.id === id);
+    const tarea = t => { const abierta = $(`[data-yot="${CSS.escape(t.t)}"]`); const reps = (t.rep || []).map(fila).filter(Boolean);
+      return `<details class="yo${h[t.t] ? ' hecha' : ''}" data-yot="${esc(t.t)}"${abierta && abierta.open ? ' open' : ''}><summary><b>${esc(t.t)}</b><span class="niv n-${esc(t.nivel.toLowerCase())}">${esc(t.nivel)}</span><span class="tiempo">${esc(t.tiempo)}</span>${h[t.t] ? `<span class="ok">Hecha el ${esc(h[t.t])}</span>` : ''}</summary>
+      <div class="yo-necesitas"><p><b>Herramientas:</b> ${esc(t.herr)}</p>${reps.length ? `<p><b>Repuestos:</b> ${reps.map(r => `<a href="${esc(r.ml.u)}" target="_blank" rel="noopener">${esc(r.r)} (${peso(r.ml.p)})</a>`).join(' · ')}</p>` : ''}</div>
+      ${t.por ? `<p class="yo-por">${esc(t.por)}</p>` : ''}
+      <ol class="yo-pasos">${t.pasos.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+      <div class="yo-check"><p class="yo-bien"><b>Quedó bien si:</b> ${esc(t.bien)}</p>${t.errores && t.errores.length ? `<p class="yo-err"><b>Errores comunes:</b></p><ul>${t.errores.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
+      <div class="yo-pie">${t.general ? '<span class="general">explicación general</span>' : ''}${fuente(t.fuente, t.pag)}<button type="button" class="enlace" data-ir="${esc(t.pieza)}">Ver la pieza</button>
+      <label><input type="checkbox" data-yo="${esc(t.t)}" ${h[t.t] ? 'checked' : ''}> Ya la hice</label></div></details>`; };
+    $('#yoLista').innerHTML = PL.yo.filter(t => !t.despues).map(tarea).join('');
+    $('#yoDespues').innerHTML = PL.yo.filter(t => t.despues).map(tarea).join('');
+    $('#yoHerr').innerHTML = PL.herramientas.map(x => { const r = x.ml && fila(x.ml);
+      return `<li><b>${esc(x.n)}</b><span>${esc(x.para)}</span>${x.sust ? `<span class="sust">${esc(x.sust)}</span>` : ''}${r ? `<a href="${esc(r.ml.u)}" target="_blank" rel="noopener">Si te falta: ${esc(r.ml.t)} (${peso(r.ml.p)})</a>` : ''}${fuente(x.fuente, x.pag)}</li>`; }).join('');
   }
   function plan(){
-    if (!PL){ $('#plan').hidden = true; $('#irPlan').hidden = true; return; }
+    if (!PL){ $('#plan').hidden = true; $('#yo').hidden = true; return; }
     $('#planComo').textContent = PL.como + ' Datos al ' + PL.corte + '.';
     $('#planComprar').innerHTML = PL.comprar.map(c => `<section class="donde-col d-${esc(c.donde)}"><h3>${esc(c.nombre)}</h3><p class="por">${esc(c.por)}${c.fuente ? ` <a href="${esc(c.fuente)}" target="_blank" rel="noopener">Ver la fuente</a>` : ''}</p>
-      <ul>${c.items.map(i => `<li><span>${esc(i.que)}</span>${i.ref ? `<a href="${esc(i.ref)}" target="_blank" rel="noopener">Ver en Amazon</a>` : ''}${i.pieza ? `<button type="button" class="enlace" data-ir="${esc(i.pieza)}">Ver la pieza</button>` : ''}</li>`).join('')}</ul></section>`).join('');
-    planYo();
-    $('#planYo').addEventListener('change', e => { const k = e.target.dataset.yo; if (!k) return;
+      <ul>${c.items.map(i => `<li><span>${esc(i.que)}</span>${i.ref ? `<a href="${esc(i.ref)}" target="_blank" rel="noopener">Ver en Amazon</a>` : ''}${i.ir ? `<button type="button" class="enlace" data-sec="${esc(i.ir)}">Abrir la lista</button>` : ''}${i.pieza ? `<button type="button" class="enlace" data-ir="${esc(i.pieza)}">Ver la pieza</button>` : ''}</li>`).join('')}</ul></section>`).join('');
+    yo();
+    $('#yo').addEventListener('change', e => { const k = e.target.dataset.yo; if (!k) return;
       const h = leer('mec_yo', {}); if (e.target.checked) h[k] = new Date().toLocaleDateString('es-CO'); else delete h[k];
-      guardar('mec_yo', h); planYo(); });
+      guardar('mec_yo', h); yo(); });
     $('#planMec').innerHTML = PL.mecanico.map(m => `<li><b>${esc(m.t)}</b><span>${esc(m.por)}</span></li>`).join('');
     const texto = PL.decir.join('\n\n');
     $('#planDecir').textContent = texto;
@@ -298,7 +314,7 @@ const MEC = (() => {
       setTimeout(() => { cp.textContent = 'Copiar el mensaje'; }, 2500);
     });
     $('#planTabs').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) planTab(b.dataset.p); });
-    $('#irPlan').addEventListener('click', e => { e.preventDefault(); irPlan('comprar'); });
+
   }
 
   // ── explicaciones técnicas
@@ -312,23 +328,22 @@ const MEC = (() => {
       ${t.fuentes ? `<p class="fuente">Fuentes: ${t.fuentes.map(f => `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.n)}</a>`).join(' · ')}</p>` : ''}</details>`).join('');
   }
 
-  // ── dónde comprar en Bogotá: misma pieza en tres tiendas
-  function precios(P){
-    if (!P){ $('#precios').hidden = true; return; }
-    const T = ['mm', 'th', 'ml'], peso = n => '$' + n.toLocaleString('es-CO');
-    const celda = (k, c, f) => {
-      const cab = `<span class="pt-tienda">${esc(P.tiendas[k].n)}</span>`;
-      if (!c) return `<td class="pt-no" data-t="${k}">${cab}<span class="pt-vacio">No la encontré en su tienda en línea</span></td>`;
-      return `<td class="${f.mejor === k ? 'pt-mejor' : ''}" data-t="${k}">${cab}<b class="pt-p">${peso(c.p)}</b>
-        <a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a>
-        <span class="pt-tipo ${esc(c.tipo)}">${c.tipo === 'misma' ? 'Misma pieza' : 'Equivalente'}</span>${c.ojo ? `<span class="pt-ojo">${esc(c.ojo)}</span>` : ''}</td>`;
-    };
-    $('#precVeredicto').innerHTML = P.veredicto.map(v => `<li>${esc(v)}</li>`).join('');
-    $('#precTabla').innerHTML = `<caption>Precios del ${esc(P.corte)}</caption><thead><tr><th scope="col">Repuesto</th>${T.map(k => `<th scope="col"><a href="${esc(P.tiendas[k].u)}" target="_blank" rel="noopener">${esc(P.tiendas[k].n)}</a><span>${esc(P.tiendas[k].donde)}</span></th>`).join('')}<th scope="col">La mejor</th></tr></thead>
-      <tbody>${P.filas.map(f => `<tr><th scope="row">${esc(f.r)}${f.nota ? `<span>${esc(f.nota)}</span>` : ''}${f.pieza && vistaDe(f.pieza) ? chip(f.pieza) : ''}</th>
-        ${T.map(k => celda(k, f[k], f)).join('')}
-        <td class="pt-gana"><span class="pt-tienda">La mejor</span><b>${f.mejor ? esc(P.tiendas[f.mejor].n) : 'Todavía no'}</b><span>${esc(f.porque)}</span></td></tr>`).join('')}</tbody>`;
-    $('#precComo').textContent = P.como;
+  // ── comprar en Mercado Libre, con Mundimotos y Todo Honda de referencia
+  function precios(){
+    if (!PR){ $('#precios').hidden = true; return; }
+    const otra = (k, c) => `<td class="pt-otra" data-t="${k}"><span class="pt-tienda">${esc(PR.tiendas[k].n)}</span>${c ? `<b class="pt-p2">${peso(c.p)}</b><a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a>` : '<span class="pt-vacio">No lo tiene en línea</span>'}</td>`;
+    const ml = m => `<td class="pt-ml"><span class="pt-tienda">Mercado Libre</span><b class="pt-p">${peso(m.p)}</b>${m.antes ? `<s>${peso(m.antes)}</s>` : ''}
+      <a href="${esc(m.u)}" target="_blank" rel="noopener">${esc(m.t)}</a>
+      <span class="pt-meta">${[m.vend, m.calif ? m.calif + ' de 5' : '', m.ventas ? m.ventas + ' vendidos' : '', m.envio].filter(Boolean).map(esc).join(' · ')}</span>
+      <span class="pt-ref"><b>Referencia:</b> ${esc(m.ref)}</span><span class="pt-cal"><b>Calidad:</b> ${esc(m.calidad)}</span></td>`;
+    $('#precPorque').innerHTML = PR.por_que.map(v => `<li>${esc(v)}</li>`).join('');
+    $('#precAhorro').innerHTML = PR.ahorro.map(v => `<li>${esc(v)}</li>`).join('');
+    const suma = ps => PR.filas.filter(r => ps.includes(r.prio)).reduce((a, r) => a + r.ml.p, 0);
+    $('#precTotal').innerHTML = `<b>${peso(suma(['si']))}</b> lo que hay que comprar · <b>${peso(suma(['si', 'util']))}</b> con lo útil, antes de envíos y cupones`;
+    $('#precTabla').innerHTML = `<caption>Precios del ${esc(PR.corte)}</caption><thead><tr><th scope="col">Repuesto y por qué</th><th scope="col">Mercado Libre (el que te recomiendo)</th>${['mm', 'th'].map(k => `<th scope="col"><a href="${esc(PR.tiendas[k].u)}" target="_blank" rel="noopener">${esc(PR.tiendas[k].n)}</a><span>${esc(PR.tiendas[k].donde)}</span></th>`).join('')}</tr></thead>
+      <tbody>${PR.filas.map(f => `<tr class="prio-${esc(f.prio)}"><th scope="row"><span class="prio">${esc(PR.prios[f.prio])}</span>${esc(f.r)}<span class="pt-por">${esc(f.porque)}</span>${f.alt ? `<a class="pt-alt" href="${esc(f.alt.u)}" target="_blank" rel="noopener">${esc(f.alt.t)} · ${peso(f.alt.p)}</a>` : ''}${f.pieza && vistaDe(f.pieza) ? chip(f.pieza) : ''}</th>
+        ${ml(f.ml)}${otra('mm', f.mm)}${otra('th', f.th)}</tr>`).join('')}</tbody>`;
+    $('#precComo').textContent = PR.como;
   }
 
   // ── lista de Amazon (ventana)
@@ -366,11 +381,11 @@ const MEC = (() => {
     try {
       const txt = await Promise.all(VISTAS.map(v => fetch(`data/mecanica/xr-${v}.svg`).then(r => { if (!r.ok) throw new Error('dibujo ' + v + ' ' + r.status); return r.text(); })));
       D = await fetch('data/mecanica/piezas.json').then(r => { if (!r.ok) throw new Error('piezas ' + r.status); return r.json(); });
-      let PR; [C, PL, TEC, PR] = await Promise.all([json('data/mecanica/compras.json'), json('data/mecanica/plan.json'), json('data/mecanica/tecnica.json'), json('data/mecanica/precios.json')]);
+      [C, PL, TEC, PR] = await Promise.all([json('data/mecanica/compras.json'), json('data/mecanica/plan.json'), json('data/mecanica/tecnica.json'), json('data/mecanica/precios.json')]);
       TEC = TEC || [];
       VISTAS.forEach((v, i) => { SVG[v] = txt[i]; EN[v] = new Set([...txt[i].matchAll(/data-pieza="([\w-]+)"/g)].map(m => m[1])); });
       mostrar('izquierda');
-      cablear(); indice(); compras(); bloques(); plan(); precios(PR); tecnica(); listaAmazon();
+      cablear(); indice(); compras(); bloques(); plan(); precios(); tecnica(); listaAmazon();
       const h = location.hash.slice(1), d = h && document.getElementById(h);
       if (d && d.tagName === 'DETAILS'){ d.open = true; d.scrollIntoView(); }
     } catch (err){

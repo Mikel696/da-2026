@@ -1,11 +1,11 @@
 {
- "corte": "10-dic-2026",
- "como": "Tú compras todo, lo mandas por encomienda terrestre y haces lo que puedas allá. Lo demás lo hace el mecánico del pueblo.",
+ "corte": "11-dic-2026",
+ "como": "Tú compras en Amazon y en Mercado Libre, todo llega a Bogotá antes del 23-dic y lo mandas por encomienda. Allá haces los trabajos de «Lo hago yo». Lo demás lo hace el mecánico del pueblo.",
  "comprar": [
   {
    "donde": "amazon",
    "nombre": "Amazon (llega a Bogotá)",
-   "por": "Piezas pequeñas y baratas que no hay que probar antes de pagar. Ábrelas apenas lleguen y compáralas con las medidas antes de mandarlas.",
+   "por": "Solo el carburador y los chiclés. Mira la fecha de entrega antes de pagar: que llegue con unos días de margen antes del 23-dic para abrirlo, revisarlo y empacarlo.",
    "items": [
     {
      "que": "Carburador PZ26 de 26 mm con choke de mano, variante «Hand» (trae un filtro de cono: guárdalo)",
@@ -16,86 +16,28 @@
      "que": "Kit de chiclés YGQ (24)",
      "pieza": "carburador",
      "ref": "https://www.amazon.com/dp/B0DFXQ49YP"
-    },
-    {
-     "que": "Puño de acelerador con cable, aluminio",
-     "pieza": "acelerador",
-     "ref": "https://www.amazon.com/dp/B0CRYWT291"
-    },
-    {
-     "que": "Stop LED con direccionales para enduro",
-     "pieza": "stop",
-     "ref": "https://www.amazon.com/dp/B0B4DJJGSS"
-    },
-    {
-     "que": "Calcas Kalair (solo si el vendedor confirma tus plásticos 2014)",
-     "pieza": "tapa-lateral",
-     "ref": "https://www.amazon.com/dp/B0CQ6M89TW"
     }
    ]
   },
   {
-   "donde": "bogota",
-   "nombre": "Almacén en Bogotá",
-   "por": "Lo que hay que ver, medir o probar antes de pagar, y lo que pesa o es líquido. El barrio 7 de Agosto es una zona conocida de repuestos; pide factura, porque la Alcaldía ha hecho operativos contra repuestos robados ahí. No tengo precios verificados por almacén: pregunta el mismo repuesto en dos y compara con los precios de Mercado Libre del catálogo.",
-   "fuente": "https://bogota.gov.co/mi-ciudad/seguridad/cerca-de-10-mil-autopartes-incautadas-2-capturas-en-el-siete-de-agosto",
+   "donde": "ml",
+   "nombre": "Mercado Libre (llega a Bogotá)",
+   "por": "Todo lo demás, con calidad, precio y envío revisados el 11-dic-2026. La lista completa, con los enlaces, está en «Comprar en Mercado Libre».",
    "items": [
     {
-     "que": "CDI DC de 4 pines (lleva el tuyo o una foto del enchufe y pide que lo prueben)",
-     "pieza": "cdi"
-    },
-    {
-     "que": "Filtro de aire de la caja original (lleva el viejo o una foto)",
-     "pieza": "filtro-aire"
-    },
-    {
-     "que": "Bujía NGK CPR7EA-9",
-     "pieza": "bujia"
-    },
-    {
-     "que": "Relé de direccionales para LED",
-     "pieza": "rele-direccionales"
-    },
-    {
-     "que": "Aceite 10W-30 JASO MA, 1 litro (lo que pide Honda)",
-     "pieza": "carter"
-    },
-    {
-     "que": "Kit de arrastre si al medir la cadena está gastada: cadena 428 de 130 eslabones (manual de taller, pág. 1-8); cuenta los dientes del piñón y de la corona que tienes",
-     "pieza": "cadena"
-    },
-    {
-     "que": "Grasa dieléctrica, lubricante de cadena, cinta aislante y conectores",
-     "pieza": "comando"
-    },
-    {
-     "que": "Antirrobo: candado de disco con alarma (mide el grosor del disco delantero)",
-     "pieza": "freno-delantero",
-     "tag": "antirrobo"
-    },
-    {
-     "que": "Antirrobo: GPS 4G con relé de corte (que diga 4G/LTE, no 2G), o contrata Ituran y lo instalan ellos",
-     "pieza": "chapa",
-     "tag": "antirrobo"
-    },
-    {
-     "que": "Antirrobo: interruptor pequeño y cable para el corte oculto",
-     "pieza": "cdi",
-     "tag": "antirrobo"
-    },
-    {
-     "que": "Herramientas: llaves de 8, 10, 12 y 14 mm, destornilladores, llave de bujía, calibrador de láminas y multímetro",
-     "pieza": null
+     "que": "Ver la lista de Mercado Libre",
+     "pieza": null,
+     "ir": "precios"
     }
    ]
   },
   {
    "donde": "pueblo",
    "nombre": "En el pueblo",
-   "por": "Lo que solo se sabe con la moto al frente, y los aerosoles si la transportadora no los recibe (pregúntalo al enviar: suelen tratarse como mercancía peligrosa).",
+   "por": "Lo que solo se sabe con la moto al frente.",
    "items": [
     {
-     "que": "Toma (manifold), solo si al quitar el carburador viejo la tuya no mide 48 mm entre espárragos: lleva la vieja al almacén para que la nueva encaje igual en la culata",
+     "que": "Toma (manifold), solo si la tuya no mide 48 mm entre espárragos: lleva la vieja al almacén",
      "pieza": "toma"
     },
     {
@@ -103,90 +45,277 @@
      "pieza": "carburador"
     },
     {
-     "que": "Pintura Pintuco Aerocolor Altas Temperaturas negro mate (2 latas), si no la pudiste enviar",
-     "pieza": "carter"
+     "que": "Interruptor pequeño y cable para el corte oculto: lo compra el mecánico en un almacén eléctrico",
+     "pieza": "cdi"
     },
     {
-     "que": "Limpiador de carburador y desengrasante, si no los pudiste enviar",
-     "pieza": "carburador"
-    },
-    {
-     "que": "Gasolina fresca para la prueba",
+     "que": "Cinta aislante y gasolina fresca para la prueba",
      "pieza": "tanque"
+    },
+    {
+     "que": "Pintura Pintuco Aerocolor Altas Temperaturas negro mate (2 latas), si vas a pintar el motor",
+     "pieza": "carter"
     }
    ]
   }
  ],
  "yo": [
   {
-   "t": "Revisar y calibrar la bujía",
+   "t": "Cambiar la bujía y leer su color",
    "pieza": "bujia",
    "nivel": "Fácil",
    "tiempo": "15 min",
-   "con": "Llave de bujía, calibrador de láminas",
+   "herr": "Llave de bujía de 16 mm (o copa larga), trapo, el celular para la foto",
+   "rep": [
+    "bujia"
+   ],
    "pasos": [
-    "Motor frío. Quita el capuchón y saca la bujía.",
-    "Mira el color y tómale foto: es la pista de la mezcla.",
-    "Calibra la separación de 0,80 a 0,90 mm (manual de taller, pág. 3-5) o pon la nueva."
-   ]
+    "Hazlo con el motor frío: la culata es de aluminio y la rosca sufre en caliente.",
+    "Limpia alrededor de la bujía con una brocha o soplando, para que no caiga tierra al cilindro al sacarla.",
+    "Tira del capuchón, no del cable.",
+    "Afloja la bujía girando a la izquierda y sácala.",
+    "Mira la punta y tómale foto: café claro es bien; negra con hollín es mezcla rica; blanca es mezcla pobre. Esa foto se la mandas al mecánico.",
+    "Pon la nueva CPR8EA-9 a mano hasta que asiente. Truco: mete la punta de porcelana en una manguerita de caucho y gira con ella; si se traba, está cruzada: sácala y empieza otra vez.",
+    "Con la llave, dale media vuelta después de que asiente. Aflójala y vuelve a apretarla 1/8 de vuelta después de que asiente: así lo pide Honda para una bujía nueva.",
+    "Pon el capuchón hasta que haga clic."
+   ],
+   "bien": "Prende normal y el capuchón no se suelta al jalarlo suave.",
+   "errores": [
+    "Apretarla de más: daña la rosca de la culata.",
+    "Meterla cruzada con la llave desde el principio.",
+    "Guardar la vieja: no la botes, sirve de repuesto."
+   ],
+   "fuente": "propietario",
+   "pag": "Spark plug (bujía nueva: 1/2 vuelta, aflojar, 1/8 de vuelta)",
+   "por": "Por qué la CPR8EA-9 y no la 7: Honda pide la 8, más fría, si la moto anda mucho a alta velocidad o cerca de su máxima potencia en clima caliente. Tu moto tiene kit 190 y vive en la costa. Si al leerla sale negra con hollín, vuelve a poner la vieja CPR7 y díselo al mecánico.",
+   "despues": false
   },
   {
    "t": "Cambiar el filtro de aire",
    "pieza": "filtro-aire",
    "nivel": "Fácil",
    "tiempo": "15 min",
-   "con": "Destornillador",
+   "herr": "Destornillador de estrella",
+   "rep": [
+    "filtro"
+   ],
    "pasos": [
-    "Quita la tapa lateral y los tornillos de la caja.",
-    "Cambia el filtro: es de papel viscoso y Honda dice que no se limpia (pág. 3-5).",
-    "Fíjate que el CDI siga bien sujeto en la caja."
-   ]
+    "Quita la tapa lateral y los tornillos de la tapa de la caja del filtro.",
+    "Mira cómo está puesto el viejo y tómale foto antes de sacarlo.",
+    "Saca el viejo: es de papel viscoso y Honda dice que no se limpia, se cambia.",
+    "Limpia con un trapo seco el polvo de adentro de la caja.",
+    "Pon el nuevo igual que el viejo, que asiente parejo en todo el borde.",
+    "Cierra la tapa y revisa que el CDI siga bien sujeto en la caja."
+   ],
+   "bien": "La tapa cierra plana, sin luz por los bordes: el aire solo entra a través del filtro.",
+   "errores": [
+    "Echarle aire a presión o lavarlo: se daña el papel.",
+    "Dejar un tornillo flojo: entra polvo sin filtrar al motor."
+   ],
+   "fuente": "taller",
+   "pag": "pág. 3-5",
+   "despues": false
   },
   {
    "t": "Limpiar, lubricar y tensar la cadena",
    "pieza": "cadena",
    "nivel": "Fácil",
-   "tiempo": "30 min",
-   "con": "Cepillo, desengrasante, lubricante de cadena, llaves",
+   "tiempo": "40 min",
+   "herr": "Cepillo de cerdas, trapos, llave del eje (24 mm del kit), llaves de las tuercas de ajuste, regla",
+   "rep": [
+    "lubricante"
+   ],
    "pasos": [
-    "Moto en la pata, cambio en neutro.",
-    "Limpia el óxido y la mugre, seca y lubrica por dentro.",
-    "Mide la holgura en la mitad de abajo: Honda pide de 20 a 30 mm (pág. 3-9). Si con el tensor al final sigue floja, toca kit de arrastre."
-   ]
+    "Moto en la pata lateral, motor apagado y cambio en neutro.",
+    "Mide la holgura: en el tramo de abajo, a la mitad entre el piñón y la corona, sube y baja la cadena con el dedo. Debe moverse de 20 a 30 mm.",
+    "Limpia con agua y jabón neutro y el cepillo de cerdas. Nada de gasolina, hidrolavadora ni cepillo de alambre: dañan los o-ring de la cadena.",
+    "Sécala bien con un trapo.",
+    "Si hay que tensar: afloja la tuerca del eje trasero y las contratuercas de los tensores. Gira las tuercas de ajuste igual de los dos lados, de a poco, y vuelve a medir.",
+    "Revisa que las marcas de los dos tensores queden alineadas igual con el borde de la ranura del basculante: si no, la rueda queda torcida.",
+    "Aprieta la tuerca del eje (Honda: 93 N·m) y después las contratuercas.",
+    "Mira la etiqueta de desgaste en el tensor: si la flecha cae en la zona roja con la holgura ya bien, la cadena está gastada y toca kit de arrastre.",
+    "Lubrica por dentro de la cadena, girando la rueda con la mano, y quita el sobrante con un trapo."
+   ],
+   "bien": "Holgura de 20 a 30 mm, la rueda gira libre y la cadena no suena.",
+   "errores": [
+    "Dejarla templada: rompe rodamientos y la cadena. Mejor un poco floja que tensa.",
+    "Lubricar sin limpiar: el barro con grasa la gasta más rápido.",
+    "Poner cadena nueva con piñón o corona con dientes en gancho: Honda dice que se gasta rápido; se cambian los tres juntos."
+   ],
+   "fuente": "taller",
+   "pag": "págs. 3-9 a 3-11",
+   "despues": false
+  },
+  {
+   "t": "Montar el carburador PZ26",
+   "pieza": "carburador",
+   "nivel": "Media",
+   "tiempo": "1 a 2 h",
+   "herr": "Llaves de 8, 10 y 12 mm, destornilladores, recipiente, trapo",
+   "rep": [
+    "filtro-gasolina",
+    "limpiador"
+   ],
+   "pasos": [
+    "Llave de gasolina en OFF. Moto fría.",
+    "Quita la tapa lateral y la cubierta lateral para llegar al carburador.",
+    "Toma fotos de todo antes de soltar: cable del acelerador, manguera de gasolina, mangueras de respiro, palanca del choke.",
+    "Suelta la manguera de gasolina con el recipiente debajo: sale algo de gasolina.",
+    "Afloja la abrazadera del acople de la caja del filtro.",
+    "Afloja la tapa de arriba del carburador y saca la cortina con la aguja, sin rayar la aguja. Suelta el cable de la cortina apretando el resorte.",
+    "Quita las dos tuercas de la toma y saca el carburador viejo. Mide la distancia entre los dos espárragos de centro a centro: si da 48 mm, el PZ26 entra ahí.",
+    "Tapa el hueco de la toma con un trapo limpio mientras trabajas: si cae algo, va directo al motor.",
+    "Pasa el cable del acelerador por la tapa del PZ26, engánchalo en su cortina y métela con la ranura alineada con el tornillo guía. Que suba y baje suave.",
+    "Monta el PZ26 en la toma con su empaque o o-ring, y aprieta las tuercas parejo, sin pasarte.",
+    "Mete la boca del carburador en el acople de la caja del filtro y aprieta la abrazadera.",
+    "Pon la manguera de gasolina con el filtro de gasolina en línea en medio (la flecha mirando hacia el carburador).",
+    "Abre la gasolina y mira un minuto: no debe gotear por la cubeta ni las uniones.",
+    "Ajusta el juego del acelerador: de 2 a 6 mm en el borde del puño. Gira el manubrio a los dos lados con el motor en mínimo: no debe acelerarse solo.",
+    "Prende con la palanca del choke cerrada, quítala al calentar y deja la carburación final (chiclés) al mecánico."
+   ],
+   "bien": "Prende, el mínimo se sostiene, el puño vuelve solo a cerrado y no hay olor a gasolina.",
+   "errores": [
+    "Que el acelerador no cierre del todo: es peligroso; revísalo antes de rodar.",
+    "Tirar el carburador viejo: guárdalo limpio, es tu repuesto.",
+    "Mezclar las mangueras de respiro: síguelas por las fotos."
+   ],
+   "fuente": "taller",
+   "pag": "págs. 6-5 y 1-5",
+   "general": false,
+   "despues": false,
+   "por": "Tu carburador de fábrica es de cortina con tapa arriba (manual de taller, pág. 6-5), como el PZ26: lo normal es que el cable enganche igual. Si al abrir el que tienes hoy el cable va a una polea al lado, o no encaja en la cortina del PZ26, déjaselo al mecánico."
+  },
+  {
+   "t": "Revisar los fusibles",
+   "pieza": "bateria",
+   "nivel": "Fácil",
+   "tiempo": "10 min",
+   "herr": "Destornillador",
+   "rep": [
+    "fusibles"
+   ],
+   "pasos": [
+    "Llave de encendido en OFF.",
+    "Quita la tapa lateral izquierda: ahí están la caja de fusibles y el fusible principal.",
+    "Abre la caja: el fusible secundario es de 10 A y trae uno de repuesto.",
+    "El principal es de 15 A y va en el relé de arranque; para sacarlo, desconecta primero el conector del relé. Su repuesto está encima del relé.",
+    "Saca cada fusible y míralo a la luz: si el puente metálico de adentro está cortado, está quemado.",
+    "Cámbialo por uno del mismo amperaje. Antes de comprar, fíjate de qué forma son los tuyos: los de la lista son de cuchilla mini."
+   ],
+   "bien": "Prenden las luces y el arranque.",
+   "errores": [
+    "Poner uno de más amperios: Honda advierte que puede dañar el sistema eléctrico o causar un incendio.",
+    "Si se vuelve a quemar enseguida hay un corto: eso lo busca el mecánico."
+   ],
+   "fuente": "propietario",
+   "pag": "Fuse replacement",
+   "despues": false
+  },
+  {
+   "t": "Revisar y proteger los conectores",
+   "pieza": "comando",
+   "nivel": "Fácil",
+   "tiempo": "30 min",
+   "herr": "Cepillo de dientes seco, destornillador pequeño",
+   "rep": [
+    "grasa",
+    "terminales"
+   ],
+   "pasos": [
+    "Batería desconectada (primero el negativo).",
+    "Desconecta uno por uno los conectores que puedas ver: CDI, regulador, relés, faro, stop y comandos.",
+    "Busca polvo verde o blanco, pines doblados o cables pelados. Toma foto del que esté malo.",
+    "Limpia en seco con el cepillo de dientes.",
+    "Pon una capa delgada de grasa dieléctrica en el conector y vuelve a conectar hasta oír el clic.",
+    "Si un terminal está podrido: corta el cable, pela 5 mm, pon un terminal nuevo con la ponchadora y tira para probar que no se salga.",
+    "Conecta la batería (primero el positivo)."
+   ],
+   "bien": "Todo enciende igual que antes y ningún conector queda flojo.",
+   "errores": [
+    "Llenar el conector de grasa: va una capa delgada.",
+    "Desconectar varios a la vez y confundirlos: de a uno."
+   ],
+   "general": true,
+   "despues": false
   },
   {
    "t": "Ajustar el juego del acelerador, el embrague y el freno trasero",
    "pieza": "acelerador",
    "nivel": "Fácil",
    "tiempo": "20 min",
-   "con": "Llaves de 10 y 12 mm, regla",
+   "herr": "Llaves de 10 y 12 mm, regla",
+   "rep": [],
    "pasos": [
-    "Acelerador: 2 a 6 mm en la pestaña del puño (pág. 1-5).",
-    "Embrague: 10 a 20 mm en la punta de la manigueta (pág. 3-13).",
-    "Pedal de freno: 15 a 25 mm (pág. 3-14). Gira la rueda al final: no debe quedar frenada."
-   ]
+    "Acelerador: 2 a 6 mm medidos en el borde del puño antes de que empiece a abrir. Si no vuelve solo, Honda pide lubricar el cable y la caja del puño; si sigue igual, cambiar el cable.",
+    "Embrague: 10 a 20 mm en la punta de la manija, con el ajustador de la manija.",
+    "Pedal de freno: 15 a 25 mm, con la tuerca del final de la varilla en la rueda.",
+    "Al final gira la rueda trasera con la mano: no debe quedar frenando."
+   ],
+   "bien": "Los tres en su rango y nada roza.",
+   "errores": [
+    "Dejar el acelerador sin juego: al girar el manubrio se acelera solo."
+   ],
+   "fuente": "taller",
+   "pag": "págs. 1-5, 3-3, 3-13 y 3-14",
+   "despues": false
   },
   {
    "t": "Medir la batería",
    "pieza": "bateria",
    "nivel": "Fácil",
    "tiempo": "5 min",
-   "con": "Multímetro",
+   "herr": "Multímetro",
+   "rep": [],
    "pasos": [
-    "Multímetro en voltios DC, rojo al + y negro al –.",
-    "Más de 12,8 V = cargada; menos de 12,3 V = hay que cargarla (manual de taller, pág. 1-9)."
-   ]
+    "Moto apagada.",
+    "Multímetro en voltios DC, rojo al + y negro al −.",
+    "Más de 12,8 V: cargada. Menos de 12,3 V: hay que cargarla."
+   ],
+   "bien": "Más de 12,8 V.",
+   "errores": [
+    "Quitar la tira de las tapas: Honda dice que la batería es sellada y se daña."
+   ],
+   "fuente": "taller",
+   "pag": "pág. 1-9",
+   "despues": false
   },
   {
-   "t": "Cambiar el aceite",
-   "pieza": "carter",
+   "t": "Poner el candado de disco",
+   "pieza": "freno-delantero",
    "nivel": "Fácil",
-   "tiempo": "30 min",
-   "con": "Llave para el tapón, recipiente, embudo",
+   "tiempo": "2 min",
+   "herr": "Ninguna",
+   "rep": [
+    "candado"
+   ],
    "pasos": [
-    "Motor tibio, moto derecha.",
-    "Saca el tapón de abajo y deja escurrir.",
-    "Pon 1,0 litro de 10W-30 (manual de taller, pág. 3-7) y revisa el nivel con la varilla."
+    "Pásalo por uno de los huecos del disco delantero, por fuera de la mordaza.",
+    "Ciérralo y mueve la moto: comprueba que suene. Cómo se arma la alarma lo dice el papel que trae el candado.",
+    "Amarra un cordón de color del candado al manubrio, para no arrancar con él puesto."
+   ],
+   "bien": "Al mover la moto, suena.",
+   "errores": [
+    "Arrancar con el candado puesto: rompe el disco y la horquilla."
+   ],
+   "general": true,
+   "despues": false
+  },
+  {
+   "t": "Pintar el motor de negro",
+   "pieza": "carter",
+   "nivel": "Media",
+   "tiempo": "Medio día",
+   "herr": "Lija, cinta de enmascarar, desengrasante",
+   "rep": [],
+   "despues": true,
+   "pasos": [
+    "Desengrasar, lijar la pintura vieja y tapar lo que no se pinta.",
+    "Dos capas delgadas a 30 cm, 10 minutos entre capas.",
+    "Curar con el calor del motor."
+   ],
+   "bien": "Sin chorreados y sin pintura en empaques ni tornillos.",
+   "errores": [
+    "Pintar sobre grasa: se pela."
    ]
   },
   {
@@ -194,51 +323,17 @@
    "pieza": "acelerador",
    "nivel": "Media",
    "tiempo": "45 min",
-   "con": "Destornilladores, llaves de 8 y 10 mm",
+   "herr": "Destornilladores, llaves de 8 y 10 mm",
+   "rep": [],
+   "despues": true,
    "pasos": [
     "Toma fotos de cómo va el cable antes de soltarlo.",
     "Suelta el cable del carburador y el puño viejo.",
     "Monta el nuevo, pasa el cable igual que el viejo y deja 2 a 6 mm de juego.",
     "Prueba girando el manubrio a los dos lados: el mínimo no debe subir."
-   ]
-  },
-  {
-   "t": "Instalar el stop LED con direccionales",
-   "pieza": "stop",
-   "nivel": "Media",
-   "tiempo": "1 a 2 h",
-   "con": "Multímetro, cinta, conectores, grasa dieléctrica",
-   "pasos": [
-    "Desconecta la batería.",
-    "Identifica con el multímetro cada cable del arnés (posición, freno, direccional izquierda y derecha, tierra).",
-    "Conecta según el anuncio del stop, no por color.",
-    "Cambia el relé por uno para LED y engrasa los conectores."
-   ]
-  },
-  {
-   "t": "Pintar el motor de negro",
-   "pieza": "carter",
-   "nivel": "Media",
-   "tiempo": "Medio día",
-   "con": "Ver la guía de la pintura en «Qué comprar»",
-   "pasos": [
-    "Desengrasar, lijar la pintura vieja, tapar lo que no se pinta.",
-    "Dos capas delgadas a 30 cm, 10 minutos entre capas.",
-    "Curar con el calor del motor."
-   ]
-  },
-  {
-   "t": "Montar el carburador PZ26",
-   "pieza": "carburador",
-   "nivel": "Media",
-   "tiempo": "1 h",
-   "con": "Llaves de 8, 10 y 12 mm, destornilladores, trapo",
-   "pasos": [
-    "Cierra la llave de gasolina y vacía la cubeta del carburador viejo.",
-    "Toma fotos de los cables y mangueras antes de soltarlos.",
-    "Monta el PZ26 en la toma y únelo a la caja del filtro.",
-    "Pasa el cable del acelerador y revisa que la palanca del choke abra y cierre. La carburación final la hace el mecánico."
-   ]
+   ],
+   "bien": "El puño vuelve solo y el mínimo no sube.",
+   "errores": []
   }
  ],
  "mecanico": [
@@ -270,10 +365,63 @@
  "decir": [
   "Hola. Mi moto es una Honda XR 125 L 2014 de arranque eléctrico, con kit de 190 cc y culata modificada, CDI genérico y escape doble. Tiene 31.286 km.",
   "Le pasa: no desarrolla todas las velocidades y se queda al acelerar; bota fuego por los mofles al soltar el acelerador y al cambiar.",
-  "Yo ya hice: bujía, filtro de aire nuevo, cadena, juegos del acelerador, el embrague y el freno, batería y aceite. Te dejo montado (o listo para montar) un carburador PZ26 de 26 mm con su kit de chiclés.",
+  "Yo ya hice: bujía nueva NGK CPR8EA-9 (te mando foto del color de la vieja), filtro de aire nuevo, cadena limpia y tensada, juegos del acelerador, el embrague y el freno, fusibles, conectores y batería. Te dejo montado (o listo para montar) un carburador PZ26 de 26 mm con su kit de chiclés.",
   "Te pido: 1) carburar el PZ26 para el kit 190 con el filtro original puesto y la moto caliente (de fábrica traía #98 de alta y #38 de baja); 2) revisar si el CDI tiene limitador (mi moto es DC-CDI de 4 pines); 3) holgura de válvulas (Honda: admisión 0,08 y escape 0,12 mm, o la del kit si es otra); 4) si sigue el fuego al soltar, revisar la baja y el sistema PAIR.",
-  "También te pido el antirrobo: un interruptor escondido que deje la moto sin chispa y conectar el GPS 4G con su relé, escondido. Que el corte funcione solo con la moto quieta.",
+  "También te pido el antirrobo: un interruptor escondido que deje la moto sin chispa. Que el corte funcione solo con la moto quieta.",
   "Cuando termines, cuéntame qué chiclés le quedaron, el color de la bujía y si el CDI tenía limitador. Y dime cuánto cobras antes de empezar."
  ],
- "fuente": "Datos de Honda: manual de taller XR125L (págs. 1-4 a 1-9, 3-3 a 3-14 y 6-3)."
+ "fuente": "Datos de Honda: manual de taller XR125L (págs. 1-4 a 1-9, 3-3 a 3-14 y 6-3).",
+ "herramientas": [
+  {
+   "n": "El kit de herramientas de la moto",
+   "para": "Trae llave de bujía, extensión, llave de 24 mm, llaves de 10/12 y 14/17 mm y destornilladores.",
+   "sust": "Está detrás de la tapa lateral izquierda; la caja se abre con la llave de encendido. En una moto usada puede faltar: revísalo apenas llegues.",
+   "fuente": "propietario",
+   "pag": "Tool kit"
+  },
+  {
+   "n": "Llave de bujía de 16 mm",
+   "para": "Sacar y poner la bujía. Las NGK que empiezan por «C», como la tuya, usan llave de 16 mm (5/8\"), según tablas de códigos NGK de terceros.",
+   "sust": "Si no está la del kit: una copa larga (profunda) de 16 mm o 5/8\" con extensión y racha. Una copa corta no alcanza y una llave plana o mixta puede romper la porcelana. Si no tienes ninguna, está en la lista de Mercado Libre.",
+   "ml": "llave-bujia"
+  },
+  {
+   "n": "Llaves de 8, 10, 12, 14 y 17 mm y destornilladores de estrella y pala",
+   "para": "Tapas, carburador, cables y ajustes.",
+   "sust": "Las tienes. Las de 10 a 17 mm también vienen en el kit de la moto."
+  },
+  {
+   "n": "Llave para la tuerca del eje trasero",
+   "para": "Tensar la cadena. El kit de la moto trae una de 24 mm; mide la tuerca antes de forzar.",
+   "sust": "Honda pide apretarla a 93 N·m. Sin torquímetro, pídele al mecánico que le dé el apriete final.",
+   "fuente": "taller",
+   "pag": "pág. 3-10"
+  },
+  {
+   "n": "Regla o metro",
+   "para": "Medir la holgura de la cadena (20 a 30 mm) y el juego de las manijas y el acelerador."
+  },
+  {
+   "n": "Multímetro",
+   "para": "Medir la batería y probar fusibles.",
+   "sust": "Para un fusible basta con mirarlo: si el puente metálico está cortado, está quemado."
+  },
+  {
+   "n": "Galgas (calibrador de láminas)",
+   "para": "Medir la abertura de la bujía vieja.",
+   "sust": "No hacen falta para la bujía nueva: la CPR8EA-9 viene calibrada a 0,9 mm (el «-9» del nombre, explicación general). Honda pide de 0,80 a 0,90 mm."
+  },
+  {
+   "n": "Ponchadora (pinza para terminales)",
+   "para": "Poner terminales nuevos en cables.",
+   "sust": "Con un alicate quedan menos firmes: tira del cable para probar."
+  },
+  {
+   "n": "Cepillo de cerdas, trapos, recipiente, embudo y guantes de nitrilo",
+   "para": "Cadena, carburador y limpieza.",
+   "sust": "El cepillo, de cerdas: Honda prohíbe cepillo de alambre en la cadena.",
+   "fuente": "taller",
+   "pag": "pág. 3-10"
+  }
+ ]
 }

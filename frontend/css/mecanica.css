@@ -340,36 +340,72 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tec-i .chip{background:rgba(0,0,0,.25);color:var(--tiza);border-color:rgba(255,255,255,.18)}
 .tec-i .chip small{color:var(--tiza-3)}
 .tec-i .chip:hover{background:var(--cinta);color:var(--cinta-osc)}
-/* dónde comprar en Bogotá */
-.veredicto{margin:0 0 18px;padding-left:20px;max-width:78ch}
-.veredicto li{margin:6px 0}
+/* lo hago yo */
+.herr{background:rgba(0,0,0,.22);border-left:4px solid var(--cinta);padding:0 14px;margin:0 0 18px}
+.herr>summary{cursor:pointer;font:700 20px var(--cond);padding:12px 0}
+.herr-lista{list-style:none;padding:0!important;margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 22px}
+.herr-lista li{padding:10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:var(--tiza-2)}
+.herr-lista b{display:block;font:700 18px/1.15 var(--cond);color:var(--tiza);margin-bottom:2px}
+.herr-lista span{display:block}
+.herr-lista .sust{color:var(--tiza);margin-top:4px}
+.herr-lista a{display:inline-block;margin-top:6px;font:700 14px var(--cond);color:var(--cinta-osc);background:var(--cinta);padding:2px 8px;text-decoration:none}
+#yo .nota{color:var(--tiza-3);font-size:14px;margin:-4px 0 6px}
+.yo-necesitas{background:rgba(0,0,0,.2);padding:8px 12px;margin:0 0 10px;font-size:15px;max-width:78ch}
+.yo-necesitas p{margin:3px 0}
+.yo-necesitas a{color:var(--cinta)}
+.yo-por{max-width:75ch;font-size:15px;color:var(--tiza-2);border-left:3px solid var(--tiza-3);padding-left:10px;margin:0 0 10px}
+.yo-pasos{counter-reset:paso;list-style:none;padding:0!important;max-width:75ch}
+.yo-pasos li{counter-increment:paso;display:grid;grid-template-columns:34px 1fr;gap:10px;margin:0;padding:7px 0;border-top:1px dashed rgba(255,255,255,.12)}
+.yo-pasos li::before{content:counter(paso);font:800 22px/1 var(--cond);color:var(--cinta);text-align:right}
+.yo-check{display:grid;gap:4px;max-width:75ch;margin:6px 0 10px;font-size:15px}
+.yo-check p{margin:0}
+.yo-bien{color:#9fe0a6}
+.yo-err{color:#ffb0b0}
+.yo-check ul{margin:0;padding-left:20px;color:var(--tiza-2)}
+.yo-pie{flex-wrap:wrap}
+.yo-pie .fuente,.yo-pie .fuente a{color:var(--tiza-3)}
+
+/* comprar en Mercado Libre */
+.prec-intro{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin-bottom:10px}
+@media (max-width:760px){.prec-intro{grid-template-columns:1fr}}
+.prec-intro ul{margin:0;padding-left:20px;font-size:15px}
+.prec-intro li{margin:5px 0}
+.prec-total{font-size:15px;color:var(--tiza-2);margin:6px 0 14px}
+.prec-total b{font:800 24px var(--cond);color:var(--cinta)}
 .prec-tabla{overflow-x:auto}
-#precTabla{width:100%;border-collapse:collapse;min-width:880px;font-size:14px}
+#precTabla{width:100%;border-collapse:collapse;min-width:940px;font-size:14px}
 #precTabla caption{text-align:left;color:var(--tiza-3);padding:0 0 8px;font-size:13px}
 #precTabla th,#precTabla td{vertical-align:top;text-align:left;padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.12)}
 #precTabla thead th{font:700 19px/1.1 var(--cond);border-bottom:2px solid var(--tiza-3)}
 #precTabla thead th a{color:var(--tiza)}
-#precTabla thead th span{display:block;font:400 12px/1.35 var(--texto);color:var(--tiza-3);margin-top:4px;max-width:24ch}
-#precTabla tbody th{font:700 17px/1.2 var(--cond);width:19%}
-#precTabla tbody th>span{display:block;font:400 12px/1.4 var(--texto);color:var(--tiza-3);margin:4px 0 6px}
-#precTabla td a{display:block;color:var(--tiza-2);font-size:13px;line-height:1.35;margin:2px 0 4px}
-.pt-p{display:block;font:800 22px/1 var(--cond);color:var(--tiza)}
+#precTabla thead th span{display:block;font:400 12px/1.35 var(--texto);color:var(--tiza-3);margin-top:4px;max-width:26ch}
+#precTabla tbody th{font:700 18px/1.15 var(--cond);width:27%}
+#precTabla tbody th .chip{margin-top:6px}
+.prio{display:table;font:700 12px/1.5 var(--cond);padding:0 7px;margin-bottom:4px;border-radius:2px;background:#1f8a4c;color:#fff}
+.prio-util .prio{background:#2d6fb0}
+.prio-cond .prio,.prio-opc .prio{background:transparent;color:var(--tiza-2);box-shadow:inset 0 0 0 1px var(--tiza-3)}
+.prio-no .prio{background:var(--honda)}
+.prio-no th,.prio-no td{opacity:.72}
+.pt-por{display:block;font:400 13px/1.45 var(--texto);color:var(--tiza-2);margin-top:4px}
+.pt-alt{display:block;font:400 12px/1.4 var(--texto);color:var(--tiza-3);margin-top:6px}
+td.pt-ml{width:36%;box-shadow:inset 0 0 0 2px var(--cinta);background:rgba(242,194,0,.06)}
+.pt-p{font:800 24px/1 var(--cond);color:var(--cinta)}
+.pt-ml s{margin-left:8px;color:var(--tiza-3);font-size:13px}
+#precTabla td a{display:block;color:var(--tiza);font-size:13px;line-height:1.35;margin:4px 0}
+.pt-meta{display:block;font-size:12px;color:#9fe0a6;margin-bottom:4px}
+.pt-ref,.pt-cal{display:block;font-size:12.5px;color:var(--tiza-2);line-height:1.4;margin-top:3px}
+.pt-ref b,.pt-cal b{color:var(--tiza)}
+.pt-p2{display:block;font:700 18px/1 var(--cond);color:var(--tiza-2)}
+#precTabla td.pt-otra a{color:var(--tiza-3)}
 .pt-tienda{display:none}
-.pt-tipo{display:inline-block;font-size:11px;padding:1px 6px;border-radius:3px;background:rgba(255,255,255,.1);color:var(--tiza-2)}
-.pt-tipo.equivalente{background:rgba(242,194,0,.16);color:var(--cinta)}
-.pt-ojo{display:block;font-size:12px;color:var(--tiza-3);margin-top:4px}
 .pt-vacio{color:var(--tiza-3);font-size:13px}
-td.pt-mejor{box-shadow:inset 0 0 0 2px var(--cinta);background:rgba(242,194,0,.07)}
-td.pt-mejor .pt-p{color:var(--cinta)}
-.pt-gana{width:19%}
-.pt-gana b{display:block;font:800 19px/1.1 var(--cond);color:var(--cinta)}
-.pt-gana span:last-child{display:block;font-size:13px;color:var(--tiza-2);margin-top:4px}
+.lugar.prio-si{background:#1f8a4c}.lugar.prio-util{background:#2d6fb0}.lugar.prio-cond,.lugar.prio-opc{background:#6a6c70}.lugar.prio-no{background:var(--honda)}
+.donde-col.d-ml{border-top-color:var(--cinta)}
 @media (max-width:820px){
   #precTabla{min-width:0}
   #precTabla thead{display:none}
   #precTabla tr{display:block;border-top:2px solid var(--tiza-3);padding:4px 0 10px}
   #precTabla tbody th,#precTabla td{display:block;width:auto;border:0;padding:8px 4px}
-  #precTabla td.pt-mejor{padding:8px 10px}
-  .pt-tienda{display:block;font:700 13px var(--cond);color:var(--tiza-3);letter-spacing:.02em}
-  .pt-gana .pt-tienda{display:none}
+  #precTabla td.pt-ml{padding:8px 10px}
+  .pt-tienda{display:block;font:700 13px var(--cond);color:var(--tiza-3)}
 }

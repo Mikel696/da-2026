@@ -362,39 +362,6 @@
      }
     },
     {
-     "pieza": "carter",
-     "nombre": "Aceite de motor",
-     "buscar": "Honda pide 10W-30, API SG o superior, JASO MA; 1,0 L al cambiar (manual de taller pág. 1-5). Motul 7100 es sintético y cumple JASO MA2.",
-     "ops": [
-      {
-       "nivel": "Mejor",
-       "t": "Motul 7100 10W-30 sintético, 1 L",
-       "precio": "$65.000",
-       "tienda": "Mercado Libre",
-       "url": "https://www.mercadolibre.com.co/motul-7100-aceite-motor-10w30-1l-fs/p/MCO66445045"
-      },
-      {
-       "nivel": "Mejor",
-       "t": "Motul 7100 10W-30, 2 L",
-       "precio": "$154.500",
-       "tienda": "Mercado Libre",
-       "url": "https://www.mercadolibre.com.co/aceite-moto-4t-7100-10w30-100-sintetico-motul-2-litros/p/MCO72067684"
-      }
-     ],
-     "tutorial": {
-      "t": "Cambio de aceite Honda XR 125 L (2014)",
-      "url": "https://www.youtube.com/watch?v=xU2R55zNKhc",
-      "canal": "J.C."
-     },
-     "pedir": "«Aceite 10W-30 para moto de 4 tiempos, JASO MA o MA2, API SG o mejor. Necesito 1 litro.»",
-     "verificar": [
-      "Que diga JASO MA o MA2: el aceite de carro hace patinar el clutch.",
-      "Que sea para moto 4T (4 tiempos).",
-      "Envase sellado; desconfía de precios muy por debajo del resto.",
-      "Al cambiar van 1,0 L (manual de taller pág. 1-5)."
-     ]
-    },
-    {
      "pieza": "cilindro",
      "nombre": "Pintura negra para el motor",
      "buscar": "Usa pintura en aerosol de alta temperatura, no pintura normal: con el calor del motor la normal se pela. La recomendada es Pintuco Aerocolor Altas Temperaturas, negro mate: es colombiana, se consigue en ferreterías y aguanta hasta 350 °C según su ficha técnica. El mate disimula mejor las imperfecciones que el brillante.",
