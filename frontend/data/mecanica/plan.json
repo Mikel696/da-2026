@@ -45,10 +45,6 @@
      "pieza": "cdi"
     },
     {
-     "que": "Toma (manifold) para el PZ26 de 26 mm, 48 mm entre espárragos, solo si la tuya no encaja (lleva la medida de tu culata)",
-     "pieza": "toma"
-    },
-    {
      "que": "Filtro de aire de la caja original (lleva el viejo o una foto)",
      "pieza": "filtro-aire"
     },
@@ -98,6 +94,10 @@
    "nombre": "En el pueblo",
    "por": "Lo que solo se sabe con la moto al frente, y los aerosoles si la transportadora no los recibe (pregúntalo al enviar: suelen tratarse como mercancía peligrosa).",
    "items": [
+    {
+     "que": "Toma (manifold), solo si al quitar el carburador viejo la tuya no mide 48 mm entre espárragos: lleva la vieja al almacén para que la nueva encaje igual en la culata",
+     "pieza": "toma"
+    },
     {
      "que": "Acople de caucho para la boca del filtro del PZ26 (38 mm según el anuncio), solo si la manguera de la caja no encaja",
      "pieza": "carburador"
