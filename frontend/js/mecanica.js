@@ -312,6 +312,25 @@ const MEC = (() => {
       ${t.fuentes ? `<p class="fuente">Fuentes: ${t.fuentes.map(f => `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.n)}</a>`).join(' · ')}</p>` : ''}</details>`).join('');
   }
 
+  // ── dónde comprar en Bogotá: misma pieza en tres tiendas
+  function precios(P){
+    if (!P){ $('#precios').hidden = true; return; }
+    const T = ['mm', 'th', 'ml'], peso = n => '$' + n.toLocaleString('es-CO');
+    const celda = (k, c, f) => {
+      const cab = `<span class="pt-tienda">${esc(P.tiendas[k].n)}</span>`;
+      if (!c) return `<td class="pt-no" data-t="${k}">${cab}<span class="pt-vacio">No la encontré en su tienda en línea</span></td>`;
+      return `<td class="${f.mejor === k ? 'pt-mejor' : ''}" data-t="${k}">${cab}<b class="pt-p">${peso(c.p)}</b>
+        <a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a>
+        <span class="pt-tipo ${esc(c.tipo)}">${c.tipo === 'misma' ? 'Misma pieza' : 'Equivalente'}</span>${c.ojo ? `<span class="pt-ojo">${esc(c.ojo)}</span>` : ''}</td>`;
+    };
+    $('#precVeredicto').innerHTML = P.veredicto.map(v => `<li>${esc(v)}</li>`).join('');
+    $('#precTabla').innerHTML = `<caption>Precios del ${esc(P.corte)}</caption><thead><tr><th scope="col">Repuesto</th>${T.map(k => `<th scope="col"><a href="${esc(P.tiendas[k].u)}" target="_blank" rel="noopener">${esc(P.tiendas[k].n)}</a><span>${esc(P.tiendas[k].donde)}</span></th>`).join('')}<th scope="col">La mejor</th></tr></thead>
+      <tbody>${P.filas.map(f => `<tr><th scope="row">${esc(f.r)}${f.nota ? `<span>${esc(f.nota)}</span>` : ''}${f.pieza && vistaDe(f.pieza) ? chip(f.pieza) : ''}</th>
+        ${T.map(k => celda(k, f[k], f)).join('')}
+        <td class="pt-gana"><span class="pt-tienda">La mejor</span><b>${f.mejor ? esc(P.tiendas[f.mejor].n) : 'Todavía no'}</b><span>${esc(f.porque)}</span></td></tr>`).join('')}</tbody>`;
+    $('#precComo').textContent = P.como;
+  }
+
   // ── lista de Amazon (ventana)
   function listaAmazon(){
     const dlg = $('#amz'), btn = $('#amzAbrir');
@@ -347,11 +366,11 @@ const MEC = (() => {
     try {
       const txt = await Promise.all(VISTAS.map(v => fetch(`data/mecanica/xr-${v}.svg`).then(r => { if (!r.ok) throw new Error('dibujo ' + v + ' ' + r.status); return r.text(); })));
       D = await fetch('data/mecanica/piezas.json').then(r => { if (!r.ok) throw new Error('piezas ' + r.status); return r.json(); });
-      [C, PL, TEC] = await Promise.all([json('data/mecanica/compras.json'), json('data/mecanica/plan.json'), json('data/mecanica/tecnica.json')]);
+      let PR; [C, PL, TEC, PR] = await Promise.all([json('data/mecanica/compras.json'), json('data/mecanica/plan.json'), json('data/mecanica/tecnica.json'), json('data/mecanica/precios.json')]);
       TEC = TEC || [];
       VISTAS.forEach((v, i) => { SVG[v] = txt[i]; EN[v] = new Set([...txt[i].matchAll(/data-pieza="([\w-]+)"/g)].map(m => m[1])); });
       mostrar('izquierda');
-      cablear(); indice(); compras(); bloques(); plan(); tecnica(); listaAmazon();
+      cablear(); indice(); compras(); bloques(); plan(); precios(PR); tecnica(); listaAmazon();
       const h = location.hash.slice(1), d = h && document.getElementById(h);
       if (d && d.tagName === 'DETAILS'){ d.open = true; d.scrollIntoView(); }
     } catch (err){

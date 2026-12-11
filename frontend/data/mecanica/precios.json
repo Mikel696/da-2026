@@ -1,0 +1,255 @@
+{
+ "corte": "11-dic-2026",
+ "tiendas": {
+  "mm": {
+   "n": "Mundimotos",
+   "donde": "Calle 17 # 15-9, Bogotá (la 17). Tiene otras 10 sedes en Bogotá.",
+   "u": "https://mundimotos.com/pages/sedes-oficiales-mundimotos"
+  },
+  "th": {
+   "n": "Todo Honda",
+   "donde": "Repuestos Honda. Su página no da dirección en Bogotá: pide por la tienda en línea o al 322 584 0155.",
+   "u": "https://todohonda.com/pages/tiendas-todohonda"
+  },
+  "ml": {
+   "n": "Mercado Libre",
+   "donde": "Llega a domicilio; el precio no incluye el envío.",
+   "u": "https://www.mercadolibre.com.co"
+  }
+ },
+ "como": "Precios publicados en la tienda en línea de cada almacén el 11-dic-2026 (Mundimotos y Todo Honda por su buscador; Mercado Libre en tu Chrome, sin contar los anuncios pagados). En la sede pueden cambiar: pregunta antes de pagar. «Misma» es la pieza que pide tu plan; «equivalente» es otra que cumple la misma función y hay que confirmar. No busqué precios de las herramientas ni del interruptor del corte oculto.",
+ "veredicto": [
+  "En Mundimotos de la 17 compras la bujía, el lubricante de cadena y el kit de arrastre (si la cadena está gastada). Ahí puedes ver el kit en la mano y contar los dientes.",
+  "En Todo Honda pides el filtro de aire y el aceite: los dos te salen en $58.000, contra $97.000 en Mundimotos. Antes de pagar, pregunta cuánto cobran de envío: si pasa de $39.000, cómpralos en la 17.",
+  "En Mercado Libre pides lo que los almacenes no tienen en línea: el flasher para LED, la grasa dieléctrica, el candado con alarma y el GPS 4G. Mira el costo de envío de cada uno antes de pagar.",
+  "El CDI no lo compres hasta que el mecánico pruebe el tuyo: ninguna tienda tiene uno confirmado para tu moto con kit 190."
+ ],
+ "filas": [
+  {
+   "r": "Filtro de aire de la caja",
+   "pieza": "filtro-aire",
+   "nota": "Número Honda 17211-KRH-780. Mundimotos también tiene uno «XR 125L Brio» a $28.800: un vendedor da el mismo número para la Brio, así que pregunta si es ese y te sirve.",
+   "mm": {
+    "p": 51000,
+    "t": "Filtro de Aire Xr 125L Honda Original",
+    "u": "https://mundimotos.com/products/filtro-aire-honda-nxr125-original-genuine-parts-1",
+    "tipo": "misma"
+   },
+   "th": {
+    "p": 22000,
+    "t": "Filtro aire xr125/xr150 (17211-KRH-780)",
+    "u": "https://todohonda.com/products/17211-krh-780",
+    "tipo": "misma"
+   },
+   "ml": {
+    "p": 60180,
+    "t": "Filtro De Aire Xr 125l Honda Original",
+    "u": "https://www.mercadolibre.com.co/filtro-de-aire-xr-125l-honda-original/up/MCOU5759228773",
+    "tipo": "misma"
+   },
+   "mejor": "th",
+   "porque": "La pieza con el número Honda a $22.000: $29.000 menos que en Mundimotos. Pregunta si es original."
+  },
+  {
+   "r": "Bujía NGK CPR7EA-9",
+   "pieza": "bujia",
+   "mm": {
+    "p": 16100,
+    "t": "Bujía CPR7EA-9 Honda Original",
+    "u": "https://mundimotos.com/products/bujia-cpr7ea-9-honda",
+    "tipo": "misma"
+   },
+   "th": null,
+   "ml": {
+    "p": 18998,
+    "t": "Bujia Cpr7ea-9 Honda Original",
+    "u": "https://www.mercadolibre.com.co/bujia-cpr7ea-9-honda-original/up/MCOU4047529916",
+    "tipo": "misma"
+   },
+   "mejor": "mm",
+   "porque": "La más barata y la recoges en la 17."
+  },
+  {
+   "r": "Aceite 10W-30, 1 litro",
+   "pieza": "carter",
+   "nota": "Honda pide JASO MA: revisa que la etiqueta lo diga.",
+   "mm": {
+    "p": 46000,
+    "t": "Mobil 10W30 Semisintético Ultimate 4T",
+    "u": "https://mundimotos.com/products/aceite-10w-30-4t-ultimate",
+    "tipo": "misma"
+   },
+   "th": {
+    "p": 36000,
+    "t": "Aceite Mobil 10W30",
+    "u": "https://todohonda.com/products/ac-mob-10w30",
+    "tipo": "misma"
+   },
+   "ml": {
+    "p": 47025,
+    "t": "Aceite Mobil 10W30",
+    "u": "https://www.mercadolibre.com.co/aceite-mobil-10w30/p/MCO42380996",
+    "tipo": "misma"
+   },
+   "mejor": "th",
+   "porque": "$10.000 menos que en Mundimotos. El Pro Honda 10W-30 está a $43.000 en Todo Honda y a $46.500 en Mundimotos."
+  },
+  {
+   "r": "Flasher (relé de direccionales) para LED",
+   "pieza": "rele-direccionales",
+   "nota": "Solo si pones stop o direccionales LED. Con LED, un flasher que no es para LED puede parpadear muy rápido o no parpadear (explicación general).",
+   "mm": {
+    "p": 13800,
+    "t": "Flasher 6V/12V Nacional",
+    "u": "https://mundimotos.com/products/flasher-6v-12v-nacional",
+    "tipo": "equivalente",
+    "ojo": "No dice que sirva para LED: pregunta si es electrónico."
+   },
+   "th": {
+    "p": 55000,
+    "t": "Flasher direccional XR 125L (de fábrica)",
+    "u": "https://todohonda.com/products/38301-krh-901",
+    "tipo": "equivalente",
+    "ojo": "Es el original: no dice que sirva para LED."
+   },
+   "ml": {
+    "p": 9990,
+    "t": "Flasher Electrónico Direccionales Led Moto 12v",
+    "u": "https://www.mercadolibre.com.co/flasher-electronico-direccionales-led-moto-12v/up/MCOU3123159310",
+    "tipo": "misma"
+   },
+   "mejor": "ml",
+   "porque": "El único que dice LED y el más barato. Mira que tenga el mismo enchufe que el tuyo."
+  },
+  {
+   "r": "Kit de arrastre (si la cadena está gastada)",
+   "pieza": "cadena",
+   "nota": "Las tiendas lo venden 17/54 para XR 125L; cuenta los dientes de tu piñón y tu corona antes.",
+   "mm": {
+    "p": 111300,
+    "t": "Kit Arrastre Nxr 125 - Xr 125L Global Steel (17/54)",
+    "u": "https://mundimotos.com/products/kit-arrastre-17-54t-nxr125-xr125l",
+    "tipo": "misma"
+   },
+   "th": null,
+   "ml": {
+    "p": 115000,
+    "t": "Kit Arrastre Xr125l Cadena Sprocket Piñón Acero 1045",
+    "u": "https://www.mercadolibre.com.co/kit-arrastre-xr125l-xr-125l-cadena-sprocket-pinon-acero-1045/up/MCOU3634768915",
+    "tipo": "misma"
+   },
+   "mejor": "mm",
+   "porque": "Casi el mismo precio que Mercado Libre, y en la 17 lo ves y comparas los dientes con los tuyos."
+  },
+  {
+   "r": "Lubricante de cadena",
+   "pieza": "cadena",
+   "mm": {
+    "p": 13000,
+    "t": "Havoline 250 ml",
+    "u": "https://mundimotos.com/products/lubricante-cadena-havoline-250ml",
+    "tipo": "misma"
+   },
+   "th": null,
+   "ml": {
+    "p": 33040,
+    "t": "Repsol Chain Lube 400 ml",
+    "u": "https://www.mercadolibre.com.co/lubricante-oleo-repsol-chain-lube-current-400-ml/p/MCO53405420",
+    "tipo": "misma"
+   },
+   "mejor": "mm",
+   "porque": "El más barato. Es aerosol: si la encomienda no lo recibe, cómpralo en el pueblo."
+  },
+  {
+   "r": "Limpiador de carburador",
+   "pieza": "carburador",
+   "mm": {
+    "p": 30100,
+    "t": "Limpiador de Carburador Yamalube",
+    "u": "https://mundimotos.com/products/limpiador-carburador-yamaha-original",
+    "tipo": "misma"
+   },
+   "th": null,
+   "ml": {
+    "p": 19500,
+    "t": "Limpiador de carburador Mercury 500 ml",
+    "u": "https://www.mercadolibre.com.co/limpiador-de-carburador-y-valvulas-500ml-mercury-color-negro/p/MCO47348653",
+    "tipo": "misma"
+   },
+   "mejor": "ml",
+   "porque": "$10.600 menos. También es aerosol: si la encomienda no lo recibe, cómpralo en el pueblo."
+  },
+  {
+   "r": "Grasa dieléctrica",
+   "pieza": "comando",
+   "mm": null,
+   "th": null,
+   "ml": {
+    "p": 40000,
+    "t": "Grasa Dieléctrica Protector Conexiones Eléctricas",
+    "u": "https://www.mercadolibre.com.co/grasa-dielectrica-aceite-protector-conexiones-electricas/up/MCOU2427876477",
+    "tipo": "misma"
+   },
+   "mejor": "ml",
+   "porque": "Los almacenes de motos no la tienen en línea."
+  },
+  {
+   "r": "Antirrobo: candado de disco con alarma",
+   "pieza": "freno-delantero",
+   "nota": "Mide el grosor del disco delantero y el hueco entre sus agujeros.",
+   "mm": null,
+   "th": null,
+   "ml": {
+    "p": 29500,
+    "t": "Candado Alarma LK-603, 110 dB, freno de disco",
+    "u": "https://www.mercadolibre.com.co/candado-alarma-moto-bici-alarm-lk-603-acero-110db-freno-disco/p/MCO37817938",
+    "tipo": "misma"
+   },
+   "mejor": "ml",
+   "porque": "Los almacenes de motos no lo tienen en línea."
+  },
+  {
+   "r": "Antirrobo: GPS 4G con corte de motor",
+   "pieza": "chapa",
+   "nota": "Que diga 4G o LTE. Necesita una SIM con datos: pregunta si viene incluida.",
+   "mm": null,
+   "th": null,
+   "ml": {
+    "p": 229900,
+    "t": "GPS moto 4G LTE Coban, rastreo y apagado",
+    "u": "https://www.mercadolibre.com.co/gps-moto-o-carro-4g-lte-coban-rastreo-apagado-coban/up/MCOU2406327073",
+    "tipo": "misma"
+   },
+   "mejor": "ml",
+   "porque": "Los almacenes de motos no lo tienen en línea. Otros anuncios a $218.000 no dicen 4G."
+  },
+  {
+   "r": "CDI (solo si la prueba dice que falla)",
+   "pieza": "cdi",
+   "nota": "Tu moto tiene un CDI genérico y kit 190: lleva el tuyo y compara el enchufe.",
+   "mm": {
+    "p": 379300,
+    "t": "CDI XR150",
+    "u": "https://mundimotos.com/products/cdi-xr150",
+    "tipo": "equivalente",
+    "ojo": "Es de XR 150L."
+   },
+   "th": {
+    "p": 125000,
+    "t": "CDI XR 150 Honda (30410-KRH-651)",
+    "u": "https://todohonda.com/products/30410-krh-651",
+    "tipo": "equivalente",
+    "ojo": "Es de XR 150L."
+   },
+   "ml": {
+    "p": 183585,
+    "t": "CDI Racing Ajustable XR 125",
+    "u": "https://www.mercadolibre.com.co/up/MCOU2406083013",
+    "tipo": "equivalente",
+    "ojo": "Es de tipo racing ajustable, distinto del tuyo."
+   },
+   "mejor": null,
+   "porque": "No compres todavía. Si el mecánico confirma que falla y el enchufe coincide, el de Todo Honda es el más barato."
+  }
+ ]
+}
