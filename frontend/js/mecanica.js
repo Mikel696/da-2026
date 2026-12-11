@@ -290,7 +290,7 @@ const MEC = (() => {
     const llevar = grupo('Repuestos que ya tienes', yaTengo, 'mal-tengo') + M.llevar.map(g => grupo(g.t, g.items.map(i => caja(i.id, i.q, `<span>${esc(i.para)}</span>`)))).join('');
     const no = grupo('No lo lleves', M.no.map(i => `<li><b>${esc(i.q)}</b><span>${esc(i.para)}</span></li>`), 'mal-no');
     $('#maletaLlevar').innerHTML = llevar + no;
-    $('#maletaRep').innerHTML = (grupo('De Mercado Libre', repM.filter(Boolean)) + grupo('Del almacén o el pueblo', repP.filter(Boolean))) || '<p class="nota">Ya tienes todo: está en «Lo que llevas».</p>';
+    $('#maletaRep').innerHTML = (grupo('De Mercado Libre', repM.filter(Boolean)) + grupo('Ferretería, almacén o el pueblo (sin envío)', repP.filter(Boolean))) || '<p class="nota">Ya tienes todo: está en «Lo que llevas».</p>';
     const ids = [...$('#yoMaleta').querySelectorAll('[data-mal]')], listos = ids.filter(x => x.checked).length;
     $('#maletaCuenta').textContent = `${listos} de ${ids.length} listos`;
     $('#maletaNota').textContent = M.nota;
@@ -365,7 +365,7 @@ const MEC = (() => {
     $('#precPorque').innerHTML = PR.por_que.map(v => `<li>${esc(v)}</li>`).join('');
     $('#precAhorro').innerHTML = PR.ahorro.map(v => `<li>${esc(v)}</li>`).join('');
     const T = tengo(), suma = ps => PR.filas.filter(r => ps.includes(r.prio) && !T['ml-' + r.id]).reduce((a, r) => a + r.ml.p, 0);
-    $('#precTotal').innerHTML = `<b>${peso(suma(['si']))}</b> lo que hay que comprar · <b>${peso(suma(['si', 'util']))}</b> con lo útil, antes de envíos y cupones${Object.keys(T).some(k => k.startsWith('ml-')) ? '. Ya no cuenta lo que marcaste que tienes' : ''}`;
+    $('#precTotal').innerHTML = `<b>${peso(suma(['si']))}</b> lo que hay que comprar · <b>${peso(suma(['si', 'util']))}</b> con lo útil, con envío gratis y antes de cupones${Object.keys(T).some(k => k.startsWith('ml-')) ? '. Ya no cuenta lo que marcaste que tienes' : ''}`;
     $('#precTabla').innerHTML = `<caption>Precios del ${esc(PR.corte)}</caption><thead><tr><th scope="col">Repuesto y por qué</th><th scope="col">Mercado Libre (el que te recomiendo)</th>${['mm', 'th'].map(k => `<th scope="col"><a href="${esc(PR.tiendas[k].u)}" target="_blank" rel="noopener">${esc(PR.tiendas[k].n)}</a><span>${esc(PR.tiendas[k].donde)}</span></th>`).join('')}</tr></thead>
       <tbody>${PR.filas.map(f => `<tr class="prio-${esc(f.prio)}${T['ml-' + f.id] ? ' tengo-ya' : ''}"><th scope="row"><span class="prio">${esc(T['ml-' + f.id] ? 'Ya lo tienes' : PR.prios[f.prio])}</span>${esc(f.r)}${btnTengo('ml-' + f.id, f.r)}<span class="pt-por">${esc(f.porque)}</span>${f.alt ? `<a class="pt-alt" href="${esc(f.alt.u)}" target="_blank" rel="noopener">${esc(f.alt.t)} · ${peso(f.alt.p)}${f.alt.llega ? ' · llega ' + esc(f.alt.llega) : ''}</a>` : ''}${f.pieza && vistaDe(f.pieza) ? chip(f.pieza) : ''}</th>
         ${ml(f.ml)}${otra('mm', f.mm)}${otra('th', f.th)}</tr>`).join('')}</tbody>`;

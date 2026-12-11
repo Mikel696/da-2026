@@ -125,8 +125,6 @@
    "herr": "Llaves de 8, 10 y 12 mm, destornilladores, recipiente, trapo",
    "rep": [
     "carburador",
-    "filtro-gasolina",
-    "abrazaderas",
     "limpiador"
    ],
    "pasos": [
@@ -191,7 +189,6 @@
    "tiempo": "30 min",
    "herr": "Cepillo de dientes seco, destornillador pequeño",
    "rep": [
-    "grasa",
     "terminales"
    ],
    "pasos": [
@@ -475,6 +472,16 @@
    }
   ],
   "repuestos_pueblo": [
+   {
+    "id": "abrazaderas",
+    "q": "10 mini abrazaderas sin fin de 3/8 a 5/8 (9,5 a 15,9 mm)",
+    "para": "Cómpralas en una ferretería de Bogotá antes de viajar: en Mercado Libre el envío cuesta más que ellas. Necesitas 4: una en cada punta de la manguera y del filtro de gasolina. Al llegar, mide la manguera por fuera: si mide menos de 9,5 mm, compra de resorte en el pueblo."
+   },
+   {
+    "id": "filtro-gasolina",
+    "q": "Filtro de gasolina en línea, solo si el carburador no trae",
+    "para": "El PZ26 de la lista se ve con su filtro en la foto. Si no llega con él, cómpralo en el almacén de motos: en Mercado Libre cobraban envío."
+   },
    {
     "id": "manguera",
     "q": "1 metro de manguera de gasolina",
