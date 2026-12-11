@@ -367,6 +367,7 @@ td.pt-ml{width:36%;box-shadow:inset 0 0 0 2px var(--cinta);background:rgba(242,1
 .pt-ml s{margin-left:8px;color:var(--tiza-3);font-size:13px}
 #precTabla td a{display:block;color:var(--tiza);font-size:13px;line-height:1.35;margin:4px 0}
 .pt-meta{display:block;font-size:12px;color:#9fe0a6;margin-bottom:4px}
+.pt-llega{display:block;font:700 14px var(--cond);color:var(--tiza);margin-bottom:4px}
 .pt-ref,.pt-cal{display:block;font-size:12.5px;color:var(--tiza-2);line-height:1.4;margin-top:3px}
 .pt-ref b,.pt-cal b{color:var(--tiza)}
 .pt-p2{display:block;font:700 18px/1 var(--cond);color:var(--tiza-2)}

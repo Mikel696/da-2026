@@ -99,7 +99,7 @@ const MEC = (() => {
     let h = '';
     const plan = PL ? PL.comprar.map(c => [c, c.items.filter(i => i.pieza === id)]).filter(([, it]) => it.length) : [];
     if (plan.length) h += `<h3>En tu plan</h3><ul class="plan-ficha">${plan.map(([c, it]) => it.map(i =>
-      `<li><span class="lugar d-${esc(c.donde)}">${esc(c.nombre)}</span>${esc(i.que)}${i.ref ? ` <a href="${esc(i.ref)}" target="_blank" rel="noopener">Ver en Amazon</a>` : ''}</li>`).join('')).join('')}</ul>`;
+      `<li><span class="lugar d-${esc(c.donde)}">${esc(c.nombre)}</span>${esc(i.que)}</li>`).join('')).join('')}</ul>`;
     const ml = PR ? PR.filas.filter(r => r.pieza === id) : [];
     if (ml.length) h += `<h3>En Mercado Libre</h3><ul class="plan-ficha">${ml.map(r => `<li><span class="lugar prio-${esc(r.prio)}">${esc(PR.prios[r.prio])}</span>${esc(r.r)}: <a href="${esc(r.ml.u)}" target="_blank" rel="noopener">${peso(r.ml.p)}</a></li>`).join('')}</ul>
       <button type="button" class="enlace" data-sec="precios">Ver la lista de Mercado Libre</button>`;
@@ -284,15 +284,13 @@ const MEC = (() => {
     const caja = (id, q, sub, extra) => `<li class="${h[id] ? 'listo' : ''}"><label><input type="checkbox" data-mal="${esc(id)}" ${h[id] ? 'checked' : ''}><b>${esc(q)}</b></label>${sub || ''}${extra || ''}</li>`;
     const grupo = (t, lis, cls) => lis.length ? `<section class="mal-g${cls ? ' ' + cls : ''}"><h4>${esc(t)}</h4><ul>${lis.join('')}</ul></section>` : '';
     const rep = (k, q, sub) => T[k] ? '' : caja(k, q, sub, btnTengo(k, q));
-    const amz = PL.comprar.find(c => c.donde === 'amazon');
-    const repA = amz ? amz.items.map((i, k) => rep('amz-' + k, i.que, i.ref ? `<a href="${esc(i.ref)}" target="_blank" rel="noopener">Ver en Amazon</a>` : '')) : [];
     const repM = PR ? PR.filas.filter(r => ['si', 'util', 'cond'].includes(r.prio)).map(r => rep('ml-' + r.id, r.r + (r.prio === 'cond' ? ' (solo si hace falta)' : ''), `<a href="${esc(r.ml.u)}" target="_blank" rel="noopener">${esc(r.ml.t)} · ${peso(r.ml.p)}</a>`)) : [];
     const repP = M.repuestos_pueblo.map(i => rep(i.id, i.q, `<span>${esc(i.para)}</span>`));
     const yaTengo = Object.entries(T).map(([k, q]) => caja('tg-' + k, q, '', btnTengo(k, q)));
     const llevar = grupo('Repuestos que ya tienes', yaTengo, 'mal-tengo') + M.llevar.map(g => grupo(g.t, g.items.map(i => caja(i.id, i.q, `<span>${esc(i.para)}</span>`)))).join('');
     const no = grupo('No lo lleves', M.no.map(i => `<li><b>${esc(i.q)}</b><span>${esc(i.para)}</span></li>`), 'mal-no');
     $('#maletaLlevar').innerHTML = llevar + no;
-    $('#maletaRep').innerHTML = (grupo('De Amazon', repA.filter(Boolean)) + grupo('De Mercado Libre', repM.filter(Boolean)) + grupo('Del almacén o el pueblo', repP.filter(Boolean))) || '<p class="nota">Ya tienes todo: está en «Lo que llevas».</p>';
+    $('#maletaRep').innerHTML = (grupo('De Mercado Libre', repM.filter(Boolean)) + grupo('Del almacén o el pueblo', repP.filter(Boolean))) || '<p class="nota">Ya tienes todo: está en «Lo que llevas».</p>';
     const ids = [...$('#yoMaleta').querySelectorAll('[data-mal]')], listos = ids.filter(x => x.checked).length;
     $('#maletaCuenta').textContent = `${listos} de ${ids.length} listos`;
     $('#maletaNota').textContent = M.nota;
@@ -362,14 +360,14 @@ const MEC = (() => {
     const otra = (k, c) => `<td class="pt-otra" data-t="${k}"><span class="pt-tienda">${esc(PR.tiendas[k].n)}</span>${c ? `<b class="pt-p2">${peso(c.p)}</b><a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.t)}</a>` : '<span class="pt-vacio">No lo tiene en línea</span>'}</td>`;
     const ml = m => `<td class="pt-ml"><span class="pt-tienda">Mercado Libre</span><b class="pt-p">${peso(m.p)}</b>${m.antes ? `<s>${peso(m.antes)}</s>` : ''}
       <a href="${esc(m.u)}" target="_blank" rel="noopener">${esc(m.t)}</a>
-      <span class="pt-meta">${[m.vend, m.calif ? m.calif + ' de 5' : '', m.ventas ? m.ventas + ' vendidos' : '', m.envio].filter(Boolean).map(esc).join(' · ')}</span>
+      <span class="pt-meta">${[m.vend, m.calif ? m.calif + ' de 5' : '', m.ventas ? m.ventas + ' vendidos' : '', m.envio].filter(Boolean).map(esc).join(' · ')}</span>${m.llega ? `<span class="pt-llega">Llega ${esc(m.llega)}</span>` : ''}
       <span class="pt-ref"><b>Referencia:</b> ${esc(m.ref)}</span><span class="pt-cal"><b>Calidad:</b> ${esc(m.calidad)}</span></td>`;
     $('#precPorque').innerHTML = PR.por_que.map(v => `<li>${esc(v)}</li>`).join('');
     $('#precAhorro').innerHTML = PR.ahorro.map(v => `<li>${esc(v)}</li>`).join('');
     const T = tengo(), suma = ps => PR.filas.filter(r => ps.includes(r.prio) && !T['ml-' + r.id]).reduce((a, r) => a + r.ml.p, 0);
     $('#precTotal').innerHTML = `<b>${peso(suma(['si']))}</b> lo que hay que comprar · <b>${peso(suma(['si', 'util']))}</b> con lo útil, antes de envíos y cupones${Object.keys(T).some(k => k.startsWith('ml-')) ? '. Ya no cuenta lo que marcaste que tienes' : ''}`;
     $('#precTabla').innerHTML = `<caption>Precios del ${esc(PR.corte)}</caption><thead><tr><th scope="col">Repuesto y por qué</th><th scope="col">Mercado Libre (el que te recomiendo)</th>${['mm', 'th'].map(k => `<th scope="col"><a href="${esc(PR.tiendas[k].u)}" target="_blank" rel="noopener">${esc(PR.tiendas[k].n)}</a><span>${esc(PR.tiendas[k].donde)}</span></th>`).join('')}</tr></thead>
-      <tbody>${PR.filas.map(f => `<tr class="prio-${esc(f.prio)}${T['ml-' + f.id] ? ' tengo-ya' : ''}"><th scope="row"><span class="prio">${esc(T['ml-' + f.id] ? 'Ya lo tienes' : PR.prios[f.prio])}</span>${esc(f.r)}${btnTengo('ml-' + f.id, f.r)}<span class="pt-por">${esc(f.porque)}</span>${f.alt ? `<a class="pt-alt" href="${esc(f.alt.u)}" target="_blank" rel="noopener">${esc(f.alt.t)} · ${peso(f.alt.p)}</a>` : ''}${f.pieza && vistaDe(f.pieza) ? chip(f.pieza) : ''}</th>
+      <tbody>${PR.filas.map(f => `<tr class="prio-${esc(f.prio)}${T['ml-' + f.id] ? ' tengo-ya' : ''}"><th scope="row"><span class="prio">${esc(T['ml-' + f.id] ? 'Ya lo tienes' : PR.prios[f.prio])}</span>${esc(f.r)}${btnTengo('ml-' + f.id, f.r)}<span class="pt-por">${esc(f.porque)}</span>${f.alt ? `<a class="pt-alt" href="${esc(f.alt.u)}" target="_blank" rel="noopener">${esc(f.alt.t)} · ${peso(f.alt.p)}${f.alt.llega ? ' · llega ' + esc(f.alt.llega) : ''}</a>` : ''}${f.pieza && vistaDe(f.pieza) ? chip(f.pieza) : ''}</th>
         ${ml(f.ml)}${otra('mm', f.mm)}${otra('th', f.th)}</tr>`).join('')}</tbody>`;
     $('#precComo').textContent = PR.como;
   }

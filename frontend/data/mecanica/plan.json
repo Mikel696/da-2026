@@ -3,23 +3,6 @@
  "como": "Tú haces los trabajos de «Lo hago yo». Esto es lo que le dejas al mecánico del pueblo y el mensaje para mandarle.",
  "comprar": [
   {
-   "donde": "amazon",
-   "nombre": "Amazon (llega a Bogotá)",
-   "por": "Solo el carburador y los chiclés. Mira la fecha de entrega antes de pagar: que llegue con unos días de margen antes del 23-dic para abrirlo, revisarlo y empacarlo.",
-   "items": [
-    {
-     "que": "Carburador PZ26 de 26 mm con choke de mano, variante «Hand» (trae un filtro de cono: guárdalo)",
-     "pieza": "carburador",
-     "ref": "https://www.amazon.com/dp/B0GHQ6TSCC"
-    },
-    {
-     "que": "Kit de chiclés YGQ (24)",
-     "pieza": "carburador",
-     "ref": "https://www.amazon.com/dp/B0DFXQ49YP"
-    }
-   ]
-  },
-  {
    "donde": "pueblo",
    "nombre": "En el pueblo",
    "por": "Lo que solo se sabe con la moto al frente.",
@@ -29,7 +12,7 @@
      "pieza": "toma"
     },
     {
-     "que": "Acople de caucho para la boca del filtro del PZ26 (38 mm según el anuncio), solo si la manguera de la caja no encaja",
+     "que": "Acople de caucho entre el PZ26 y la caja del filtro, con su abrazadera, solo si la manguera de la caja no encaja: lleva el carburador al almacén para medirlo",
      "pieza": "carburador"
     },
     {
@@ -141,7 +124,9 @@
    "tiempo": "1 a 2 h",
    "herr": "Llaves de 8, 10 y 12 mm, destornilladores, recipiente, trapo",
    "rep": [
+    "carburador",
     "filtro-gasolina",
+    "abrazaderas",
     "limpiador"
    ],
    "pasos": [
@@ -310,7 +295,7 @@
  "mecanico": [
   {
    "t": "Carburar el kit 190 con el PZ26",
-   "por": "Hay que probar chiclés, aguja y tornillo de aire con la moto caliente; requiere experiencia."
+   "por": "Hay que probar chiclés, aguja y tornillo de aire con la moto caliente; requiere experiencia. Los chiclés los pone él: en Colombia no encontré un juego que diga PZ26, y él sabe qué número necesita."
   },
   {
    "t": "Revisar el CDI y su limitador",
@@ -494,11 +479,6 @@
     "id": "manguera",
     "q": "1 metro de manguera de gasolina",
     "para": "De gasolina, no de jardín (esa se ablanda). Lleva el pedazo viejo para comprar el mismo grosor."
-   },
-   {
-    "id": "abrazaderas",
-    "q": "4 abrazaderas pequeñas para esa manguera",
-    "para": "Una en cada punta de la manguera y del filtro de gasolina."
    },
    {
     "id": "amarres",

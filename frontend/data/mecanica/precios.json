@@ -24,7 +24,7 @@
   "En precio no siempre gana: el filtro cuesta $22.000 en Todo Honda y $28.800 en la tienda de Mundimotos, y la bujía y el Motul también salen más baratos allá, pero a eso súmale el envío o ir a la 17. Compara el total en el carrito antes de decidir."
  ],
  "ahorro": [
-  "El 11-dic, al abrir un anuncio, salió el aviso «Compra $150.000 y gana 10% OFF». Toca «Ver cupones disponibles» para ver a qué productos aplica: lo que hay que comprar suma unos $143.000, así que con uno útil pasas de $150.000.",
+  "El 11-dic, al abrir un anuncio, salió el aviso «Compra $150.000 y gana 10% OFF». Toca «Ver cupones disponibles» para ver a qué productos aplica: lo que hay que comprar ya pasa de $150.000 (unos $245.000 con el carburador).",
   "Varios anuncios dicen «10% OFF con cupón»: actívalo en el anuncio antes de agregarlo al carrito.",
   "Mete todo al carrito antes de pagar: ahí ves el envío total. Prefiere los que dicen «Envío gratis» o «Llega gratis».",
   "No compres los que dicen «Internacional» o «Disponible X días después de tu compra»: no llegan antes del 23-dic."
@@ -36,8 +36,34 @@
   "opc": "Opcional",
   "no": "No compres todavía"
  },
- "como": "Precios vistos el 11-dic-2026 en tu Chrome (Mercado Libre, sin anuncios pagados) y en las tiendas en línea de Mundimotos y Todo Honda. Cambian: revisa antes de pagar. Calificación y ventas son las que muestra cada anuncio.",
+ "como": "Todos los de esta lista son de vendedores en Colombia: ninguno es internacional. «Llega» es la fecha que mostró cada anuncio el 11-dic-2026 para tu dirección en Bogotá; si compras otro día, la fecha cambia: mírala antes de pagar. Precios vistos el 11-dic-2026 en tu Chrome (Mercado Libre, sin anuncios pagados) y en las tiendas en línea de Mundimotos y Todo Honda. Cambian: revisa antes de pagar. Calificación y ventas son las que muestra cada anuncio.",
  "filas": [
+  {
+   "id": "carburador",
+   "r": "Carburador PZ26",
+   "pieza": "carburador",
+   "prio": "si",
+   "porque": "Va en lugar del de Amazon: aquel venía de Estados Unidos y la entrega no se podía asegurar antes del 23. Este es de un vendedor en Colombia, de 26 mm y con la palanca de choke en el mismo carburador (se ve en la foto), como el que elegiste. El anuncio dice que sirve para XL125, XLR125 y NXR125.",
+   "ml": {
+    "p": 89250,
+    "antes": 105000,
+    "t": "Carburador Pz 26 Cortina Keihin / Nkd Ttr 125 / Mrx 125 Pz26",
+    "u": "https://www.mercadolibre.com.co/up/MCOU2429377026",
+    "vend": "MOTOPARTES_DIAZ",
+    "calif": "4,9",
+    "ventas": "+50",
+    "envio": "Envío gratis",
+    "llega": "lun 14 o mar 15-dic",
+    "ref": "PZ26, marcado PZ26M125-D en la foto. Importado; el anuncio dice Keihin, pero a este precio puede ser una copia.",
+    "calidad": "4,9 de 5 con 29 opiniones y más de 50 vendidos. Garantía de 1 mes. Trae su filtro de gasolina."
+   },
+   "alt": {
+    "t": "Otro PZ26 que llega antes, con menos ventas (3): Paramotos DL",
+    "u": "https://www.mercadolibre.com.co/up/MCOU2512273296",
+    "p": 99000,
+    "llega": "sáb 12-dic"
+   }
+  },
   {
    "id": "filtro",
    "r": "Filtro de aire",
@@ -61,7 +87,8 @@
     "vend": "Mundimotos",
     "envio": "Envío gratis",
     "ref": "H17211-KRH-780, Honda original",
-    "calidad": "Original Honda, vendido por Mundimotos. Mismo número de pieza que pide tu moto."
+    "calidad": "Original Honda, vendido por Mundimotos. Mismo número de pieza que pide tu moto.",
+    "llega": "lun 14-dic"
    }
   },
   {
@@ -85,12 +112,14 @@
     "ventas": "+50",
     "envio": "Llega mañana",
     "ref": "NGK CPR8EA-9, hecha en la planta NGK de Brasil",
-    "calidad": "NGK de verdad (el anuncio da la referencia exacta), vendedor con 4,9."
+    "calidad": "NGK de verdad (el anuncio da la referencia exacta), vendedor con 4,9.",
+    "llega": "sáb 12-dic"
    },
    "alt": {
     "t": "Si prefieres la de fábrica: CPR7EA-9 Honda original, de Mundimotos",
     "u": "https://www.mercadolibre.com.co/up/MCOU4047529916",
-    "p": 18998
+    "p": 18998,
+    "llega": "lun 14-dic"
    }
   },
   {
@@ -115,12 +144,14 @@
     "ventas": "+100",
     "envio": "Envío gratis",
     "ref": "Motul C3 Chain Lube Off Road, 400 ml",
-    "calidad": "Marca de primera; el «Off Road» aguanta barro y polvo, como el de tu pueblo."
+    "calidad": "Marca de primera; el «Off Road» aguanta barro y polvo, como el de tu pueblo.",
+    "llega": "lun 14 o mar 15-dic"
    },
    "alt": {
     "t": "Más barato, marca menos conocida: Rehoboth 450 ml para o-ring",
     "u": "https://www.mercadolibre.com.co/up/MCOU3783509884",
-    "p": 29900
+    "p": 29900,
+    "llega": "mar 15 o mié 16-dic"
    }
   },
   {
@@ -143,7 +174,8 @@
     "ventas": "+100",
     "envio": "Envío gratis",
     "ref": "Mercury, 500 ml",
-    "calidad": "Calificación 5,0 y más de 100 vendidos."
+    "calidad": "Calificación 5,0 y más de 100 vendidos.",
+    "llega": "lun 14-dic"
    }
   },
   {
@@ -162,7 +194,8 @@
     "ventas": "+5 mil",
     "envio": "Envío gratis",
     "ref": "ALARM LK-603, acero inoxidable, 110 dB, pilas 6 x LR44",
-    "calidad": "El más vendido de su tipo (más de 5.000)."
+    "calidad": "El más vendido de su tipo (más de 5.000).",
+    "llega": "lun 14 o mar 15-dic"
    }
   },
   {
@@ -181,7 +214,8 @@
     "calif": "5.0",
     "ventas": "+50",
     "ref": "Cuchilla mini, de 10, 15, 20 y 25 A",
-    "calidad": "Calificación 5,0. Usa solo los de 10 y 15 A."
+    "calidad": "Calificación 5,0. Usa solo los de 10 y 15 A.",
+    "llega": "dom 13-dic"
    }
   },
   {
@@ -201,7 +235,8 @@
     "ventas": "+25",
     "envio": "Llega gratis mañana",
     "ref": "280 terminales aislados para prensar",
-    "calidad": "Calificación 5,0 y 25% de descuento. Necesitas ponchadora."
+    "calidad": "Calificación 5,0 y 25% de descuento. Necesitas ponchadora.",
+    "llega": "sáb 12-dic"
    }
   },
   {
@@ -221,12 +256,14 @@
     "calif": "5.0",
     "envio": "Envío gratis",
     "ref": "YTX5L-BS, 12 V, 5 Ah, AGM sellada, positivo a la derecha, 11,2 × 6,8 × 10,8 cm, 1 kg",
-    "calidad": "Sellada (no se riega) y con un año de garantía. Sale $81.535 menos que la Hibari de litio."
+    "calidad": "Sellada (no se riega) y con un año de garantía. Sale $81.535 menos que la Hibari de litio.",
+    "llega": "lun 14-dic"
    },
    "alt": {
     "t": "Otra opción: Invicta de gel anunciada para XR 125/150",
     "u": "https://www.mercadolibre.com.co/up/MCOU5020678797",
-    "p": 130000
+    "p": 130000,
+    "llega": "el anuncio no muestra fecha: pregunta antes"
    }
   },
   {
@@ -246,7 +283,8 @@
     "ventas": "+500",
     "envio": "Envío gratis",
     "ref": "Diago, con copas de 16, 18 y 21 mm",
-    "calidad": "Marca Diago, la más vendida de su tipo."
+    "calidad": "Marca Diago, la más vendida de su tipo.",
+    "llega": "dom 13-dic"
    }
   },
   {
@@ -262,7 +300,26 @@
     "t": "Filtro De Gasolina Universal Transparente Para Moto Aluminio",
     "u": "https://www.mercadolibre.com.co/up/MCOU5127915470",
     "ref": "Universal, transparente",
-    "calidad": "Sin calificaciones todavía: es el único a buen precio que no es internacional."
+    "calidad": "Sin calificaciones todavía: es el único a buen precio que no es internacional.",
+    "llega": "jue 17 o vie 18-dic (queda 1)"
+   }
+  },
+  {
+   "id": "abrazaderas",
+   "r": "Abrazaderas pequeñas para la manguera de gasolina",
+   "pieza": "tanque",
+   "prio": "si",
+   "porque": "Una en cada punta de la manguera y del filtro de gasolina: necesitas 4 y vienen 10. Cierran de 9,5 a 15,9 mm por fuera. El manual no da el grosor de tu manguera: mídela con una regla al llegar. Si mide menos de 9,5 mm, estas no aprietan y compras de resorte en el pueblo.",
+   "ml": {
+    "p": 13205,
+    "antes": 13900,
+    "t": "10 Mini-abrazaderas Reforzadas Acero Inoxidable 3/8 A 5/8",
+    "u": "https://www.mercadolibre.com.co/up/MCOU2613975684",
+    "vend": "Ferreco",
+    "envio": "Envío con costo: míralo antes de pagar",
+    "llega": "entre mar 15 y vie 18-dic",
+    "ref": "Fiero 44230, sin fin, 3/8 a 5/8 de pulgada (9,5 a 15,9 mm)",
+    "calidad": "Acero inoxidable, de las reforzadas. Vendedor de ferretería en Colombia."
    }
   },
   {
@@ -280,12 +337,14 @@
     "calif": "4.9",
     "ventas": "+50",
     "ref": "Silicona dieléctrica sintética",
-    "calidad": "Calificación 4,9."
+    "calidad": "Calificación 4,9.",
+    "llega": "lun 14 o mar 15-dic"
    },
    "alt": {
     "t": "Un poco más barata: grasa dieléctrica protector de conexiones (4,6, +100 vendidos)",
     "u": "https://www.mercadolibre.com.co/up/MCOU2427876477",
-    "p": 40000
+    "p": 40000,
+    "llega": "lun 14 o mar 15-dic"
    }
   },
   {
@@ -313,7 +372,8 @@
     "calif": "4.7",
     "ventas": "+100",
     "ref": "12 V, ajustable de 50 a 200 parpadeos por minuto",
-    "calidad": "El que tenías guardado gana: ajustable, 4,7 con más de 100 vendidos y 30 días de garantía. El otro (PITienda, $9.990) no tiene calificaciones ni datos y dice «Sin garantía»."
+    "calidad": "El que tenías guardado gana: ajustable, 4,7 con más de 100 vendidos y 30 días de garantía. El otro (PITienda, $9.990) no tiene calificaciones ni datos y dice «Sin garantía».",
+    "llega": "lun 14 o mar 15-dic"
    }
   },
   {
@@ -334,7 +394,8 @@
     "ventas": "+5",
     "envio": "Envío gratis",
     "ref": "SinoTrack ST-901L, red 4G, sin SIM",
-    "calidad": "Su ficha dice red 4G. Ojo con el Coban de $229.900: el título dice 4G pero su ficha dice GSM/GPRS, que es 2G."
+    "calidad": "Su ficha dice red 4G. Ojo con el Coban de $229.900: el título dice 4G pero su ficha dice GSM/GPRS, que es 2G.",
+    "llega": "entre lun 14 y jue 17-dic"
    }
   },
   {
