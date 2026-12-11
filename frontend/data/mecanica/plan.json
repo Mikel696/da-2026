@@ -299,6 +299,10 @@
    "por": "Va con la batería desconectada (manual de taller). Que mire primero que el enchufe sea igual al del tuyo, de 4 pines, y que elija el ajuste del avance con la moto caliente y mirando la bujía. Guarda el CDI viejo como repuesto."
   },
   {
+   "t": "Instalar el stop LED con direccionales y las direccionales delanteras",
+   "por": "Hay que empalmar los cables del stop (posición, freno, 2 direccionales y tierra), ajustarlo al guardabarros y cambiar el relé por el flasher LED. Puedes ayudarle con tu ponchadora y tus terminales."
+  },
+  {
    "t": "Holgura de válvulas",
    "por": "Hay que abrir las tapas de la culata y medir con láminas en el punto exacto del motor (pág. 3-6)."
   },
@@ -319,7 +323,7 @@
   "Hola. Mi moto es una Honda XR 125 L 2014 de arranque eléctrico, con kit de 190 cc y culata modificada, CDI genérico y escape doble. Tiene 31.286 km.",
   "Le pasa: no desarrolla todas las velocidades y se queda al acelerar; bota fuego por los mofles al soltar el acelerador y al cambiar.",
   "Yo ya hice: bujía nueva NGK CPR8EA-9 (te mando foto del color de la vieja), filtro de aire nuevo, cadena limpia y tensada, juegos del acelerador, el embrague y el freno, fusibles, conectores y batería. Te dejo montado (o listo para montar) un carburador PZ26 de 26 mm con su kit de chiclés.",
-  "Te pido: 1) carburar el PZ26 para el kit 190 con el filtro original puesto y la moto caliente (de fábrica traía #98 de alta y #38 de baja); 2) instalar el CDI racing Zamosa que te llevo (mi moto es DC-CDI de 4 pines) y ajustarle el avance; 3) holgura de válvulas (Honda: admisión 0,08 y escape 0,12 mm, o la del kit si es otra); 4) si sigue el fuego al soltar, revisar la baja y el sistema PAIR.",
+  "Te pido: 1) carburar el PZ26 para el kit 190 con el filtro original puesto y la moto caliente (de fábrica traía #98 de alta y #38 de baja); 2) instalar el stop LED con direccionales, las direccionales delanteras LED y el flasher que te llevo; 3) instalar el CDI racing Zamosa que te llevo (mi moto es DC-CDI de 4 pines) y ajustarle el avance; 4) holgura de válvulas (Honda: admisión 0,08 y escape 0,12 mm, o la del kit si es otra); 5) si sigue el fuego al soltar, revisar la baja y el sistema PAIR.",
   "También te pido el antirrobo: un interruptor escondido que deje la moto sin chispa. Que el corte funcione solo con la moto quieta.",
   "Cuando termines, cuéntame qué chiclés le quedaron, el color de la bujía y en qué ajuste dejaste el CDI. Y dime cuánto cobras antes de empezar."
  ],

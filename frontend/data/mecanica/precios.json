@@ -290,11 +290,53 @@
    }
   },
   {
+   "id": "stop",
+   "r": "Stop LED con direccionales integradas",
+   "pieza": "stop",
+   "prio": "si",
+   "porque": "Lo pediste: el que tienes es adaptado y quieres uno que se vea muy bien. Este es tipo enduro, va con el porta placa y trae las direccionales de atrás en la misma pieza, así que las traseras viejas salen.",
+   "mm": null,
+   "th": null,
+   "ml": {
+    "p": 114000,
+    "antes": 120000,
+    "t": "Stop Moto Led Universal Enduro Direccionales Integrado",
+    "u": "https://www.mercadolibre.com.co/up/MCOU3927343592",
+    "vend": "IPBK Motors (MercadoLíder, +500 ventas)",
+    "envio": "Envío gratis",
+    "llega": "sáb 12-dic",
+    "ref": "Universal para enduro, LED, lente roja, con cableado listo para conectar",
+    "calidad": "Sin calificaciones todavía; garantía de 30 días. Es universal: el mecánico lo ajusta a tu guardabarros."
+   }
+  },
+  {
+   "id": "direccionales",
+   "r": "Direccionales delanteras LED (par)",
+   "pieza": "direccionales",
+   "prio": "si",
+   "porque": "Las que tienes son de mala calidad y sin diseño. Estas son de Honda XRE 300, de doble propósito como tu XR, y combinan con el stop. Las de atrás vienen en el stop.",
+   "mm": null,
+   "th": null,
+   "ml": {
+    "p": 60000,
+    "antes": 85715,
+    "t": "Direccionales Led Honda Xre 300 Par Deportivas",
+    "u": "https://www.mercadolibre.com.co/up/MCOU2418134472",
+    "vend": "Motoracer Virtual (MercadoLíder)",
+    "calif": "4,7",
+    "ventas": "+50",
+    "envio": "Envío gratis (FULL)",
+    "llega": "sáb 12-dic",
+    "ref": "Kan Parts, LED, el par",
+    "calidad": "4,7 de 5 con más de 50 vendidas. Lleva una direccional vieja: si el tornillo no es igual, el mecánico las adapta."
+   }
+  },
+  {
    "id": "flasher",
    "r": "Flasher (relé de direccionales) para LED",
    "pieza": "rele-direccionales",
-   "prio": "cond",
-   "porque": "Solo si tus direccionales son LED y parpadean muy rápido o no parpadean. Mira que el tuyo tenga 2 patas.",
+   "prio": "si",
+   "porque": "Ahora sí hace falta: con el stop y las direccionales LED, el relé de fábrica parpadea muy rápido o no parpadea. Mira que el tuyo tenga 2 patas.",
    "mm": {
     "p": 13800,
     "t": "Flasher 6V/12V Nacional (no dice LED)",
