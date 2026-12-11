@@ -72,7 +72,7 @@
      "general": true
     }
    ],
-   "en_tu_moto": "Se pegó por estar meses sin prender. Tu kit es de 190 cc y no sabemos qué carburador ni qué chiclés tiene hoy: el número viene grabado en cada chiclé, anótalo cuando lo destapen.",
+   "en_tu_moto": "El que tiene hoy lo puso un mecánico del pueblo: en tus fotos se lee «PD» en el cuerpo, la familia del de fábrica de 20 mm. Cuando compraste la moto andaba bien, quizá con otro carburador. Lo vas a cambiar por un PZ27 KELKONG de 27 mm.",
    "fabrica": [
     {
      "dato": "Tipo",
@@ -109,7 +109,16 @@
      "valor": null
     }
    ],
-   "seguridad": "Gasolina: trabaja con el motor frío, en un lugar ventilado, lejos de chispas y sin fumar. Cierra la llave de gasolina antes de destapar el carburador."
+   "seguridad": "Gasolina: trabaja con el motor frío, en un lugar ventilado, lejos de chispas y sin fumar. Cierra la llave de gasolina antes de destapar el carburador.",
+   "rel": [
+    "toma",
+    "filtro-aire",
+    "acelerador",
+    "bujia",
+    "escape",
+    "culata",
+    "llave-gasolina"
+   ]
   },
   "cilindro": {
    "nombre": "Cilindro (con tu kit de 190)",
@@ -175,6 +184,12 @@
      "dato": "Medida de tu kit",
      "valor": null
     }
+   ],
+   "rel": [
+    "culata",
+    "carter",
+    "carburador",
+    "escape"
    ]
   },
   "escape": {
@@ -210,10 +225,15 @@
      "valor": null
     }
    ],
-   "seguridad": "Los mofles queman: deja que se enfríen antes de tocarlos o de trabajar cerca, y no dejes trapos ni plásticos pegados a ellos."
+   "seguridad": "Los mofles queman: deja que se enfríen antes de tocarlos o de trabajar cerca, y no dejes trapos ni plásticos pegados a ellos.",
+   "rel": [
+    "culata",
+    "carburador",
+    "cilindro"
+   ]
   },
   "tablero": {
-   "nombre": "Tablero y tacómetro",
+   "nombre": "Tablero",
    "sistema": "electrico",
    "que": "Los relojes del manubrio. El tacómetro cuenta las vueltas por minuto del motor (rpm).",
    "analogia": "El velocímetro te dice qué tan rápido va la moto; el tacómetro, qué tan rápido gira el motor. Es como saber si vas rápido porque pedaleas fuerte o porque vas en bajada.",
@@ -237,7 +257,7 @@
     }
    ],
    "modificar": [],
-   "en_tu_moto": "El que tienes enciende pero no marca nada. Como la XR de fábrica no traía tacómetro, el tuyo se lo instalaron después: hay que ver de dónde toma la señal.",
+   "en_tu_moto": "En tu foto del 10-dic-2026 hay un velocímetro de aguja de 0 a 160 km/h con odómetro (31.286 km) y una pantallita digital que muestra «8» con todos los segmentos prendidos: enciende pero no marca, como dijiste.",
    "fabrica": [
     {
      "dato": "Trae tacómetro de fábrica",
@@ -245,6 +265,11 @@
      "fuente": "propietario",
      "pag": "sección de instrumentos"
     }
+   ],
+   "rel": [
+    "chapa",
+    "farola",
+    "manubrio"
    ]
   },
   "cadena": {
@@ -282,7 +307,7 @@
      "general": true
     }
    ],
-   "en_tu_moto": "Revisa la holgura con la moto en la pata: empuja la cadena hacia arriba en la mitad de su recorrido de abajo.",
+   "en_tu_moto": "En tus fotos se ve seca y con óxido: límpiala, lubrícala y mide la holgura (Honda: 20 a 30 mm, pág. 3-9).",
    "fabrica": [
     {
      "dato": "Cadena",
@@ -303,7 +328,12 @@
      "pag": "pág. 1-4"
     }
    ],
-   "seguridad": "Nunca acerques las manos a la cadena con el motor prendido. Una cadena muy floja se puede salir y trabar la rueda de atrás."
+   "seguridad": "Nunca acerques las manos a la cadena con el motor prendido. Una cadena muy floja se puede salir y trabar la rueda de atrás.",
+   "rel": [
+    "corona",
+    "tijera",
+    "rueda-trasera"
+   ]
   },
   "freno-delantero": {
    "nombre": "Freno delantero",
@@ -340,7 +370,7 @@
     }
    ],
    "modificar": [],
-   "en_tu_moto": "Tu rueda es de supermoto: confirma que el disco y la pinza que tiene sean los que corresponden a ese rin.",
+   "en_tu_moto": "Adelante es de disco y atrás de tambor (tus fotos).",
    "fabrica": [
     {
      "dato": "Tipo",
@@ -352,6 +382,12 @@
      "dato": "Diámetro del disco",
      "valor": null
     }
+   ],
+   "rel": [
+    "rueda-delantera",
+    "horquilla",
+    "manubrio",
+    "stop"
    ]
   },
   "culata": {
@@ -402,6 +438,12 @@
      "dato": "Qué se le modificó",
      "valor": null
     }
+   ],
+   "rel": [
+    "cilindro",
+    "bujia",
+    "escape",
+    "toma"
    ]
   },
   "carter": {
@@ -454,6 +496,13 @@
      "fuente": "taller",
      "pag": "pág. 1-4"
     }
+   ],
+   "rel": [
+    "cilindro",
+    "tapa-embrague",
+    "palanca-cambios",
+    "estator",
+    "motor-arranque"
    ]
   },
   "amortiguador": {
@@ -479,6 +528,10 @@
      "fuente": "taller",
      "pag": "pág. 1-4"
     }
+   ],
+   "rel": [
+    "tijera",
+    "chasis"
    ]
   },
   "chasis": {
@@ -510,6 +563,11 @@
      "fuente": "taller",
      "pag": "pág. 1-3"
     }
+   ],
+   "rel": [
+    "horquilla",
+    "tijera",
+    "tanque"
    ]
   },
   "rueda-trasera": {
@@ -548,7 +606,13 @@
      "pag": "pág. 1-4"
     }
    ],
-   "seguridad": "Atrás frena un tambor (al otro lado): si el pedal baja mucho o la moto no frena atrás, ajústalo antes de rodar."
+   "seguridad": "Atrás frena un tambor (al otro lado): si el pedal baja mucho o la moto no frena atrás, ajústalo antes de rodar.",
+   "rel": [
+    "freno-trasero",
+    "corona",
+    "cadena",
+    "tijera"
+   ]
   },
   "rueda-delantera": {
    "nombre": "Rueda delantera",
@@ -592,6 +656,11 @@
      "dato": "Tu llanta",
      "valor": null
     }
+   ],
+   "rel": [
+    "freno-delantero",
+    "horquilla",
+    "guardabarro-delantero"
    ]
   },
   "corona": {
@@ -622,6 +691,10 @@
      "fuente": "taller",
      "pag": "pág. 1-4"
     }
+   ],
+   "rel": [
+    "cadena",
+    "rueda-trasera"
    ]
   },
   "tijera": {
@@ -645,7 +718,13 @@
    "mejorar": [],
    "modificar": [],
    "en_tu_moto": "",
-   "fabrica": []
+   "fabrica": [],
+   "rel": [
+    "amortiguador",
+    "rueda-trasera",
+    "cadena",
+    "chasis"
+   ]
   },
   "horquilla": {
    "nombre": "Barras invertidas (suspensión delantera)",
@@ -689,6 +768,11 @@
      "dato": "Las tuyas (marca y medida)",
      "valor": null
     }
+   ],
+   "rel": [
+    "rueda-delantera",
+    "chasis",
+    "manubrio"
    ]
   },
   "guardabarro-delantero": {
@@ -702,7 +786,10 @@
    "mejorar": [],
    "modificar": [],
    "en_tu_moto": "Es alto, como el de las XR, aunque el rin sea de supermoto.",
-   "fabrica": []
+   "fabrica": [],
+   "rel": [
+    "rueda-delantera"
+   ]
   },
   "tapa-lateral": {
    "nombre": "Tapa lateral",
@@ -722,6 +809,11 @@
      "fuente": "taller",
      "pag": "págs. 5-7, 17-5 y 1-21"
     }
+   ],
+   "rel": [
+    "sillin",
+    "bateria",
+    "filtro-aire"
    ]
   },
   "guardabarro-trasero": {
@@ -740,7 +832,12 @@
    ],
    "modificar": [],
    "en_tu_moto": "",
-   "fabrica": []
+   "fabrica": [],
+   "rel": [
+    "stop",
+    "placa",
+    "direccionales"
+   ]
   },
   "sillin": {
    "nombre": "Sillín",
@@ -764,6 +861,11 @@
      "fuente": "taller",
      "pag": "pág. 1-3"
     }
+   ],
+   "rel": [
+    "tanque",
+    "tapa-lateral",
+    "guardabarro-trasero"
    ]
   },
   "tanque": {
@@ -800,7 +902,12 @@
      "pag": "pág. 1-4"
     }
    ],
-   "seguridad": "Gasolina: trabaja con el motor frío, en un lugar ventilado, lejos de chispas y sin fumar. Cierra la llave de gasolina antes de destapar el carburador."
+   "seguridad": "Gasolina: trabaja con el motor frío, en un lugar ventilado, lejos de chispas y sin fumar. Cierra la llave de gasolina antes de destapar el carburador.",
+   "rel": [
+    "llave-gasolina",
+    "carburador",
+    "sillin"
+   ]
   },
   "farola": {
    "nombre": "Farola (luz delantera)",
@@ -823,7 +930,12 @@
    ],
    "modificar": [],
    "en_tu_moto": "",
-   "fabrica": []
+   "fabrica": [],
+   "rel": [
+    "comando",
+    "tablero",
+    "bateria"
+   ]
   },
   "manubrio": {
    "nombre": "Manubrio, puños y espejo",
@@ -846,7 +958,14 @@
    "mejorar": [],
    "modificar": [],
    "en_tu_moto": "Puños rojos y espejos negros.",
-   "fabrica": []
+   "fabrica": [],
+   "rel": [
+    "acelerador",
+    "embrague",
+    "freno-delantero",
+    "comando",
+    "chapa"
+   ]
   },
   "palanca-cambios": {
    "nombre": "Palanca de cambios",
@@ -871,6 +990,11 @@
      "fuente": "taller",
      "pag": "pág. 1-4"
     }
+   ],
+   "rel": [
+    "carter",
+    "embrague",
+    "estribo"
    ]
   },
   "estribo": {
@@ -883,7 +1007,11 @@
    "mejorar": [],
    "modificar": [],
    "en_tu_moto": "",
-   "fabrica": []
+   "fabrica": [],
+   "rel": [
+    "palanca-cambios",
+    "chasis"
+   ]
   },
   "pata": {
    "nombre": "Pata lateral",
@@ -900,7 +1028,10 @@
    "mejorar": [],
    "modificar": [],
    "en_tu_moto": "",
-   "fabrica": []
+   "fabrica": [],
+   "rel": [
+    "chasis"
+   ]
   },
   "stop": {
    "nombre": "Stop (luz trasera)",
@@ -924,7 +1055,14 @@
    ],
    "modificar": [],
    "en_tu_moto": "Le adaptaste uno, pero quieres uno que se vea muy bien.",
-   "fabrica": []
+   "fabrica": [],
+   "rel": [
+    "direccionales",
+    "placa",
+    "freno-trasero",
+    "freno-delantero",
+    "bateria"
+   ]
   },
   "direccionales": {
    "nombre": "Direccionales",
@@ -947,7 +1085,12 @@
    ],
    "modificar": [],
    "en_tu_moto": "Las que tienes son de mala calidad y sin diseño.",
-   "fabrica": []
+   "fabrica": [],
+   "rel": [
+    "rele-direccionales",
+    "comando",
+    "stop"
+   ]
   },
   "placa": {
    "nombre": "Porta placa",
@@ -959,7 +1102,11 @@
    "mejorar": [],
    "modificar": [],
    "en_tu_moto": "",
-   "fabrica": []
+   "fabrica": [],
+   "rel": [
+    "stop",
+    "guardabarro-trasero"
+   ]
   },
   "cdi": {
    "nombre": "CDI (módulo de encendido)",
@@ -1026,6 +1173,13 @@
      "fuente": "taller",
      "pag": "págs. 1-20 y 1-21"
     }
+   ],
+   "rel": [
+    "bobina",
+    "bujia",
+    "estator",
+    "bateria",
+    "filtro-aire"
    ]
   },
   "bateria": {
@@ -1087,6 +1241,13 @@
      "fuente": "taller",
      "pag": "pág. 17-5"
     }
+   ],
+   "rel": [
+    "regulador",
+    "fusible",
+    "rele-arranque",
+    "motor-arranque",
+    "chapa"
    ]
   },
   "fusible": {
@@ -1124,6 +1285,10 @@
      "fuente": "taller",
      "pag": "pág. 1-21"
     }
+   ],
+   "rel": [
+    "bateria",
+    "chapa"
    ]
   },
   "rele-arranque": {
@@ -1155,6 +1320,10 @@
      "fuente": "taller",
      "pag": "pág. 5-7"
     }
+   ],
+   "rel": [
+    "bateria",
+    "motor-arranque"
    ]
   },
   "bobina": {
@@ -1200,6 +1369,10 @@
      "fuente": "taller",
      "pag": "pág. 4-6"
     }
+   ],
+   "rel": [
+    "cdi",
+    "bujia"
    ]
   },
   "regulador": {
@@ -1236,6 +1409,10 @@
      "fuente": "taller",
      "pag": "pág. 17-7"
     }
+   ],
+   "rel": [
+    "estator",
+    "bateria"
    ]
   },
   "rele-direccionales": {
@@ -1271,6 +1448,10 @@
      "fuente": "taller",
      "pag": "pág. 18-11"
     }
+   ],
+   "rel": [
+    "direccionales",
+    "comando"
    ]
   },
   "pito": {
@@ -1297,6 +1478,10 @@
      "fuente": "taller",
      "pag": "pág. 1-20"
     }
+   ],
+   "rel": [
+    "comando",
+    "bateria"
    ]
   },
   "estator": {
@@ -1339,6 +1524,11 @@
      "fuente": "taller",
      "pag": "pág. 4-6"
     }
+   ],
+   "rel": [
+    "regulador",
+    "cdi",
+    "bateria"
    ]
   },
   "bujia": {
@@ -1401,6 +1591,11 @@
      "fuente": "propietario",
      "pag": "pág. 127"
     }
+   ],
+   "rel": [
+    "bobina",
+    "carburador",
+    "culata"
    ]
   },
   "comando": {
@@ -1425,7 +1620,13 @@
    "modificar": [],
    "pendiente": "En investigación: el mejor comando que se le pueda adaptar.",
    "en_tu_moto": "Está en muy malas condiciones (lo contaste tú).",
-   "fabrica": []
+   "fabrica": [],
+   "rel": [
+    "direccionales",
+    "farola",
+    "pito",
+    "manubrio"
+   ]
   },
   "filtro-aire": {
    "nombre": "Filtro de aire",
@@ -1469,6 +1670,311 @@
      "fuente": "taller",
      "pag": "pág. 3-4"
     }
+   ],
+   "rel": [
+    "carburador",
+    "cdi",
+    "tapa-lateral"
+   ]
+  },
+  "acelerador": {
+   "nombre": "Acelerador (puño y cable)",
+   "sistema": "combustible",
+   "que": "El puño derecho que giras para acelerar y el cable que lo une al carburador.",
+   "analogia": "Es como el grifo de la ducha: el puño es la perilla y el cable es la varilla que abre la llave.",
+   "sirve": "Al girar el puño, el cable tira del pistón del carburador y entra más mezcla al motor. Un resorte lo devuelve cuando sueltas.",
+   "falla": [
+    {
+     "t": "No vuelve solo o se siente duro: Honda pide lubricar el cable y la caja del puño y, si sigue igual, cambiar el cable.",
+     "fuente": "taller",
+     "pag": "3-3"
+    },
+    {
+     "t": "Si el puño o el cable no abren completo, el carburador nunca llega a fondo y la moto no da todo.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Juego libre del puño: de 2 a 6 mm, medido en la pestaña del puño.",
+     "fuente": "taller",
+     "pag": "1-5"
+    },
+    {
+     "t": "Con el motor en mínimo, gira el manubrio a los dos lados: si sube el mínimo, el cable está mal pasado o tenso.",
+     "fuente": "taller",
+     "pag": "3-3"
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Combo de puño con cable de cuerpo de aluminio: más firme que el de plástico.",
+     "general": true
+    }
+   ],
+   "modificar": [
+    {
+     "t": "Un acelerador «rápido» de 1/4 de vuelta abre todo con poco giro: en calle cuesta dosificarlo.",
+     "general": true
+    }
+   ],
+   "en_tu_moto": "Puño rojo de otra marca (se ve en tus fotos). Vas a cambiarlo por el combo de puño y cable.",
+   "fabrica": [
+    {
+     "dato": "Juego libre del puño",
+     "valor": "2 a 6 mm",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    }
+   ],
+   "oculta": false,
+   "rel": [
+    "carburador",
+    "manubrio"
+   ]
+  },
+  "embrague": {
+   "nombre": "Embrague (manigueta y cable)",
+   "sistema": "transmision",
+   "que": "La manigueta izquierda del manubrio y el cable que suelta el motor de la caja para cambiar.",
+   "analogia": "Es como pisar el clutch de un carro: separa el motor de las ruedas un momento.",
+   "sirve": "Al apretar la manigueta, el cable abre los discos del embrague dentro de la tapa derecha del motor.",
+   "falla": [
+    {
+     "t": "Patina (sube el motor pero la moto no avanza igual): poco juego libre o discos gastados.",
+     "general": true
+    },
+    {
+     "t": "Cuesta meter cambios o la moto se arrastra en neutro: demasiado juego libre.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Juego libre en la punta de la manigueta: 10 a 20 mm.",
+     "fuente": "taller",
+     "pag": "3-13"
+    }
+   ],
+   "mejorar": [
+    {
+     "t": "Cable nuevo lubricado si está duro.",
+     "general": true
+    }
+   ],
+   "modificar": [],
+   "en_tu_moto": "La manigueta está en el lado izquierdo; el cable baja a la tapa derecha del motor (tus fotos).",
+   "fabrica": [
+    {
+     "dato": "Juego libre de la manigueta",
+     "valor": "10 a 20 mm",
+     "fuente": "taller",
+     "pag": "pág. 3-13"
+    }
+   ],
+   "oculta": false,
+   "rel": [
+    "tapa-embrague",
+    "manubrio",
+    "palanca-cambios"
+   ]
+  },
+  "freno-trasero": {
+   "nombre": "Freno trasero (tambor y pedal)",
+   "sistema": "frenos",
+   "que": "El freno de la rueda de atrás: es de tambor y se acciona con el pedal derecho.",
+   "analogia": "Como frenar una rueda apretándola por dentro con dos zapatas.",
+   "sirve": "El pedal tira de una varilla que abre las bandas dentro del tambor y frenan la rueda.",
+   "falla": [
+    {
+     "t": "Pedal muy largo o frena poco: bandas gastadas o falta ajuste.",
+     "fuente": "taller",
+     "pag": "3-14"
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Juego libre del pedal: 15 a 25 mm, ajustando la tuerca de la varilla.",
+     "fuente": "taller",
+     "pag": "3-14"
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Atrás es de tambor y adelante de disco (tus fotos).",
+   "fabrica": [
+    {
+     "dato": "Juego libre del pedal",
+     "valor": "15 a 25 mm",
+     "fuente": "taller",
+     "pag": "pág. 3-14"
+    }
+   ],
+   "seguridad": "Después de ajustar, gira la rueda: no debe quedar frenada.",
+   "oculta": false,
+   "rel": [
+    "rueda-trasera",
+    "stop"
+   ]
+  },
+  "pedal-arranque": {
+   "nombre": "Pedal de arranque",
+   "sistema": "motor",
+   "que": "La palanca del lado derecho para prender la moto con el pie.",
+   "analogia": "Es la manivela de respaldo si la batería no alcanza.",
+   "sirve": "Al bajarla con fuerza hace girar el motor para que prenda. Tu versión trae arranque eléctrico y además pedal.",
+   "falla": [
+    {
+     "t": "Si resbala sin mover el motor, el mecanismo interno está gastado.",
+     "general": true
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "La tienes: se ve cromada en tus fotos del lado derecho.",
+   "fabrica": [
+    {
+     "dato": "Arranque",
+     "valor": "Eléctrico y de pedal (XR125LEK)",
+     "fuente": "taller",
+     "pag": "pág. 1-5"
+    }
+   ],
+   "oculta": false,
+   "rel": [
+    "tapa-embrague",
+    "carter"
+   ]
+  },
+  "tapa-embrague": {
+   "nombre": "Tapa derecha del motor",
+   "sistema": "motor",
+   "que": "La tapa de aluminio grande del lado derecho, con «HONDA». Adentro va el embrague.",
+   "analogia": "Es la puerta del cuarto de máquinas del lado derecho.",
+   "sirve": "Protege el embrague. Por ella entran el cable del embrague y el eje del pedal de arranque.",
+   "falla": [
+    {
+     "t": "Goteo de aceite por el borde: empaque gastado.",
+     "general": true
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Si la pintas de negro, tapa bien el tapón del aceite y la entrada del cable.",
+     "general": true
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Plateada y gastada (tus fotos). Va de negro con el resto del motor.",
+   "fabrica": [],
+   "oculta": false,
+   "rel": [
+    "embrague",
+    "pedal-arranque",
+    "carter"
+   ]
+  },
+  "motor-arranque": {
+   "nombre": "Motor de arranque",
+   "sistema": "electrico",
+   "que": "El motorcito eléctrico que hace girar el motor cuando oprimes el botón de arranque.",
+   "analogia": "Es el «empujón» eléctrico que reemplaza la patada.",
+   "sirve": "Recibe la corriente de la batería por el relé de arranque y hace girar el cigüeñal.",
+   "falla": [
+    {
+     "t": "Si suena «clic» y no gira, primero revisa la batería y el relé de arranque.",
+     "fuente": "taller",
+     "pag": "cap. 5"
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Se ve cromado al frente, debajo del cilindro (tus fotos).",
+   "fabrica": [],
+   "oculta": false,
+   "rel": [
+    "rele-arranque",
+    "bateria",
+    "carter"
+   ]
+  },
+  "toma": {
+   "nombre": "Toma del carburador (manifold)",
+   "sistema": "combustible",
+   "que": "El tubo corto que une el carburador con la culata.",
+   "analogia": "Es la manguera que conecta el grifo con la ducha.",
+   "sirve": "Lleva la mezcla del carburador al motor sin dejar entrar aire de afuera.",
+   "falla": [
+    {
+     "t": "Si está rajada o floja entra aire: mezcla pobre, mínimo inestable y más fuego al soltar. Honda pide revisar el aislante.",
+     "fuente": "taller",
+     "pag": "3-5"
+    }
+   ],
+   "arreglar": [
+    {
+     "t": "Que el carburador nuevo y la toma tengan la misma medida de boca y de tornillos (el PZ27: 27 mm y 48 mm entre espárragos, según los anuncios).",
+     "general": true
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "La toma PZ27 de Amazon no envía a Colombia: se consigue en almacén. Lleva las medidas de tu culata y del PZ27.",
+   "fabrica": [],
+   "oculta": false,
+   "rel": [
+    "carburador",
+    "culata"
+   ]
+  },
+  "chapa": {
+   "nombre": "Chapa de encendido",
+   "sistema": "electrico",
+   "que": "Donde metes la llave para prender la moto.",
+   "analogia": "Es el interruptor general de la casa.",
+   "sirve": "Deja pasar la corriente de la batería al resto de la moto.",
+   "falla": [
+    {
+     "t": "Si al mover la llave se apaga la moto, la chapa tiene falso contacto.",
+     "general": true
+    }
+   ],
+   "arreglar": [],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Va junto al tablero, en el centro del manubrio.",
+   "fabrica": [],
+   "oculta": false,
+   "rel": [
+    "bateria",
+    "fusible",
+    "tablero"
+   ]
+  },
+  "llave-gasolina": {
+   "nombre": "Llave de gasolina",
+   "sistema": "combustible",
+   "que": "La llave debajo del tanque que abre y cierra el paso de gasolina.",
+   "analogia": "La llave de paso del agua.",
+   "sirve": "Cerrada (OFF) no baja gasolina al carburador.",
+   "falla": [],
+   "arreglar": [
+    {
+     "t": "Ciérrala antes de desmontar el carburador.",
+     "general": true
+    }
+   ],
+   "mejorar": [],
+   "modificar": [],
+   "en_tu_moto": "Está debajo del tanque; en tu foto se lee «FUEL / OFF».",
+   "fabrica": [],
+   "oculta": false,
+   "rel": [
+    "tanque",
+    "carburador"
    ]
   }
  },
@@ -1487,7 +1993,11 @@
    "Stop adaptado",
    "Plásticos rojos con gráficas «Honda XR»"
   ],
-  "fuente": "Lo contó Miguel y se ve en sus fotos; la compró ya modificada en una tienda de motos."
+  "fuente": "Lo contó Miguel y se ve en sus fotos; la compró ya modificada en una tienda de motos.",
+  "km": {
+   "valor": "31.286 km",
+   "fuente": "Foto del tablero, 10-dic-2026"
+  }
  },
  "necesita": [
   {
@@ -1502,8 +2012,8 @@
   },
   {
    "pieza": "tablero",
-   "que": "Tacómetro",
-   "por_que": "Enciende pero no marca."
+   "que": "Tablero",
+   "por_que": "La pantallita digital enciende pero no marca."
   },
   {
    "pieza": "stop",
@@ -1526,7 +2036,7 @@
    "por_que": "En muy malas condiciones."
   },
   {
-   "pieza": "manubrio",
+   "pieza": "acelerador",
    "que": "Acelerador",
    "por_que": "Quieres lo mejor que se le pueda adaptar."
   },
@@ -1540,10 +2050,10 @@
   "sintoma": "No desarrolla todas las velocidades y se queda al acelerar. Suena duro y bota fuego por los dos mofles al soltar el acelerador y al cambiar de marcha.",
   "comprobado": [
    "La compraste ya modificada (kit de 190 cc y culata modificada) y al principio rendía muy bien.",
-   "Estuvo varios meses sin prender y el carburador se pegó.",
+   "Estuvo varios meses sin prender y el carburador se pegó; un mecánico del pueblo le puso el que tiene hoy, tipo PD (se lee en tus fotos), de la familia del de fábrica de 20 mm.",
    "El CDI original se dañó y tiene uno genérico.",
    "El fuego sale al soltar el acelerador y al cambiar de marcha, no al acelerar.",
-   "El tacómetro no marca, así que hoy no se puede ver a cuántas revoluciones se corta."
+   "La pantallita digital del tablero enciende pero no marca (muestra «8»): hoy no hay cómo ver a cuántas revoluciones se corta."
   ],
   "pista": "Son dos cosas distintas. El fuego al soltar el acelerador y al cambiar de marcha (al cambiar también sueltas el acelerador) es común en motos con escape modificado, como la tuya: Honda lo explica por mezcla pobre en baja (el circuito de ralentí), por la válvula de aire del escape (PAIR) o por el encendido, y no es por sí solo lo que le quita fuerza. Lo que sí hay que resolver es que no desarrolle y se quede: eso apunta al carburador que se pegó, a la carburación del kit 190 y al CDI genérico. Una forma de separarlas, que reportan usuarios en foros: si sube bien y se corta seco siempre a la misma altura, apunta al CDI; si se ahoga o pierde fuerza poco a poco, apunta a la mezcla.",
   "pista_fuente": "taller",

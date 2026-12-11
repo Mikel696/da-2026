@@ -1,0 +1,192 @@
+[
+ {
+  "id": "antirrobo",
+  "t": "Antirrobo: lo que de verdad sirve",
+  "piezas": [
+   "chapa",
+   "cdi",
+   "bateria",
+   "freno-delantero"
+  ],
+  "corto": "Tu moto no tiene nada. Lo mejor es por capas: un corte escondido, un GPS 4G con corte de motor y un candado de disco.",
+  "texto": "Cambiar la chapa sola sirve poco: se puentea soltando su conector (explicación general). Y un inmovilizador no impide que la suban a un carro: en Bogotá, llevarse el vehículo estacionado (el «halado») es la modalidad que más pesa en 2026, según cifras oficiales citadas por la prensa; del pueblo no hay cifra. Por eso van tres capas: 1) un interruptor escondido que deja la moto sin chispa o sin arranque (barato, lo instala el mecánico); 2) un GPS 4G con relé de corte, escondido bajo el sillín o el tanque, para saber dónde está y apagarla; 3) un candado de disco con alarma, o una guaya a algo fijo, para que no se la lleven a pulso. Ojo con la red: Tigo apagó 2G en 2022 y Claro y Movistar lo están reduciendo (CRC, 2025). El GPS tiene que ser 4G y en el pueblo tiene que haber señal 4G.",
+  "si": [
+   "GPS con servicio y monitoreo: Ituran (vía R5) publica $49.900 al mes o $480.000 al año, con bloqueo solo con la moto detenida y 12 meses de permanencia (página de R5 vista por buscador el 10-dic-2026; los precios cambian por campaña). Antes de pagar, pregunta si instalan y recuperan en tu pueblo. Lo mejor si no estás allá: alguien responde 24 horas.",
+   "GPS 4G propio con relé (tipo SinoTrack ST-901L 4G): sin mensualidad de empresa, pero pagas el plan de datos y el que reacciona eres tú. Prueba el corte en la casa antes de confiar en él.",
+   "Interruptor oculto: que el mecánico lo ponga donde solo tú sepas.",
+   "Candado de disco con alarma en el disco delantero, con su cordón recordatorio al manubrio."
+  ],
+  "no": [
+   "Cambiar solo la chapa por una «de seguridad» o una RFID: cuesta y se salta igual.",
+   "Un GPS 2G o 3G barato: 2G ya se apagó en Tigo y se está retirando en los demás; puede quedarse sin red.",
+   "Rastreadores tipo AirTag: dependen de que pase un iPhone cerca; en un pueblo pueden fallar (explicación general).",
+   "Un corte que apague el motor andando: es peligroso. Que corte solo detenida."
+  ],
+  "fuentes": [
+   {
+    "n": "R5 · GPS para motos (precios)",
+    "u": "https://www.grupor5.com/gps-motos"
+   },
+   {
+    "n": "Términos de la campaña Ituran 2026",
+    "u": "https://www.grupor5.com/terminos-y-condiciones/campanas/lanzamiento-ituran"
+   },
+   {
+    "n": "Tigo apagó su red 2G (El Heraldo, 2022)",
+    "u": "https://www.elheraldo.co/economia/2022/11/02/tigo-apago-su-red-2g-951331/"
+   },
+   {
+    "n": "El halado, modalidad que más pesa (Cambio, 2026)",
+    "u": "https://cambiocolombia.com/carro-parqueado-en-la-calle-es-el-escenario-del-halado-la-modalidad-detras-de-siete-de-cada-diez-hurtos-de-vehiculos-en-bogota/"
+   },
+   {
+    "n": "CRC: Claro y Movistar reducen sitios 2G (2025)",
+    "u": "https://www.crcom.gov.co/sites/default/files/normatividad/2025500959.pdf"
+   }
+  ]
+ },
+ {
+  "id": "carburador",
+  "t": "El carburador y el kit 190",
+  "piezas": [
+   "carburador",
+   "toma",
+   "filtro-aire"
+  ],
+  "corto": "Un motor más grande necesita más mezcla: con 190 cc, un carburador de 20 mm se queda corto.",
+  "texto": "El carburador de fábrica es de 20 mm de garganta (manual de taller, pág. 1-4). El kit de 190 cc traga más aire y gasolina por vuelta (explicación general). El PZ27 (27 mm) es el que se anuncia para motos de esta familia, como la XR150L (anuncios de Amazon vistos el 10-dic-2026).",
+  "si": [
+   "PZ27 con la caja del filtro original y carburado con la moto caliente.",
+   "Filtro de aire nuevo junto con el carburador."
+  ],
+  "no": [
+   "Montarlo y andar sin carburar: con los chiclés que trae puede quedar pobre.",
+   "Un carburador mucho más grande (28 a 30 mm) sin necesidad: pierde fuerza abajo (explicación general)."
+  ]
+ },
+ {
+  "id": "mezcla",
+  "t": "Chiclés y mezcla",
+  "piezas": [
+   "carburador",
+   "bujia"
+  ],
+  "corto": "Chiclé más grande = más gasolina. La bujía te dice cómo quedó.",
+  "texto": "El chiclé de alta manda de medio acelerador para arriba y el de baja en mínimo y al soltar. Mezcla pobre (poca gasolina) calienta el motor y da estallidos; rica (mucha) ahoga y ensucia la bujía (explicación general).",
+  "si": [
+   "Subir de a un número y probar.",
+   "Mirar la bujía después de andar: café claro es lo normal (explicación general)."
+  ],
+  "no": [
+   "Agrandar un chiclé con alambre o broca: queda irregular.",
+   "Juzgar la mezcla con el motor frío."
+  ]
+ },
+ {
+  "id": "fuego",
+  "t": "El fuego al soltar y al cambiar",
+  "piezas": [
+   "escape",
+   "carburador",
+   "toma"
+  ],
+  "corto": "Es común con escape libre; no es lo que le quita fuerza.",
+  "texto": "Honda atribuye las explosiones al frenar con motor a mezcla pobre en el circuito de baja, a la válvula PAIR o su manguera, o al encendido (manual de taller, pág. 6-3). Con un escape más abierto se oyen y se ven más (explicación general).",
+  "si": [
+   "Revisar que no entre aire por la toma ni por la unión del escape.",
+   "Ajustar la baja con el mecánico."
+  ],
+  "no": [
+   "Enriquecer todo el carburador solo para quitar el fuego: pierdes rendimiento arriba."
+  ]
+ },
+ {
+  "id": "cdi",
+  "t": "El CDI y el limitador",
+  "piezas": [
+   "cdi",
+   "bobina",
+   "bujia"
+  ],
+  "corto": "Tu moto es DC-CDI de 4 pines; un CDI con limitador corta el motor arriba.",
+  "texto": "El CDI decide cuándo salta la chispa. El tuyo es genérico. Si la moto sube bien y se corta seco siempre en el mismo punto, apunta al CDI; si se ahoga poco a poco, a la mezcla (lo reportan usuarios en foros).",
+  "si": [
+   "CDI DC de 4 pines con el mismo enchufe, probado en el almacén.",
+   "Desconectar la batería antes de cambiarlo: Honda advierte que algunos componentes se dañan si se conectan o desconectan con el encendido prendido (manual de taller)."
+  ],
+  "no": [
+   "Un CDI de 6 pines adaptado.",
+   "Comprarlo solo porque dice «racing»: cambia el encendido y puede calentar más el motor (explicación general)."
+  ]
+ },
+ {
+  "id": "filtro",
+  "t": "Filtro de cono o caja original",
+  "piezas": [
+   "filtro-aire",
+   "carburador",
+   "cdi"
+  ],
+  "corto": "En tierra caliente y calles de tierra, la caja original.",
+  "texto": "El cono deja entrar más aire pero filtra menos polvo y queda expuesto al agua. En tu moto el CDI va montado en la caja del filtro.",
+  "si": [
+   "Caja original con filtro nuevo.",
+   "Si no hay forma de unirla, cono con forro de espuma y el CDI reubicado."
+  ],
+  "no": [
+   "Cono sin carburar: mezcla pobre, más fuego y más calor."
+  ]
+ },
+ {
+  "id": "calor",
+  "t": "Calor, aceite y kit 190",
+  "piezas": [
+   "carter",
+   "cilindro"
+  ],
+  "corto": "Un 190 en clima caliente trabaja más caliente: aceite al día y mezcla bien.",
+  "texto": "Honda pide 1,0 litro de 10W-30 API SG o superior, JASO MA (manual de taller, pág. 3-7). Con más cilindrada y clima caliente, cambiarlo a tiempo y no dejar la mezcla pobre es lo que más cuida el motor (explicación general).",
+  "si": [
+   "Cambio de aceite a tiempo con el que pide Honda.",
+   "No dejarla mucho rato prendida quieta."
+  ],
+  "no": [
+   "Aceite de carro: le falta JASO MA y patina el embrague."
+  ]
+ },
+ {
+  "id": "led",
+  "t": "Luces LED y el relé",
+  "piezas": [
+   "direccionales",
+   "rele-direccionales",
+   "stop"
+  ],
+  "corto": "Las LED gastan menos: el relé original las hace titilar rápido.",
+  "texto": "Tus direccionales de fábrica son de 16 W y el stop de 21/5 W (manual de taller, pág. 1-9). Un relé común titila según el consumo; con LED necesita uno para LED (explicación general).",
+  "si": [
+   "Relé para LED.",
+   "Conectores engrasados contra el salitre."
+  ],
+  "no": [
+   "Empatar cables por color sin medir con el multímetro."
+  ]
+ },
+ {
+  "id": "cadena",
+  "t": "Cadena y salitre",
+  "piezas": [
+   "cadena",
+   "corona"
+  ],
+  "corto": "En la costa la cadena se oxida rápido: lubricar seguido.",
+  "texto": "Honda pide de 20 a 30 mm de holgura (manual de taller, pág. 3-9). Una cadena seca roba fuerza y gasta el piñón y la corona.",
+  "si": [
+   "Limpiar y lubricar cada vez que la laves o se moje.",
+   "Cambiar cadena, piñón y corona juntos."
+  ],
+  "no": [
+   "Cambiar solo la cadena con piñón y corona gastados."
+  ]
+ }
+]

@@ -4,96 +4,141 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Garaje · Mecánica</title>
-<meta name="description" content="20-MEC · Tu Honda XR 125 L pieza por pieza: qué es cada parte, cómo falla y qué hacerle.">
+<meta name="description" content="20-MEC · Tu Honda XR 125 L pieza por pieza: qué es cada parte, cómo falla, qué hacerle y con qué otras se relaciona.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/mecanica.css?v=10">
+<link rel="stylesheet" href="css/mecanica.css?v=11">
 </head>
 <body>
 <header class="cabeza">
   <a class="volver" href="index.html">Volver al Cerebro</a>
-  <div class="titulo">
-    <h1>Garaje</h1>
-    <p>Tu Honda XR 125 L 2014, con kit de 190 cc. Toca una pieza para saber qué es y qué hacerle.</p>
+  <div class="hero">
+    <div class="titulo">
+      <p class="marca">Garaje · Honda</p>
+      <h1>XR 125 L</h1>
+      <p class="sub">Tu moto, pieza por pieza. Toca una parte del dibujo: te dice qué es, cómo falla, qué hacerle y con qué otras piezas se relaciona.</p>
+    </div>
+    <dl class="specs">
+      <div><dt>Año</dt><dd>2014</dd></div>
+      <div><dt>Motor</dt><dd>190 cc</dd><span>kit, culata modificada</span></div>
+      <div><dt>Recorrido</dt><dd>31.286 km</dd><span>foto del 10-dic-2026</span></div>
+      <div><dt>Encendido</dt><dd>CDI DC</dd><span>Honda, pág. 1-5</span></div>
+      <div><dt>Arranque</dt><dd>Eléctrico</dd><span>y pedal, pág. 1-5</span></div>
+    </dl>
   </div>
-  <div class="cab-botones"><button class="amz-abrir" id="amzAbrir" type="button">Lista de Amazon</button><button class="amz-abrir sec" id="mecAbrir" type="button">Nota para el mecánico</button></div>
+  <div class="cab-botones">
+    <a class="btn" href="#plan" id="irPlan">Mi plan del viaje</a>
+    <button class="btn sec" id="amzAbrir" type="button">Lista de Amazon</button>
+  </div>
 </header>
 
-<nav class="mandos" aria-label="Vista y color">
+<nav class="mandos" aria-label="Vista de la moto">
   <div class="vistas" role="tablist" aria-label="Vista de la moto">
-    <button role="tab" aria-selected="true" data-vista="izquierda">Lado izquierdo</button>
-    <button role="tab" aria-selected="false" data-vista="derecha" disabled title="En camino">Lado derecho</button>
-    <button role="tab" aria-selected="false" data-vista="manubrio" disabled title="En camino">Manubrio</button>
+    <button role="tab" aria-selected="true" data-vista="izquierda">Izquierda</button>
+    <button role="tab" aria-selected="false" data-vista="derecha">Derecha</button>
+    <button role="tab" aria-selected="false" data-vista="manubrio">Manubrio</button>
   </div>
   <button class="rayos-btn" id="rayos" type="button" aria-pressed="false">Ver lo escondido</button>
-  <div class="probador" role="group" aria-label="Color del motor">
-    <span>Motor</span>
-    <button data-motor="plateado" aria-pressed="true">Plateado, como está</button>
-    <button data-motor="negro" aria-pressed="false">Negro</button>
-  </div>
 </nav>
 
 <main class="taller">
-  <section class="escenario" id="escenario" aria-label="Tu moto, lado izquierdo">
+  <section class="escenario" id="escenario" aria-label="Tu moto">
     <div class="lienzo" id="lienzo"><p class="cargando">Sacando la moto…</p></div>
     <div class="cinta" id="cinta" hidden></div>
-    <p class="pista" id="pista">Pasa el dedo o el mouse por la moto: cada pieza se ilumina.</p>
+    <p class="pista" id="pista">Pasa el dedo o el mouse por la moto: cada pieza se ilumina. El motor ya se ve de negro, como va a quedar.</p>
   </section>
-
-  <aside class="ficha" id="ficha" aria-live="polite" hidden>
-    <button class="cerrar" id="cerrar" type="button">Ver toda la moto</button>
-    <div id="fichaCuerpo"></div>
-  </aside>
 </main>
 
-<section class="bloque diag" aria-labelledby="diagTit">
-  <h2 id="diagTit">Por qué no desarrolla</h2>
-  <p class="sintoma" id="sintoma"></p>
-  <div class="dos">
-    <div><h3>Lo que ya sabemos</h3><ul id="comprobado"></ul><p class="pista" id="pistaDiag"></p></div>
-    <div><h3>Las pruebas, de la más barata a la más cara</h3><ol class="pruebas" id="pruebas"></ol></div>
+<dialog class="ficha" id="ficha" aria-labelledby="fichaTit">
+  <div class="ficha-cab">
+    <div><span class="sist" id="fichaSist"></span><h2 id="fichaTit"></h2></div>
+    <button class="cerrar" id="cerrar" type="button" aria-label="Cerrar la ficha">Cerrar</button>
   </div>
-</section>
-
-<section class="bloque" aria-labelledby="necTit">
-  <h2 id="necTit">Lo que tu moto necesita</h2>
-  <p class="nota">Qué comprar, con marcas, precios en pesos y tiendas, lo armamos juntos: cada pieza está por investigar.</p>
-  <ul class="necesita" id="necesita"></ul>
-</section>
-
-<section class="bloque" id="comprar" aria-labelledby="compTit">
-  <h2 id="compTit">Qué comprar y dónde</h2>
-  <p class="nota" id="compFuente"></p>
-  <details class="almacen"><summary>Antes de ir al almacén</summary><ul id="compAlmacen"></ul></details>
-  <div class="filtros" id="compFiltros" role="tablist" aria-label="Grupos de repuestos"></div>
-  <div class="tienda" id="compLista"></div>
-</section>
-
-<section class="bloque" id="mant" aria-labelledby="mantTit">
-  <h2 id="mantTit">Mantenimiento</h2>
-  <p class="nota" id="mantNota"></p>
-  <div class="dos mant">
-    <div><h3>Lo haces tú</h3><ul class="tareas" id="mantTu"></ul></div>
-    <div><h3>Lo hace un mecánico</h3><ul class="tareas" id="mantMec"></ul></div>
+  <div class="rel" id="fichaRel"></div>
+  <div class="pestanas" role="tablist" aria-label="Partes de la ficha">
+    <button role="tab" aria-selected="true" data-tab="que">Qué es</button>
+    <button role="tab" aria-selected="false" data-tab="falla">Cómo falla</button>
+    <button role="tab" aria-selected="false" data-tab="hacer">Qué hacerle</button>
+    <button role="tab" aria-selected="false" data-tab="comprar">Dónde comprar</button>
   </div>
-</section>
-
-<section class="bloque" aria-labelledby="tuTit">
-  <h2 id="tuTit">Tu moto: lo original y lo cambiado</h2>
-  <div class="dos"><div><h3>De fábrica</h3><ul id="original"></ul></div><div><h3>Cambiado</h3><ul id="cambiado"></ul></div></div>
-  <p class="nota" id="tuFuente"></p>
-</section>
-
-<dialog class="amz" id="mec" aria-labelledby="mecTit">
-  <div class="amz-cab">
-    <h2 id="mecTit">Nota para el mecánico</h2>
-    <div><button type="button" class="amz-cerrar copiar" id="mecCopiar">Copiar la nota</button> <button type="button" class="amz-cerrar" id="mecCerrar" aria-label="Cerrar la nota">Cerrar</button></div>
-  </div>
-  <p class="amz-aviso">Cópiala y pégala en WhatsApp: el mecánico no puede abrir el Cerebro.</p>
-  <pre class="mec-texto" id="mecTexto"></pre>
-  <p class="amz-corte" id="mecFuente" style="margin:0 18px 16px"></p>
+  <div class="ficha-cuerpo" id="fichaCuerpo"></div>
 </dialog>
+
+<div class="secciones">
+<details class="sec" id="diag">
+  <summary><span class="sec-t">Por qué no desarrolla</span><span class="sec-s">Lo que ya sabemos y las pruebas, de la más barata a la más cara</span></summary>
+  <div class="sec-c">
+    <p class="sintoma" id="sintoma"></p>
+    <div class="dos">
+      <div><h3>Lo que ya sabemos</h3><ul id="comprobado"></ul><p class="pista-diag" id="pistaDiag"></p></div>
+      <div><h3>Las pruebas</h3><ol class="pruebas" id="pruebas"></ol></div>
+    </div>
+  </div>
+</details>
+
+<details class="sec" id="plan">
+  <summary><span class="sec-t">Mi plan del viaje</span><span class="sec-s">Qué compras en Amazon, en Bogotá y en el pueblo; qué haces tú, qué hace el mecánico y qué decirle</span></summary>
+  <div class="sec-c">
+    <p class="nota" id="planComo"></p>
+    <div class="pestanas osc" role="tablist" aria-label="Partes del plan" id="planTabs">
+      <button role="tab" aria-selected="true" data-p="comprar">Comprar</button>
+      <button role="tab" aria-selected="false" data-p="yo">Lo hago yo</button>
+      <button role="tab" aria-selected="false" data-p="mec">Lo hace el mecánico</button>
+      <button role="tab" aria-selected="false" data-p="decir">Qué decirle</button>
+    </div>
+    <div class="plan-p" data-pp="comprar"><div class="donde" id="planComprar"></div></div>
+    <div class="plan-p" data-pp="yo" hidden><p class="nota">De la más fácil a la más larga. Márcalas cuando las hagas: se guardan en este equipo.</p><div id="planYo"></div></div>
+    <div class="plan-p" data-pp="mec" hidden><ul class="mec-lista" id="planMec"></ul></div>
+    <div class="plan-p" data-pp="decir" hidden>
+      <p class="nota">Cópialo y pégalo en WhatsApp: el mecánico no puede abrir el Cerebro.</p>
+      <pre class="decir" id="planDecir"></pre>
+      <button type="button" class="btn" id="planCopiar">Copiar el mensaje</button>
+      <p class="fuente" id="planFuente"></p>
+    </div>
+  </div>
+</details>
+
+<details class="sec" id="tecnica">
+  <summary><span class="sec-t">Explicaciones técnicas</span><span class="sec-s">Cómo funciona cada cosa, y qué te conviene hacer y qué no</span></summary>
+  <div class="sec-c"><div class="tec" id="tecLista"></div></div>
+</details>
+
+<details class="sec" id="comprar">
+  <summary><span class="sec-t">Catálogo de repuestos</span><span class="sec-s">Cómo pedir cada pieza, qué revisar antes de pagar y precios de Mercado Libre con fecha</span></summary>
+  <div class="sec-c">
+    <p class="nota" id="compFuente"></p>
+    <details class="almacen"><summary>Antes de ir al almacén</summary><ul id="compAlmacen"></ul></details>
+    <div class="filtros" id="compFiltros" role="tablist" aria-label="Grupos de repuestos"></div>
+    <div class="tienda" id="compLista"></div>
+  </div>
+</details>
+
+<details class="sec" id="mant">
+  <summary><span class="sec-t">Mantenimiento</span><span class="sec-s">Cada cuánto, con los datos de Honda</span></summary>
+  <div class="sec-c">
+    <p class="nota" id="mantNota"></p>
+    <div class="dos mant">
+      <div><h3>Lo haces tú</h3><ul class="tareas" id="mantTu"></ul></div>
+      <div><h3>Lo hace un mecánico</h3><ul class="tareas" id="mantMec"></ul></div>
+    </div>
+  </div>
+</details>
+
+<details class="sec" id="tuMoto">
+  <summary><span class="sec-t">Tu moto: original, cambiado y lo que quieres</span><span class="sec-s">De fábrica, lo que ya le hicieron y lo que le quieres cambiar</span></summary>
+  <div class="sec-c">
+    <div class="tres"><div><h3>De fábrica</h3><ul id="original"></ul></div><div><h3>Cambiado</h3><ul id="cambiado"></ul></div>
+      <div><h3>Lo que quieres cambiar</h3><ul class="necesita" id="necesita"></ul></div></div>
+    <p class="nota" id="tuFuente"></p>
+  </div>
+</details>
+
+<details class="sec" id="todas">
+  <summary><span class="sec-t">Todas las piezas</span><span class="sec-s">Por sistema; tócala y te lleva a la vista donde se ve</span></summary>
+  <div class="sec-c"><div id="indice"></div></div>
+</details>
+</div>
 
 <dialog class="amz" id="amz" aria-labelledby="amzTit">
   <div class="amz-cab">
@@ -104,11 +149,6 @@
   <div id="amzLista"></div>
 </dialog>
 
-<section class="indice" aria-labelledby="indTit">
-  <h2 id="indTit">Todas las piezas a la vista</h2>
-  <div id="indice"></div>
-</section>
-
-<script src="js/mecanica.js?v=11"></script>
+<script src="js/mecanica.js?v=12"></script>
 </body>
 </html>

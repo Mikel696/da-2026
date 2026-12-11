@@ -104,3 +104,13 @@ placa y resolución ya no aplican.
 ## Listo significa
 Publicado y verificado en producción (`cerebro.migueiro69.workers.dev`, con la sesión de Miguel): vistas con sus fotos, cada
 punto abre su ficha, diagnóstico con comprobado/probable, tarjeta en la portada, 0 errores en consola; `contraparte` pasada.
+
+## v2 · rediseño (10-dic, aprobado por Miguel con correcciones)
+Pedido: todo desplegable y en ventanas, minimalista e interconectado («con qué otra parte se relaciona»), lado derecho y manubrio, solo motor negro,
+«lo que debo saber y decirle» en lugar de la nota al mecánico, comprar en Amazon / Bogotá / pueblo, explicaciones técnicas con qué conviene y qué no.
+Correcciones: el carburador actual lo puso un mecánico del pueblo (la moto andaba bien al comprarla); la llave de gasolina se muestra sin análisis;
+todo viaja por encomienda terrestre. Después pidió antirrobo: se agregó como explicación técnica y al plan.
+
+Decisiones: la ficha es un `<dialog>` no modal para que el dibujo siga a la vista con la pieza resaltada; cada pieza lleva `rel` (lista de ids) y un chip
+salta a la vista que la dibuja; la vista derecha refleja las piezas simétricas del dibujo izquierdo y dibuja encima lo propio del lado derecho;
+sin precios por almacén de Bogotá mientras no haya fuente (se dice en la página).

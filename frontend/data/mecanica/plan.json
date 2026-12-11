@@ -1,0 +1,279 @@
+{
+ "corte": "10-dic-2026",
+ "como": "Tú compras todo, lo mandas por encomienda terrestre y haces lo que puedas allá. Lo demás lo hace el mecánico del pueblo.",
+ "comprar": [
+  {
+   "donde": "amazon",
+   "nombre": "Amazon (llega a Bogotá)",
+   "por": "Piezas pequeñas y baratas que no hay que probar antes de pagar. Ábrelas apenas lleguen y compáralas con las medidas antes de mandarlas.",
+   "items": [
+    {
+     "que": "Carburador PZ27 KELKONG, choke por cable",
+     "pieza": "carburador",
+     "ref": "https://www.amazon.com/dp/B0FR8F6T54"
+    },
+    {
+     "que": "Kit de chiclés YGQ (24)",
+     "pieza": "carburador",
+     "ref": "https://www.amazon.com/dp/B0DFXQ49YP"
+    },
+    {
+     "que": "Puño de acelerador con cable, aluminio",
+     "pieza": "acelerador",
+     "ref": "https://www.amazon.com/dp/B0CRYWT291"
+    },
+    {
+     "que": "Stop LED con direccionales para enduro",
+     "pieza": "stop",
+     "ref": "https://www.amazon.com/dp/B0B4DJJGSS"
+    },
+    {
+     "que": "Calcas Kalair (solo si el vendedor confirma tus plásticos 2014)",
+     "pieza": "tapa-lateral",
+     "ref": "https://www.amazon.com/dp/B0CQ6M89TW"
+    }
+   ]
+  },
+  {
+   "donde": "bogota",
+   "nombre": "Almacén en Bogotá",
+   "por": "Lo que hay que ver, medir o probar antes de pagar, y lo que pesa o es líquido. El barrio 7 de Agosto es una zona conocida de repuestos; pide factura, porque la Alcaldía ha hecho operativos contra repuestos robados ahí. No tengo precios verificados por almacén: pregunta el mismo repuesto en dos y compara con los precios de Mercado Libre del catálogo.",
+   "fuente": "https://bogota.gov.co/mi-ciudad/seguridad/cerca-de-10-mil-autopartes-incautadas-2-capturas-en-el-siete-de-agosto",
+   "items": [
+    {
+     "que": "CDI DC de 4 pines (lleva el tuyo o una foto del enchufe y pide que lo prueben)",
+     "pieza": "cdi"
+    },
+    {
+     "que": "Toma (manifold) para PZ27 de 27 mm, 48 mm entre espárragos (lleva la medida de tu culata)",
+     "pieza": "toma"
+    },
+    {
+     "que": "Filtro de aire de la caja original (lleva el viejo o una foto)",
+     "pieza": "filtro-aire"
+    },
+    {
+     "que": "Bujía NGK CPR7EA-9",
+     "pieza": "bujia"
+    },
+    {
+     "que": "Relé de direccionales para LED",
+     "pieza": "rele-direccionales"
+    },
+    {
+     "que": "Aceite 10W-30 JASO MA, 1 litro (lo que pide Honda)",
+     "pieza": "carter"
+    },
+    {
+     "que": "Kit de arrastre si al medir la cadena está gastada: cadena 428 de 130 eslabones (manual de taller, pág. 1-8); cuenta los dientes del piñón y de la corona que tienes",
+     "pieza": "cadena"
+    },
+    {
+     "que": "Grasa dieléctrica, lubricante de cadena, cinta aislante y conectores",
+     "pieza": "comando"
+    },
+    {
+     "que": "Antirrobo: candado de disco con alarma (mide el grosor del disco delantero)",
+     "pieza": "freno-delantero",
+     "tag": "antirrobo"
+    },
+    {
+     "que": "Antirrobo: GPS 4G con relé de corte (que diga 4G/LTE, no 2G), o contrata Ituran y lo instalan ellos",
+     "pieza": "chapa",
+     "tag": "antirrobo"
+    },
+    {
+     "que": "Antirrobo: interruptor pequeño y cable para el corte oculto",
+     "pieza": "cdi",
+     "tag": "antirrobo"
+    },
+    {
+     "que": "Herramientas: llaves de 8, 10, 12 y 14 mm, destornilladores, llave de bujía, calibrador de láminas y multímetro",
+     "pieza": null
+    }
+   ]
+  },
+  {
+   "donde": "pueblo",
+   "nombre": "En el pueblo",
+   "por": "Lo que solo se sabe con la moto al frente, y los aerosoles si la transportadora no los recibe (pregúntalo al enviar: suelen tratarse como mercancía peligrosa).",
+   "items": [
+    {
+     "que": "Acople de caucho de 35 mm por dentro, solo si la manguera de la caja no encaja en el PZ27",
+     "pieza": "carburador"
+    },
+    {
+     "que": "Pintura Pintuco Aerocolor Altas Temperaturas negro mate (2 latas), si no la pudiste enviar",
+     "pieza": "carter"
+    },
+    {
+     "que": "Limpiador de carburador y desengrasante, si no los pudiste enviar",
+     "pieza": "carburador"
+    },
+    {
+     "que": "Gasolina fresca para la prueba",
+     "pieza": "tanque"
+    }
+   ]
+  }
+ ],
+ "yo": [
+  {
+   "t": "Revisar y calibrar la bujía",
+   "pieza": "bujia",
+   "nivel": "Fácil",
+   "tiempo": "15 min",
+   "con": "Llave de bujía, calibrador de láminas",
+   "pasos": [
+    "Motor frío. Quita el capuchón y saca la bujía.",
+    "Mira el color y tómale foto: es la pista de la mezcla.",
+    "Calibra la separación de 0,80 a 0,90 mm (manual de taller, pág. 3-5) o pon la nueva."
+   ]
+  },
+  {
+   "t": "Cambiar el filtro de aire",
+   "pieza": "filtro-aire",
+   "nivel": "Fácil",
+   "tiempo": "15 min",
+   "con": "Destornillador",
+   "pasos": [
+    "Quita la tapa lateral y los tornillos de la caja.",
+    "Cambia el filtro: es de papel viscoso y Honda dice que no se limpia (pág. 3-5).",
+    "Fíjate que el CDI siga bien sujeto en la caja."
+   ]
+  },
+  {
+   "t": "Limpiar, lubricar y tensar la cadena",
+   "pieza": "cadena",
+   "nivel": "Fácil",
+   "tiempo": "30 min",
+   "con": "Cepillo, desengrasante, lubricante de cadena, llaves",
+   "pasos": [
+    "Moto en la pata, cambio en neutro.",
+    "Limpia el óxido y la mugre, seca y lubrica por dentro.",
+    "Mide la holgura en la mitad de abajo: Honda pide de 20 a 30 mm (pág. 3-9). Si con el tensor al final sigue floja, toca kit de arrastre."
+   ]
+  },
+  {
+   "t": "Ajustar el juego del acelerador, el embrague y el freno trasero",
+   "pieza": "acelerador",
+   "nivel": "Fácil",
+   "tiempo": "20 min",
+   "con": "Llaves de 10 y 12 mm, regla",
+   "pasos": [
+    "Acelerador: 2 a 6 mm en la pestaña del puño (pág. 1-5).",
+    "Embrague: 10 a 20 mm en la punta de la manigueta (pág. 3-13).",
+    "Pedal de freno: 15 a 25 mm (pág. 3-14). Gira la rueda al final: no debe quedar frenada."
+   ]
+  },
+  {
+   "t": "Medir la batería",
+   "pieza": "bateria",
+   "nivel": "Fácil",
+   "tiempo": "5 min",
+   "con": "Multímetro",
+   "pasos": [
+    "Multímetro en voltios DC, rojo al + y negro al –.",
+    "Más de 12,8 V = cargada; menos de 12,3 V = hay que cargarla (manual de taller, pág. 1-9)."
+   ]
+  },
+  {
+   "t": "Cambiar el aceite",
+   "pieza": "carter",
+   "nivel": "Fácil",
+   "tiempo": "30 min",
+   "con": "Llave para el tapón, recipiente, embudo",
+   "pasos": [
+    "Motor tibio, moto derecha.",
+    "Saca el tapón de abajo y deja escurrir.",
+    "Pon 1,0 litro de 10W-30 (manual de taller, pág. 3-7) y revisa el nivel con la varilla."
+   ]
+  },
+  {
+   "t": "Cambiar el puño del acelerador",
+   "pieza": "acelerador",
+   "nivel": "Media",
+   "tiempo": "45 min",
+   "con": "Destornilladores, llaves de 8 y 10 mm",
+   "pasos": [
+    "Toma fotos de cómo va el cable antes de soltarlo.",
+    "Suelta el cable del carburador y el puño viejo.",
+    "Monta el nuevo, pasa el cable igual que el viejo y deja 2 a 6 mm de juego.",
+    "Prueba girando el manubrio a los dos lados: el mínimo no debe subir."
+   ]
+  },
+  {
+   "t": "Instalar el stop LED con direccionales",
+   "pieza": "stop",
+   "nivel": "Media",
+   "tiempo": "1 a 2 h",
+   "con": "Multímetro, cinta, conectores, grasa dieléctrica",
+   "pasos": [
+    "Desconecta la batería.",
+    "Identifica con el multímetro cada cable del arnés (posición, freno, direccional izquierda y derecha, tierra).",
+    "Conecta según el anuncio del stop, no por color.",
+    "Cambia el relé por uno para LED y engrasa los conectores."
+   ]
+  },
+  {
+   "t": "Pintar el motor de negro",
+   "pieza": "carter",
+   "nivel": "Media",
+   "tiempo": "Medio día",
+   "con": "Ver la guía de la pintura en «Qué comprar»",
+   "pasos": [
+    "Desengrasar, lijar la pintura vieja, tapar lo que no se pinta.",
+    "Dos capas delgadas a 30 cm, 10 minutos entre capas.",
+    "Curar con el calor del motor."
+   ]
+  },
+  {
+   "t": "Montar el carburador KELKONG",
+   "pieza": "carburador",
+   "nivel": "Media",
+   "tiempo": "1 h",
+   "con": "Llaves de 8, 10 y 12 mm, destornilladores, trapo",
+   "pasos": [
+    "Cierra la llave de gasolina y vacía la cubeta del carburador viejo.",
+    "Toma fotos de los cables y mangueras antes de soltarlos.",
+    "Monta el PZ27 en la toma y únelo a la caja del filtro.",
+    "Pasa el cable del acelerador y el del choke. La carburación final la hace el mecánico."
+   ]
+  }
+ ],
+ "mecanico": [
+  {
+   "t": "Carburar el kit 190 con el PZ27",
+   "por": "Hay que probar chiclés, aguja y tornillo de aire con la moto caliente; requiere experiencia."
+  },
+  {
+   "t": "Revisar el CDI y su limitador",
+   "por": "Honda lo diagnostica midiendo voltaje pico con un probador especial (cap. 4)."
+  },
+  {
+   "t": "Holgura de válvulas",
+   "por": "Hay que abrir las tapas de la culata y medir con láminas en el punto exacto del motor (pág. 3-6)."
+  },
+  {
+   "t": "Revisar el sistema PAIR y la baja si sigue el fuego",
+   "por": "Honda nombra mezcla pobre en baja, válvula PAIR y encendido (pág. 6-3)."
+  },
+  {
+   "t": "Cambiar el kit de arrastre, si hace falta",
+   "por": "Hay que soltar la rueda y el piñón; con herramienta es rápido para él."
+  },
+  {
+   "t": "Instalar el antirrobo: corte oculto y GPS",
+   "por": "Hay que meterse al cableado del encendido y esconderlo bien; que corte solo con la moto quieta."
+  }
+ ],
+ "decir": [
+  "Hola. Mi moto es una Honda XR 125 L 2014 de arranque eléctrico, con kit de 190 cc y culata modificada, CDI genérico y escape doble. Tiene 31.286 km.",
+  "Le pasa: no desarrolla todas las velocidades y se queda al acelerar; bota fuego por los mofles al soltar el acelerador y al cambiar.",
+  "Yo ya hice: bujía, filtro de aire nuevo, cadena, juegos del acelerador, el embrague y el freno, batería y aceite. Te dejo montado (o listo para montar) un carburador PZ27 de 27 mm con su kit de chiclés.",
+  "Te pido: 1) carburar el PZ27 para el kit 190 con el filtro original puesto y la moto caliente (de fábrica traía #98 de alta y #38 de baja); 2) revisar si el CDI tiene limitador (mi moto es DC-CDI de 4 pines); 3) holgura de válvulas (Honda: admisión 0,08 y escape 0,12 mm, o la del kit si es otra); 4) si sigue el fuego al soltar, revisar la baja y el sistema PAIR.",
+  "También te pido el antirrobo: un interruptor escondido que deje la moto sin chispa y conectar el GPS 4G con su relé, escondido. Que el corte funcione solo con la moto quieta.",
+  "Cuando termines, cuéntame qué chiclés le quedaron, el color de la bujía y si el CDI tenía limitador. Y dime cuánto cobras antes de empezar."
+ ],
+ "fuente": "Datos de Honda: manual de taller XR125L (págs. 1-4 a 1-9, 3-3 a 3-14 y 6-3)."
+}
