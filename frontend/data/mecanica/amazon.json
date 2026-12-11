@@ -8,10 +8,19 @@
  },
  "items": [
   {
-   "nombre": "Carburador PZ27",
+   "nombre": "Carburador PZ26 / PZ27",
    "grupo": "Lo que le quita fuerza",
-   "por_que": "El de hoy es tipo PD (se lee «PD» en tu foto), de la familia del de fábrica de 20 mm (manual de taller, pág. 1-4), y lo puso un mecánico del pueblo. El PZ27 es de 27 mm: más grande, para el kit 190. Ojo con el choke: tu carburador de hoy tiene la palanca del choke en el mismo carburador; un PZ27 «de choke por cable» se maneja con un cable y una palanca en el manubrio, que en tus fotos no se ve.",
+   "por_que": "El de hoy es tipo PD (se lee «PD» en tu foto), de la familia del de fábrica de 20 mm (manual de taller, pág. 1-4), y lo puso un mecánico del pueblo. El PZ26 (26 mm) o el PZ27 (27 mm) son más grandes, para el kit 190: el cálculo con el dato de Honda da de 25 a 27 mm. Ojo con el choke: tu carburador de hoy tiene la palanca del choke en el mismo carburador; un PZ27 «de choke por cable» se maneja con un cable y una palanca en el manubrio, que en tus fotos no se ve.",
    "ops": [
+    {
+     "t": "PZ26 de 26 mm con choke de mano y filtro de cono de repuesto",
+     "url": "https://www.amazon.com/dp/B0GHQ6TSCC",
+     "estado": "revisa",
+     "specs": "26 mm, choke de mano (variante «Hand, PZ26»); para XR100, XR100R, CRF100F, CB125. Un anuncio de este carburador da 48 mm entre tornillos y 38 mm en la boca del filtro (anuncios vistos por buscador el 10-dic-2026).",
+     "precio": "",
+     "rec": "Tu elección (10-dic): 26 mm queda en la mitad del rango calculado para tu kit (25 a 27 mm) y su choke es de mano, como el de hoy. El filtro de cono que trae guárdalo: va con la caja del filtro original.",
+     "nota": "Elige la variante «Hand» (de mano), no «Cable»."
+    },
     {
      "t": "KELKONG PZ27, choke por cable",
      "url": "https://www.amazon.com/dp/B0FR8F6T54",
@@ -26,8 +35,7 @@
      "estado": "revisa",
      "specs": "PZ27 de 27 mm, choke de mano; el anuncio nombra CB125 y XL125S, motos Honda de 125 (título del anuncio).",
      "precio": "",
-     "nota": "Choke como el de tu carburador de hoy: no hay que poner cable ni palanca. Su garantía y medidas no las pude leer: mira que diga 27 mm y 48 mm entre tornillos.",
-     "rec": "Tu elección (10-dic): choke de mano como el de tu carburador de hoy, sin cable ni palanca extra. Va con la caja del filtro original, que en tierra caliente protege del polvo y sostiene el CDI."
+     "nota": "Choke como el de tu carburador de hoy: no hay que poner cable ni palanca. Su garantía y medidas no las pude leer: mira que diga 27 mm y 48 mm entre tornillos."
     },
     {
      "t": "YOXUFA PZ27 de 27 mm, choke por cable",
@@ -81,7 +89,7 @@
      "estado": "revisa",
      "specs": "Alta: 90 a 150. Baja: 30 a 55. Para carburadores Keihin, Nibbi y PWK (anuncio).",
      "precio": null,
-     "nota": "Tu original es #98 de alta y #38 de baja: el kit trae el 38 y de alta va de 90 a 150 (sin el 98), para subir desde 100.",
+     "nota": "Tu original es #98 de alta y #38 de baja: el kit trae el 38 y de alta va de 90 a 150 (sin el 98), para subir desde 100. Su anuncio nombra el PZ27, no el PZ26: pregúntale al vendedor («Ask a question») si le sirven al PZ26 antes de pagar.",
      "rec": "Mi recomendación: trae todos los números para que el mecánico pruebe hasta dar con la mezcla."
     },
     {
@@ -99,7 +107,7 @@
    ]
   },
   {
-   "nombre": "Para montar el PZ27 con la caja original",
+   "nombre": "Para montar el carburador nuevo con la caja original",
    "grupo": "Lo que le quita fuerza",
    "por_que": "El combo es: carburador PZ27 de choke de mano + filtro original nuevo + kit de chiclés. La toma PZ27 de Amazon no envía a Colombia: si la tuya no recibe el PZ27, la compras en almacén en Bogotá (lleva las medidas). Honda usa un filtro de papel viscoso que no se limpia: se cambia (manual de taller, pág. 3-5).",
    "ops": [

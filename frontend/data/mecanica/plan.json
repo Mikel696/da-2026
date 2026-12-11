@@ -8,9 +8,9 @@
    "por": "Piezas pequeñas y baratas que no hay que probar antes de pagar. Ábrelas apenas lleguen y compáralas con las medidas antes de mandarlas.",
    "items": [
     {
-     "que": "Carburador PZ27 de 27 mm con choke de mano (mira que diga 27 mm y 48 mm entre tornillos)",
+     "que": "Carburador PZ26 de 26 mm con choke de mano, variante «Hand» (trae un filtro de cono: guárdalo)",
      "pieza": "carburador",
-     "ref": "https://www.amazon.com/dp/B0GHPXXFTM"
+     "ref": "https://www.amazon.com/dp/B0GHQ6TSCC"
     },
     {
      "que": "Kit de chiclés YGQ (24)",
@@ -45,7 +45,7 @@
      "pieza": "cdi"
     },
     {
-     "que": "Toma (manifold) para PZ27 de 27 mm, 48 mm entre espárragos (lleva la medida de tu culata)",
+     "que": "Toma (manifold) para el PZ26 de 26 mm, 48 mm entre espárragos, solo si la tuya no encaja (lleva la medida de tu culata)",
      "pieza": "toma"
     },
     {
@@ -99,7 +99,7 @@
    "por": "Lo que solo se sabe con la moto al frente, y los aerosoles si la transportadora no los recibe (pregúntalo al enviar: suelen tratarse como mercancía peligrosa).",
    "items": [
     {
-     "que": "Acople de caucho de 35 mm por dentro, solo si la manguera de la caja no encaja en el PZ27",
+     "que": "Acople de caucho para la boca del filtro del PZ26 (38 mm según el anuncio), solo si la manguera de la caja no encaja",
      "pieza": "carburador"
     },
     {
@@ -228,7 +228,7 @@
    ]
   },
   {
-   "t": "Montar el carburador PZ27",
+   "t": "Montar el carburador PZ26",
    "pieza": "carburador",
    "nivel": "Media",
    "tiempo": "1 h",
@@ -236,14 +236,14 @@
    "pasos": [
     "Cierra la llave de gasolina y vacía la cubeta del carburador viejo.",
     "Toma fotos de los cables y mangueras antes de soltarlos.",
-    "Monta el PZ27 en la toma y únelo a la caja del filtro.",
+    "Monta el PZ26 en la toma y únelo a la caja del filtro.",
     "Pasa el cable del acelerador y revisa que la palanca del choke abra y cierre. La carburación final la hace el mecánico."
    ]
   }
  ],
  "mecanico": [
   {
-   "t": "Carburar el kit 190 con el PZ27",
+   "t": "Carburar el kit 190 con el PZ26",
    "por": "Hay que probar chiclés, aguja y tornillo de aire con la moto caliente; requiere experiencia."
   },
   {
@@ -270,8 +270,8 @@
  "decir": [
   "Hola. Mi moto es una Honda XR 125 L 2014 de arranque eléctrico, con kit de 190 cc y culata modificada, CDI genérico y escape doble. Tiene 31.286 km.",
   "Le pasa: no desarrolla todas las velocidades y se queda al acelerar; bota fuego por los mofles al soltar el acelerador y al cambiar.",
-  "Yo ya hice: bujía, filtro de aire nuevo, cadena, juegos del acelerador, el embrague y el freno, batería y aceite. Te dejo montado (o listo para montar) un carburador PZ27 de 27 mm con su kit de chiclés.",
-  "Te pido: 1) carburar el PZ27 para el kit 190 con el filtro original puesto y la moto caliente (de fábrica traía #98 de alta y #38 de baja); 2) revisar si el CDI tiene limitador (mi moto es DC-CDI de 4 pines); 3) holgura de válvulas (Honda: admisión 0,08 y escape 0,12 mm, o la del kit si es otra); 4) si sigue el fuego al soltar, revisar la baja y el sistema PAIR.",
+  "Yo ya hice: bujía, filtro de aire nuevo, cadena, juegos del acelerador, el embrague y el freno, batería y aceite. Te dejo montado (o listo para montar) un carburador PZ26 de 26 mm con su kit de chiclés.",
+  "Te pido: 1) carburar el PZ26 para el kit 190 con el filtro original puesto y la moto caliente (de fábrica traía #98 de alta y #38 de baja); 2) revisar si el CDI tiene limitador (mi moto es DC-CDI de 4 pines); 3) holgura de válvulas (Honda: admisión 0,08 y escape 0,12 mm, o la del kit si es otra); 4) si sigue el fuego al soltar, revisar la baja y el sistema PAIR.",
   "También te pido el antirrobo: un interruptor escondido que deje la moto sin chispa y conectar el GPS 4G con su relé, escondido. Que el corte funcione solo con la moto quieta.",
   "Cuando termines, cuéntame qué chiclés le quedaron, el color de la bujía y si el CDI tenía limitador. Y dime cuánto cobras antes de empezar."
  ],
