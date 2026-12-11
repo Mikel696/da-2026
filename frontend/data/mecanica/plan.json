@@ -260,10 +260,10 @@
    ],
    "pasos": [
     "Pásalo por uno de los huecos del disco delantero, por fuera de la mordaza.",
-    "Ciérralo y mueve la moto: comprueba que suene. Cómo se arma la alarma lo dice el papel que trae el candado.",
+    "Ciérralo con la llave y empuja la moto: la rueda debe trabarse.",
     "Amarra un cordón de color del candado al manubrio, para no arrancar con él puesto."
    ],
-   "bien": "Al mover la moto, suena.",
+   "bien": "Al empujar la moto, la rueda no gira.",
    "errores": [
     "Arrancar con el candado puesto: rompe el disco y la horquilla."
    ],

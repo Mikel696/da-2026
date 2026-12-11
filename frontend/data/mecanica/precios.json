@@ -175,21 +175,26 @@
   },
   {
    "id": "candado",
-   "r": "Candado de disco con alarma",
+   "r": "Candado de disco pequeño",
    "pieza": "freno-delantero",
    "prio": "si",
-   "porque": "El antirrobo más barato que sirve: si la mueven, suena, y no se la pueden llevar rodando. Es de los pequeños: 8,6 × 6 × 3,3 cm, cabe en un bolsillo. Mira que el pasador entre por un hueco de tu disco.",
+   "porque": "Lo pediste liviano, pequeño y rojo con negro: pesa 140 g, el único que publica su peso. No tiene alarma: todos los que la traen son del tamaño del LK-603 (8,6 × 6 × 3,3 cm). No se la pueden llevar rodando, pero no suena si la tocan. El pasador mide 6 mm: mira que entre por un hueco de tu disco.",
    "mm": null,
    "th": null,
    "ml": {
-    "p": 29500,
-    "t": "Candado Alarma Moto ALARM LK-603 Acero 110dB Freno Disco",
-    "u": "https://www.mercadolibre.com.co/p/MCO37817938",
-    "calif": "4.4",
-    "ventas": "+5 mil",
+    "p": 79900,
+    "t": "Candado De Disco Ahovrei VLY-A0020S Rojo Moto Y Bicicleta Antirrobo",
+    "u": "https://www.mercadolibre.com.co/p/MCO37630529",
+    "vend": "Osiris Online (+10 mil ventas)",
     "envio": "Envío gratis",
-    "ref": "ALARM LK-603, acero inoxidable, 110 dB, pilas 6 x LR44",
-    "calidad": "El más vendido de su tipo (más de 5.000).",
+    "llega": "lun 14 o mar 15-dic",
+    "ref": "Ahovrei VLY-A0020S, rojo con soporte negro, 140 g, pasador de 6 mm, 2 llaves",
+    "calidad": "Sin calificaciones todavía. Trae un soporte negro para llevarlo en la moto."
+   },
+   "alt": {
+    "t": "Si prefieres que suene: LK-603 con alarma de 110 dB, más grande",
+    "u": "https://www.mercadolibre.com.co/p/MCO37817938",
+    "p": 29500,
     "llega": "lun 14 o mar 15-dic"
    }
   },
