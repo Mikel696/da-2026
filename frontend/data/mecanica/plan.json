@@ -1,6 +1,6 @@
 {
  "corte": "11-dic-2026",
- "como": "Tú compras en Amazon y en Mercado Libre, todo llega a Bogotá antes del 23-dic y lo mandas por encomienda. Allá haces los trabajos de «Lo hago yo». Lo demás lo hace el mecánico del pueblo.",
+ "como": "Tú haces los trabajos de «Lo hago yo». Esto es lo que le dejas al mecánico del pueblo y el mensaje para mandarle.",
  "comprar": [
   {
    "donde": "amazon",
@@ -16,18 +16,6 @@
      "que": "Kit de chiclés YGQ (24)",
      "pieza": "carburador",
      "ref": "https://www.amazon.com/dp/B0DFXQ49YP"
-    }
-   ]
-  },
-  {
-   "donde": "ml",
-   "nombre": "Mercado Libre (llega a Bogotá)",
-   "por": "Todo lo demás, con calidad, precio y envío revisados el 11-dic-2026. La lista completa, con los enlaces, está en «Comprar en Mercado Libre».",
-   "items": [
-    {
-     "que": "Ver la lista de Mercado Libre",
-     "pieza": null,
-     "ir": "precios"
     }
    ]
   },
@@ -317,23 +305,6 @@
    "errores": [
     "Pintar sobre grasa: se pela."
    ]
-  },
-  {
-   "t": "Cambiar el puño del acelerador",
-   "pieza": "acelerador",
-   "nivel": "Media",
-   "tiempo": "45 min",
-   "herr": "Destornilladores, llaves de 8 y 10 mm",
-   "rep": [],
-   "despues": true,
-   "pasos": [
-    "Toma fotos de cómo va el cable antes de soltarlo.",
-    "Suelta el cable del carburador y el puño viejo.",
-    "Monta el nuevo, pasa el cable igual que el viejo y deja 2 a 6 mm de juego.",
-    "Prueba girando el manubrio a los dos lados: el mínimo no debe subir."
-   ],
-   "bien": "El puño vuelve solo y el mínimo no sube.",
-   "errores": []
   }
  ],
  "mecanico": [
@@ -425,7 +396,7 @@
   }
  ],
  "maleta": {
-  "nota": "Dos listas: lo que llevas (herramientas y materiales) y los repuestos. Márcalas a medida que empacas: se guardan en este equipo.",
+  "nota": "Dos listas: lo que llevas y los repuestos. Si ya tienes un repuesto, toca «Ya lo tengo» y pasa a «Lo que llevas» (también desde la lista de Mercado Libre y el catálogo). Marca las casillas a medida que empacas: todo se guarda en este equipo.",
   "llevar": [
    {
     "t": "Herramientas que ya tienes",

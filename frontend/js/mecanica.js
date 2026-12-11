@@ -66,6 +66,9 @@ const MEC = (() => {
   const item = x => `<li>${esc(x.t)}${x.general ? '<span class="general">explicación general</span>' : ''}${fuente(x.fuente, x.pag)}</li>`;
   const lista = (arr, vacio) => arr && arr.length ? `<ul>${arr.map(item).join('')}</ul>` : `<p class="vacio">${esc(vacio)}</p>`;
   const peso = n => '$' + Number(n).toLocaleString('es-CO');
+  const tengo = () => leer('mec_tengo', {});
+  const btnTengo = (k, q) => tengo()[k] ? `<button type="button" class="tengo si" data-tengo="${esc(k)}" data-q="${esc(q)}" aria-pressed="true">Ya lo tienes · deshacer</button>`
+    : `<button type="button" class="tengo" data-tengo="${esc(k)}" data-q="${esc(q)}" aria-pressed="false">Ya lo tengo</button>`;
   const chip = id => { const p = D.piezas[id]; if (!p) return '';
     const v = EN[vista].has(id) ? vista : VISTAS.find(x => EN[x].has(id));
     return `<button type="button" class="chip" data-ir="${esc(id)}">${esc(p.nombre)}${v && v !== vista ? `<small>${esc(NOMBRE_VISTA[v])}</small>` : ''}</button>`; };
@@ -156,7 +159,7 @@ const MEC = (() => {
     L.addEventListener('click', e => { const g = e.target.closest('.pieza'); if (g) elegir(g.dataset.pieza); else if (elegida) soltar(); });
     L.addEventListener('keydown', e => { const g = e.target.closest('.pieza');
       if (g && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); elegir(g.dataset.pieza); } });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#ficha').open && !$('#amz').open) soltar(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#ficha').open) soltar(); });
     $('#cerrar').addEventListener('click', soltar);
     $('#ficha').addEventListener('click', e => {
       const t = e.target.closest('[data-tab]');
@@ -165,7 +168,6 @@ const MEC = (() => {
       const r = e.target.closest('[data-ir]'); if (r){ elegir(r.dataset.ir); return; }
       const c = e.target.closest('[data-comprar]'); if (c){ irComprar(c.dataset.comprar); return; }
       const q = e.target.closest('[data-tec]'); if (q){ irTec(q.dataset.tec); return; }
-      const pl = e.target.closest('[data-plan]'); if (pl){ irPlan(pl.dataset.plan); return; }
       const sc = e.target.closest('[data-sec]'); if (sc) irSec(sc.dataset.sec);
     });
     $('#rayos').addEventListener('click', () => { rayosOn = !svg.classList.contains('rayos'); rayos(rayosOn); });
@@ -181,7 +183,6 @@ const MEC = (() => {
   const abrir = sel => { const d = $(sel); d.open = true; return d; };
   function irTec(id){ abrir('#tecnica'); const d = document.getElementById('tec-' + id); if (d){ d.open = true; d.scrollIntoView({behavior: 'smooth', block: 'start'}); } }
   function irSec(id){ const d = abrir('#' + id); d.scrollIntoView({behavior: 'smooth', block: 'start'}); }
-  function irPlan(p){ const d = abrir('#plan'); planTab(p); d.scrollIntoView({behavior: 'smooth', block: 'start'}); }
 
   // ── todas las piezas
   function indice(){
@@ -198,8 +199,8 @@ const MEC = (() => {
   function tienda(grupo){
     $('#compFiltros').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.g === grupo)));
     const g = C.grupos.find(x => x.id === grupo) || C.grupos[0];
-    $('#compLista').innerHTML = g.items.map(it => `<article class="etiqueta">
-      <h3>${esc(it.nombre)}</h3><p class="buscar">${esc(it.buscar)}</p>
+    $('#compLista').innerHTML = g.items.map(it => `<article class="etiqueta${tengo()['cat-' + it.nombre] ? ' tengo-ya' : ''}">
+      <h3>${esc(it.nombre)}</h3>${btnTengo('cat-' + it.nombre, it.nombre)}<p class="buscar">${esc(it.buscar)}</p>
       ${it.pedir ? `<p class="pedir"><b>Cómo pedirla</b>${esc(it.pedir)}</p>` : ''}
       ${it.tambien ? `<p class="tambien"><b>También sirve la de</b>${esc(it.tambien.motos)} <span>(${esc(it.tambien.fuente)})</span></p>` : ''}
       ${it.verificar ? `<details class="revisa"><summary>Antes de pagar, revisa</summary><ul>${it.verificar.map(v => `<li>${esc(v)}</li>`).join('')}</ul></details>` : ''}
@@ -279,20 +280,29 @@ const MEC = (() => {
   }
   function maleta(){
     const M = PL && PL.maleta; if (!M){ $('#yoMaleta').hidden = true; return; }
-    const h = leer('mec_maleta', {});
-    const caja = (id, q, sub) => `<li class="${h[id] ? 'listo' : ''}"><label><input type="checkbox" data-mal="${esc(id)}" ${h[id] ? 'checked' : ''}><b>${esc(q)}</b></label>${sub || ''}</li>`;
-    const grupo = (t, lis, cls) => `<section class="mal-g${cls ? ' ' + cls : ''}"><h4>${esc(t)}</h4><ul>${lis.join('')}</ul></section>`;
-    const llevar = M.llevar.map(g => grupo(g.t, g.items.map(i => caja(i.id, i.q, `<span>${esc(i.para)}</span>`))));
+    const h = leer('mec_maleta', {}), T = tengo();
+    const caja = (id, q, sub, extra) => `<li class="${h[id] ? 'listo' : ''}"><label><input type="checkbox" data-mal="${esc(id)}" ${h[id] ? 'checked' : ''}><b>${esc(q)}</b></label>${sub || ''}${extra || ''}</li>`;
+    const grupo = (t, lis, cls) => lis.length ? `<section class="mal-g${cls ? ' ' + cls : ''}"><h4>${esc(t)}</h4><ul>${lis.join('')}</ul></section>` : '';
+    const rep = (k, q, sub) => T[k] ? '' : caja(k, q, sub, btnTengo(k, q));
     const amz = PL.comprar.find(c => c.donde === 'amazon');
-    const repA = amz ? amz.items.map((i, k) => caja('amz-' + k, i.que, i.ref ? `<a href="${esc(i.ref)}" target="_blank" rel="noopener">Ver en Amazon</a>` : '')) : [];
-    const repM = PR ? PR.filas.filter(r => r.prio === 'si' || r.prio === 'util' || r.prio === 'cond').map(r => caja('ml-' + r.id, r.r + (r.prio === 'cond' ? ' (solo si hace falta)' : ''), `<a href="${esc(r.ml.u)}" target="_blank" rel="noopener">${esc(r.ml.t)} · ${peso(r.ml.p)}</a>`)) : [];
-    const repP = M.repuestos_pueblo.map(i => caja(i.id, i.q, `<span>${esc(i.para)}</span>`));
+    const repA = amz ? amz.items.map((i, k) => rep('amz-' + k, i.que, i.ref ? `<a href="${esc(i.ref)}" target="_blank" rel="noopener">Ver en Amazon</a>` : '')) : [];
+    const repM = PR ? PR.filas.filter(r => ['si', 'util', 'cond'].includes(r.prio)).map(r => rep('ml-' + r.id, r.r + (r.prio === 'cond' ? ' (solo si hace falta)' : ''), `<a href="${esc(r.ml.u)}" target="_blank" rel="noopener">${esc(r.ml.t)} · ${peso(r.ml.p)}</a>`)) : [];
+    const repP = M.repuestos_pueblo.map(i => rep(i.id, i.q, `<span>${esc(i.para)}</span>`));
+    const yaTengo = Object.entries(T).map(([k, q]) => caja('tg-' + k, q, '', btnTengo(k, q)));
+    const llevar = grupo('Repuestos que ya tienes', yaTengo, 'mal-tengo') + M.llevar.map(g => grupo(g.t, g.items.map(i => caja(i.id, i.q, `<span>${esc(i.para)}</span>`)))).join('');
     const no = grupo('No lo lleves', M.no.map(i => `<li><b>${esc(i.q)}</b><span>${esc(i.para)}</span></li>`), 'mal-no');
-    $('#maletaLlevar').innerHTML = llevar.join('') + no;
-    $('#maletaRep').innerHTML = grupo('De Amazon', repA) + grupo('De Mercado Libre', repM) + grupo('Del almacén o el pueblo', repP);
+    $('#maletaLlevar').innerHTML = llevar + no;
+    $('#maletaRep').innerHTML = (grupo('De Amazon', repA.filter(Boolean)) + grupo('De Mercado Libre', repM.filter(Boolean)) + grupo('Del almacén o el pueblo', repP.filter(Boolean))) || '<p class="nota">Ya tienes todo: está en «Lo que llevas».</p>';
     const ids = [...$('#yoMaleta').querySelectorAll('[data-mal]')], listos = ids.filter(x => x.checked).length;
     $('#maletaCuenta').textContent = `${listos} de ${ids.length} listos`;
     $('#maletaNota').textContent = M.nota;
+  }
+  function marcarTengo(b){
+    const T = tengo(), k = b.dataset.tengo;
+    if (T[k]) delete T[k]; else T[k] = b.dataset.q;
+    guardar('mec_tengo', T);
+    maleta(); precios();
+    const g = $('#compFiltros') && $('#compFiltros').querySelector('[aria-selected="true"]'); if (g) tienda(g.dataset.g);
   }
   function yo(){
     if (!PL || !PL.yo){ $('#yo').hidden = true; return; }
@@ -314,9 +324,8 @@ const MEC = (() => {
   function plan(){
     if (!PL){ $('#plan').hidden = true; $('#yo').hidden = true; return; }
     $('#planComo').textContent = PL.como + ' Datos al ' + PL.corte + '.';
-    $('#planComprar').innerHTML = PL.comprar.map(c => `<section class="donde-col d-${esc(c.donde)}"><h3>${esc(c.nombre)}</h3><p class="por">${esc(c.por)}${c.fuente ? ` <a href="${esc(c.fuente)}" target="_blank" rel="noopener">Ver la fuente</a>` : ''}</p>
-      <ul>${c.items.map(i => `<li><span>${esc(i.que)}</span>${i.ref ? `<a href="${esc(i.ref)}" target="_blank" rel="noopener">Ver en Amazon</a>` : ''}${i.ir ? `<button type="button" class="enlace" data-sec="${esc(i.ir)}">Abrir la lista</button>` : ''}${i.pieza ? `<button type="button" class="enlace" data-ir="${esc(i.pieza)}">Ver la pieza</button>` : ''}</li>`).join('')}</ul></section>`).join('');
     yo(); maleta();
+    document.addEventListener('click', e => { const b = e.target.closest('[data-tengo]'); if (b){ e.preventDefault(); marcarTengo(b); } });
     $('#yo').addEventListener('change', e => { const m = e.target.dataset.mal;
       if (m){ const h = leer('mec_maleta', {}); if (e.target.checked) h[m] = true; else delete h[m]; guardar('mec_maleta', h); maleta(); return; }
       const k = e.target.dataset.yo; if (!k) return;
@@ -357,43 +366,14 @@ const MEC = (() => {
       <span class="pt-ref"><b>Referencia:</b> ${esc(m.ref)}</span><span class="pt-cal"><b>Calidad:</b> ${esc(m.calidad)}</span></td>`;
     $('#precPorque').innerHTML = PR.por_que.map(v => `<li>${esc(v)}</li>`).join('');
     $('#precAhorro').innerHTML = PR.ahorro.map(v => `<li>${esc(v)}</li>`).join('');
-    const suma = ps => PR.filas.filter(r => ps.includes(r.prio)).reduce((a, r) => a + r.ml.p, 0);
-    $('#precTotal').innerHTML = `<b>${peso(suma(['si']))}</b> lo que hay que comprar · <b>${peso(suma(['si', 'util']))}</b> con lo útil, antes de envíos y cupones`;
+    const T = tengo(), suma = ps => PR.filas.filter(r => ps.includes(r.prio) && !T['ml-' + r.id]).reduce((a, r) => a + r.ml.p, 0);
+    $('#precTotal').innerHTML = `<b>${peso(suma(['si']))}</b> lo que hay que comprar · <b>${peso(suma(['si', 'util']))}</b> con lo útil, antes de envíos y cupones${Object.keys(T).some(k => k.startsWith('ml-')) ? '. Ya no cuenta lo que marcaste que tienes' : ''}`;
     $('#precTabla').innerHTML = `<caption>Precios del ${esc(PR.corte)}</caption><thead><tr><th scope="col">Repuesto y por qué</th><th scope="col">Mercado Libre (el que te recomiendo)</th>${['mm', 'th'].map(k => `<th scope="col"><a href="${esc(PR.tiendas[k].u)}" target="_blank" rel="noopener">${esc(PR.tiendas[k].n)}</a><span>${esc(PR.tiendas[k].donde)}</span></th>`).join('')}</tr></thead>
-      <tbody>${PR.filas.map(f => `<tr class="prio-${esc(f.prio)}"><th scope="row"><span class="prio">${esc(PR.prios[f.prio])}</span>${esc(f.r)}<span class="pt-por">${esc(f.porque)}</span>${f.alt ? `<a class="pt-alt" href="${esc(f.alt.u)}" target="_blank" rel="noopener">${esc(f.alt.t)} · ${peso(f.alt.p)}</a>` : ''}${f.pieza && vistaDe(f.pieza) ? chip(f.pieza) : ''}</th>
+      <tbody>${PR.filas.map(f => `<tr class="prio-${esc(f.prio)}${T['ml-' + f.id] ? ' tengo-ya' : ''}"><th scope="row"><span class="prio">${esc(T['ml-' + f.id] ? 'Ya lo tienes' : PR.prios[f.prio])}</span>${esc(f.r)}${btnTengo('ml-' + f.id, f.r)}<span class="pt-por">${esc(f.porque)}</span>${f.alt ? `<a class="pt-alt" href="${esc(f.alt.u)}" target="_blank" rel="noopener">${esc(f.alt.t)} · ${peso(f.alt.p)}</a>` : ''}${f.pieza && vistaDe(f.pieza) ? chip(f.pieza) : ''}</th>
         ${ml(f.ml)}${otra('mm', f.mm)}${otra('th', f.th)}</tr>`).join('')}</tbody>`;
     $('#precComo').textContent = PR.como;
   }
 
-  // ── lista de Amazon (ventana)
-  function listaAmazon(){
-    const dlg = $('#amz'), btn = $('#amzAbrir');
-    let A = null;
-    const pintar = () => {
-      $('#amzAviso').textContent = A.aviso + (A.criterio ? ' ' + A.criterio : '');
-      let grupo = '';
-      $('#amzLista').innerHTML = A.items.map(it => {
-        const cab = it.grupo !== grupo ? `<h3 class="amz-grupo">${esc(grupo = it.grupo)}</h3>` : '';
-        return `${cab}<article class="amz-item"><h4>${esc(it.nombre)}</h4><p class="amz-por">${esc(it.por_que)}</p>
-          <ul class="amz-ops">${it.ops.map(o => `<li class="amz-op ${esc(o.estado)}${o.rec ? ' rec' : ''}">
-            <span class="amz-est">${o.rec ? 'Recomendada · ' : ''}${esc(A.estados[o.estado])}</span>
-            <a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.t)}</a>
-            <span class="amz-precio">${o.precio ? esc(o.precio) : 'Precio: ábrelo en Amazon'}</span>
-            <span class="amz-specs">${esc(o.specs)}</span>${o.rec ? `<span class="amz-rec">${esc(o.rec)}</span>` : ''}${o.nota ? `<span class="amz-nota">${esc(o.nota)}</span>` : ''}</li>`).join('')}</ul>
-          <details class="amz-revisa"><summary>Antes de pagar, revisa</summary><ul>${it.revisa.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details></article>`;
-      }).join('') + `<p class="amz-corte">Fichas de Amazon vistas por buscador el ${esc(A.corte)}. Los precios cambian.</p>`;
-    };
-    btn.addEventListener('click', async () => {
-      if (!A){
-        A = await fetch('data/mecanica/amazon.json').then(r => r.ok ? r.json() : null).catch(() => null);
-        if (!A){ $('#amzLista').textContent = 'No se pudo cargar la lista. Revisa la conexión y vuelve a abrirla.'; dlg.showModal(); return; }
-        pintar();
-      }
-      dlg.showModal();
-    });
-    $('#amzCerrar').addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  }
 
   async function iniciar(){
     const json = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -404,7 +384,7 @@ const MEC = (() => {
       TEC = TEC || [];
       VISTAS.forEach((v, i) => { SVG[v] = txt[i]; EN[v] = new Set([...txt[i].matchAll(/data-pieza="([\w-]+)"/g)].map(m => m[1])); });
       mostrar('izquierda');
-      cablear(); indice(); compras(); bloques(); plan(); precios(); tecnica(); listaAmazon();
+      cablear(); indice(); compras(); bloques(); plan(); precios(); tecnica();
       const h = location.hash.slice(1), d = h && document.getElementById(h);
       if (d && d.tagName === 'DETAILS'){ d.open = true; d.scrollIntoView(); }
     } catch (err){

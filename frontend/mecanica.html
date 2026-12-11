@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/mecanica.css?v=14">
+<link rel="stylesheet" href="css/mecanica.css?v=16">
 </head>
 <body>
 <header class="cabeza">
@@ -30,7 +30,7 @@
   <div class="cab-botones">
     <a class="btn" href="#yo">Lo hago yo</a>
     <a class="btn sec" href="#precios">Comprar en Mercado Libre</a>
-    <button class="btn sec" id="amzAbrir" type="button">Lista de Amazon</button>
+    <a class="btn sec" href="#plan">El mecánico</a>
   </div>
 </header>
 
@@ -105,16 +105,14 @@
 </details>
 
 <details class="sec" id="plan">
-  <summary><span class="sec-t">Mi plan del viaje</span><span class="sec-s">Qué compras en Amazon, en Bogotá y en el pueblo; qué haces tú, qué hace el mecánico y qué decirle</span></summary>
+  <summary><span class="sec-t">El mecánico</span><span class="sec-s">Lo que le dejas a él y el mensaje para mandarle</span></summary>
   <div class="sec-c">
     <p class="nota" id="planComo"></p>
     <div class="pestanas osc" role="tablist" aria-label="Partes del plan" id="planTabs">
-      <button role="tab" aria-selected="true" data-p="comprar">Comprar</button>
-      <button role="tab" aria-selected="false" data-p="mec">Lo hace el mecánico</button>
+      <button role="tab" aria-selected="true" data-p="mec">Lo hace el mecánico</button>
       <button role="tab" aria-selected="false" data-p="decir">Qué decirle</button>
     </div>
-    <div class="plan-p" data-pp="comprar"><div class="donde" id="planComprar"></div></div>
-    <div class="plan-p" data-pp="mec" hidden><ul class="mec-lista" id="planMec"></ul></div>
+    <div class="plan-p" data-pp="mec"><ul class="mec-lista" id="planMec"></ul></div>
     <div class="plan-p" data-pp="decir" hidden>
       <p class="nota">Cópialo y pégalo en WhatsApp: el mecánico no puede abrir el Cerebro.</p>
       <pre class="decir" id="planDecir"></pre>
@@ -166,15 +164,7 @@
 </details>
 </div>
 
-<dialog class="amz" id="amz" aria-labelledby="amzTit">
-  <div class="amz-cab">
-    <h2 id="amzTit">Lista de compras en Amazon</h2>
-    <button type="button" class="amz-cerrar" id="amzCerrar" aria-label="Cerrar la lista">Cerrar</button>
-  </div>
-  <p class="amz-aviso" id="amzAviso"></p>
-  <div id="amzLista"></div>
-</dialog>
 
-<script src="js/mecanica.js?v=15"></script>
+<script src="js/mecanica.js?v=17"></script>
 </body>
 </html>
