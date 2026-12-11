@@ -24,7 +24,7 @@
   "En precio no siempre gana: el filtro cuesta $22.000 en Todo Honda y $28.800 en la tienda de Mundimotos, y la bujía y el Motul también salen más baratos allá, pero a eso súmale el envío o ir a la 17. Compara el total en el carrito antes de decidir."
  ],
  "ahorro": [
-  "El 11-dic, al abrir un anuncio, salió el aviso «Compra $150.000 y gana 10% OFF». Toca «Ver cupones disponibles» para ver a qué productos aplica: lo que hay que comprar ya suma más de $150.000.",
+  "El 11-dic, al abrir un anuncio, salió el aviso «Compra $150.000 y gana 10% OFF». Toca «Ver cupones disponibles» para ver a qué productos aplica: lo que hay que comprar suma unos $143.000, así que con uno útil pasas de $150.000.",
   "Varios anuncios dicen «10% OFF con cupón»: actívalo en el anuncio antes de agregarlo al carrito.",
   "Mete todo al carrito antes de pagar: ahí ves el envío total. Prefiere los que dicen «Envío gratis» o «Llega gratis».",
   "No compres los que dicen «Internacional» o «Disponible X días después de tu compra»: no llegan antes del 23-dic."
@@ -151,7 +151,7 @@
    "r": "Candado de disco con alarma",
    "pieza": "freno-delantero",
    "prio": "si",
-   "porque": "El antirrobo más barato que sirve: si la mueven, suena, y no se la pueden llevar rodando. Mira que el pasador entre por un hueco de tu disco.",
+   "porque": "El antirrobo más barato que sirve: si la mueven, suena, y no se la pueden llevar rodando. Es de los pequeños: 8,6 × 6 × 3,3 cm, cabe en un bolsillo. Mira que el pasador entre por un hueco de tu disco.",
    "mm": null,
    "th": null,
    "ml": {
@@ -163,11 +163,6 @@
     "envio": "Envío gratis",
     "ref": "ALARM LK-603, acero inoxidable, 110 dB, pilas 6 x LR44",
     "calidad": "El más vendido de su tipo (más de 5.000)."
-   },
-   "alt": {
-    "t": "Más barato: Kinbar 110 dB",
-    "u": "https://www.mercadolibre.com.co/p/MCO33302860",
-    "p": 21219
    }
   },
   {
@@ -210,63 +205,28 @@
    }
   },
   {
-   "id": "cinta",
-   "r": "Cinta aislante 3M Super 33+",
-   "pieza": "comando",
-   "prio": "si",
-   "porque": "Es la cinta de los electricistas: se estira, pega bien y aguanta sol y calor. La barata se despega con el calor del motor y la humedad de la costa.",
-   "mm": null,
-   "th": null,
-   "ml": {
-    "p": 26000,
-    "t": "Cinta Aislante Negra 3m Scotch Super 33 Original",
-    "u": "https://www.mercadolibre.com.co/up/MCOU2436102786",
-    "calif": "4.8",
-    "ventas": "+50",
-    "ref": "3M Scotch Super 33+",
-    "calidad": "Marca 3M, calificación 4,8."
-   },
-   "alt": {
-    "t": "Si la necesitas ya: la misma cinta, llega mañana",
-    "u": "https://www.mercadolibre.com.co/up/MCOU4652493229",
-    "p": 33250
-   }
-  },
-  {
-   "id": "ponchadora",
-   "r": "Ponchadora y pelacables",
-   "pieza": "comando",
-   "prio": "util",
-   "porque": "Sin ella el kit de terminales no sirve: con alicate el terminal queda flojo y se sale. También pela el cable sin cortar los hilos.",
-   "mm": null,
-   "th": null,
-   "ml": {
-    "p": 47900,
-    "t": "Pelacable Y Ponchadora De Terminal Aislada Proskit Cp-413g",
-    "u": "https://www.mercadolibre.com.co/up/MCOU3056266837",
-    "calif": "4.5",
-    "envio": "Envío gratis",
-    "ref": "Pro'sKit CP-413G, automática",
-    "calidad": "Marca de herramientas de electrónica, calificación 4,5."
-   }
-  },
-  {
-   "id": "multimetro",
-   "r": "Multímetro",
+   "id": "bateria",
+   "r": "Batería YTX5L-BS",
    "pieza": "bateria",
    "prio": "cond",
-   "porque": "Solo si no tienes uno. Sirve para medir la batería (más de 12,8 V es cargada) y probar fusibles y cables.",
+   "porque": "Solo si la tuya no sirve: mídela al llegar. Si después de cargarla da menos de 12,3 V o no arranca la moto, cámbiala (manual de taller, pág. 1-9). Antes de pagar, mira en una foto de la tuya de qué lado va el borne positivo (+).",
    "mm": null,
    "th": null,
    "ml": {
-    "p": 61050,
-    "t": "Multímetro Digital Uni-t Ut33c+ 600v Ac/dc",
-    "u": "https://www.mercadolibre.com.co/p/MCO22558819",
-    "calif": "4.9",
-    "ventas": "+5 mil",
+    "p": 123165,
+    "antes": 144900,
+    "t": "Batería Tessla Ion Ultra YTX5L-BS",
+    "u": "https://www.mercadolibre.com.co/up/MCOU3250754792",
+    "vend": "OneClick Maz",
+    "calif": "5.0",
     "envio": "Envío gratis",
-    "ref": "UNI-T UT33C+",
-    "calidad": "El más vendido: calificación 4,9 con más de 5.000 vendidos."
+    "ref": "YTX5L-BS, 12 V, 5 Ah, AGM sellada, positivo a la derecha, 11,2 × 6,8 × 10,8 cm, 1 kg",
+    "calidad": "Sellada (no se riega) y con un año de garantía. Sale $81.535 menos que la Hibari de litio."
+   },
+   "alt": {
+    "t": "Otra opción: Invicta de gel anunciada para XR 125/150",
+    "u": "https://www.mercadolibre.com.co/up/MCOU5020678797",
+    "p": 130000
    }
   },
   {

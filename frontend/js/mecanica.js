@@ -279,13 +279,20 @@ const MEC = (() => {
   }
   function maleta(){
     const M = PL && PL.maleta; if (!M){ $('#yoMaleta').hidden = true; return; }
-    const h = leer('mec_maleta', {}), fila = id => PR && PR.filas.find(r => r.id === id);
-    const todos = M.grupos.filter(g => !g.no).flatMap(g => g.items), listos = todos.filter(i => h[i.id]).length;
-    $('#maletaCuenta').textContent = `${listos} de ${todos.length} listos`;
+    const h = leer('mec_maleta', {});
+    const caja = (id, q, sub) => `<li class="${h[id] ? 'listo' : ''}"><label><input type="checkbox" data-mal="${esc(id)}" ${h[id] ? 'checked' : ''}><b>${esc(q)}</b></label>${sub || ''}</li>`;
+    const grupo = (t, lis, cls) => `<section class="mal-g${cls ? ' ' + cls : ''}"><h4>${esc(t)}</h4><ul>${lis.join('')}</ul></section>`;
+    const llevar = M.llevar.map(g => grupo(g.t, g.items.map(i => caja(i.id, i.q, `<span>${esc(i.para)}</span>`))));
+    const amz = PL.comprar.find(c => c.donde === 'amazon');
+    const repA = amz ? amz.items.map((i, k) => caja('amz-' + k, i.que, i.ref ? `<a href="${esc(i.ref)}" target="_blank" rel="noopener">Ver en Amazon</a>` : '')) : [];
+    const repM = PR ? PR.filas.filter(r => r.prio === 'si' || r.prio === 'util' || r.prio === 'cond').map(r => caja('ml-' + r.id, r.r + (r.prio === 'cond' ? ' (solo si hace falta)' : ''), `<a href="${esc(r.ml.u)}" target="_blank" rel="noopener">${esc(r.ml.t)} · ${peso(r.ml.p)}</a>`)) : [];
+    const repP = M.repuestos_pueblo.map(i => caja(i.id, i.q, `<span>${esc(i.para)}</span>`));
+    const no = grupo('No lo lleves', M.no.map(i => `<li><b>${esc(i.q)}</b><span>${esc(i.para)}</span></li>`), 'mal-no');
+    $('#maletaLlevar').innerHTML = llevar.join('') + no;
+    $('#maletaRep').innerHTML = grupo('De Amazon', repA) + grupo('De Mercado Libre', repM) + grupo('Del almacén o el pueblo', repP);
+    const ids = [...$('#yoMaleta').querySelectorAll('[data-mal]')], listos = ids.filter(x => x.checked).length;
+    $('#maletaCuenta').textContent = `${listos} de ${ids.length} listos`;
     $('#maletaNota').textContent = M.nota;
-    $('#maletaGrupos').innerHTML = M.grupos.map(g => `<section class="mal-g${g.no ? ' mal-no' : ''}"><h4>${esc(g.t)}</h4><ul>${g.items.map(i => { const r = i.ml && fila(i.ml);
-      const para = r ? `<a href="${esc(r.ml.u)}" target="_blank" rel="noopener">${esc(r.ml.t)} · ${peso(r.ml.p)}</a>` : `<span>${esc(i.para || '')}</span>`;
-      return g.no ? `<li><b>${esc(i.q)}</b>${para}</li>` : `<li class="${h[i.id] ? 'listo' : ''}"><label><input type="checkbox" data-mal="${esc(i.id)}" ${h[i.id] ? 'checked' : ''}><b>${esc(i.q)}</b></label>${para}</li>`; }).join('')}</ul></section>`).join('');
   }
   function yo(){
     if (!PL || !PL.yo){ $('#yo').hidden = true; return; }

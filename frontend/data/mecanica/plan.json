@@ -404,7 +404,7 @@
   {
    "n": "Multímetro",
    "para": "Medir la batería y probar fusibles.",
-   "sust": "Para un fusible basta con mirarlo: si el puente metálico está cortado, está quemado."
+   "sust": "Ya tienes uno UNI-T."
   },
   {
    "n": "Galgas (calibrador de láminas)",
@@ -414,7 +414,7 @@
   {
    "n": "Ponchadora (pinza para terminales)",
    "para": "Poner terminales nuevos en cables.",
-   "sust": "Con un alicate quedan menos firmes: tira del cable para probar."
+   "sust": "Ya tienes la Pro'sKit. Con un alicate quedan menos firmes: tira del cable para probar."
   },
   {
    "n": "Cepillo de cerdas, trapos, recipiente, embudo y guantes de nitrilo",
@@ -425,10 +425,10 @@
   }
  ],
  "maleta": {
-  "nota": "Lo que va en la caja de herramientas para el viaje. Márcalo a medida que empacas: se guarda en este equipo.",
-  "grupos": [
+  "nota": "Dos listas: lo que llevas (herramientas y materiales) y los repuestos. Márcalas a medida que empacas: se guardan en este equipo.",
+  "llevar": [
    {
-    "t": "Lleva de lo que tienes",
+    "t": "Herramientas que ya tienes",
     "items": [
      {
       "id": "rache",
@@ -461,6 +461,16 @@
       "para": "Abrazaderas de manguera, pasadores y cables."
      },
      {
+      "id": "ponchadora",
+      "q": "Ponchadora y pelacables Pro'sKit",
+      "para": "Poner terminales nuevos: tira de cada uno para probar que no se sale."
+     },
+     {
+      "id": "multimetro",
+      "q": "Multímetro UNI-T",
+      "para": "Batería (más de 12,8 V es cargada), fusibles y cables. Llévale pila de repuesto."
+     },
+     {
       "id": "cuter",
       "q": "Cúter",
       "para": "Cortar manguera y amarres."
@@ -483,62 +493,12 @@
     ]
    },
    {
-    "t": "Compra en Mercado Libre",
+    "t": "Materiales",
     "items": [
      {
-      "id": "m-cinta",
+      "id": "cinta",
       "q": "Cinta aislante 3M Super 33+",
-      "ml": "cinta"
-     },
-     {
-      "id": "m-ponchadora",
-      "q": "Ponchadora y pelacables",
-      "ml": "ponchadora"
-     },
-     {
-      "id": "m-multimetro",
-      "q": "Multímetro, si no tienes",
-      "ml": "multimetro"
-     },
-     {
-      "id": "m-terminales",
-      "q": "Kit de terminales eléctricos",
-      "ml": "terminales"
-     },
-     {
-      "id": "m-fusibles",
-      "q": "Fusibles de 10 y 15 A",
-      "ml": "fusibles"
-     }
-    ]
-   },
-   {
-    "t": "Compra en el almacén o en el pueblo",
-    "items": [
-     {
-      "id": "manguera",
-      "q": "1 metro de manguera de gasolina",
-      "para": "De gasolina, no de jardín (esa se ablanda). Lleva el pedazo viejo para comprar el mismo grosor."
-     },
-     {
-      "id": "abrazaderas",
-      "q": "4 abrazaderas pequeñas para esa manguera",
-      "para": "Una en cada punta de la manguera y del filtro de gasolina."
-     },
-     {
-      "id": "amarres",
-      "q": "Amarres plásticos (precintos) negros",
-      "para": "Sujetar cables lejos del escape caliente."
-     },
-     {
-      "id": "llave-24",
-      "q": "Llave de 24 mm, solo si el kit de la moto no la tiene",
-      "para": "La tuerca del eje trasero: mídela antes."
-     },
-     {
-      "id": "termo",
-      "q": "Termoencogible y encendedor (opcional)",
-      "para": "Tapar empalmes mejor que con cinta."
+      "para": "Aguanta el calor del motor y la humedad de la costa."
      },
      {
       "id": "limpieza",
@@ -549,29 +509,52 @@
       "id": "bolsas",
       "q": "Bolsas con cierre y un marcador",
       "para": "Cada tornillo que saques va en una bolsa con el nombre de dónde salió."
+     },
+     {
+      "id": "llave-24",
+      "q": "Llave de 24 mm, solo si el kit de la moto no la tiene",
+      "para": "La tuerca del eje trasero: mídela antes. Cómprala en el pueblo."
      }
     ]
+   }
+  ],
+  "repuestos_pueblo": [
+   {
+    "id": "manguera",
+    "q": "1 metro de manguera de gasolina",
+    "para": "De gasolina, no de jardín (esa se ablanda). Lleva el pedazo viejo para comprar el mismo grosor."
    },
    {
-    "t": "No lo lleves",
-    "no": true,
-    "items": [
-     {
-      "id": "no-taladro",
-      "q": "Taladro",
-      "para": "Ningún trabajo lo necesita, y en los tornillos del motor (van en aluminio) se pasa de fuerza y daña las roscas."
-     },
-     {
-      "id": "no-martillo",
-      "q": "Martillo",
-      "para": "Nada de lo que vas a hacer se arregla a golpes."
-     },
-     {
-      "id": "no-aerosol",
-      "q": "Aerosoles en la encomienda sin preguntar",
-      "para": "Las transportadoras suelen tratarlos como mercancía peligrosa: pregunta al enviar o cómpralos allá."
-     }
-    ]
+    "id": "abrazaderas",
+    "q": "4 abrazaderas pequeñas para esa manguera",
+    "para": "Una en cada punta de la manguera y del filtro de gasolina."
+   },
+   {
+    "id": "amarres",
+    "q": "Amarres plásticos (precintos) negros",
+    "para": "Sujetar cables lejos del escape caliente."
+   },
+   {
+    "id": "termo",
+    "q": "Termoencogible (opcional)",
+    "para": "Tapar empalmes mejor que con cinta."
+   }
+  ],
+  "no": [
+   {
+    "id": "no-taladro",
+    "q": "Taladro",
+    "para": "Ningún trabajo lo necesita, y en los tornillos del motor (van en aluminio) se pasa de fuerza y daña las roscas."
+   },
+   {
+    "id": "no-martillo",
+    "q": "Martillo",
+    "para": "Nada de lo que vas a hacer se arregla a golpes."
+   },
+   {
+    "id": "no-aerosol",
+    "q": "Aerosoles en la encomienda sin preguntar",
+    "para": "Las transportadoras suelen tratarlos como mercancía peligrosa: pregunta al enviar o cómpralos allá."
    }
   ]
  }
