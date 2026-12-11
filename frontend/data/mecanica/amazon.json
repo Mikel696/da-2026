@@ -10,7 +10,7 @@
   {
    "nombre": "Carburador PZ27",
    "grupo": "Lo que le quita fuerza",
-   "por_que": "Es lo más probable: tu motor ahora es de 190 cc y la carburación sigue siendo la de un 125. Honda trae chiclé de alta #98 y de baja #38 (manual de taller, pág. 1-5). Es una deducción, no una medición: confírmalo con el mecánico.",
+   "por_que": "El de hoy es tipo PD (se lee «PD» en tu foto), de la familia del de fábrica de 20 mm (manual de taller, pág. 1-4), y lo puso un mecánico del pueblo. El PZ27 es de 27 mm: más grande, para el kit 190. Ojo con el choke: tu carburador de hoy tiene la palanca del choke en el mismo carburador; un PZ27 «de choke por cable» se maneja con un cable y una palanca en el manubrio, que en tus fotos no se ve.",
    "ops": [
     {
      "t": "KELKONG PZ27, choke por cable",
@@ -18,8 +18,16 @@
      "estado": "revisa",
      "specs": "Nombra la XR150. 30 días para devolverlo y 1 año de garantía (anuncio).",
      "precio": null,
-     "nota": "Su ficha no dice qué trae en la caja: mira «Package includes» antes de pagar.",
+     "nota": "Su choke es por cable (anuncio: «Cable-actuated choke»): necesita cable y palanca de choke en el manubrio. Si no quieres instalarlos, elige el PZ27 de choke de mano, como el que tienes hoy. Mira también «Package includes» antes de pagar.",
      "rec": "Tu elección: nombra la XR150 y trae 1 año de garantía. No trae filtro de cono: va con la caja del filtro original, que en tierra caliente protege del polvo y sostiene el CDI."
+    },
+    {
+     "t": "PZ27 de 27 mm con choke de mano (palanca en el carburador)",
+     "url": "https://www.amazon.com/dp/B0GHPXXFTM",
+     "estado": "revisa",
+     "specs": "PZ27 de 27 mm, choke de mano; el anuncio nombra CB125 y XL125S, motos Honda de 125 (título del anuncio).",
+     "precio": "",
+     "nota": "Choke como el de tu carburador de hoy: no hay que poner cable ni palanca. Su garantía y medidas no las pude leer: mira que diga 27 mm y 48 mm entre tornillos."
     },
     {
      "t": "YOXUFA PZ27 de 27 mm, choke por cable",
@@ -55,9 +63,9 @@
     }
    ],
    "revisa": [
+    "Choke de mano (palanca en el carburador) si no quieres instalar cable y palanca en el manubrio; nunca automático.",
     "El KELKONG va con la caja del filtro original, no con filtro de cono: el mecánico une la boca de aire del PZ27 a la caja con su manguera o un acople de caucho.",
     "Entrada de 27 mm y 48 mm entre los tornillos: mídelo en tu toma (manifold) o pregunta si hay que cambiarla.",
-    "Choke por cable o de palanca, no automático.",
     "Que el cable del acelerador le encaje.",
     "Después hay que carburarlo para el kit 190: eso lo hace el mecánico."
    ]
