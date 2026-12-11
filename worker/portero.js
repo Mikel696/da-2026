@@ -76,7 +76,8 @@ function paginaEntrar(env) {
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1117;color:#e6edf3;font:16px system-ui,sans-serif}
 form{width:min(340px,90vw);display:grid;gap:12px;padding:28px;border:1px solid #30363d;border-radius:12px;background:#161b22}
 h1{margin:0 0 4px;font-size:20px}input,button{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:inherit}
-button{background:#238636;border-color:#238636;cursor:pointer}.link{background:none;border:0;padding:0;color:#8b949e;font-size:14px;text-decoration:underline;justify-self:start}#msg,#msg2{min-height:1.2em;font-size:14px;color:#f0883e}</style></head>
+button{background:#238636;border-color:#238636;cursor:pointer}.link{background:none;border:0;padding:0;color:#8b949e;font-size:14px;text-decoration:underline;justify-self:start}#msg,#msg2{min-height:1.2em;font-size:14px;color:#f0883e}
+[hidden]{display:none!important}</style></head>
 <body><form id="f" hidden><h1>Acceso privado</h1><input id="e" type="email" autocomplete="username" placeholder="Correo" required>
 <input id="p" type="password" autocomplete="current-password" placeholder="Contraseña" required><button>Entrar</button>
 <button type="button" id="olvide" class="link">Olvidé mi contraseña</button><div id="msg"></div></form>
@@ -103,7 +104,7 @@ SB.auth.onAuthStateChange((ev) => { if (ev === 'PASSWORD_RECOVERY') nueva(); });
 document.getElementById('f').addEventListener('submit', async (ev) => {
   ev.preventDefault(); msg('');
   const { data, error } = await SB.auth.signInWithPassword({ email: e.value.trim(), password: p.value });
-  if (error) return msg('No se pudo entrar: revisa el correo y la contraseña.');
+  if (error) return msg('No se pudo entrar: revisa el correo y la contraseña (' + error.message + ').');
   if (await fijar(data.session)) return ir();
   await SB.auth.signOut(); msg('Esta cuenta no tiene acceso.');
 });
