@@ -358,8 +358,8 @@
    "id": "cdi",
    "r": "CDI",
    "pieza": "cdi",
-   "prio": "no",
-   "porque": "Primero el mecánico prueba el tuyo. Ninguno de los que encontré está confirmado para tu moto con kit 190.",
+   "prio": "si",
+   "porque": "Decidiste cambiarlo: el genérico que tienes limita el motor. Tu moto usa CDI de corriente directa con enchufe de 4 pines (manual de taller, pág. 4-6). Este es el único que encontré que dice XR 125 y «únicamente corriente directa». El Zenki que tenías en el carrito decía XR 125 y CBF 150, no decía corriente directa y no tenía calificaciones.",
    "mm": {
     "p": 379300,
     "t": "CDI XR150",
@@ -372,10 +372,16 @@
    },
    "ml": {
     "p": 183585,
-    "t": "CDI Racing Ajustable XR 125",
+    "antes": 204200,
+    "t": "Cdi Racing Ajustable Xr 125",
     "u": "https://www.mercadolibre.com.co/up/MCOU2406083013",
-    "ref": "Racing ajustable",
-    "calidad": "Distinto del tuyo."
+    "vend": "Planeta Hidráulico Marte (MercadoLíder, +1000 ventas)",
+    "calif": "5,0",
+    "ventas": "1",
+    "envio": "Envío gratis",
+    "llega": "mar 15 o mié 16-dic",
+    "ref": "Zamosa, 12 V, ajustable, para XR 125 de corriente directa (según el anuncio)",
+    "calidad": "Pocas ventas todavía. El vendedor pide que la parte eléctrica esté original para que la chispa coincida: que lo instale y ajuste el mecánico, con la batería desconectada."
    }
   }
  ]
