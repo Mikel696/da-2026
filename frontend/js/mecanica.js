@@ -277,6 +277,16 @@ const MEC = (() => {
     $('#planTabs').querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.p === p)));
     document.querySelectorAll('[data-pp]').forEach(x => x.hidden = x.dataset.pp !== p);
   }
+  function maleta(){
+    const M = PL && PL.maleta; if (!M){ $('#yoMaleta').hidden = true; return; }
+    const h = leer('mec_maleta', {}), fila = id => PR && PR.filas.find(r => r.id === id);
+    const todos = M.grupos.filter(g => !g.no).flatMap(g => g.items), listos = todos.filter(i => h[i.id]).length;
+    $('#maletaCuenta').textContent = `${listos} de ${todos.length} listos`;
+    $('#maletaNota').textContent = M.nota;
+    $('#maletaGrupos').innerHTML = M.grupos.map(g => `<section class="mal-g${g.no ? ' mal-no' : ''}"><h4>${esc(g.t)}</h4><ul>${g.items.map(i => { const r = i.ml && fila(i.ml);
+      const para = r ? `<a href="${esc(r.ml.u)}" target="_blank" rel="noopener">${esc(r.ml.t)} · ${peso(r.ml.p)}</a>` : `<span>${esc(i.para || '')}</span>`;
+      return g.no ? `<li><b>${esc(i.q)}</b>${para}</li>` : `<li class="${h[i.id] ? 'listo' : ''}"><label><input type="checkbox" data-mal="${esc(i.id)}" ${h[i.id] ? 'checked' : ''}><b>${esc(i.q)}</b></label>${para}</li>`; }).join('')}</ul></section>`).join('');
+  }
   function yo(){
     if (!PL || !PL.yo){ $('#yo').hidden = true; return; }
     const h = leer('mec_yo', {});
@@ -299,8 +309,10 @@ const MEC = (() => {
     $('#planComo').textContent = PL.como + ' Datos al ' + PL.corte + '.';
     $('#planComprar').innerHTML = PL.comprar.map(c => `<section class="donde-col d-${esc(c.donde)}"><h3>${esc(c.nombre)}</h3><p class="por">${esc(c.por)}${c.fuente ? ` <a href="${esc(c.fuente)}" target="_blank" rel="noopener">Ver la fuente</a>` : ''}</p>
       <ul>${c.items.map(i => `<li><span>${esc(i.que)}</span>${i.ref ? `<a href="${esc(i.ref)}" target="_blank" rel="noopener">Ver en Amazon</a>` : ''}${i.ir ? `<button type="button" class="enlace" data-sec="${esc(i.ir)}">Abrir la lista</button>` : ''}${i.pieza ? `<button type="button" class="enlace" data-ir="${esc(i.pieza)}">Ver la pieza</button>` : ''}</li>`).join('')}</ul></section>`).join('');
-    yo();
-    $('#yo').addEventListener('change', e => { const k = e.target.dataset.yo; if (!k) return;
+    yo(); maleta();
+    $('#yo').addEventListener('change', e => { const m = e.target.dataset.mal;
+      if (m){ const h = leer('mec_maleta', {}); if (e.target.checked) h[m] = true; else delete h[m]; guardar('mec_maleta', h); maleta(); return; }
+      const k = e.target.dataset.yo; if (!k) return;
       const h = leer('mec_yo', {}); if (e.target.checked) h[k] = new Date().toLocaleDateString('es-CO'); else delete h[k];
       guardar('mec_yo', h); yo(); });
     $('#planMec').innerHTML = PL.mecanico.map(m => `<li><b>${esc(m.t)}</b><span>${esc(m.por)}</span></li>`).join('');

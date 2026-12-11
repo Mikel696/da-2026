@@ -349,6 +349,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .herr-lista span{display:block}
 .herr-lista .sust{color:var(--tiza);margin-top:4px}
 .herr-lista a{display:inline-block;margin-top:6px;font:700 14px var(--cond);color:var(--cinta-osc);background:var(--cinta);padding:2px 8px;text-decoration:none}
+.maleta>summary span{font:400 14px var(--texto);color:var(--tiza-3);margin-left:8px}
+.mal-grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 24px;margin-bottom:10px}
+.mal-g h4{font:700 17px var(--cond);color:var(--cinta);margin:8px 0 2px}
+.mal-g ul{list-style:none;padding:0!important;margin:0}
+.mal-g li{padding:7px 0;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
+.mal-g label{display:flex;gap:8px;align-items:baseline;cursor:pointer}
+.mal-g li b{font-weight:600;color:var(--tiza)}
+.mal-g li>span,.mal-g li>a{display:block;margin:2px 0 0 24px;color:var(--tiza-2);font-size:13px}
+.mal-g li>a{color:var(--cinta)}
+.mal-g li.listo b{text-decoration:line-through;text-decoration-color:var(--tiza-3);color:var(--tiza-3)}
+.mal-no h4{color:#ff8a8a}
+.mal-no li>span{margin-left:0}
 #yo .nota{color:var(--tiza-3);font-size:14px;margin:-4px 0 6px}
 .yo-necesitas{background:rgba(0,0,0,.2);padding:8px 12px;margin:0 0 10px;font-size:15px;max-width:78ch}
 .yo-necesitas p{margin:3px 0}

@@ -65,7 +65,7 @@
    "pieza": "bujia",
    "nivel": "Fácil",
    "tiempo": "15 min",
-   "herr": "Llave de bujía de 16 mm (o copa larga), trapo, el celular para la foto",
+   "herr": "Rache de 3/8\", extensión de 3\" y la copa de bujía de tu Stanley (5/8\"), trapo, el celular para la foto",
    "rep": [
     "bujia"
    ],
@@ -380,9 +380,9 @@
    "pag": "Tool kit"
   },
   {
-   "n": "Llave de bujía de 16 mm",
+   "n": "Copa de bujía de 16 mm (5/8\")",
    "para": "Sacar y poner la bujía. Las NGK que empiezan por «C», como la tuya, usan llave de 16 mm (5/8\"), según tablas de códigos NGK de terceros.",
-   "sust": "Si no está la del kit: una copa larga (profunda) de 16 mm o 5/8\" con extensión y racha. Una copa corta no alcanza y una llave plana o mixta puede romper la porcelana. Si no tienes ninguna, está en la lista de Mercado Libre.",
+   "sust": "Tu juego Stanley STMT71651 trae una copa de bujía de 3/8\": revisa que tenga grabado 5/8\". Si dice 13/16\" es de carro y no entra; usa la del kit de la moto. Una llave plana o mixta puede romper la porcelana.",
    "ml": "llave-bujia"
   },
   {
@@ -423,5 +423,156 @@
    "fuente": "taller",
    "pag": "pág. 3-10"
   }
- ]
+ ],
+ "maleta": {
+  "nota": "Lo que va en la caja de herramientas para el viaje. Márcalo a medida que empacas: se guarda en este equipo.",
+  "grupos": [
+   {
+    "t": "Lleva de lo que tienes",
+    "items": [
+     {
+      "id": "rache",
+      "q": "Rache de 3/8\" y extensión de 3\"",
+      "para": "Bujía, carburador y casi todos los tornillos."
+     },
+     {
+      "id": "copa-bujia",
+      "q": "Copa de bujía de tu Stanley",
+      "para": "Antes de empacarla, mira que diga 5/8\"."
+     },
+     {
+      "id": "copas",
+      "q": "Copas de 8, 10, 12, 14 y 17 mm, cortas y largas",
+      "para": "Tapas, carburador, cables, tensores de la cadena."
+     },
+     {
+      "id": "rache-14",
+      "q": "Rache de 1/4\" con sus copas pequeñas",
+      "para": "Tornillos pequeños en sitios apretados."
+     },
+     {
+      "id": "destornilladores",
+      "q": "Destornilladores de estrella y de pala (uno pequeño de pala)",
+      "para": "Tapas, abrazaderas y carburador."
+     },
+     {
+      "id": "alicates",
+      "q": "Alicate y alicate de punta",
+      "para": "Abrazaderas de manguera, pasadores y cables."
+     },
+     {
+      "id": "cuter",
+      "q": "Cúter",
+      "para": "Cortar manguera y amarres."
+     },
+     {
+      "id": "metro",
+      "q": "Metro o regla",
+      "para": "Holgura de la cadena (20 a 30 mm) y juego de las manijas."
+     },
+     {
+      "id": "linterna",
+      "q": "Linterna, mejor de cabeza",
+      "para": "Ver conectores, el cilindro y las marcas."
+     },
+     {
+      "id": "celular",
+      "q": "Celular cargado",
+      "para": "Fotos antes de soltar cada cosa."
+     }
+    ]
+   },
+   {
+    "t": "Compra en Mercado Libre",
+    "items": [
+     {
+      "id": "m-cinta",
+      "q": "Cinta aislante 3M Super 33+",
+      "ml": "cinta"
+     },
+     {
+      "id": "m-ponchadora",
+      "q": "Ponchadora y pelacables",
+      "ml": "ponchadora"
+     },
+     {
+      "id": "m-multimetro",
+      "q": "Multímetro, si no tienes",
+      "ml": "multimetro"
+     },
+     {
+      "id": "m-terminales",
+      "q": "Kit de terminales eléctricos",
+      "ml": "terminales"
+     },
+     {
+      "id": "m-fusibles",
+      "q": "Fusibles de 10 y 15 A",
+      "ml": "fusibles"
+     }
+    ]
+   },
+   {
+    "t": "Compra en el almacén o en el pueblo",
+    "items": [
+     {
+      "id": "manguera",
+      "q": "1 metro de manguera de gasolina",
+      "para": "De gasolina, no de jardín (esa se ablanda). Lleva el pedazo viejo para comprar el mismo grosor."
+     },
+     {
+      "id": "abrazaderas",
+      "q": "4 abrazaderas pequeñas para esa manguera",
+      "para": "Una en cada punta de la manguera y del filtro de gasolina."
+     },
+     {
+      "id": "amarres",
+      "q": "Amarres plásticos (precintos) negros",
+      "para": "Sujetar cables lejos del escape caliente."
+     },
+     {
+      "id": "llave-24",
+      "q": "Llave de 24 mm, solo si el kit de la moto no la tiene",
+      "para": "La tuerca del eje trasero: mídela antes."
+     },
+     {
+      "id": "termo",
+      "q": "Termoencogible y encendedor (opcional)",
+      "para": "Tapar empalmes mejor que con cinta."
+     },
+     {
+      "id": "limpieza",
+      "q": "Guantes de nitrilo, trapos, recipiente, embudo y cepillo de dientes viejo",
+      "para": "Gasolina, cadena y conectores."
+     },
+     {
+      "id": "bolsas",
+      "q": "Bolsas con cierre y un marcador",
+      "para": "Cada tornillo que saques va en una bolsa con el nombre de dónde salió."
+     }
+    ]
+   },
+   {
+    "t": "No lo lleves",
+    "no": true,
+    "items": [
+     {
+      "id": "no-taladro",
+      "q": "Taladro",
+      "para": "Ningún trabajo lo necesita, y en los tornillos del motor (van en aluminio) se pasa de fuerza y daña las roscas."
+     },
+     {
+      "id": "no-martillo",
+      "q": "Martillo",
+      "para": "Nada de lo que vas a hacer se arregla a golpes."
+     },
+     {
+      "id": "no-aerosol",
+      "q": "Aerosoles en la encomienda sin preguntar",
+      "para": "Las transportadoras suelen tratarlos como mercancía peligrosa: pregunta al enviar o cómpralos allá."
+     }
+    ]
+   }
+  ]
+ }
 }
