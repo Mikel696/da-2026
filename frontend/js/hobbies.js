@@ -76,10 +76,10 @@ const HOB = (() => {
     },
     ssd: {hoy: R(372,350,120,52,'disco-ssd')+T(380,372,'Kingston A400','et')+T(380,390,'960 GB','et chico')+sticker(486,354)},
     hdd: {hoy: R(316,410,176,118,'disco-hdd')+'<circle cx="374" cy="468" r="34" class="plato"/>'+T(420,450,'WD 1 TB','et')+T(420,468,'de 2008','et chico')+sticker(486,416)},
-    fuente: {hoy: R(28,428,180,103,'fuente')+ventilador(84,480,34)+T(128,470,'Fuente','et')+T(128,488,'sin identificar','et chico')+sticker(202,434)},
+    fuente: {hoy: R(28,428,180,103,'fuente')+ventilador(84,480,34)+T(128,470,'EVGA 600 W','et')+T(128,488,'80 Plus','et chico')+sticker(202,434)},
     mon1: {hoy: R(24,594,160,92,'pantalla')+R(98,686,12,10,'pie')+T(34,618,'LHC 144 Hz','et')+T(34,638,'en uso: 59 Hz','et alerta-t')+sticker(176,600)},
     mon2: {hoy: R(200,602,140,82,'pantalla')+R(264,684,12,12,'pie')+T(210,626,'HKC 60 Hz','et')+sticker(332,608)},
-    tv: {hoy: R(356,584,144,104,'pantalla')+R(420,688,16,8,'pie')+T(366,608,'TV LG 65"','et')+T(366,628,'modelo sin confirmar','et chico')+sticker(492,590)}
+    tv: {hoy: R(356,584,144,104,'pantalla')+R(420,688,16,8,'pie')+T(366,608,'TV LG 65"','et')+T(366,628,'NanoCell de 2023','et chico')+sticker(492,590)}
   };
   const CABLES = {
     hoy: '<path class="cable" d="M190 428 C 230 400, 300 330, 268 205"/><path class="cable" d="M40 428 L 40 70 Q 40 48 72 48"/><path class="cable" d="M200 470 C 300 470, 330 330, 325 282"/>',

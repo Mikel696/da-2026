@@ -233,6 +233,10 @@
    "u": "",
    "v": "2026-11"
   },
+  "tu_dato": {
+   "t": "Tu dato · fuente y televisor, dichos por ti en el chat",
+   "v": "2026-12-14"
+  },
   "noctua": {
    "t": "Noctua · NH-U12S redux, especificaciones",
    "u": "https://www.noctua.at/en/products/nh-u12s-redux/specifications",
@@ -241,7 +245,7 @@
  },
  "recomendacion": {
   "titulo": "Cambia a AM4 y estrena tarjeta de video",
-  "resumen": "Ryzen 7 5700X, placa ASUS PRIME B550M-K, Radeon RX 9060 XT de 16 GB, disco de 2 TB y disipador Noctua. Tu RAM, tus discos y tus pantallas se quedan; la fuente y la caja también, si la etiqueta y la medida lo confirman.",
+  "resumen": "Ryzen 7 5700X, placa ASUS PRIME B550M-K, Radeon RX 9060 XT de 16 GB, disco de 2 TB y disipador Noctua. Tu RAM, tus discos, tus pantallas y tu fuente EVGA de 600 W se quedan; la caja también, si la medida lo confirma.",
   "razones": [
    [
     "La tarjeta pasa de 100 % a 301 % y trae trazado de rayos, que ya exigen juegos como DOOM: The Dark Ages.",
@@ -278,7 +282,7 @@
     ]
    ]
   ],
-  "antes": "Antes de pagar: lee la etiqueta de la fuente y mide la caja (pasos en «Orden de compra»).",
+  "antes": "Antes de pagar: mide la caja (pasos en «Orden de compra»).",
   "aviso": "Comparo piezas y precios; cómo pagarlas lo decides tú."
  },
  "piezas": [
@@ -527,20 +531,32 @@
   {
    "id": "fuente",
    "nombre": "Fuente de poder",
-   "modelo": "Sin identificar",
-   "estado": "revisar",
+   "modelo": "EVGA 600 W, 80 Plus",
+   "estado": "conservar",
    "analogia": "Es el contador de luz del PC: si se queda corto, todo se apaga.",
    "datos": [
     [
      "Marca y vatios",
-     "",
-     ""
+     "EVGA, 600 W",
+     "tu_dato"
+    ],
+    [
+     "Certificación",
+     "80 Plus",
+     "tu_dato"
+    ],
+    [
+     "Lo que pide la tarjeta nueva",
+     "450 W (AMD) o 550 W (ASUS)",
+     "asus_9060"
     ]
    ],
-   "veredicto": "Lee la etiqueta (marca, vatios y si dice 80 Plus). Para la RX 9060 XT, AMD recomienda 450 W y ASUS 550 W. Si es de 550 W o más y de marca, se queda.",
+   "veredicto": "Se queda: sus 600 W superan los 550 W que pide ASUS para la RX 9060 XT, y la tarjeta usa el mismo conector de 8 pines que hoy alimenta a tu RX 580. Solo habría que cambiarla por la RTX 5070 Ti, que pide 750 W.",
    "fuentes": [
+    "asus_9060",
     "amd_9060",
-    "asus_9060"
+    "tpu_580",
+    "nv_5070"
    ]
   },
   {
@@ -577,10 +593,15 @@
   {
    "id": "tv",
    "nombre": "Televisor",
-   "modelo": "LG NanoCell 65\" (modelo sin confirmar)",
+   "modelo": "LG NanoCell 65\", de 2023 (código exacto sin confirmar)",
    "estado": "revisar",
    "analogia": "La pantalla grande para jugar desde el sofá.",
    "datos": [
+    [
+     "Año",
+     "2023",
+     "tu_dato"
+    ],
     [
      "Modelo exacto",
      "",
@@ -592,7 +613,7 @@
      "asus_9060"
     ]
    ],
-   "veredicto": "Dime el modelo (está en la etiqueta de atrás) para saber a cuántos Hz recibe 4K.",
+   "veredicto": "El año ayuda, pero para saber si recibe 4K a 120 Hz falta el código exacto: está en la etiqueta de atrás y empieza por 65NANO.",
    "fuentes": []
   }
  ],
@@ -1003,11 +1024,12 @@
   },
   {
    "id": "fuente",
-   "que": "Fuente nueva (solo si la tuya no sirve)",
-   "cuando": "Si la etiqueta dice menos de 550 W o no tiene marca",
-   "por_que": "ASUS recomienda 550 W para la RX 9060 XT.",
+   "que": "Fuente nueva (solo para la RTX 5070 Ti)",
+   "cuando": "Solo si eliges el camino de la tarjeta fuerte",
+   "por_que": "Tu EVGA de 600 W alcanza para el combo; NVIDIA pide 750 W para la RTX 5070 Ti.",
    "f": [
-    "asus_9060"
+    "nv_5070",
+    "tu_dato"
    ],
    "opciones": [
     {
@@ -1056,10 +1078,11 @@
    ]
   ],
   [
-   "Fuente",
-   "Si la etiqueta dice 550 W o más y es de marca",
+   "Fuente EVGA 600 W",
+   "Alcanza para el combo (ASUS pide 550 W)",
    [
-    "asus_9060"
+    "asus_9060",
+    "tu_dato"
    ]
   ],
   [
@@ -1127,12 +1150,13 @@
   },
   {
    "t": "Fuente",
-   "ok": 2,
-   "txt": "La RX 9060 XT gasta 160 W y la RX 580 185 W; usa el mismo conector de 8 pines. Falta leer la etiqueta de tu fuente.",
+   "ok": 1,
+   "txt": "Tu EVGA de 600 W supera los 550 W que pide ASUS para la RX 9060 XT. La tarjeta gasta 160 W (la RX 580, 185 W) y usa el mismo conector de 8 pines.",
    "f": [
+    "asus_9060",
     "amd_9060",
     "tpu_580",
-    "asus_9060"
+    "tu_dato"
    ]
   },
   {
@@ -1175,10 +1199,14 @@
   },
   {
    "paso": "Antes de pagar",
-   "que": "Lee la etiqueta de la fuente y mide la caja",
-   "como": "Apaga y desconecta el PC. La etiqueta de la fuente está en su costado: anota marca, vatios (W) y si dice 80 Plus. Mide el alto y el ancho de la placa que cabe y el espacio frente a la tarjeta.",
+   "que": "Mide la caja",
+   "como": "Apaga y desconecta el PC y quita la tapa. Mide el espacio para la placa (la nueva mide 24,4 × 24,4 cm), el largo libre frente a la tarjeta (la nueva mide 20,2 cm) y la distancia de la placa a la tapa lateral (el disipador mide 15,8 cm de alto).",
    "precio": 0,
-   "f": []
+   "f": [
+    "asus_b550",
+    "asus_9060",
+    "noctua"
+   ]
   },
   {
    "paso": "Compra 1",
@@ -1479,9 +1507,8 @@
  ],
  "pendiente": {
   "tuyo": [
-   "Marca, vatios y certificación de la fuente (etiqueta del costado).",
-   "Modelo de la caja, o medidas: alto y ancho de placa que cabe y largo libre para la tarjeta.",
-   "Modelo exacto del televisor LG (etiqueta de atrás)."
+   "Modelo de la caja, o medidas: espacio para la placa, largo libre para la tarjeta y distancia de la placa a la tapa lateral.",
+   "Código exacto del televisor LG NanoCell de 2023 (etiqueta de atrás, empieza por 65NANO)."
   ],
   "sin_confirmar": [
    "Requisitos de GTA VI para PC: Rockstar no los ha publicado.",

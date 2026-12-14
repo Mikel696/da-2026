@@ -34,8 +34,10 @@
   pudieron leer** Amazon (bloqueado para el navegador integrado), Mercado Libre (pide verificación) ni Newegg (desafío de Cloudflare):
   la página lo dice y esas casillas van «sin precio». AliExpress: se muestra el precio + IVA 19 % (DIAN, Oficio 1470/2026); tarjetas
   de video con marcas mal escritas y precios imposibles → marcadas como riesgo.
-- **Pendiente de Miguel:** etiqueta de la fuente (marca, vatios, 80 Plus), modelo y medidas de la caja (si cabe el Noctua de 158 mm y la
-  placa de 24,4 cm) y modelo exacto del TV. Sin confirmar: requisitos de GTA VI en PC (no existen), precio del i7-10700F y de la RX 9070.
+- **Dato de Miguel (14-dic, tarde):** fuente **EVGA 600 W, 80 Plus** → pasa a «se queda» (ASUS pide 550 W; solo la RTX 5070 Ti
+  obligaría a cambiarla). TV: LG NanoCell 65" **de 2023**. Fuente de datos `tu_dato` en `pc.json`.
+- **Pendiente de Miguel:** modelo y medidas de la caja (si cabe el Noctua de 158 mm y la placa de 24,4 cm) y código exacto del TV
+  (65NANO…, para saber si recibe 4K a 120 Hz). Sin confirmar: requisitos de GTA VI en PC (no existen), precio del i7-10700F y de la RX 9070.
 
 ## 🔑 Portero: «Olvidé mi contraseña» — jueves 10-dic
 - Miguel no recordaba la contraseña y Chrome no la tenía guardada. `/entrar` ahora tiene **«Olvidé mi contraseña»**
