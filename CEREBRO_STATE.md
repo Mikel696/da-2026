@@ -23,8 +23,8 @@
   comparadas (rendimiento TechPowerUp con RX 580 = 100 % y pesos por punto), GTA VI, 7 juegos de referencia, qué se reutiliza,
   compatibilidades, orden de compra, 4 caminos (quedarse, AM4, AM5, tarjeta fuerte), tecnología, tiendas e impuestos, pendiente y fuentes.
 - **Recomendación (precios del 14-dic):** pasar a AM4. Ryzen 7 5700X $949.000 + ASUS PRIME B550M-K $449.000 + ASUS Dual RX 9060 XT
-  16 GB $2.899.000 + WD Black SN850X 2 TB $835.000 (SpeedLogic) + Noctua NH-U12S redux $256.000 (Clones y Periféricos) = **$5.388.000**.
-  Se quedan la RAM 2×8 GB DDR4, los discos y las pantallas. Más adelante: 32 GB de RAM y, si la etiqueta lo pide, fuente.
+  16 GB $2.899.000 + WD Black SN850X 2 TB $835.000 (SpeedLogic) + Thermalright Assassin X 120 Refined SE $191.528 + IVA 19 %
+  (AliExpress) = **$5.359.918**. Se quedan la RAM 2×8 GB DDR4, los discos, las pantallas y la fuente. Más adelante: 32 GB de RAM.
 - Hechos con fuente: GTA VI salió el 19-nov-2026 **solo en PS5 y Xbox Series**; no hay versión de PC ni requisitos oficiales
   (Rockstar). La H410M-HDV/M.2 solo acepta 10.ª generación (lista de ASRock), PCIe 3.0 y un M.2. Requisitos de 7 juegos leídos
   de la API de Steam. Trampa anotada: el Ryzen 7 5700 (sin X) es PCIe 3.0.
@@ -35,8 +35,11 @@
   la página lo dice y esas casillas van «sin precio». AliExpress: se muestra el precio + IVA 19 % (DIAN, Oficio 1470/2026); tarjetas
   de video con marcas mal escritas y precios imposibles → marcadas como riesgo.
 - **Dato de Miguel (14-dic, tarde):** fuente **EVGA 600 W, 80 Plus** → pasa a «se queda» (ASUS pide 550 W; solo la RTX 5070 Ti
-  obligaría a cambiarla). TV: LG NanoCell 65" **de 2023**. Fuente de datos `tu_dato` en `pc.json`.
-- **Pendiente de Miguel:** modelo y medidas de la caja (si cabe el Noctua de 158 mm y la placa de 24,4 cm) y código exacto del TV
+  obligaría a cambiarla). TV: LG NanoCell 65" **de 2023**. Caja: **Thermaltake Micro-ATX «mini»**. Fuente de datos `tu_dato` en `pc.json`.
+- **Cambio de disipador por la caja:** Noctua (página de compatibilidad de la Versa H17) da 155 mm de altura máxima en las Versa H15, H17
+  y H18 y marca el NH-U12S redux (158 mm) como «espacio insuficiente». Elegido: Thermalright Assassin X 120 Refined SE (148 mm, AM4/AM5,
+  ficha de Thermalright). Opción local: Noctua NH-D12L chromax.black (145 mm) a $500.000 en Clones. SpeedLogic no tenía disipadores de aire.
+- **Pendiente de Miguel:** modelo exacto de la caja (el cálculo supone Versa H15, H17 o H18) y código exacto del TV
   (65NANO…, para saber si recibe 4K a 120 Hz). Sin confirmar: requisitos de GTA VI en PC (no existen), precio del i7-10700F y de la RX 9070.
 
 ## 🔑 Portero: «Olvidé mi contraseña» — jueves 10-dic

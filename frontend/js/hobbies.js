@@ -42,7 +42,7 @@ const HOB = (() => {
   const sticker = (x,y) => '<circle cx="'+x+'" cy="'+y+'" r="8" class="sticker"/>';
 
   const PIEZAS = {
-    caja: {hoy: R(20,20,480,520,'caja-borde')+T(488,36,'Caja sin identificar','et caja-et',' text-anchor="end"')+sticker(492,48)},
+    caja: {hoy: R(20,20,480,520,'caja-borde')+T(488,36,'Thermaltake Micro-ATX','et caja-et',' text-anchor="end"')+sticker(492,48)},
     placa: {
       hoy: R(44,40,226,271,'pcb pcb-asrock')+R(44,52,20,140,'io')+R(118,78,60,60,'socket')+R(262,150,8,60,'conector')+R(60,44,24,8,'conector')+
            R(222,56,9,160,'ranura')+R(236,56,9,160,'ranura')+R(96,192,96,14,'ranura')+R(60,226,170,6,'ranura')+R(60,296,40,5,'ranura')+R(212,288,22,16,'chip')+
@@ -88,7 +88,7 @@ const HOB = (() => {
   function regla(){
     let s = '<g class="regla" aria-hidden="true"><line x1="20" y1="552" x2="500" y2="552"/>';
     for (let cm = 0; cm <= 40; cm++) { const x = 20 + cm*12, largo = cm % 5 === 0 ? 10 : 5; s += '<line x1="'+x+'" y1="552" x2="'+x+'" y2="'+(552+largo)+'"/>'; if (cm % 10 === 0) s += '<text x="'+x+'" y="572" text-anchor="middle">'+cm+'</text>'; }
-    return s + '<text x="506" y="572">cm</text></g><text x="20" y="582" class="nota-dib">Las pantallas no van a escala. La caja es de referencia: todavía no sabemos cuál es la tuya.</text>';
+    return s + '<text x="506" y="572">cm</text></g><text x="20" y="582" class="nota-dib">Las pantallas no van a escala. La caja es de referencia: falta el modelo exacto de tu Thermaltake.</text>';
   }
 
   function svg(){
@@ -145,7 +145,7 @@ const HOB = (() => {
   function hoja(){
     const r = D.recomendacion, total = totalCombo();
     const sRec = '<h3 class="rec-t">'+esc(r.titulo)+'</h3><p>'+esc(r.resumen)+'</p>'+
-      '<p class="total">'+pesos(total)+' <span>las 5 piezas, en tiendas colombianas, '+fecha(D.corte)+'</span></p>'+
+      '<p class="total">'+pesos(total)+' <span>las 5 piezas, precios del '+fecha(D.corte)+'; lo de AliExpress, con IVA</span></p>'+
       '<ul class="razones">'+r.razones.map(x => '<li>'+esc(x[0])+' '+ftes(x[1])+'</li>').join('')+'</ul>'+
       '<p class="antes">'+esc(r.antes)+'</p><p class="aviso">'+esc(r.aviso)+'</p>';
 

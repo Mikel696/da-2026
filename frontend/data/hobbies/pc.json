@@ -234,18 +234,37 @@
    "v": "2026-11"
   },
   "tu_dato": {
-   "t": "Tu dato · fuente y televisor, dichos por ti en el chat",
+   "t": "Tu dato · fuente, televisor y caja, dichos por ti en el chat",
    "v": "2026-12-14"
   },
   "noctua": {
    "t": "Noctua · NH-U12S redux, especificaciones",
    "u": "https://www.noctua.at/en/products/nh-u12s-redux/specifications",
+   "v": "2026-12-14",
+   "c": "U12S redux"
+  },
+  "noctua_cajas": {
+   "t": "Noctua · compatibilidad de sus disipadores con la Thermaltake Versa H17",
+   "u": "https://www.noctua.at/en/compatibility/by-components/cases/thermaltake-versa-h17",
+   "v": "2026-12-14",
+   "c": "Versa H17",
+   "nota": "Altura máxima 155 mm: el NH-U12S redux (158 mm) no cabe y el NH-D12L (145 mm) sí. Las páginas de la Versa H15 y H18 dan la misma altura máxima."
+  },
+  "noctua_d12l": {
+   "t": "Noctua · NH-D12L chromax.black",
+   "u": "https://www.noctua.at/en/products/nh-d12l-chromax-black",
+   "v": "2026-12-14",
+   "c": "NH-D12L"
+  },
+  "thermalright": {
+   "t": "Thermalright · Assassin X 120 Refined SE, especificaciones",
+   "u": "https://www.thermalright.com/product/assassin-x-120-refined-se/",
    "v": "2026-12-14"
   }
  },
  "recomendacion": {
   "titulo": "Cambia a AM4 y estrena tarjeta de video",
-  "resumen": "Ryzen 7 5700X, placa ASUS PRIME B550M-K, Radeon RX 9060 XT de 16 GB, disco de 2 TB y disipador Noctua. Tu RAM, tus discos, tus pantallas y tu fuente EVGA de 600 W se quedan; la caja también, si la medida lo confirma.",
+  "resumen": "Ryzen 7 5700X, placa ASUS PRIME B550M-K, Radeon RX 9060 XT de 16 GB, disco de 2 TB y disipador Thermalright. Tu RAM, tus discos, tus pantallas y tu fuente EVGA de 600 W se quedan; la caja también, si la medida lo confirma.",
   "razones": [
    [
     "La tarjeta pasa de 100 % a 301 % y trae trazado de rayos, que ya exigen juegos como DOOM: The Dark Ages.",
@@ -282,33 +301,44 @@
     ]
    ]
   ],
-  "antes": "Antes de pagar: mide la caja (pasos en «Orden de compra»).",
+  "antes": "Antes de pagar: confirma el modelo de tu caja (pasos en «Orden de compra»).",
   "aviso": "Comparo piezas y precios; cómo pagarlas lo decides tú."
  },
  "piezas": [
   {
    "id": "caja",
    "nombre": "Caja",
-   "modelo": "Sin identificar",
+   "modelo": "Thermaltake Micro-ATX «mini» (modelo exacto sin confirmar)",
    "estado": "revisar",
    "analogia": "Es el escritorio donde va todo: si es pequeño, lo nuevo no cabe.",
    "datos": [
     [
-     "Modelo",
-     "",
-     ""
+     "Marca y formato",
+     "Thermaltake, Micro-ATX",
+     "tu_dato"
     ],
     [
-     "Placa que cabe hoy",
-     "22,6 × 18,8 cm (la tuya)",
-     "asrock"
+     "Placa que cabe",
+     "Micro-ATX, hasta 24,4 × 24,4 cm",
+     "asus_b550"
+    ],
+    [
+     "Altura máxima del disipador",
+     "155 mm en las Versa H15, H17 y H18",
+     "noctua_cajas"
+    ],
+    [
+     "Modelo exacto",
+     "",
+     ""
     ]
    ],
-   "veredicto": "Mídela antes de comprar: la placa nueva mide 24,4 × 24,4 cm (ASUS), la tarjeta nueva 20,2 cm de largo y 2,5 ranuras de grueso (ASUS) y el disipador 15,8 cm de alto (Noctua).",
+   "veredicto": "Si es una Versa H15, H17 o H18, todo el combo cabe: la placa nueva es Micro-ATX (24,4 cm), la tarjeta mide 20,2 cm y el disipador elegido 14,8 cm, por debajo de los 15,5 que admiten. Para confirmarlo, busca el nombre de la caja o mide de la placa a la tapa lateral: deben quedar más de 15 cm.",
    "fuentes": [
     "asus_b550",
     "asus_9060",
-    "noctua"
+    "thermalright",
+    "noctua_cajas"
    ]
   },
   {
@@ -929,30 +959,39 @@
   {
    "id": "disipador",
    "que": "Disipador del procesador",
-   "modelo": "Noctua NH-U12S redux",
-   "por_que": "Torre de 120 mm que sirve en AM4 y AM5, con pasta térmica puesta y 6 años de garantía. De sobra para un procesador de 65 W.",
-   "specs": "AM4 y AM5 · 158 mm de alto · 710 g · garantía de 6 años",
+   "modelo": "Thermalright Assassin X 120 Refined SE",
+   "por_que": "Torre de 120 mm con 4 tubos de calor que sirve en AM4 y AM5. Mide 148 mm de alto: cabe en tu Thermaltake Micro-ATX, que admite 155 mm. De sobra para un procesador de 65 W.",
+   "specs": "AM4 y AM5 · 148 mm de alto · 630 g · 4 tubos de calor",
    "specs_f": [
-    "noctua",
-    "tpu_5700x"
+    "thermalright",
+    "noctua_cajas",
+    "tpu_5700x",
+    "noctua_d12l"
    ],
    "opciones": [
-    {
-     "donde": "Clones y Periféricos",
-     "precio": 256000,
-     "u": "https://clonesyperifericos.com/comprar/disipador-noctua-120mm-nh-u12s-redux-gris/",
-     "f": "clones",
-     "elegida": true,
-     "nota": "En Colombia, sin esperar envío"
-    },
     {
      "donde": "AliExpress",
      "precio": 191528,
      "iva": true,
      "u": "https://es.aliexpress.com/item/1005008952515606.html",
      "f": "ali",
-     "riesgo": true,
-     "nota": "Thermalright Assassin X 120 R SE; el anuncio dice AM4/AM5. Con IVA ahorra poco, tarda, y hay anuncios de la «versión de plataforma única» que solo sirven en Intel"
+     "nota": "Cabe con 7 mm de margen. Al comprar, confirma que la variante diga AM4: hay anuncios de la «versión de plataforma única» que solo sirven en Intel. Tarda en llegar.",
+     "elegida": true
+    },
+    {
+     "donde": "Clones y Periféricos",
+     "precio": 500000,
+     "u": "https://clonesyperifericos.com/comprar/disipador-noctua-nh-d12l-chromax-black/",
+     "f": "clones",
+     "nota": "Noctua NH-D12L chromax.black: 145 mm, AM4 y AM5, pasta incluida y 6 años de garantía; Noctua confirma que cabe en la Versa H17. En Colombia, sin esperar envío."
+    },
+    {
+     "donde": "Clones y Periféricos (Noctua NH-U12S redux)",
+     "precio": 256000,
+     "u": "https://clonesyperifericos.com/comprar/disipador-noctua-120mm-nh-u12s-redux-gris/",
+     "f": "noctua_cajas",
+     "nota": "No cabe en tu caja: mide 158 mm y Noctua lo marca como espacio insuficiente en la Versa H17.",
+     "riesgo": true
     }
    ]
   },
@@ -1162,11 +1201,13 @@
   {
    "t": "Tamaño",
    "ok": 2,
-   "txt": "La placa nueva mide 24,4 × 24,4 cm (la tuya 22,6 × 18,8). La tarjeta nueva mide 20,2 cm de largo y ocupa 2,5 ranuras. Falta medir la caja.",
+   "txt": "Tu caja es Micro-ATX, como la B550M-K (24,4 × 24,4 cm): la placa entra. La tarjeta mide 20,2 cm y ocupa 2,5 ranuras. El disipador elegido mide 148 mm; las Thermaltake Versa H15, H17 y H18 admiten 155. Falta confirmar el modelo exacto.",
    "f": [
     "asus_b550",
-    "asrock",
-    "asus_9060"
+    "asus_9060",
+    "thermalright",
+    "noctua_cajas",
+    "tu_dato"
    ]
   },
   {
@@ -1199,13 +1240,12 @@
   },
   {
    "paso": "Antes de pagar",
-   "que": "Mide la caja",
-   "como": "Apaga y desconecta el PC y quita la tapa. Mide el espacio para la placa (la nueva mide 24,4 × 24,4 cm), el largo libre frente a la tarjeta (la nueva mide 20,2 cm) y la distancia de la placa a la tapa lateral (el disipador mide 15,8 cm de alto).",
+   "que": "Confirma el modelo de tu caja",
+   "como": "Busca el nombre (Versa H15, H17, H18…) en la caja, la factura o el frente del PC. Si no aparece, apaga el PC, quita la tapa y mide de la placa a la tapa lateral: deben quedar más de 15 cm para el disipador de 14,8.",
    "precio": 0,
    "f": [
-    "asus_b550",
-    "asus_9060",
-    "noctua"
+    "thermalright",
+    "noctua_cajas"
    ]
   },
   {
@@ -1223,7 +1263,7 @@
   {
    "paso": "Compra 2",
    "que": "Procesador, placa, disipador y disco de 2 TB, juntos",
-   "como": "Dependen unos de otros: el procesador solo entra en la placa nueva y el disco necesita su segunda ranura M.2. Al terminar, reactiva Windows.",
+   "como": "Dependen unos de otros: el procesador solo entra en la placa nueva y el disco necesita su segunda ranura M.2. El disipador viene de AliExpress: pídelo antes para que llegue a tiempo. Al terminar, reactiva Windows.",
    "ids": [
     "cpu",
     "placa",
@@ -1295,8 +1335,8 @@
      835000
     ],
     [
-     "Disipador Noctua NH-U12S redux",
-     256000
+     "Disipador Thermalright (AliExpress, con IVA)",
+     227918
     ]
    ],
    "pro": "8 núcleos, PCIe 4.0, dos M.2 y reutiliza tu RAM.",
@@ -1331,8 +1371,8 @@
      835000
     ],
     [
-     "Disipador Noctua NH-U12S redux",
-     256000
+     "Disipador Thermalright (AliExpress, con IVA)",
+     227918
     ]
    ],
    "pro": "Zócalo con futuro.",
@@ -1365,8 +1405,8 @@
      835000
     ],
     [
-     "Disipador Noctua NH-U12S redux",
-     256000
+     "Disipador Thermalright (AliExpress, con IVA)",
+     227918
     ],
     [
      "Fuente Corsair CX750",
@@ -1507,7 +1547,7 @@
  ],
  "pendiente": {
   "tuyo": [
-   "Modelo de la caja, o medidas: espacio para la placa, largo libre para la tarjeta y distancia de la placa a la tapa lateral.",
+   "Modelo exacto de tu caja Thermaltake (Versa H15, H17, H18 u otra), o la distancia de la placa a la tapa lateral.",
    "Código exacto del televisor LG NanoCell de 2023 (etiqueta de atrás, empieza por 65NANO)."
   ],
   "sin_confirmar": [
@@ -1516,7 +1556,7 @@
    "Impuesto real de AliExpress y si cada anuncio es nuevo: la ficha pide CAPTCHA.",
    "Precio del Core i7-10700F: ninguna tienda leída lo tenía.",
    "Precio de la RX 9070: ninguna tienda leída la tenía.",
-   "Si el disipador de 158 mm cabe en tu caja (depende de la caja)."
+   "Que tu caja sea una Versa H15, H17 o H18: el cálculo de altura (155 mm) supone una de esas tres."
   ]
  }
 }
