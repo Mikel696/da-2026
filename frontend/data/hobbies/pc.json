@@ -1,0 +1,1495 @@
+{
+ "corte": "2026-12-14",
+ "nota": "21-HOB · Mi PC. Todo número lleva su fuente (lista «Fuentes») y la fecha en que se vio. Lo que no se pudo ver queda vacío y está en «Pendiente».",
+ "trm": {
+  "valor": 3530.93,
+  "f": "trm"
+ },
+ "iva_china": {
+  "valor": 0.19,
+  "f": "et468"
+ },
+ "fuentes": {
+  "rockstar": {
+   "t": "Rockstar Games · Grand Theft Auto VI (página oficial)",
+   "u": "https://www.rockstargames.com/VI",
+   "v": "2026-12-14"
+  },
+  "rockstar_nw": {
+   "t": "Rockstar Newswire · «Grand Theft Auto VI Now Available»",
+   "u": "https://www.rockstargames.com/newswire/article/39akk424a9oo53",
+   "v": "2026-12-14"
+  },
+  "forbes": {
+   "t": "Forbes · GTA 6 on PC, 13-oct-2026 (cita a GamesBeat)",
+   "u": "https://www.forbes.com/sites/brianmazique/2026/10/13/gta-6-on-pc-what-we-know-about-the-release---and-the-build-id-get-ready-now/",
+   "v": "2026-12-14",
+   "nota": "La página respondió 403: el dato sale del resumen del buscador, sin abrir la nota."
+  },
+  "tt212": {
+   "t": "TweakTown · cuánto espacio pide GTA 6 en PS5 y Xbox",
+   "u": "https://www.tweaktown.com/articles/11710/heres-how-much-free-space-gta-6-needs-on-ps5-and-xbox-series-x-s/index.html",
+   "v": "2026-12-14",
+   "nota": "La página respondió 403: el dato sale del resumen del buscador, sin abrir la nota."
+  },
+  "ps5": {
+   "t": "PlayStation Blog · especificaciones técnicas de PS5 (18-mar-2020)",
+   "u": "https://blog.playstation.com/2020/03/18/unveiling-new-details-of-playstation-5-hardware-technical-specs/",
+   "v": "2026-12-14"
+  },
+  "steam_rdr2": {
+   "t": "Steam · Red Dead Redemption 2, requisitos",
+   "u": "https://store.steampowered.com/app/1174180/",
+   "v": "2026-12-14",
+   "c": "RDR2"
+  },
+  "steam_cp": {
+   "t": "Steam · Cyberpunk 2077, requisitos",
+   "u": "https://store.steampowered.com/app/1091500/",
+   "v": "2026-12-14",
+   "c": "Cyberpunk 2077"
+  },
+  "steam_bl4": {
+   "t": "Steam · Borderlands 4, requisitos",
+   "u": "https://store.steampowered.com/app/1285190/",
+   "v": "2026-12-14",
+   "c": "Borderlands 4"
+  },
+  "steam_doom": {
+   "t": "Steam · DOOM: The Dark Ages, requisitos",
+   "u": "https://store.steampowered.com/app/3017860/",
+   "v": "2026-12-14",
+   "c": "DOOM"
+  },
+  "steam_cd": {
+   "t": "Steam · Crimson Desert, requisitos",
+   "u": "https://store.steampowered.com/app/3321460/",
+   "v": "2026-12-14",
+   "c": "Crimson Desert"
+  },
+  "steam_acs": {
+   "t": "Steam · Assassin’s Creed Shadows, requisitos",
+   "u": "https://store.steampowered.com/app/3159330/",
+   "v": "2026-12-14",
+   "c": "AC Shadows"
+  },
+  "steam_mhw": {
+   "t": "Steam · Monster Hunter Wilds, requisitos",
+   "u": "https://store.steampowered.com/app/2246340/",
+   "v": "2026-12-14",
+   "c": "MH Wilds"
+  },
+  "asrock": {
+   "t": "ASRock · H410M-HDV/M.2, especificaciones y lista oficial de procesadores",
+   "u": "https://www.asrock.com/mb/Intel/H410M-HDVM.2/index.asp",
+   "v": "2026-12-14"
+  },
+  "asus_b550": {
+   "t": "ASUS · PRIME B550M-K, especificaciones",
+   "u": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-k/techspec/",
+   "v": "2026-12-14",
+   "c": "B550M-K"
+  },
+  "asus_9060": {
+   "t": "ASUS · Dual Radeon RX 9060 XT 16GB, especificaciones",
+   "u": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rx9060xt-16g/techspec/",
+   "v": "2026-12-14",
+   "c": "RX 9060 XT"
+  },
+  "amd_9060": {
+   "t": "AMD · Radeon RX 9060 XT, especificaciones",
+   "u": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html",
+   "v": "2026-12-14",
+   "c": "RX 9060 XT"
+  },
+  "amd_9070": {
+   "t": "AMD · Radeon RX 9070, especificaciones",
+   "u": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html",
+   "v": "2026-12-14",
+   "c": "RX 9070"
+  },
+  "nv_5070": {
+   "t": "NVIDIA · familia GeForce RTX 5070, especificaciones",
+   "u": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+   "v": "2026-12-14",
+   "c": "RTX 5070"
+  },
+  "tpu_580": {
+   "t": "TechPowerUp · Radeon RX 580: ficha y rendimiento relativo (RX 580 = 100 %)",
+   "u": "https://www.techpowerup.com/gpu-specs/radeon-rx-580.c2938",
+   "v": "2026-12-14",
+   "c": "RX 580"
+  },
+  "tpu_i3": {
+   "t": "TechPowerUp · Core i3-10100",
+   "u": "https://www.techpowerup.com/cpu-specs/core-i3-10100.c2206",
+   "v": "2026-12-14",
+   "c": "i3-10100"
+  },
+  "tpu_5700x": {
+   "t": "TechPowerUp · Ryzen 7 5700X",
+   "u": "https://www.techpowerup.com/cpu-specs/ryzen-7-5700x.c2755",
+   "v": "2026-12-14",
+   "c": "5700X"
+  },
+  "tpu_5700": {
+   "t": "TechPowerUp · Ryzen 7 5700 (sin X)",
+   "u": "https://www.techpowerup.com/cpu-specs/ryzen-7-5700.c3305",
+   "v": "2026-12-14",
+   "c": "5700"
+  },
+  "tpu_10700f": {
+   "t": "TechPowerUp · Core i7-10700F",
+   "u": "https://www.techpowerup.com/cpu-specs/core-i7-10700f.c2274",
+   "v": "2026-12-14",
+   "c": "i7-10700F"
+  },
+  "tpu_7600x": {
+   "t": "TechPowerUp · Ryzen 5 7600X",
+   "u": "https://www.techpowerup.com/cpu-specs/ryzen-5-7600x.c2849",
+   "v": "2026-12-14",
+   "c": "7600X"
+  },
+  "amd_fsr": {
+   "t": "AMD · FSR «Redstone» (antes FSR 4)",
+   "u": "https://www.amd.com/en/products/graphics/technologies/fidelityfx/super-resolution.html",
+   "v": "2026-12-14",
+   "c": "FSR"
+  },
+  "nv_dlss": {
+   "t": "NVIDIA · DLSS 4 y Multi Frame Generation",
+   "u": "https://www.nvidia.com/en-us/geforce/technologies/dlss/",
+   "v": "2026-12-14",
+   "c": "DLSS 4"
+  },
+  "tf_1q26": {
+   "t": "TrendForce · precios de memoria 1T-2026 (5-ene-2026)",
+   "u": "https://www.trendforce.com/presscenter/news/20260105-12860.html",
+   "v": "2026-12-14",
+   "c": "1T-2026"
+  },
+  "tf_ddr4": {
+   "t": "TrendForce · DDR4 sale de producción (7-abr-2026)",
+   "u": "https://www.trendforce.com/presscenter/news/20260407-13001.html",
+   "v": "2026-12-14",
+   "c": "DDR4"
+  },
+  "ms": {
+   "t": "Microsoft · reactivar Windows después de cambiar el hardware",
+   "u": "https://support.microsoft.com/en-us/windows/reactivating-windows-after-a-hardware-change-2c0e962a-f04c-145b-6ead-fb3fc72b6665",
+   "v": "2026-12-14"
+  },
+  "dian": {
+   "t": "DIAN · Oficio 1470 de 2026 (tráfico postal hasta USD 200)",
+   "u": "https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_1470_2026.htm",
+   "v": "2026-12-14"
+  },
+  "et468": {
+   "t": "Estatuto Tributario, art. 468 (tarifa general del IVA, 19 %)",
+   "u": "https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm",
+   "v": "2026-12-14",
+   "nota": "No se abrió hoy: es la tarifa general vigente."
+  },
+  "trm": {
+   "t": "TRM del módulo 12-FIN (datos.gov.co · Superfinanciera), archivo generado el 11-dic-2026",
+   "u": "finance.html",
+   "v": "2026-12-11"
+  },
+  "speedlogic": {
+   "t": "SpeedLogic (tienda colombiana): catálogo leído de su tienda en línea",
+   "u": "https://speedlogic.com.co/",
+   "v": "2026-12-14"
+  },
+  "clones": {
+   "t": "Clones y Periféricos (tienda colombiana): catálogo leído de su tienda en línea",
+   "u": "https://clonesyperifericos.com/",
+   "v": "2026-12-14"
+  },
+  "falabella": {
+   "t": "Falabella Colombia (vendedor tercero)",
+   "u": "https://www.falabella.com.co/",
+   "v": "2026-12-14"
+  },
+  "ali": {
+   "t": "AliExpress Colombia: páginas de resultados (precio en pesos)",
+   "u": "https://es.aliexpress.com/",
+   "v": "2026-12-14",
+   "nota": "La ficha de cada producto pide un CAPTCHA: no se vio envío, impuesto ni estado exacto."
+  },
+  "medicion": {
+   "t": "Medición en tu PC (Windows), 14-dic-2026",
+   "u": "",
+   "v": "2026-12-14",
+   "c": "14-dic"
+  },
+  "medicion_nov26": {
+   "t": "Medición en tu PC, 26-nov-2026 (espacio libre, monitor, salud del disco)",
+   "u": "",
+   "v": "2026-11-26",
+   "c": "26-nov"
+  },
+  "lectura_nov": {
+   "t": "Lectura de tu PC, noviembre de 2026 (placa, procesador, tarjeta, discos y pantallas)",
+   "u": "",
+   "v": "2026-11"
+  },
+  "noctua": {
+   "t": "Noctua · NH-U12S redux, especificaciones",
+   "u": "https://www.noctua.at/en/products/nh-u12s-redux/specifications",
+   "v": "2026-12-14"
+  }
+ },
+ "recomendacion": {
+  "titulo": "Cambia a AM4 y estrena tarjeta de video",
+  "resumen": "Ryzen 7 5700X, placa ASUS PRIME B550M-K, Radeon RX 9060 XT de 16 GB, disco de 2 TB y disipador Noctua. Tu RAM, tus discos y tus pantallas se quedan; la fuente y la caja también, si la etiqueta y la medida lo confirman.",
+  "razones": [
+   [
+    "La tarjeta pasa de 100 % a 301 % y trae trazado de rayos, que ya exigen juegos como DOOM: The Dark Ages.",
+    [
+     "tpu_580",
+     "steam_doom"
+    ]
+   ],
+   [
+    "El procesador tiene 8 núcleos, como la PS5 para la que se hizo GTA VI. Tu i3 tiene 4 y Borderlands 4 exige 8.",
+    [
+     "ps5",
+     "tpu_i3",
+     "steam_bl4"
+    ]
+   ],
+   [
+    "AM4 reutiliza tu memoria DDR4. Pasar a AM5 suma $2.539.000 solo en 32 GB de DDR5.",
+    [
+     "asus_b550",
+     "speedlogic"
+    ]
+   ],
+   [
+    "Sirve para todo, no solo GTA VI: con este combo cumples el mínimo de los 7 juegos de referencia, y hoy cumples 2.",
+    [
+     "steam_rdr2",
+     "steam_cp",
+     "steam_bl4",
+     "steam_doom",
+     "steam_cd",
+     "steam_acs",
+     "steam_mhw"
+    ]
+   ]
+  ],
+  "antes": "Antes de pagar: lee la etiqueta de la fuente y mide la caja (pasos en «Orden de compra»).",
+  "aviso": "Comparo piezas y precios; cómo pagarlas lo decides tú."
+ },
+ "piezas": [
+  {
+   "id": "caja",
+   "nombre": "Caja",
+   "modelo": "Sin identificar",
+   "estado": "revisar",
+   "analogia": "Es el escritorio donde va todo: si es pequeño, lo nuevo no cabe.",
+   "datos": [
+    [
+     "Modelo",
+     "",
+     ""
+    ],
+    [
+     "Placa que cabe hoy",
+     "22,6 × 18,8 cm (la tuya)",
+     "asrock"
+    ]
+   ],
+   "veredicto": "Mídela antes de comprar: la placa nueva mide 24,4 × 24,4 cm (ASUS), la tarjeta nueva 20,2 cm de largo y 2,5 ranuras de grueso (ASUS) y el disipador 15,8 cm de alto (Noctua).",
+   "fuentes": [
+    "asus_b550",
+    "asus_9060",
+    "noctua"
+   ]
+  },
+  {
+   "id": "placa",
+   "nombre": "Placa madre",
+   "modelo": "ASRock H410M-HDV/M.2",
+   "estado": "cambiar",
+   "analogia": "Es la hoja de Excel donde se conectan todas las celdas: decide qué procesador, cuánta memoria y qué velocidad aceptas.",
+   "datos": [
+    [
+     "Procesadores",
+     "Solo Intel de 10.ª generación (la lista oficial no trae ninguno de 11.ª)",
+     "asrock"
+    ],
+    [
+     "Ranura de la tarjeta",
+     "PCIe 3.0 x16",
+     "asrock"
+    ],
+    [
+     "Ranuras M.2",
+     "1 (PCIe Gen3 x4), la ocupa tu disco C:",
+     "asrock"
+    ],
+    [
+     "Memoria",
+     "2 ranuras DDR4; con i3/i5 hasta 2666, con i7/i9 hasta 2933",
+     "asrock"
+    ],
+    [
+     "Producción",
+     "Terminó en junio de 2021",
+     "asrock"
+    ]
+   ],
+   "veredicto": "Es el techo del PC: los procesadores más fuertes que acepta (Core i7 e i9 de 10.ª generación) están en el mínimo que pide DOOM: The Dark Ages (su ejemplo es el i7-10700K), y en los modelos K ASRock avisa que la placa puede limitarlos. Cambiarla abre todo lo demás.",
+   "fuentes": [
+    "asrock",
+    "steam_doom"
+   ]
+  },
+  {
+   "id": "cpu",
+   "nombre": "Procesador",
+   "modelo": "Intel Core i3-10100",
+   "estado": "cambiar",
+   "analogia": "Es quien calcula las fórmulas: más núcleos = más fórmulas al mismo tiempo.",
+   "datos": [
+    [
+     "Núcleos / hilos",
+     "4 / 8",
+     "tpu_i3"
+    ],
+    [
+     "Frecuencia",
+     "3,6 GHz (4,3 turbo)",
+     "tpu_i3"
+    ],
+    [
+     "Salió",
+     "abril de 2020",
+     "tpu_i3"
+    ],
+    [
+     "Gráficos integrados",
+     "Intel UHD 630",
+     "lectura_nov"
+    ]
+   ],
+   "veredicto": "Se queda corto: Borderlands 4 exige 8 núcleos y DOOM: The Dark Ages pide 8 núcleos y 16 hilos (Steam). La PS5, para la que se hizo GTA VI, tiene 8 núcleos.",
+   "fuentes": [
+    "steam_bl4",
+    "steam_doom",
+    "ps5"
+   ]
+  },
+  {
+   "id": "disipador",
+   "nombre": "Disipador del procesador",
+   "modelo": "Sin identificar",
+   "estado": "cambiar",
+   "analogia": "Es el ventilador de la oficina del procesador.",
+   "datos": [
+    [
+     "Modelo",
+     "",
+     ""
+    ]
+   ],
+   "veredicto": "Con el cambio a AMD se necesita uno nuevo: el Ryzen 7 5700X se vende sin disipador (SpeedLogic lo anuncia «No Fan»).",
+   "fuentes": [
+    "speedlogic"
+   ]
+  },
+  {
+   "id": "ram",
+   "nombre": "Memoria RAM",
+   "modelo": "2 × 8 GB DDR4-3000 CL16",
+   "estado": "conservar",
+   "analogia": "Es la mesa de trabajo: lo que tienes abierto. 16 GB es la mesa mínima de los juegos nuevos.",
+   "datos": [
+    [
+     "Capacidad",
+     "16 GB (2 × 8 GB)",
+     "medicion"
+    ],
+    [
+     "Velocidad de las memorias",
+     "3000 (dice su referencia)",
+     "medicion"
+    ],
+    [
+     "Velocidad a la que corren",
+     "2667: tu placa con un i3 no deja más",
+     "medicion"
+    ]
+   ],
+   "veredicto": "Sirve: pasa tal cual a la placa nueva, que acepta DDR4 a 3000 (ASUS), así que corre más rápido sin comprar nada. Más adelante, 32 GB (Borderlands 4 y DOOM los recomiendan).",
+   "fuentes": [
+    "asus_b550",
+    "asrock",
+    "steam_bl4",
+    "steam_doom"
+   ]
+  },
+  {
+   "id": "gpu",
+   "nombre": "Tarjeta de video",
+   "modelo": "ASUS Radeon RX 580 8 GB",
+   "estado": "cambiar",
+   "analogia": "Es la que dibuja cada imagen del juego, como Excel redibujando un gráfico 60 veces por segundo.",
+   "datos": [
+    [
+     "Salió",
+     "abril de 2017",
+     "tpu_580"
+    ],
+    [
+     "DirectX",
+     "12 (nivel 12_0), sin trazado de rayos",
+     "tpu_580"
+    ],
+    [
+     "Memoria",
+     "8 GB GDDR5",
+     "tpu_580"
+    ],
+    [
+     "Consumo",
+     "185 W, 1 conector de 8 pines",
+     "tpu_580"
+    ]
+   ],
+   "veredicto": "Es la pieza que más frena: DOOM: The Dark Ages ni arranca sin trazado de rayos, y la tarjeta más modesta que acepta Borderlands 4 (Arc A580) rinde 63 % más (escala TechPowerUp).",
+   "fuentes": [
+    "steam_doom",
+    "steam_bl4",
+    "tpu_580"
+   ]
+  },
+  {
+   "id": "nvme",
+   "nombre": "Disco C: (sistema)",
+   "modelo": "HP EX900 250 GB NVMe",
+   "estado": "conservar",
+   "analogia": "Es la carpeta donde vive Windows.",
+   "datos": [
+    [
+     "Libre",
+     "55,4 GB (26-nov)",
+     "medicion_nov26"
+    ],
+    [
+     "Ranura",
+     "la única M.2 de tu placa",
+     "asrock"
+    ]
+   ],
+   "veredicto": "Se queda para Windows. Los juegos nuevos van al disco nuevo de 2 TB, que necesita la segunda ranura M.2 de la placa nueva.",
+   "fuentes": [
+    "asus_b550"
+   ]
+  },
+  {
+   "id": "ssd",
+   "nombre": "Disco D: y E:",
+   "modelo": "Kingston A400 960 GB (SATA)",
+   "estado": "conservar",
+   "analogia": "Es el archivador rápido.",
+   "datos": [
+    [
+     "Libre",
+     "D: 88,7 GB · E: 65,5 GB (26-nov)",
+     "medicion_nov26"
+    ]
+   ],
+   "veredicto": "Se queda: sirve para juegos que ya tienes y descargas.",
+   "fuentes": []
+  },
+  {
+   "id": "hdd",
+   "nombre": "Disco F: y G:",
+   "modelo": "WD10EACS 1 TB (disco duro de 2008)",
+   "estado": "revisar",
+   "analogia": "Es el archivo muerto del sótano: cabe mucho, pero se demora en traerlo.",
+   "datos": [
+    [
+     "Salud",
+     "Sano; sin sectores dañados en el SMART del 17-nov",
+     "medicion_nov26"
+    ]
+   ],
+   "veredicto": "Solo para fotos, videos y respaldos. Los juegos nuevos piden SSD (Steam: Borderlands 4, DOOM, Crimson Desert).",
+   "fuentes": [
+    "steam_bl4",
+    "steam_doom",
+    "steam_cd"
+   ]
+  },
+  {
+   "id": "fuente",
+   "nombre": "Fuente de poder",
+   "modelo": "Sin identificar",
+   "estado": "revisar",
+   "analogia": "Es el contador de luz del PC: si se queda corto, todo se apaga.",
+   "datos": [
+    [
+     "Marca y vatios",
+     "",
+     ""
+    ]
+   ],
+   "veredicto": "Lee la etiqueta (marca, vatios y si dice 80 Plus). Para la RX 9060 XT, AMD recomienda 450 W y ASUS 550 W. Si es de 550 W o más y de marca, se queda.",
+   "fuentes": [
+    "amd_9060",
+    "asus_9060"
+   ]
+  },
+  {
+   "id": "mon1",
+   "nombre": "Monitor principal",
+   "modelo": "LHC C2B2G · 144 Hz con FreeSync",
+   "estado": "revisar",
+   "analogia": "Es la pantalla: los Hz son cuántas imágenes por segundo puede mostrar.",
+   "datos": [
+    [
+     "Frecuencia en uso",
+     "59 Hz (medido hoy)",
+     "medicion"
+    ],
+    [
+     "FreeSync",
+     "48 a 165 Hz",
+     "medicion_nov26"
+    ]
+   ],
+   "veredicto": "Gratis y para hoy: ponlo en 144 Hz. Está andando a 59 Hz, menos de la mitad de lo que da.",
+   "fuentes": []
+  },
+  {
+   "id": "mon2",
+   "nombre": "Segundo monitor",
+   "modelo": "HKC E2411H · 60 Hz",
+   "estado": "conservar",
+   "analogia": "La pantalla de apoyo.",
+   "datos": [],
+   "veredicto": "Se queda como está.",
+   "fuentes": []
+  },
+  {
+   "id": "tv",
+   "nombre": "Televisor",
+   "modelo": "LG NanoCell 65\" (modelo sin confirmar)",
+   "estado": "revisar",
+   "analogia": "La pantalla grande para jugar desde el sofá.",
+   "datos": [
+    [
+     "Modelo exacto",
+     "",
+     ""
+    ],
+    [
+     "Salida de la tarjeta nueva",
+     "HDMI 2.1b",
+     "asus_9060"
+    ]
+   ],
+   "veredicto": "Dime el modelo (está en la etiqueta de atrás) para saber a cuántos Hz recibe 4K.",
+   "fuentes": []
+  }
+ ],
+ "gta": {
+  "estado": "Salió el 19 de noviembre de 2026 solo para PlayStation 5 y Xbox Series X|S. En PC no existe todavía y Rockstar no ha publicado requisitos.",
+  "estado_f": [
+   "rockstar",
+   "rockstar_nw"
+  ],
+  "rumor": "Un rumor (GamesBeat, citado por Forbes el 13-oct-2026) habla del primer trimestre de 2027 para PC. Rockstar no lo ha confirmado.",
+  "rumor_f": [
+   "forbes"
+  ],
+  "espacio": "En consola circula la cifra de hasta 212 GB.",
+  "espacio_f": [
+   "tt212"
+  ],
+  "idea": "El juego se hizo para la PS5. Mientras Rockstar no publique requisitos, la apuesta más segura es un PC que la iguale o la supere en cada pieza.",
+  "comparar": [
+   [
+    "Procesador",
+    "8 núcleos / 16 hilos (Zen 2, hasta 3,5 GHz)",
+    "4 núcleos / 8 hilos",
+    "8 núcleos / 16 hilos (Zen 3)"
+   ],
+   [
+    "Trazado de rayos",
+    "Sí",
+    "No",
+    "Sí (32 aceleradores)"
+   ],
+   [
+    "Memoria para gráficos",
+    "16 GB compartidos con todo el sistema",
+    "8 GB",
+    "16 GB solo para gráficos"
+   ],
+   [
+    "Disco",
+    "SSD de 825 GB, 5,5 GB/s",
+    "NVMe de 250 GB, lleno",
+    "NVMe de 2 TB, 7.300 MB/s"
+   ]
+  ],
+  "comparar_f": [
+   "ps5",
+   "tpu_i3",
+   "tpu_580",
+   "tpu_5700x",
+   "steam_doom",
+   "amd_9060",
+   "speedlogic"
+  ]
+ },
+ "juegos": [
+  {
+   "j": "Red Dead Redemption 2",
+   "a": 2019,
+   "f": "steam_rdr2",
+   "de": "Rockstar, el mismo estudio",
+   "pide": "Recomendado: i7-4770K o Ryzen 5 1500X · GTX 1060 6 GB (97 %) o RX 480 (94 %) · 12 GB",
+   "hoy": [
+    1,
+    "Cumple: la tarjeta supera la recomendada (100 % frente a 97 %) y la RAM también (16 frente a 12 GB)"
+   ],
+   "combo": [
+    1,
+    "Sobra"
+   ]
+  },
+  {
+   "j": "Cyberpunk 2077",
+   "a": 2020,
+   "f": "steam_cp",
+   "pide": "Mínimo: i7-6700 o Ryzen 5 1600 · GTX 1060 6 GB (97 %) o RX 580 8 GB (100 %) · 12 GB. Recomendado: RTX 2060 Super (163 %) o RX 5700 XT (178 %) · 16 GB",
+   "hoy": [
+    1,
+    "Justo en el mínimo: tu tarjeta es la que piden"
+   ],
+   "combo": [
+    1,
+    "Supera el recomendado en tarjeta (301 %)"
+   ]
+  },
+  {
+   "j": "Monster Hunter Wilds",
+   "a": 2025,
+   "f": "steam_mhw",
+   "pide": "Mínimo: i5-10400, i3-12100 (4 núcleos) o Ryzen 5 3600 · GTX 1660 (114 %) o RX 5500 XT (101 %) · 16 GB · SSD",
+   "hoy": [
+    0,
+    "No llega por poco: tu tarjeta (100 %) queda bajo las del mínimo (101 % y 114 %)"
+   ],
+   "combo": [
+    1,
+    "Supera el recomendado en tarjeta (301 % frente a 168 %)"
+   ]
+  },
+  {
+   "j": "Assassin’s Creed Shadows",
+   "a": 2025,
+   "f": "steam_acs",
+   "pide": "Mínimo: i7-8700K o Ryzen 5 3600 (6 núcleos) · GTX 1650 (76 %) o RX 5500 XT (101 %) · 16 GB · SSD",
+   "hoy": [
+    0,
+    "La tarjeta alcanza; tu procesador tiene 4 núcleos y los del mínimo, 6"
+   ],
+   "combo": [
+    1,
+    "Supera el recomendado en tarjeta (301 % frente a 246 %); el procesador es de la generación del Ryzen 5 5600X que piden, con 8 núcleos"
+   ]
+  },
+  {
+   "j": "DOOM: The Dark Ages",
+   "a": 2025,
+   "f": "steam_doom",
+   "pide": "Mínimo: 8 núcleos / 16 hilos (i7-10700K o Ryzen 7 3700X) · tarjeta con trazado de rayos y 8 GB: RTX 2060 Super (163 %) o RX 6600 (168 %) · 16 GB · NVMe",
+   "hoy": [
+    0,
+    "No arranca: la RX 580 no tiene trazado de rayos"
+   ],
+   "combo": [
+    1,
+    "Cumple el recomendado en procesador (su ejemplo es el 5700X) y tarjeta (RX 6800, 290 %); pide 32 GB de RAM"
+   ]
+  },
+  {
+   "j": "Borderlands 4",
+   "a": 2025,
+   "f": "steam_bl4",
+   "pide": "Mínimo: 8 núcleos (i7-9700 o Ryzen 7 2700X) · RTX 2070 (176 %), RX 5700 XT (178 %) o Arc A580 (163 %) · 8 GB de memoria gráfica · 16 GB · SSD",
+   "hoy": [
+    0,
+    "No llega: 4 núcleos y tarjeta 39 % por debajo de la más modesta que acepta"
+   ],
+   "combo": [
+    1,
+    "Cumple el mínimo. El recomendado pide 32 GB de RAM; en tarjeta, la 9060 XT (301 %) supera a la Arc B580 (221 %) y queda bajo la RX 6800 XT (341 %)"
+   ]
+  },
+  {
+   "j": "Crimson Desert",
+   "a": 2026,
+   "f": "steam_cd",
+   "pide": "Mínimo: Ryzen 5 2600X o i5-8500 (6 núcleos) · RX 5500 XT (101 %) o GTX 1060 (97 %) · 16 GB · SSD",
+   "hoy": [
+    0,
+    "La tarjeta está en el límite; tu procesador tiene 4 núcleos y los del mínimo, 6"
+   ],
+   "combo": [
+    1,
+    "Supera el recomendado en tarjeta (301 % frente a 242 %); el procesador es de la generación del Ryzen 5 5600 que piden, con más núcleos"
+   ]
+  }
+ ],
+ "juegos_nota": "Los % son la escala de TechPowerUp con tu RX 580 = 100 %. Con el combo, la tarjeta queda en 301 %.",
+ "gpus": [
+  {
+   "n": "GeForce RTX 5060 8 GB",
+   "rel": 273,
+   "vram": 8,
+   "precio": 2435000,
+   "f": "speedlogic",
+   "u": "https://speedlogic.com.co/tienda/tarjetas-graficas/nvidia/tarjeta-de-video-nvidia-geforce-msi-rtx-5060-ventus-2x-oc-8-gigas/",
+   "nota": "8 GB: DOOM recomienda 10 GB"
+  },
+  {
+   "n": "Radeon RX 9060 XT 16 GB",
+   "rel": 301,
+   "vram": 16,
+   "precio": 2899000,
+   "f": "speedlogic",
+   "u": "https://speedlogic.com.co/tienda/tarjetas-graficas/amd-tarjetas-graficas/tarjeta-de-video-asus-amd-radeon-rx-9060-xt-dual-negra-16-gigas/",
+   "elegida": true
+  },
+  {
+   "n": "GeForce RTX 5060 Ti 16 GB",
+   "rel": 317,
+   "vram": 16,
+   "precio": 4175000,
+   "f": "speedlogic",
+   "u": "https://speedlogic.com.co/tienda/tarjetas-graficas/nvidia/tarjeta-de-video-msi-geforce-rtx-5060-ti-shadow-2x-oc-plus/"
+  },
+  {
+   "n": "Radeon RX 9070 16 GB",
+   "rel": 447,
+   "vram": 16,
+   "precio": null,
+   "f": "",
+   "u": "",
+   "nota": "Ninguna de las tiendas leídas la tenía"
+  },
+  {
+   "n": "GeForce RTX 5070 Ti 16 GB",
+   "rel": 522,
+   "vram": 16,
+   "precio": 5449000,
+   "f": "speedlogic",
+   "u": "https://speedlogic.com.co/tienda/tarjetas-graficas/nvidia/tarjeta-de-video-nvidia-geforce-gigabyte-rtx-5070-ti-aero-oc-16-gigas/",
+   "nota": "NVIDIA pide fuente de 750 W"
+  }
+ ],
+ "gpus_f": [
+  "tpu_580",
+  "speedlogic",
+  "nv_5070"
+ ],
+ "combo": [
+  {
+   "id": "gpu",
+   "que": "Tarjeta de video",
+   "modelo": "ASUS Dual Radeon RX 9060 XT 16 GB",
+   "por_que": "Triplica a la RX 580 (301 % en la escala TechPowerUp), trae trazado de rayos y 16 GB. Entre las de 16 GB es la más barata por punto de rendimiento. La RTX 5060 cuesta un poco menos por punto, pero trae 8 GB y DOOM ya recomienda 10. Funciona con tu monitor FreeSync.",
+   "specs": "20,2 cm de largo · 2,5 ranuras · 1 conector de 8 pines · HDMI 2.1b · fuente de 450 W (AMD) o 550 W (ASUS)",
+   "specs_f": [
+    "asus_9060",
+    "amd_9060",
+    "tpu_580",
+    "steam_doom"
+   ],
+   "opciones": [
+    {
+     "donde": "SpeedLogic",
+     "precio": 2899000,
+     "u": "https://speedlogic.com.co/tienda/tarjetas-graficas/amd-tarjetas-graficas/tarjeta-de-video-asus-amd-radeon-rx-9060-xt-dual-negra-16-gigas/",
+     "f": "speedlogic",
+     "elegida": true,
+     "nota": "Nueva, en tienda colombiana"
+    },
+    {
+     "donde": "Falabella (vendedor Argentos Tech)",
+     "precio": 4169900,
+     "u": "https://www.falabella.com.co/falabella-co/product/150168205/tarjeta-de-video-gigabyte-amd-radeon-rx-9060-xt-gaming-oc-16gb-con-arquitectura-de-alto-rendimiento/150168206",
+     "f": "falabella",
+     "nota": "Gigabyte Gaming OC 16 GB, precio de evento"
+    },
+    {
+     "donde": "AliExpress",
+     "precio": null,
+     "u": "https://es.aliexpress.com/w/wholesale-rx-9060-xt-16gb.html",
+     "f": "ali",
+     "riesgo": true,
+     "nota": "No: la misma tarjeta aparece de $1.265.871 a $10.655.782, con marcas mal escritas («A-MD») y fichas que contradicen a ASUS"
+    },
+    {
+     "donde": "Amazon",
+     "precio": null,
+     "u": "",
+     "f": "",
+     "nota": "No se pudo ver (Amazon bloquea a Claude)"
+    }
+   ]
+  },
+  {
+   "id": "cpu",
+   "que": "Procesador",
+   "modelo": "AMD Ryzen 7 5700X",
+   "por_que": "8 núcleos y 16 hilos, como la PS5 pero de una generación más nueva. Es el ejemplo que DOOM: The Dark Ages pone como recomendado. Usa la memoria DDR4 que ya tienes.",
+   "specs": "8 núcleos / 16 hilos · 65 W · PCIe 4.0 · zócalo AM4 · viene sin disipador",
+   "specs_f": [
+    "tpu_5700x",
+    "steam_doom",
+    "speedlogic"
+   ],
+   "opciones": [
+    {
+     "donde": "SpeedLogic",
+     "precio": 949000,
+     "u": "https://speedlogic.com.co/tienda/procesadores/amd/procesador-amd-ryzen-7-5700x-34gz-32m-8core-am4-no-fan/",
+     "f": "speedlogic",
+     "elegida": true,
+     "nota": "Con garantía de tienda en Colombia"
+    },
+    {
+     "donde": "AliExpress (a granel)",
+     "precio": 584200,
+     "iva": true,
+     "u": "https://es.aliexpress.com/item/1005005931339691.html",
+     "f": "ali",
+     "riesgo": true,
+     "nota": "El más pedido de la búsqueda. «A granel» = sin caja; la garantía la da el vendedor. Ahorra, pero si llega malo el reclamo es a China"
+    }
+   ]
+  },
+  {
+   "id": "placa",
+   "que": "Placa madre",
+   "modelo": "ASUS PRIME B550M-K",
+   "por_que": "Acepta el 5700X, tu RAM a 3000 y trae PCIe 4.0 y dos ranuras M.2: el disco nuevo y tu C: caben a la vez.",
+   "specs": "AM4 · 4 ranuras DDR4 (hasta 3200 sin forzar) · PCIe 4.0 x16 · 2 M.2 (una PCIe 4.0) · 24,4 × 24,4 cm",
+   "specs_f": [
+    "asus_b550"
+   ],
+   "opciones": [
+    {
+     "donde": "SpeedLogic",
+     "precio": 449000,
+     "u": "https://speedlogic.com.co/tienda/placas-madre/amd-placas-madre/board-asus-b550m-k-micro-hdmi-u32-a-v-r-pciexp-4-ddr4-ryz/",
+     "f": "speedlogic",
+     "elegida": true,
+     "nota": "Nueva"
+    },
+    {
+     "donde": "AliExpress",
+     "precio": 288254,
+     "u": "https://es.aliexpress.com/w/wholesale-asus-prime-b550m-k.html",
+     "f": "ali",
+     "riesgo": true,
+     "nota": "El anuncio no dice si es nueva; una placa doblada o usada no se nota hasta armar"
+    }
+   ]
+  },
+  {
+   "id": "disipador",
+   "que": "Disipador del procesador",
+   "modelo": "Noctua NH-U12S redux",
+   "por_que": "Torre de 120 mm que sirve en AM4 y AM5, con pasta térmica puesta y 6 años de garantía. De sobra para un procesador de 65 W.",
+   "specs": "AM4 y AM5 · 158 mm de alto · 710 g · garantía de 6 años",
+   "specs_f": [
+    "noctua",
+    "tpu_5700x"
+   ],
+   "opciones": [
+    {
+     "donde": "Clones y Periféricos",
+     "precio": 256000,
+     "u": "https://clonesyperifericos.com/comprar/disipador-noctua-120mm-nh-u12s-redux-gris/",
+     "f": "clones",
+     "elegida": true,
+     "nota": "En Colombia, sin esperar envío"
+    },
+    {
+     "donde": "AliExpress",
+     "precio": 191528,
+     "iva": true,
+     "u": "https://es.aliexpress.com/item/1005008952515606.html",
+     "f": "ali",
+     "riesgo": true,
+     "nota": "Thermalright Assassin X 120 R SE; el anuncio dice AM4/AM5. Con IVA ahorra poco, tarda, y hay anuncios de la «versión de plataforma única» que solo sirven en Intel"
+    }
+   ]
+  },
+  {
+   "id": "ssd2",
+   "que": "Disco para juegos",
+   "modelo": "WD Black SN850X 2 TB con disipador",
+   "por_que": "Los juegos nuevos piden SSD y NVMe (DOOM). 2 TB caben GTA VI y varios más; tu C: no tiene espacio.",
+   "specs": "NVMe PCIe 4.0 · 7.300 / 6.600 MB/s (anuncio de la tienda)",
+   "specs_f": [
+    "speedlogic",
+    "steam_doom"
+   ],
+   "opciones": [
+    {
+     "donde": "SpeedLogic",
+     "precio": 835000,
+     "u": "https://speedlogic.com.co/tienda/unidades-ssd/m-2-nvme/unidad-de-estado-solido-ssd-m2-nvme-2tb-sn850x-w-black-7300x6600-disipado/",
+     "f": "speedlogic",
+     "elegida": true,
+     "nota": "Muy por debajo del Kingston NV3 de 2 TB de la misma tienda ($1.159.000): confirma el precio al pagar"
+    },
+    {
+     "donde": "SpeedLogic (plan B)",
+     "precio": 619000,
+     "u": "https://speedlogic.com.co/tienda/unidades-ssd/m-2-nvme/unidad-de-estado-solido-ssd-m2-nvme-1tb-kingston-nv3-6000-x-4000/",
+     "f": "speedlogic",
+     "nota": "Kingston NV3 1 TB, si el de 2 TB cambia de precio"
+    },
+    {
+     "donde": "AliExpress",
+     "precio": null,
+     "u": "https://es.aliexpress.com/w/wholesale-nvme-2tb-pcie-4.0.html",
+     "f": "ali",
+     "riesgo": true,
+     "nota": "No: anuncios sin marca con nombres de modelos de Samsung («990Pro original», «980EVO»)"
+    }
+   ]
+  }
+ ],
+ "luego": [
+  {
+   "id": "ram32",
+   "que": "Subir a 32 GB de RAM",
+   "cuando": "Cuando bajen los precios o cuando un juego lo pida",
+   "por_que": "Borderlands 4 y DOOM recomiendan 32 GB. La placa nueva tiene 4 ranuras: le sumas 2 × 8 GB a las tuyas. Al mezclar marcas, las cuatro corren a la velocidad de la más lenta.",
+   "f": [
+    "steam_bl4",
+    "steam_doom",
+    "asus_b550"
+   ],
+   "opciones": [
+    {
+     "donde": "SpeedLogic",
+     "precio": 790000,
+     "u": "https://speedlogic.com.co/tienda/memorias-ram/memoria-ram-para-pc-ddr4-8gb-3200mhz-viper-patriot-steel-rgb/",
+     "f": "speedlogic",
+     "nota": "2 × Patriot Viper Steel 8 GB 3200 a $395.000 cada una"
+    },
+    {
+     "donde": "AliExpress",
+     "precio": null,
+     "u": "https://es.aliexpress.com/w/wholesale-kingston-fury-beast-ddr4-3200-16gb-2x8.html",
+     "f": "ali",
+     "riesgo": true,
+     "nota": "Kingston FURY Beast de $122.042 a $424.688 según la variante: no se ve cuál es cuál"
+    }
+   ]
+  },
+  {
+   "id": "fuente",
+   "que": "Fuente nueva (solo si la tuya no sirve)",
+   "cuando": "Si la etiqueta dice menos de 550 W o no tiene marca",
+   "por_que": "ASUS recomienda 550 W para la RX 9060 XT.",
+   "f": [
+    "asus_9060"
+   ],
+   "opciones": [
+    {
+     "donde": "SpeedLogic",
+     "precio": 255000,
+     "u": "https://speedlogic.com.co/tienda/fuentes/fuente-corsair-750w-cx750-80-plus-bronze/",
+     "f": "speedlogic",
+     "nota": "Corsair CX750, 750 W, 80 Plus Bronze"
+    },
+    {
+     "donde": "Clones y Periféricos",
+     "precio": 266000,
+     "u": "https://clonesyperifericos.com/comprar/fuente-de-poder-xpg-probe-700w-80p-bronce/",
+     "f": "clones",
+     "nota": "XPG Probe 700 W, 80 Plus Bronze"
+    }
+   ]
+  }
+ ],
+ "reutilizar": [
+  [
+   "Memoria RAM 2 × 8 GB DDR4",
+   "Pasa a la placa nueva y sube de 2667 a 3000",
+   [
+    "medicion",
+    "asus_b550"
+   ]
+  ],
+  [
+   "Disco C: HP EX900 250 GB",
+   "Va en la segunda ranura M.2 y sigue con Windows",
+   [
+    "asus_b550"
+   ]
+  ],
+  [
+   "Disco Kingston A400 960 GB (D: y E:)",
+   "Se queda con tus juegos actuales",
+   []
+  ],
+  [
+   "Disco WD 1 TB (F: y G:)",
+   "Solo archivos y respaldos, no juegos",
+   [
+    "steam_bl4"
+   ]
+  ],
+  [
+   "Fuente",
+   "Si la etiqueta dice 550 W o más y es de marca",
+   [
+    "asus_9060"
+   ]
+  ],
+  [
+   "Caja",
+   "Si le cabe una placa de 24,4 × 24,4 cm",
+   [
+    "asus_b550"
+   ]
+  ],
+  [
+   "Monitores y TV",
+   "Todos; el principal, a 144 Hz",
+   [
+    "medicion"
+   ]
+  ]
+ ],
+ "compat": [
+  {
+   "t": "Zócalo",
+   "ok": 1,
+   "txt": "Ryzen 7 5700X y PRIME B550M-K son AM4.",
+   "f": [
+    "tpu_5700x",
+    "asus_b550"
+   ]
+  },
+  {
+   "t": "BIOS de la placa",
+   "ok": 2,
+   "txt": "El 5700X salió en abril de 2022. Una B550M-K que lleve mucho tiempo en bodega puede traer una BIOS más vieja que no lo reconozca. Al comprar, pide a la tienda que confirme que arranca con un Ryzen 5700X o que le actualice la BIOS.",
+   "f": [
+    "tpu_5700x",
+    "asus_b550"
+   ]
+  },
+  {
+   "t": "Memoria",
+   "ok": 1,
+   "txt": "Tu DDR4-3000 sirve en la B550M-K (DDR4 hasta 3200 sin forzar). Hoy corre a 2667: para que vaya a 3000 se activa el perfil DOCP en la BIOS. En AM5 no sirve: solo acepta DDR5.",
+   "f": [
+    "asus_b550",
+    "medicion",
+    "speedlogic"
+   ]
+  },
+  {
+   "t": "Tarjeta en la ranura",
+   "ok": 1,
+   "txt": "La RX 9060 XT es PCIe 5.0 x16: en la B550M-K va a 4.0 y en tu placa actual a 3.0, siempre con sus 16 carriles.",
+   "f": [
+    "amd_9060",
+    "asus_b550",
+    "asrock"
+   ]
+  },
+  {
+   "t": "Discos M.2",
+   "ok": 1,
+   "txt": "Tu placa actual tiene 1 ranura M.2 y la ocupa C:. La B550M-K trae 2: el disco nuevo en la PCIe 4.0 y C: en la otra.",
+   "f": [
+    "asrock",
+    "asus_b550"
+   ]
+  },
+  {
+   "t": "Fuente",
+   "ok": 2,
+   "txt": "La RX 9060 XT gasta 160 W y la RX 580 185 W; usa el mismo conector de 8 pines. Falta leer la etiqueta de tu fuente.",
+   "f": [
+    "amd_9060",
+    "tpu_580",
+    "asus_9060"
+   ]
+  },
+  {
+   "t": "Tamaño",
+   "ok": 2,
+   "txt": "La placa nueva mide 24,4 × 24,4 cm (la tuya 22,6 × 18,8). La tarjeta nueva mide 20,2 cm de largo y ocupa 2,5 ranuras. Falta medir la caja.",
+   "f": [
+    "asus_b550",
+    "asrock",
+    "asus_9060"
+   ]
+  },
+  {
+   "t": "Windows",
+   "ok": 2,
+   "txt": "Al cambiar la placa, Windows pide reactivarse.",
+   "f": [
+    "ms"
+   ]
+  },
+  {
+   "t": "Trampa: Ryzen 7 5700 sin X",
+   "ok": 0,
+   "txt": "Parece el mismo y es más barato, pero va en PCIe 3.0. Pide «5700X», con X.",
+   "f": [
+    "tpu_5700",
+    "tpu_5700x"
+   ]
+  }
+ ],
+ "orden": [
+  {
+   "paso": "Gratis, hoy",
+   "que": "Pon el monitor principal en 144 Hz",
+   "como": "Clic derecho en el escritorio → Configuración de pantalla → Pantalla avanzada → Frecuencia de actualización → 144 Hz. Comprueba: la misma pantalla debe decir 144 Hz.",
+   "precio": 0,
+   "f": [
+    "medicion"
+   ]
+  },
+  {
+   "paso": "Antes de pagar",
+   "que": "Lee la etiqueta de la fuente y mide la caja",
+   "como": "Apaga y desconecta el PC. La etiqueta de la fuente está en su costado: anota marca, vatios (W) y si dice 80 Plus. Mide el alto y el ancho de la placa que cabe y el espacio frente a la tarjeta.",
+   "precio": 0,
+   "f": []
+  },
+  {
+   "paso": "Compra 1",
+   "que": "La tarjeta RX 9060 XT 16 GB",
+   "como": "Es el salto más grande (de 100 % a 301 %) y funciona ya en tu placa actual. Después pasa sin cambios a la nueva.",
+   "ids": [
+    "gpu"
+   ],
+   "f": [
+    "tpu_580",
+    "amd_9060"
+   ]
+  },
+  {
+   "paso": "Compra 2",
+   "que": "Procesador, placa, disipador y disco de 2 TB, juntos",
+   "como": "Dependen unos de otros: el procesador solo entra en la placa nueva y el disco necesita su segunda ranura M.2. Al terminar, reactiva Windows.",
+   "ids": [
+    "cpu",
+    "placa",
+    "disipador",
+    "ssd2"
+   ],
+   "f": [
+    "asus_b550",
+    "ms"
+   ]
+  },
+  {
+   "paso": "Más adelante",
+   "que": "32 GB de RAM",
+   "como": "Cuando un juego lo pida o bajen los precios.",
+   "ids": [
+    "ram32"
+   ],
+   "f": [
+    "tf_1q26"
+   ]
+  }
+ ],
+ "caminos": [
+  {
+   "id": "A",
+   "t": "Quedarte en tu placa",
+   "items": [
+    [
+     "Tarjeta RX 9060 XT 16 GB",
+     2899000
+    ],
+    [
+     "Disco 2 TB (reemplaza a C:, que ocupa la única ranura)",
+     835000
+    ],
+    [
+     "Core i7-10700F, 8 núcleos (usado)",
+     null
+    ]
+   ],
+   "pro": "Lo más barato hoy.",
+   "contra": "Los procesadores que acepta están en el mínimo de DOOM (su ejemplo: i7-10700K); la RAM se queda en 2933 y la placa salió de producción en 2021.",
+   "f": [
+    "asrock",
+    "tpu_10700f",
+    "steam_doom"
+   ]
+  },
+  {
+   "id": "B",
+   "t": "Cambiar a AM4 (la recomendación)",
+   "rec": true,
+   "items": [
+    [
+     "Tarjeta RX 9060 XT 16 GB",
+     2899000
+    ],
+    [
+     "Ryzen 7 5700X",
+     949000
+    ],
+    [
+     "ASUS PRIME B550M-K",
+     449000
+    ],
+    [
+     "WD Black SN850X 2 TB",
+     835000
+    ],
+    [
+     "Disipador Noctua NH-U12S redux",
+     256000
+    ]
+   ],
+   "pro": "8 núcleos, PCIe 4.0, dos M.2 y reutiliza tu RAM.",
+   "contra": "AM4 ya no tendrá procesadores nuevos: este es su techo.",
+   "f": [
+    "tpu_5700x",
+    "asus_b550"
+   ]
+  },
+  {
+   "id": "C",
+   "t": "Cambiar a AM5 (lo más nuevo)",
+   "items": [
+    [
+     "Tarjeta RX 9060 XT 16 GB",
+     2899000
+    ],
+    [
+     "Ryzen 5 7600X (6 núcleos)",
+     809000
+    ],
+    [
+     "MSI PRO B650M-B",
+     429000
+    ],
+    [
+     "32 GB DDR5 Patriot 5600",
+     2539000
+    ],
+    [
+     "WD Black SN850X 2 TB",
+     835000
+    ],
+    [
+     "Disipador Noctua NH-U12S redux",
+     256000
+    ]
+   ],
+   "pro": "Zócalo con futuro.",
+   "contra": "La DDR5 sola cuesta casi como la tarjeta, y por ese precio el procesador tiene 6 núcleos (Borderlands 4 pide 8).",
+   "f": [
+    "tpu_7600x",
+    "steam_bl4",
+    "speedlogic",
+    "tf_1q26"
+   ]
+  },
+  {
+   "id": "D",
+   "t": "AM4 con tarjeta fuerte (para la TV en 4K)",
+   "items": [
+    [
+     "Tarjeta RTX 5070 Ti 16 GB",
+     5449000
+    ],
+    [
+     "Ryzen 7 5700X",
+     949000
+    ],
+    [
+     "ASUS PRIME B550M-K",
+     449000
+    ],
+    [
+     "WD Black SN850X 2 TB",
+     835000
+    ],
+    [
+     "Disipador Noctua NH-U12S redux",
+     256000
+    ],
+    [
+     "Fuente Corsair CX750",
+     255000
+    ]
+   ],
+   "pro": "522 % frente a tu RX 580: 73 % más que la RX 9060 XT.",
+   "contra": "Cuesta $2,8 millones más y obliga a cambiar la fuente (NVIDIA pide 750 W).",
+   "f": [
+    "tpu_580",
+    "nv_5070",
+    "speedlogic"
+   ]
+  }
+ ],
+ "tecnologia": [
+  {
+   "t": "Tarjetas de video de hoy",
+   "txt": "AMD vende la serie Radeon RX 9000 y NVIDIA la GeForce RTX 50. En las tiendas leídas, la RTX 5060 de 8 GB es la más barata por cada punto de rendimiento y la RX 9060 XT 16 GB la sigue de cerca (tabla de arriba). Las de 8 GB ya quedan cortas: DOOM recomienda 10 GB.",
+   "f": [
+    "amd_9060",
+    "nv_5070",
+    "steam_doom"
+   ]
+  },
+  {
+   "t": "Trazado de rayos",
+   "txt": "Calcula cómo rebota la luz de verdad. Ya hay juegos que no arrancan sin él (DOOM: The Dark Ages). Tu RX 580 no lo tiene; la RX 9060 XT trae 32 aceleradores para eso.",
+   "f": [
+    "steam_doom",
+    "tpu_580",
+    "amd_9060"
+   ]
+  },
+  {
+   "t": "Escalado e imágenes generadas",
+   "txt": "Como en Excel cuando arrastras una serie y el programa rellena los valores del medio: la tarjeta dibuja menos y la inteligencia artificial completa. AMD FSR «Redstone» (antes FSR 4) escala, genera imágenes y limpia los rayos, solo en RX 9000. NVIDIA DLSS 4 genera hasta 5 imágenes por cada una dibujada, solo en RTX 50.",
+   "f": [
+    "amd_fsr",
+    "nv_dlss"
+   ]
+  },
+  {
+   "t": "Procesadores",
+   "txt": "Borderlands 4 y DOOM: The Dark Ages ya piden 8 núcleos en el mínimo. Otros juegos grandes aceptan 6 (Assassin’s Creed Shadows, Crimson Desert) o incluso 4 (Monster Hunter Wilds acepta un i3-12100). Con 8 núcleos cumples los 7. AM4 usa DDR4; las placas AM5 de las tiendas leídas son todas DDR5.",
+   "f": [
+    "steam_bl4",
+    "steam_doom",
+    "steam_acs",
+    "steam_cd",
+    "steam_mhw",
+    "speedlogic"
+   ]
+  },
+  {
+   "t": "DDR4 frente a DDR5",
+   "txt": "La DDR5 es más rápida, pero hoy 32 GB cuestan $2.539.000 en SpeedLogic. TrendForce proyectó para el 1.er trimestre de 2026 subidas de 55 % a 60 % en el precio por contrato de la memoria, por la demanda de servidores de IA, y los fabricantes están sacando de producción la DDR4. Reutilizar tu DDR4 es el mayor ahorro del combo.",
+   "f": [
+    "speedlogic",
+    "tf_1q26",
+    "tf_ddr4"
+   ]
+  },
+  {
+   "t": "PCIe 3.0 y 4.0",
+   "txt": "Es el ancho de la autopista entre la placa y la tarjeta o el disco. Tu placa es 3.0; la B550M-K es 4.0 para la tarjeta y para un disco M.2.",
+   "f": [
+    "asrock",
+    "asus_b550"
+   ]
+  }
+ ],
+ "tiendas": [
+  {
+   "t": "SpeedLogic",
+   "estado": 1,
+   "txt": "Precios leídos de su catálogo en línea el 14-dic.",
+   "f": "speedlogic"
+  },
+  {
+   "t": "Clones y Periféricos",
+   "estado": 1,
+   "txt": "Precios leídos de su catálogo en línea el 14-dic.",
+   "f": "clones"
+  },
+  {
+   "t": "Falabella",
+   "estado": 1,
+   "txt": "Vendedores terceros: revisa quién vende y su garantía.",
+   "f": "falabella"
+  },
+  {
+   "t": "AliExpress",
+   "estado": 2,
+   "txt": "Solo se vieron los resultados de búsqueda: la ficha pide un CAPTCHA. Bien para el disipador; arriesgado para tarjeta, placa, disco y RAM.",
+   "f": "ali"
+  },
+  {
+   "t": "Amazon",
+   "estado": 0,
+   "txt": "No se pudo ver: bloquea el navegador de Claude. Para verlo tú: entra a amazon.com, en «Deliver to» elige Colombia y abre el producto: muestra el precio con el depósito de impuestos de importación.",
+   "f": ""
+  },
+  {
+   "t": "Mercado Libre",
+   "estado": 0,
+   "txt": "No se pudo ver: pidió iniciar sesión.",
+   "f": ""
+  },
+  {
+   "t": "Newegg",
+   "estado": 0,
+   "txt": "No se pudo ver: pidió una verificación anti-robots.",
+   "f": ""
+  }
+ ],
+ "impuestos": [
+  {
+   "txt": "Hasta USD 200 (unos $706.186 con la TRM de 12-FIN) no se paga arancel.",
+   "f": [
+    "dian",
+    "trm"
+   ]
+  },
+  {
+   "txt": "El IVA solo se perdona si el tratado de libre comercio con ese país lo obliga. Lo que viene de China lo paga: 19 %.",
+   "f": [
+    "dian",
+    "et468"
+   ]
+  },
+  {
+   "txt": "AliExpress no dejó ver si el IVA ya viene en el precio: míralo al pagar. Aquí se suma aparte para no quedarse corto.",
+   "f": [
+    "ali"
+   ]
+  }
+ ],
+ "pendiente": {
+  "tuyo": [
+   "Marca, vatios y certificación de la fuente (etiqueta del costado).",
+   "Modelo de la caja, o medidas: alto y ancho de placa que cabe y largo libre para la tarjeta.",
+   "Modelo exacto del televisor LG (etiqueta de atrás)."
+  ],
+  "sin_confirmar": [
+   "Requisitos de GTA VI para PC: Rockstar no los ha publicado.",
+   "Precios de Amazon, Mercado Libre y Newegg: no se pudieron ver.",
+   "Impuesto real de AliExpress y si cada anuncio es nuevo: la ficha pide CAPTCHA.",
+   "Precio del Core i7-10700F: ninguna tienda leída lo tenía.",
+   "Precio de la RX 9070: ninguna tienda leída la tenía.",
+   "Si el disipador de 158 mm cabe en tu caja (depende de la caja)."
+  ]
+ }
+}

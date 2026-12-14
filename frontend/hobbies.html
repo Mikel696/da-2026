@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hobbies · Mi PC</title>
+<meta name="description" content="21-HOB · Lo que te gusta, para consultar. Mi PC: tu computador pieza por pieza y el combo recomendado para GTA VI, con precios y fuentes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/hobbies.css?v=1">
+</head>
+<body>
+<header class="cabeza">
+  <a class="volver" href="index.html">Volver al Cerebro</a>
+  <nav class="hobbies" aria-label="Hobbies">
+    <span class="seccion">Hobbies</span>
+    <a href="#mipc" aria-current="page">Mi PC</a>
+  </nav>
+</header>
+
+<main id="mipc">
+  <div class="intro">
+    <h1>Mi PC</h1>
+    <p class="lema" id="lema">Cargando tu PC…</p>
+    <p class="corte" id="corte"></p>
+  </div>
+
+  <div class="banco">
+    <section class="tapete" aria-label="Tu PC dibujado">
+      <div class="modos" role="group" aria-label="Qué PC ver">
+        <button type="button" data-modo="hoy" aria-pressed="true">Hoy</button>
+        <button type="button" data-modo="combo" aria-pressed="false">Con el combo</button>
+      </div>
+      <div class="lienzo" id="lienzo"></div>
+      <ul class="leyenda" id="leyenda" aria-label="Qué significa cada color"></ul>
+      <article class="ficha" id="ficha" aria-live="polite">
+        <p class="ficha-vacia">Toca una pieza del dibujo para ver su ficha.</p>
+      </article>
+    </section>
+
+    <section class="hoja" id="hoja" aria-label="Listas"></section>
+  </div>
+</main>
+
+<script src="js/hobbies.js?v=1"></script>
+</body>
+</html>

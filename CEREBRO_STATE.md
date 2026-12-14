@@ -1,6 +1,6 @@
 # ESTADO DEL CEREBRO DA-2026
 
-- **Última actualización:** 2026-12-11 (20-MEC · Garaje: dónde comprar en Bogotá y carburador PZ26)
+- **Última actualización:** 2026-12-14 (21-HOB · Hobbies, módulo nuevo: «Mi PC»)
 - **Estado global:** 🟢 PRODUCCIÓN — Todos los módulos críticos online en GitHub Pages
 - **Live URL:** https://mikel696.github.io/da-2026/frontend/
 - **Modo de trabajo:** 🛠 Mantenimiento continuo — ver `MANDATO DE INGENIERÍA` en CLAUDE.md
@@ -10,6 +10,32 @@
   Cuando termines una tarea, cambiá su `estado` ahí: las dos vistas se actualizan solas.
 
 ---
+
+## 🖥 21-HOB · Hobbies (módulo nuevo) · «Mi PC» — lunes 14-dic
+- Pedido de Miguel: un combo de piezas, partiendo de su PC, para correr GTA VI, «al mejor rendimiento calidad/precio»; a mitad de
+  trabajo lo amplió: **actualización grande en general**, con precios validados también en Amazon, AliExpress, etc.
+- Solo consulta: `hobbies.html` + `css/hobbies.css` + `js/hobbies.js` (IIFE `HOB`), datos en `data/hobbies/pc.json`. **No guarda nada**
+  (sin localStorage ni cloud-sync). Tarjeta y botón en la portada (`inicio.js?v=8`, `modulos.json` → `21HOB`).
+- Dibujo SVG generado por JS a escala (12 px = 1 cm, regla abajo): placa, CPU, disipador, RAM, M.2, tarjeta, discos, fuente, caja y
+  3 pantallas. Cada pieza es tocable (clic, Enter o Espacio) y lleva un **sticker**: naranja cambiar, amarillo revisar, gris se queda,
+  menta nuevo. Botón **Hoy / Con el combo**: el dibujo cambia a la placa ASUS de 24,4 cm, el Noctua y la RX 9060 XT. La ficha va
+  debajo del dibujo. A la derecha, 14 listas desplegables: recomendación, tu PC hoy, el combo con opciones por tienda, tarjetas
+  comparadas (rendimiento TechPowerUp con RX 580 = 100 % y pesos por punto), GTA VI, 7 juegos de referencia, qué se reutiliza,
+  compatibilidades, orden de compra, 4 caminos (quedarse, AM4, AM5, tarjeta fuerte), tecnología, tiendas e impuestos, pendiente y fuentes.
+- **Recomendación (precios del 14-dic):** pasar a AM4. Ryzen 7 5700X $949.000 + ASUS PRIME B550M-K $449.000 + ASUS Dual RX 9060 XT
+  16 GB $2.899.000 + WD Black SN850X 2 TB $835.000 (SpeedLogic) + Noctua NH-U12S redux $256.000 (Clones y Periféricos) = **$5.388.000**.
+  Se quedan la RAM 2×8 GB DDR4, los discos y las pantallas. Más adelante: 32 GB de RAM y, si la etiqueta lo pide, fuente.
+- Hechos con fuente: GTA VI salió el 19-nov-2026 **solo en PS5 y Xbox Series**; no hay versión de PC ni requisitos oficiales
+  (Rockstar). La H410M-HDV/M.2 solo acepta 10.ª generación (lista de ASRock), PCIe 3.0 y un M.2. Requisitos de 7 juegos leídos
+  de la API de Steam. Trampa anotada: el Ryzen 7 5700 (sin X) es PCIe 3.0.
+- Medido en el PC el 14-dic: monitor principal a **59 Hz** aunque es de 144 Hz (primer paso del orden de compra, gratis); RAM
+  marcada para 3000 corriendo a 2667.
+- **Tiendas:** se leyeron SpeedLogic y Clones y Periféricos (su tienda en línea), Falabella y las búsquedas de AliExpress. **No se
+  pudieron leer** Amazon (bloqueado para el navegador integrado), Mercado Libre (pide verificación) ni Newegg (desafío de Cloudflare):
+  la página lo dice y esas casillas van «sin precio». AliExpress: se muestra el precio + IVA 19 % (DIAN, Oficio 1470/2026); tarjetas
+  de video con marcas mal escritas y precios imposibles → marcadas como riesgo.
+- **Pendiente de Miguel:** etiqueta de la fuente (marca, vatios, 80 Plus), modelo y medidas de la caja (si cabe el Noctua de 158 mm y la
+  placa de 24,4 cm) y modelo exacto del TV. Sin confirmar: requisitos de GTA VI en PC (no existen), precio del i7-10700F y de la RX 9070.
 
 ## 🔑 Portero: «Olvidé mi contraseña» — jueves 10-dic
 - Miguel no recordaba la contraseña y Chrome no la tenía guardada. `/entrar` ahora tiene **«Olvidé mi contraseña»**

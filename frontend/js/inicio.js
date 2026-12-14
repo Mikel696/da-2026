@@ -88,6 +88,9 @@ const INICIO = (() => {
      d:'Tu Honda XR pieza por pieza: qué es, cómo falla y qué hacerle; diagnóstico de por qué no desarrolla.',
      info(){ let h = {}; try { h = JSON.parse(localStorage.getItem('mec_diag')) || {}; } catch {} const n = Object.keys(h).length;
        return n ? {stats:[[n+'/8','pruebas del diagnóstico hechas']]} : null; }},
+    {n:'21',s:'HOB',fam:'vida',nombre:'Hobbies',c:'Hobbies',url:'hobbies.html',id:'hobbies',pre:['hob_'],grande:'',
+     d:'Mi PC: tu computador pieza por pieza y el combo para GTA VI, con precios en Colombia.',
+     info(){ return null; }},
     {n:'19',s:'JUE',fam:'vida',nombre:'Juegos',c:'Juegos',url:'juegos.html',id:'juegos',pre:['jue_'],grande:'',
      d:'Corredor: una misión de 6,3 km para jugar con control o teclado.',
      info(){ const r = LS.json('jue_records'); if (!r) return null; let n = 0; Object.values(r).forEach(j => Object.values(j||{}).forEach(a => n += len(a))); return {stats:[[n,'récords guardados']]}; }},
