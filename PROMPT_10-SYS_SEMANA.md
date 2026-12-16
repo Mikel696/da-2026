@@ -97,7 +97,15 @@ SYS.injectWeek({
     mode: 'tu'|'prep'|'juntos'|'claude',
     title, due: 'AAAA-MM-DDTHH:MM', est?, weight?, why, steps: [],
     cm? /*id de CDigital*/, crono? /*'materia:entrada' del cronograma: el check se comparte*/,
-    ev: [{ q /*verbatim*/, src, t? /*minuto*/ }], links: [{ label, url }]
+    ev: [{ q /*verbatim*/, src, t? /*minuto*/ }], links: [{ label, url }],
+    // Detalle de la tarea (16-dic, pedido de Miguel: «quiero todo, si tengo que colocar algo me lo des listo»).
+    // Se pinta en este orden en la ficha de la materia (acordeón) y en la ventana del Dashboard:
+    what?,            // qué es (si falta, sale una frase por tipo)
+    needs?: [''],     // antes de empezar: qué tener a mano (tiempo, archivo, cuenta, programa)
+    // steps: texto o { t, link, copy, copyLabel } (ya existía)
+    fill?: [{ label, text }],  // lo que tiene que poner o pegar, completo y listo (mensaje, foro, campo de formulario)
+    tips?: [''],      // ojo: errores comunes, reglas del profe, lo que baja nota
+    guide?: ['']      // repaso de lo que entra (quiz/parcial)
   }],
   route: [{ item? /*id de items: hereda check, enlaces y cierre*/, subj?, title, when, mins?, why, links? }],
   days: { 'AAAA-MM-DD': { focus, tasks: [{ id, subj, title, why /*para qué*/, mins, item?, opt?, est?, links? }] } },

@@ -404,3 +404,51 @@ button.mt-fi-v:focus-visible{outline:2px solid var(--vi2);outline-offset:1px}
 .db-fold>summary .db-h{margin:0;font-size:14.5px}
 .db-fold-s{margin-left:auto;font:500 11px "IBM Plex Mono",monospace;color:var(--t3);text-align:right}
 @media (prefers-reduced-motion:reduce){.db-fold>summary::before{transition:none}}
+
+/* ══ Ficha de materia plegable + tareas en acordeón (16-dic) ══
+   Cada bloque es un <details> discreto con una línea de estado; la tarea abierta es la única pieza
+   protagonista: turno grande en el color de la materia y secciones en el orden en que se ejecutan. */
+.mt-fb{border:1px solid var(--bd);border-radius:12px;background:var(--c1);margin-top:10px}
+.mt-fb>summary.mt-blk-h{margin:0;padding:11px 14px;cursor:pointer;list-style:none;border-radius:12px;flex-wrap:wrap;color:var(--tx)}
+.mt-fb>summary::-webkit-details-marker{display:none}
+.mt-fb>summary::before{content:'▸';color:var(--t3);font-size:11px;transition:transform .15s}
+.mt-fb[open]>summary::before{transform:rotate(90deg)}
+.mt-fb>summary:focus-visible{outline:2px solid var(--tl);outline-offset:-2px}
+.mt-fb.mt-ficha>summary::after{content:none}
+.mt-fb-s{margin-left:auto;font-size:12px;font-weight:400;color:var(--t3)}
+.mt-fb-b{padding:0 14px 14px;min-width:0}
+.mt-fb.mt-ficha>.mt-fi-g{padding:0 14px 14px}
+.mt-todo{border-color:color-mix(in srgb,var(--sc) 45%,var(--bd))}
+.mt-todo>summary .mt-fb-s{color:var(--t2)}
+.tk-lead{font-size:12.5px;line-height:1.55;color:var(--t3);margin:0 0 10px;max-width:72ch}
+.tk-list-w{display:flex;flex-direction:column;gap:8px}
+.tk{border:1px solid var(--bd);border-radius:12px;background:var(--el);overflow:hidden}
+.tk[open]{border-color:color-mix(in srgb,var(--sc) 70%,var(--bd));background:var(--c1)}
+.tk.hot:not([open]){border-color:rgba(248,113,113,.45)}
+.tk>summary{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:11px 14px;cursor:pointer;list-style:none}
+.tk>summary::-webkit-details-marker{display:none}
+.tk>summary:focus-visible{outline:2px solid var(--tl);outline-offset:-2px;border-radius:12px}
+.tk-n{min-width:1.2ch;font:600 28px/1 "Newsreader",serif;color:var(--sc);font-variant-numeric:lining-nums}
+.tk[open] .tk-n{font-size:40px}
+.tk-sum{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tk-t{font:600 15.5px/1.3 "Newsreader",serif;color:var(--tx);overflow-wrap:anywhere}
+.tk[open] .tk-t{font-size:19px}
+.tk-hot{color:#f87171;font-weight:600}
+.tk-b{padding:4px 18px 16px;border-top:1px solid var(--bd)}
+.tk-intro{padding-top:10px}
+.tk-sec{margin-top:14px}
+.tk-h{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--sc)}
+.tk-list{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--tx);max-width:76ch}
+.tk-list li{margin-bottom:4px}
+.tk-tips .tk-list{color:var(--t2)}
+.tk-fill-i{margin-bottom:12px}
+.tk-fill-k{margin:0;font-size:12.5px;font-weight:600;color:var(--t2)}
+.tk-fill-i .mt-copy{white-space:pre-wrap;max-width:76ch;font-size:13.5px;line-height:1.6}
+.tk-fill-i .mt-lk{margin-top:6px}
+.tk-f{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding-top:12px;border-top:1px dashed var(--bd)}
+.tk-f .mt-done{margin-left:0;font-size:12.5px;padding:8px 14px}
+@media (max-width:560px){
+  .tk-b{padding:4px 12px 14px}
+  .tk[open] .tk-n{font-size:30px}
+  .mt-fb-s{margin-left:0;width:100%}
+}
