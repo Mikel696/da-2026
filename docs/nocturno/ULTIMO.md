@@ -1,14 +1,13 @@
-# Informe nocturno 2026-12-15
+# Informe del guardián · 2026-12-16
 
-1. Versiones en lockstep: 🟢 cloud-sync.js?v=p26 (8 páginas), nb-shared.js?v=p28 (3 páginas); una sola versión por archivo.
-2. Frescura de datos: 🟢 credit-co, jobs-feed, macro-co y world generados el 14-dic 18:01 UTC (menos de 1 día).
-3. Sintaxis: 🟢 node --check sin fallos en frontend/js/ y frontend/.
-4. Enlaces internos: 🟢 ninguno roto (lo que sale en english-engine.html son plantillas de JS e index.html usa about:blank a propósito).
-5. Seguridad: 🟢 sin service_role, tokens ni sk- reales. Nombres de clientes: 0 en el árbol, 0 en el historial como palabra completa.
-   Nota: la búsqueda por subcadena del tercer nombre da 10 commits, solo por la palabra inocente «ytapi» (YouTube API). No es fuga.
-6. Sesiones: 🟢 ningún archivo de docs/sesiones/ cambió en las últimas 48 h (en git).
+1. Versiones en lockstep: VERDE. Una sola versión por archivo (cloud-sync.js?v=p26 en 8 páginas; nb-shared.js?v=p28 en 3).
+2. Frescura de datos: VERDE. credit-co, jobs-feed, macro-co y world se generaron hoy 16-dic a las 07:04 UTC. english-survival (17-ago) y plan-cerebro (9-dic) son archivos manuales, no los llena la Action.
+3. Sintaxis: VERDE. `node --check` sin fallos en frontend/js/ y frontend/.
+4. Enlaces internos: VERDE. Solo salieron falsos positivos (`about:blank` y plantillas de JavaScript dentro de english-engine.html); ningún archivo faltante real.
+5. Seguridad: VERDE. Sin claves service_role, tokens ni contraseñas en el código. Nombres de clientes: 0 en el árbol, 0 en el historial publicado.
+6. Sesiones: nada. No hay archivos de docs/sesiones/ modificados en las últimas 48 horas.
 
-Cola: sin tareas `[ ]` en docs/noche/COLA.md (todas `[x]`); no se hizo ninguna.
+Cola: sin tareas pendientes (ninguna `[ ]`, ninguna `[r]`). No se hizo ninguna tarea nocturna. La cola está vacía y el Integrador puede llenarla.
 
 Arreglos: ninguno hizo falta.
-Decisiones para Miguel: ninguna. La cola sigue vacía; la sesión de día debe rellenarla si quiere trabajo nocturno.
+Decisiones de Miguel: ninguna.
