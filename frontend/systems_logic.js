@@ -2974,19 +2974,76 @@ const SYS = (() => {
   }
 
   // Qué secciones del Dashboard están abiertas: sobrevive a cada repintado (no se guarda entre visitas).
-  const _dbFold = { q: true, b: false, n: false };
+  const _dbFold = { q: false, b: false, n: false };
+
+  // Alertas del parte (las escribe Claude en cada revisión): lo que no puede pasar desapercibido.
+  function _dbAlerts(ctx) {
+    const al = ((ctx.w || {}).alerts || []).filter(a => a && a.text);
+    if (!al.length) return '';
+    const ic = { p0: '🔴', p1: '🟠', p2: '🔵' };
+    return `<section class="dba" aria-label="Alertas"><ul>${al.map(a => `<li class="dba-${escA(a.lvl || 'p2')}"><span aria-hidden="true">${ic[a.lvl] || '🔵'}</span><span>${esc(a.text)}</span></li>`).join('')}</ul>
+      ${ctx.w.cut ? `<p class="dba-cut">Revisado: ${esc(ctx.w.cut)}</p>` : ''}</section>`;
+  }
+  // Una franja por materia: cuánto falta, lo próximo y la nota. Toca y abre la materia.
+  function _dbSubjects(ctx) {
+    const subs = currentSubjects();
+    if (!subs.length) return '';
+    const card = s => {
+      const L = _todoList(ctx, s.id), f = _subjFeed(s, ctx);
+      const nx = L.todo[0], g = gradeStats(s);
+      const urg = L.todo.filter(x => x.it.prio === 'p0').length;
+      const state = L.todo.length ? `<b>${L.todo.length}</b> por hacer${urg ? ` · <b class="hot">${urg} urgente${urg !== 1 ? 's' : ''}</b>` : ''}` : '<span class="ok">✓ al día</span>';
+      const next = nx ? `<span class="dbs-n">${nx.it.due ? _cdHtml(nx.it.due) : ''}<span class="dbs-nt">${esc(_shortTitle(nx.it.title).replace(/^[^:«]{2,32}:\s*/, ''))}</span></span>`
+        : f.nextDue ? `<span class="dbs-n">${_cdHtml(f.nextDue.due)}<span class="dbs-nt">${esc(_shortTitle(f.nextDue.title))}</span></span>` : '<span class="dbs-n none">Sin fechas próximas</span>';
+      return `<button type="button" class="dbs${urg ? ' hot' : ''}" style="--sc:${escA(s.color || 'var(--vi)')}" data-mt="db-go" data-sid="${escA(s.id)}" data-id="${escA(nx ? nx.it.id : '')}">
+        <span class="dbs-h"><span aria-hidden="true">${s.icon || '📚'}</span> ${esc(_short(s))}</span>
+        <span class="dbs-s">${state}</span>${next}
+        ${g && g.done ? `<span class="dbs-g">Nota: ${g.acum.toFixed(2)} de 5 · ${g.done} % evaluado</span>` : ''}</button>`;
+    };
+    return `<section class="db-sec"><h3 class="db-h">Tus materias</h3><div class="dbs-g-w">${subs.map(card).join('')}</div></section>`;
+  }
+  // Agenda de 14 días: solo los días con algo, con el título completo, qué hacer y etiquetas.
+  function _dbAgenda(evs) {
+    const now = new Date(), hhmm = now.toTimeString().slice(0, 5), subs = currentSubjects();
+    const byDay = {}, noDate = [];
+    evs.forEach(e => {
+      if (e.kind === 'item' && /\bclase\b/i.test(e.title)) return;
+      if (!e.due) { if (e.kind === 'item') noDate.push(e); return; }
+      (byDay[e.due.slice(0, 10)] = byDay[e.due.slice(0, 10)] || []).push(e);
+    });
+    const row = e => {
+      const tags = [e.prio === 'p0' ? '<span class="dbg-t hot">urgente</span>' : '', e.est ? '<span class="dbg-t est">fecha estimada</span>' : '',
+        /oculto|bloquead|desbloquea/i.test(e.title) ? '<span class="dbg-t lock">tiene requisito</span>' : ''].join('');
+      const st = (e.steps || [])[0], hint = e.why || (st ? (typeof st === 'string' ? st : st.t) : '');
+      return `<button type="button" class="dbg-r" style="--sc:${escA(e.s.color || 'var(--vi)')}" data-mt="db-go" data-sid="${escA(e.s.id)}" data-id="${escA(e.kind === 'item' ? e.key : '')}">
+        <span class="dbg-when">${e.due ? `${esc(e.due.slice(11, 16) || '')}` : ''}</span>
+        <span class="dbg-m"><span class="dbg-top"><span class="db-chip">${e.s.icon || '📚'} ${esc(_short(e.s))}</span>${tags}</span>
+          <span class="dbg-tt">${esc(e.title)}</span>${hint ? `<span class="dbg-hint">${esc(hint)}</span>` : ''}</span>
+        <span class="dbg-go" aria-hidden="true">Ver qué hacer ›</span></button>`;
+    };
+    const days = [];
+    for (let i = 0; i < 14; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i), key = _dStr(d), dow = d.getDay() || 7;
+      const cls = subs.flatMap(s => (s.clases || []).filter(c => c.dias.includes(dow)).map(c => ({ s, c }))).sort((a, b) => a.c.ini.localeCompare(b.c.ini));
+      const dl = (byDay[key] || []).sort((a, b) => ((b.prio === 'p0') - (a.prio === 'p0')) || String(a.due).localeCompare(String(b.due)));
+      if (!dl.length && i > 1) continue;
+      const name = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : DB_DAYS[d.getDay()].replace(/^./, c => c.toUpperCase());
+      const clsHtml = cls.length ? `<p class="dbg-cls">${cls.map(({ s, c }) => `<button type="button" class="db-cls${c.tipo ? ' alt' : ''}${i === 0 && c.fin < hhmm ? ' gone' : ''}" style="--sc:${escA(s.color)}" data-mt="db-go" data-sid="${escA(s.id)}"><b>${c.ini}</b> clase de ${esc(_short(s))}${c.tipo ? ' (' + esc(c.tipo) + ')' : ''}</button>`).join('')}</p>` : '';
+      days.push(`<div class="dbg-d${i === 0 ? ' today' : ''}"><h4 class="dbg-dh">${name} <span>${d.getDate()} ${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()]}</span>${dl.length ? `<span class="dbg-n">${dl.length} entrega${dl.length !== 1 ? 's' : ''}</span>` : ''}</h4>
+        ${clsHtml}${dl.length ? dl.map(row).join('') : '<p class="dbg-empty">Nada que entregar.</p>'}</div>`);
+    }
+    if (noDate.length) days.push(`<div class="dbg-d"><h4 class="dbg-dh">Sin fecha fija <span>avanza cuando puedas</span></h4>${noDate.map(row).join('')}</div>`);
+    return `<div class="dbg">${days.join('') || '<p class="dbg-empty">No hay entregas en los próximos 14 días.</p>'}</div>`;
+  }
   document.addEventListener('toggle', ev => { const t = ev.target; if (t && t.dataset && t.dataset.fold) _dbFold[t.dataset.fold] = t.open; }, true);
   function renderDashboard() {
     const el = document.getElementById('dbBoard');
     if (!el) return;
     const ctx = _mtCtx(), evs = _dbEvents(ctx);
     const past = evs._past ? `<button type="button" class="db-past" data-mt="db-go" data-sid="">⚠ ${evs._past} entrega${evs._past !== 1 ? 's' : ''} con fecha pasada sin marcar: revísalas en Materias</button>` : '';
-    const L = _todoList(ctx);
-    const todo = L.todo.length
-      ? `<section class="db-sec"><h3 class="db-h">Qué hacer, en orden <span class="td-count">${L.todo.length} pendiente${L.todo.length !== 1 ? 's' : ''}${L.done ? ` · ${L.done} ya hecha${L.done !== 1 ? 's' : ''}` : ''}</span></h3>
-          <p class="td-lead">Empieza por el 1. Toca una tarjeta y se abre una ventana con qué es, para qué sirve, los pasos y el botón al aula. Al terminar, «✓ Hecho».</p>
-          ${_todoBlock(ctx, null)}</section>`
-      : _dbNext(evs);
+    // Pedido de Miguel (16-dic): «Qué hacer, en orden» vive solo en cada materia. Aquí: alertas, una franja
+    // por materia y el calendario con lo que hay que hacer; todo lleva a la materia con la tarea abierta.
+    const todo = _dbAlerts(ctx) + _dbSubjects(ctx) + `<section class="db-sec"><h3 class="db-h">Tu calendario: qué toca cada día</h3>${_dbAgenda(evs)}</section>`;
     // Cronograma, bloque y notas: compactos y plegables (pedido de Miguel, 2-dic: «que no ocupe tanto espacio»).
     const t0 = todayStr(), now = new Date();
     const t13 = _dStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 13));
@@ -2996,17 +3053,23 @@ const SYS = (() => {
     const fold = (k, title, sum, html) => `<details class="db-fold" data-fold="${k}"${_dbFold[k] ? ' open' : ''}>
         <summary><h3 class="db-h">${title}</h3><span class="db-fold-s">${sum}</span></summary>${html}</details>`;
     el.innerHTML = `${todo}${past}
-      ${fold('q', 'Los próximos 14 días', n14 ? `${n14} entrega${n14 !== 1 ? 's' : ''} y tus clases` : 'tus clases', _dbQuincena(evs))}
+      ${fold('q', 'Vista de 14 días', n14 ? `${n14} entrega${n14 !== 1 ? 's' : ''} y tus clases` : 'tus clases', _dbQuincena(evs))}
       <div class="db-pair">
         ${fold('b', 'En qué punto del bloque vas', bw && bw.cur ? `semana ${bw.cur.week} de ${bw.total}` : '', _dbBloque())}
         ${fold('n', 'Cómo vas con las notas', nGr ? `${nGr} materia${nGr !== 1 ? 's' : ''} con notas` : 'sin notas todavía', _dbNotas())}
       </div>`;
   }
-  function dbGo(sid) {
+  // Del Dashboard a la materia; con id, la tarea queda desplegada (y las demás plegadas) y a la vista.
+  function dbGo(sid, id) {
+    if (sid && id) {
+      _dbFold[`mb:${sid}:todo`] = true;
+      _todoList(_mtCtx(), sid).todo.forEach(x => { _dbFold[`tk:${sid}:${x.it.id}`] = x.it.id === id; });
+    }
     showTab(1);
     if (sid) { _setTileOpen('m', sid); renderTiles('m'); }
+    const tk = sid && id && document.querySelector(`[data-fold="${CSS.escape(`tk:${sid}:${id}`)}"]`);
     const t = sid && document.getElementById('mtt-m-' + sid);
-    (t || document.getElementById('pnl1')).scrollIntoView({ block: 'start' });
+    (tk || t || document.getElementById('pnl1')).scrollIntoView({ block: 'start' });
   }
 
   function renderTiles(host) {
@@ -3218,7 +3281,7 @@ section p{font-size:var(--fs);line-height:1.55;margin:0}
       case 'aca-deliver': acaDeliver(d.id); break;
       case 'aca-copy': acaCopy(b, d.aca, d.step, d.i); break;
       case 'copy': _copyText(b, d.v, '✓ Copiado'); break;
-      case 'db-go': dbGo(d.sid); break;
+      case 'db-go': dbGo(d.sid, d.id); break;
       case 'aca-script': acaScript(d.aca, d.step); break;
       default: return;
     }
