@@ -11,6 +11,13 @@
 
 ---
 
+## 📡 10-SYS · Parte `26V05-S12` (Bloque II, semana 4) — miércoles 16-dic (noche)
+- Revisión completa pedida por Miguel: CDigital de las 4 aulas, correo CUN y 8 clases grabadas leídas completas.
+  Parte `26V05-S12` inyectado (6 actividades, 9 clases) y 4 ACA actualizados con `SYS.setAca`; verificado en Supabase, cola 0.
+- **Hallazgo técnico:** cuando el video de la clase dice «No tienes permiso», el Transcript del evento de Calendar sí se lee
+  por `docs.google.com/document/d/ID/mobilebasic`. Quedó en `PROMPT_10-SYS_SEMANA.md` (paso 3).
+- Notas y detalle académico: solo en el repo privado de Sistemas (`ESTADO.md`).
+
 ## 🖥 21-HOB · Hobbies (módulo nuevo) · «Mi PC» — lunes 14-dic
 - Pedido de Miguel: un combo de piezas, partiendo de su PC, para correr GTA VI, «al mejor rendimiento calidad/precio»; a mitad de
   trabajo lo amplió: **actualización grande en general**, con precios validados también en Amazon, AliExpress, etc.

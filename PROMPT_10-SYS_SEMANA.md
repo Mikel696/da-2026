@@ -76,6 +76,7 @@ El parte completo queda plegado en **Dashboard → "Ver el parte completo"**, co
 3. **Grabaciones**: Calendar CUN (`/calendar/r/week/AAAA/MM/DD?authuser=miguel.barros@cun.edu.co`) → adjuntos de cada evento → en `drive.google.com/drive/u/N/` `get_video_info?docid=ID&drive_originator_app=303` (sin ese parámetro da 404 desde el 1-nov-2026) → `ttsurl` → pista `asr` en `fmt=json3`. El índice `u/N` cambia cuando Miguel reinicia sesión: resolverlo con `authuser=`.
    - Leer **completas** las de materias con evaluación esa semana; para inglés basta filtrar por palabras clave y los últimos minutos.
    - "No tienes permiso" o "ya no existe" → decirlo en la tarjeta de la clase, nunca rellenar.
+   - **Si el video dice "No tienes permiso", probar el Transcript del evento (16-dic-2026):** `docs.google.com/document/d/ID/mobilebasic?authuser=…` entrega el texto completo con hablante y marcas de 5 min (el editor normal lo pinta en canvas y `export` falla por CORS). Leer en partes de ~45 mil caracteres poniendo el texto en `document.body.textContent` y usando `get_page_text`.
 4. **Armar el parte** (`id` = `<período>-S<n>`, ej. `26V05-S4`) con el esquema de abajo y **verificar cada cita contra el texto** antes de inyectar.
 5. **Inyectar** en la pestaña real `https://cerebro.migueiro69.workers.dev/da-2026/frontend/systems.html`: `SYS.injectWeek({...})` → `CLOUD.diagnostics()` / outbox en 0 → captura del Dashboard.
 6. Responder a Miguel en el chat con el resumen compacto (lo P0 primero) y anotar en `CEREBRO_STATE.md`.
