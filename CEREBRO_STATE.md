@@ -23,7 +23,13 @@
   El Dashboard ya no tiene la lista: alertas del parte, una tarjeta por materia (pendientes, lo próximo, nota) y una agenda
   de 14 días con título completo y qué hacer; tocar una entrega abre la materia con esa tarea desplegada (`dbGo(sid, id)`).
   La vista previa local usa `da-2026-node` (servidor de Node en el puerto 3458): `npx serve` no arrancaba.
-- Programada una tarea única para el 17-dic 9:00 a. m. (`sys-barrido-17dic`): barrido completo y plan de desarrollo.
+- Programada una tarea única para el 17-dic 9:00 a. m. (`sys-barrido-17dic`): quedó esperando un permiso; el barrido se hizo a mano.
+- **17-dic (p61-p62), pedido de Miguel: «cintas desplegables, títulos dicientes, no sé qué ya está hecho»:** 🎯 ACAs ahora
+  tiene «Por entregar» (cada ACA es una cinta plegada: materia, título, estado, cierre, avance y lo siguiente; dentro, cada paso
+  es otra cinta con su explicación, enlaces y texto para copiar, y lo hecho en su propio desplegable) y «Ya entregadas» aparte
+  (`_acaBand`, `_acaStepBand`; se quitó `_acaCard`). En todo el módulo, al abrir una cinta (`_ACC`: ACA, paso, tarea, bloque de
+  materia, clase, sección del Dashboard) se cierran sus hermanas y sube al tope; abrir una materia la lleva arriba. Las tareas
+  de cada materia arrancan plegadas. La casilla de un paso va aparte del texto: tocar el texto abre, no marca.
 
 ## 🖥 21-HOB · Hobbies (módulo nuevo) · «Mi PC» — lunes 14-dic
 - Pedido de Miguel: un combo de piezas, partiendo de su PC, para correr GTA VI, «al mejor rendimiento calidad/precio»; a mitad de
