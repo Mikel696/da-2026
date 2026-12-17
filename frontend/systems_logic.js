@@ -159,7 +159,7 @@ const SYS = (() => {
         { id: 'anim5_tq', title: '"Te queremos conocer" (cierra 23:59)', date: '2026-11-30', type: 'tarea', cm: 8293961 },
         ...cronoB2('anim', { 0: 8293964, 2: 8293973, 3: 8293974, 4: 8293978, 5: 8293982, 6: 8293983, 7: 8293987, 8: 8293991, 9: 8293992, 12: 8293996, 13: 8293997, 10: 8293998, 14: 8293999 }, { 3: '2026-12-06', 14: '2027-01-09' }),
       ] },
-    { id: 'plan_negocio_aplicado', period: '26V05', code: 'DIS42', name: 'Plan de Negocio Aplicado', short: 'Plan de Negocio', group: '55535', icon: '💼', color: 'hsl(145,55%,42%)', type: 'Bloque II',
+    { id: 'plan_negocio_aplicado', period: '26V05', code: 'DIS42', name: 'Plan de Negocio Aplicado', short: 'Plan de Negocio', group: '55535', icon: '💼', color: 'hsl(145,55%,42%)', type: 'Bloque II', esquema: 'cun_pna',
       professor: 'OSCAR JAVIER MORENO MARTINEZ', professor_email: 'oscar_morenom@cun.edu.co', cdigital_id: 124529, schedule: 'La MISMA clase martes o miércoles (elige un día) · 6:15-7:45 PM',
       clases: [{ dias: [2], ini: '18:15', fin: '19:45', tipo: 'elige un día', link: 'https://meet.google.com/gkf-bsbf-eza' }, { dias: [3], ini: '18:15', fin: '19:45', tipo: 'elige un día', link: 'https://meet.google.com/gyn-veii-hvo' }],
       subject_links: { clase: 'https://meet.google.com/gkf-bsbf-eza', clase_mie: 'https://meet.google.com/gyn-veii-hvo' },
@@ -375,6 +375,16 @@ const SYS = (() => {
       { k: 'aca', label: 'ACA Final', w: 34.17, cut: 3 },
       { k: 'q3', label: 'Quiz 3', w: 4.17, cut: 3 },
       { k: 'co', label: 'Coevaluación', w: 1.66, cut: 3 },
+    ],
+    // Plan de Negocio Aplicado (estructura propia). Corte 1 = 30 % verificado en el libro de CDigital (11-dic: Q1 33,33 · P1 66,67);
+    // Quiz 2 10 % y Parcial 2 20 % dichos por el docente (clase 24-nov). El 40 % del tercer corte (ACA Final, ACA Presentación,
+    // Quiz 3, Coevaluación, Autoevaluación) aún no tiene pesos publicados: va como un solo renglón hasta que salgan.
+    cun_pna: [
+      { k: 'q1', label: 'Quiz 1', w: 10, cut: 1 },
+      { k: 'p1', label: 'Parcial 1', w: 20, cut: 1 },
+      { k: 'q2', label: 'Quiz 2', w: 10, cut: 2 },
+      { k: 'p2', label: 'Parcial 2', w: 20, cut: 2 },
+      { k: 'c3', label: '3.er corte (pesos sin publicar)', w: 40, cut: 3 },
     ],
   };
 
