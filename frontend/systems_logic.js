@@ -2301,7 +2301,6 @@ const SYS = (() => {
   };
   const ACA_MODE = { grupo: '👥 En grupo', individual: '🙋 Individual', por_definir: '❔ Modalidad por definir' };
   const TILE_KEY = 'sys_tile_open';
-  const _tileDone = {};
   const H48 = 48 * 3600000;
   const escA = s => esc(s == null ? '' : String(s)).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const EST_MINI = '<span class="mt-est" title="Fecha estimada: todavía no está publicada">≈</span>';
@@ -2522,9 +2521,13 @@ const SYS = (() => {
     const title = `${esc(e.title)}${e.weight ? ` <span class="mt-w">· vale ${esc(e.weight)}</span>` : ''}${e.est && !e.done ? ' ' + EST_MINI : ''}`;
     // Una actividad del parte con pasos no se compacta: sus pasos (texto para pegar, enlaces) son lo útil.
     if (opt.compact && !(e.kind === 'item' && !e.done && (e.steps || []).length)) {
-      return `<div class="mt-row compact${e.done ? ' is-done' : ''}">
-        <span class="mt-row-d">${e.kind === 'day' ? formatDate(e.day) : e.due ? wlFmtDue(e.due) : 'sin fecha'}</span>
-        <span class="mt-row-t">${title}</span>${e.info && !e.done ? '' : _mtDoneBtn(e)}</div>`;
+      const d = `<span class="mt-row-d">${e.kind === 'day' ? formatDate(e.day) : e.due ? wlFmtDue(e.due) : 'sin fecha'}</span>`;
+      const btn = e.info && !e.done ? '' : _mtDoneBtn(e);
+      const acts = [e.step && !e.done ? `<button type="button" class="ps-btn ps-btn-sm" data-mt="step" data-sid="${escA(e.step[0])}" data-eid="${escA(e.step[1])}">Paso a paso</button>` : '', ...(e.links || []).map(_mtLink)].join('');
+      // Con paso a paso, enlaces o explicación: cinta plegable (17-dic). Sin nada que mostrar: una línea.
+      if (!acts && !e.why) return `<div class="mt-row compact${e.done ? ' is-done' : ''}">${d}<span class="mt-row-t">${title}</span>${btn}</div>`;
+      return `<details class="mtr${e.done ? ' is-done' : ''}"><summary class="mt-row compact">${d}<span class="mt-row-t">${title}</span><span class="acs-more">ver</span></summary>
+        <div class="mtr-b">${e.why ? `<p class="mt-why">${esc(e.why)}</p>` : ''}<div class="mt-row-a">${acts}${btn}</div></div></details>`;
     }
     const steps = e.steps || [], ev = e.ev || [];
     const whyInline = opt.why && e.why;
@@ -2563,21 +2566,6 @@ const SYS = (() => {
       ${(c.ev || []).map(_mtQuote).join('')}
       ${(c.links || []).length ? `<div class="mt-row-a">${c.links.map(_mtLink).join('')}</div>` : ''}
       ${c.src ? `<p class="mt-src">Fuente: ${esc(c.src)}</p>` : ''}</details>`;
-  }
-  function _mtAcaMini(a, raw) {
-    const st = _acaStatus(a, raw), S = ACA_ST[st], p = _acaProgress(a, raw), next = _acaNext(a, raw);
-    const n = ((a.group || {}).members || []).length;
-    const meta = [
-      a.closes ? `<span>cierra ${wlFmtDue(a.closes)}</span>` + (st !== 'entregado' ? _cdHtml(a.closes) : '') + (a.est ? EST_MINI : '') : '<span>sin fecha de cierre</span>',
-      `<span>${ACA_MODE[a.mode] || ACA_MODE.por_definir}${n ? ` · ${n} integrante${n !== 1 ? 's' : ''}` : ''}</span>`,
-      p.n ? `<span>${p.d} de ${p.n} pasos</span>` : '',
-    ].join('');
-    return `<div class="mt-aca-box">
-      <div class="mt-aca-h"><span class="aca-st st-${S.cls}">${S.label}</span><b>${esc(a.title)}</b>${a.weight ? `<span class="mt-w">vale ${esc(a.weight)}</span>` : ''}</div>
-      <div class="mt-row-m">${meta}</div>
-      ${next && st !== 'entregado' ? `<p class="mt-aca-next"><b>Siguiente paso:</b> ${esc(next)}</p>` : ''}
-      <div class="mt-row-a"><button type="button" class="ps-btn ps-btn-sm" data-mt="aca-go" data-id="${escA(a.id)}">Ver en ACAs</button></div>
-    </div>`;
   }
   function _mtTile(host, s, f, on, raw) {
     const cnt = f.pending
@@ -2636,6 +2624,13 @@ const SYS = (() => {
     return `<details class="mt-blk mt-fb mt-ficha" data-fold="${escA(k)}"${open ? ' open' : ''}><summary class="mt-blk-h">🪪 Ficha de la materia <span class="mt-fi-h">· para formularios · toca un dato para copiarlo</span></summary>
       <div class="mt-fi-g">${rows.map(cell).join('')}<div class="mt-fi"><span class="mt-fi-k">Cédula</span><span class="mt-fi-v none">La tuya (no se guarda en esta página pública)</span></div></div></details>`;
   }
+  // Orden de las cintas de una materia (17-dic): lo que hay que hacer y lo vencido arriba; ACA y fechas
+  // después; lo ya hecho, la ficha y los enlaces al final.
+  const _MT_ORDER = ['todo', 'past', 'aca', 'later', 'cls', 'done', 'ficha', 'links'];
+  function _mtOrder(out) {
+    const key = h => { const m = /data-fold="mb:[^:"]*:([^"]+)"/.exec(h); return m ? m[1] : ''; };
+    return out.map((h, i) => ({ h, i, o: _MT_ORDER.indexOf(key(h)) })).sort((a, b) => (a.o < 0 ? 99 : a.o) - (b.o < 0 ? 99 : b.o) || a.i - b.i).map(x => x.h).join('');
+  }
   function _mtPanel(host, s, f, ctx) {
     // Cada bloque se pliega (pedido de Miguel, 16-dic: «ocupan mucho espacio»). El resumen dice lo esencial
     // sin abrirlo; lo abierto se recuerda mientras la página siga abierta.
@@ -2663,16 +2658,17 @@ const SYS = (() => {
       ? `${TL.todo.length} por hacer${nxt && nxt.it.due ? ` · lo primero cierra ${wlFmtDue(nxt.it.due)}` : ''}`
       : '✓ al día en el parte de esta semana';
     if (todo) out.push(blk('Qué hacer, en orden', null, `<p class="tk-lead">Ve en orden. Toca una cinta y ves todo: qué es, para qué, lo que necesitas, los pasos, los enlaces y el texto listo para pegar. Al terminar, «✓ Hecho».</p>${todo}`, 'mt-todo', 'todo', esc(status), true));
-    // 2. Lo que solo está en el cronograma (sin pasos del parte): una línea por entrega.
+    // 2. Lo que solo está en el cronograma (sin pasos del parte): una cinta por entrega, plegadas.
     const rest = [...f.urgent, ...f.week, ...f.later].filter(e => e.kind !== 'item');
-    // Plegado: son fechas del resto del bloque, no tareas de hoy (Miguel, 2-dic: «no quiero una lista larga»).
-    if (rest.length || f.next.length) out.push(`<details class="mt-fold" data-fold="later"${_dbFold.later ? ' open' : ''}>
-        <summary>Más adelante en el cronograma <span class="n">${rest.length + f.next.length} fechas del resto del bloque</span></summary>
-        <div class="mt-fold-b">${rest.map(e => _mtRow(e, { compact: true })).join('') + f.next.map(_mtNote).join('')}</div></details>`);
+    if (rest.length || f.next.length) out.push(blk('Más adelante en el cronograma', rest.length + f.next.length,
+      rest.map(e => _mtRow(e, { compact: true })).join('') + f.next.map(_mtNote).join(''), '', 'later', 'fechas del resto del bloque'));
+    // 3. ACA de la materia: la misma cinta de la pestaña 🎯 ACAs (pasos, enlaces, lo hecho aparte).
     if (f.acas.length) {
-      const a0 = f.acas.find(a => _acaStatus(a, ctx.raw) !== 'entregado') || f.acas[0];
-      const sum = a0 ? `${ACA_ST[_acaStatus(a0, ctx.raw)].label}${a0.closes ? ` · cierra ${wlFmtDue(a0.closes)}` : ''}` : '';
-      out.push(blk(f.acas.length > 1 ? 'ACAs' : 'ACA', null, f.acas.map(a => _mtAcaMini(a, ctx.raw)).join(''), '', 'aca', esc(sum)));
+      const pendA = f.acas.filter(a => _acaStatus(a, ctx.raw) !== 'entregado'), doneA = f.acas.filter(a => _acaStatus(a, ctx.raw) === 'entregado');
+      const a0 = pendA[0];
+      const sum = a0 ? `${ACA_ST[_acaStatus(a0, ctx.raw)].label}${a0.closes ? ` · cierra ${wlFmtDue(a0.closes)}` : ''}` : '✓ entregada';
+      out.push(blk(f.acas.length > 1 ? 'ACAs' : 'ACA', null, `<div class="acb-l">${pendA.map(a => _acaBand(a, ctx.raw, host)).join('')}</div>`
+        + (doneA.length ? `<ul class="acd-in">${doneA.map(a => `<li>✓ ${esc(a.title)}</li>`).join('')}</ul>` : ''), '', 'aca', esc(sum)));
     }
     if (f.classes.length) out.push(blk('Clases recientes', f.classes.length, f.classes.map(_mtClass).join(''), '', 'cls', 'lo que dijo el profe en cada clase'));
     if (!todo && !rest.length && !f.acas.length) out.push(`<p class="mt-empty">Nada pendiente en ${esc(_short(s))}.</p>`);
@@ -2686,20 +2682,14 @@ const SYS = (() => {
     ].join('');
     out.push(_mtFicha(s));
     out.push(blk('Enlaces', null, `<div class="mt-row-a">${links}</div>`, '', 'links', 'aula, clase, grabaciones y cuaderno'));
-    const showDone = !!_tileDone[host + ':' + s.id];
-    const foot = [];
-    if (f.done.length) foot.push(`<button type="button" class="mt-more" data-mt="show-done" data-host="${host}" data-sid="${escA(s.id)}" aria-expanded="${showDone}">${showDone ? 'Ocultar hechas' : `Ver hechas (${f.done.length})`}</button>`);
-    const past = f.past.length ? `<details class="mt-past"><summary>⚠ ${f.past.length} con fecha pasada sin marcar</summary>
-        <p class="mt-src">Si ya lo hiciste, márcalo. Si de verdad quedó pendiente, déjalo así.</p>
-        ${f.past.map(e => _mtRow(e, { compact: true })).join('')}</details>` : '';
+    if (f.past.length) out.push(blk('⚠ Con fecha pasada sin marcar', f.past.length, `<p class="mt-src">Si ya lo hiciste, márcalo. Si de verdad quedó pendiente, déjalo así.</p>${f.past.map(e => _mtRow(e, { compact: true })).join('')}`, '', 'past', 'revisa si ya lo hiciste'));
+    if (f.done.length) out.push(blk('✓ Ya hecho', f.done.length, f.done.map(e => _mtRow(e, { compact: true })).join(''), 'done', 'done', 'lo que ya marcaste'));
     const sub = [s.code, s.schedule].filter(Boolean).map(esc).join(' · ');
     return `<header class="mt-ph">
         <div class="mt-ph-l"><h3 class="mt-pt"><span aria-hidden="true">${s.icon || '📚'}</span> ${esc(s.name)}</h3>${sub ? `<p class="mt-ps">${sub}</p>` : ''}</div>
         <button type="button" class="mt-x" data-mt="tile" data-host="${host}" data-sid="${escA(s.id)}" aria-label="Cerrar ${escA(_short(s))}">✕</button>
       </header>
-      ${grade}${out.join('')}
-      ${foot.length || past ? `<div class="mt-pf">${foot.join('')}${past}</div>` : ''}
-      ${showDone && f.done.length ? `<section class="mt-blk done"><h4 class="mt-blk-h">Hechas <span class="n">${f.done.length}</span></h4>${f.done.map(e => _mtRow(e, { compact: true })).join('')}</section>` : ''}`;
+      ${grade}${_mtOrder(out)}`;
   }
 
   // ══ TABLERO DEL DASHBOARD ══
@@ -3114,7 +3104,7 @@ const SYS = (() => {
   // Cintas plegables de todo el módulo, con la misma lógica (17-dic): al abrir una con un toque, se cierran
   // sus hermanas del mismo tipo y la abierta sube al tope de la pantalla. Solo reacciona al toque de Miguel:
   // los repintados (que reabren lo que estaba abierto) no mueven la página.
-  const _ACC = '.acb,.tk,.mt-fb,.acs>details,.db-fold,.mt-cls';
+  const _ACC = '.acb,.tk,.mt-fb,.acs>details,.db-fold,.mt-cls,.mtr,.mt-fold';
   document.addEventListener('click', ev => {
     const sum = ev.target.closest && ev.target.closest('summary');
     if (!sum || ev.target.closest('input,button,a,label')) return;
@@ -3217,14 +3207,14 @@ section p{font-size:var(--fs);line-height:1.55;margin:0}
     if (!body) return `<li class="acs${ok ? ' ok' : ''}"><div class="acs-h">${head}</div></li>`;
     return `<li class="acs${ok ? ' ok' : ''}"><details data-fold="${escA(k)}"${open ? ' open' : ''}><summary class="acs-h">${head}<span class="acs-more">${ok ? 'ver' : 'cómo se hace'}</span></summary>${body}</details></li>`;
   }
-  function _acaBand(a, raw) {
+  function _acaBand(a, raw, host) {
     const s = getSubjects().find(x => x.id === a.subj) || { icon: '📌', name: 'Sin materia', color: 'var(--vi)' };
     const st = _acaStatus(a, raw), S = ACA_ST[st], p = _acaProgress(a, raw), next = _acaNext(a, raw);
-    const k = `aca:${a.id}`, open = k in _dbFold ? _dbFold[k] : false;
+    const k = host ? `aca:${host}:${a.id}` : `aca:${a.id}`, open = k in _dbFold ? _dbFold[k] : false;
     const steps = a.steps || [], pend = steps.filter(x => !_acaStepDone(a, x, raw)), hecho = steps.filter(x => _acaStepDone(a, x, raw));
     const opensLater = a.opens && _ms(a.opens, true) > Date.now();
     const when = a.closes ? `cierra ${wlFmtDue(a.closes)}` : 'sin fecha de cierre';
-    return `<details class="acb" id="aca-${escA(a.id)}" data-fold="${escA(k)}"${open ? ' open' : ''} style="--sc:${escA(s.color || 'var(--vi)')}">
+    return `<details class="acb"${host ? '' : ` id="aca-${escA(a.id)}"`} data-fold="${escA(k)}"${open ? ' open' : ''} style="--sc:${escA(s.color || 'var(--vi)')}">
       <summary class="acb-h">
         <span class="acb-subj"><span aria-hidden="true">${s.icon || '📚'}</span> ${esc(_short(s))}</span>
         <span class="acb-t">${esc(a.title)}</span>
@@ -3305,7 +3295,6 @@ section p{font-size:var(--fs);line-height:1.55;margin:0}
       case 'step': openStep(d.sid, d.eid); break;
       case 'nb': { const [sid, pid] = String(d.nb).split(':'); openNb(sid, pid); break; }
       case 'card': openSubjCard(d.sid); break;
-      case 'show-done': _tileDone[d.host + ':' + d.sid] = !_tileDone[d.host + ':' + d.sid]; renderTiles(d.host); break;
       case 'aca-go': goAca(d.id); break;
       case 'aca-tab': { showTab(8); const p = document.getElementById('pnl8'); if (p) p.scrollIntoView({ block: 'start' }); break; }
       case 'aca-deliver': acaDeliver(d.id); break;
