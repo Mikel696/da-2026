@@ -269,7 +269,7 @@ button.mt-fi-v:focus-visible{outline:2px solid var(--vi2);outline-offset:1px}
 .db-legend-n{margin-left:auto}
 
 /* Bloque y notas, lado a lado en pantallas anchas */
-.db-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.db-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;align-items:start}
 .db-tl{margin-bottom:14px}
 .db-tl-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:12.5px;margin-bottom:6px;color:var(--t3)}
 .db-tl-h b{color:var(--tx);font-weight:600}
