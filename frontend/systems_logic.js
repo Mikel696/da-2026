@@ -2964,15 +2964,21 @@ const SYS = (() => {
   }
 
   // Qué secciones del Dashboard están abiertas: sobrevive a cada repintado (no se guarda entre visitas).
-  const _dbFold = { q: false, b: false, n: false };
+  const _dbFold = { q: false, b: false, n: false, al: false, ag: false };
 
   // Alertas del parte (las escribe Claude en cada revisión): lo que no puede pasar desapercibido.
   function _dbAlerts(ctx) {
     const al = ((ctx.w || {}).alerts || []).filter(a => a && a.text);
     if (!al.length) return '';
     const ic = { p0: '🔴', p1: '🟠', p2: '🔵' };
-    return `<section class="dba" aria-label="Alertas"><ul>${al.map(a => `<li class="dba-${escA(a.lvl || 'p2')}"><span aria-hidden="true">${ic[a.lvl] || '🔵'}</span><span>${esc(a.text)}</span></li>`).join('')}</ul>
-      ${ctx.w.cut ? `<p class="dba-cut">Revisado: ${esc(ctx.w.cut)}</p>` : ''}</section>`;
+    const n = l => al.filter(a => a.lvl === l).length;
+    // Plegada (17-dic: «que sea desplegable para ver más sin bajar»): el resumen dice cuántas hay y la más urgente.
+    const top = al.find(a => a.lvl === 'p0') || al[0];
+    const sum = [n('p0') ? `🔴 ${n('p0')} urgente${n('p0') !== 1 ? 's' : ''}` : '', n('p1') ? `🟠 ${n('p1')} importante${n('p1') !== 1 ? 's' : ''}` : '', n('p2') ? `🔵 ${n('p2')} para saber` : ''].filter(Boolean).join(' · ');
+    return `<details class="db-fold dba-f" data-fold="al"${_dbFold.al ? ' open' : ''}>
+      <summary><h3 class="db-h">Alertas</h3><span class="db-fold-s">${sum}</span><span class="dba-top">${ic[top.lvl] || '🔵'} ${esc(top.text)}</span></summary>
+      <div class="dba"><ul>${al.map(a => `<li class="dba-${escA(a.lvl || 'p2')}"><span aria-hidden="true">${ic[a.lvl] || '🔵'}</span><span>${esc(a.text)}</span></li>`).join('')}</ul>
+      ${ctx.w.cut ? `<p class="dba-cut">Revisado: ${esc(ctx.w.cut)}</p>` : ''}</div></details>`;
   }
   // Una franja por materia: cuánto falta, lo próximo y la nota. Toca y abre la materia.
   function _dbSubjects(ctx) {
@@ -3033,7 +3039,6 @@ const SYS = (() => {
     const past = evs._past ? `<button type="button" class="db-past" data-mt="db-go" data-sid="">⚠ ${evs._past} entrega${evs._past !== 1 ? 's' : ''} con fecha pasada sin marcar: revísalas en Materias</button>` : '';
     // Pedido de Miguel (16-dic): «Qué hacer, en orden» vive solo en cada materia. Aquí: alertas, una franja
     // por materia y el calendario con lo que hay que hacer; todo lleva a la materia con la tarea abierta.
-    const todo = _dbAlerts(ctx) + _dbSubjects(ctx) + `<section class="db-sec"><h3 class="db-h">Tu calendario: qué toca cada día</h3>${_dbAgenda(evs)}</section>`;
     // Cronograma, bloque y notas: compactos y plegables (pedido de Miguel, 2-dic: «que no ocupe tanto espacio»).
     const t0 = todayStr(), now = new Date();
     const t13 = _dStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 13));
@@ -3042,6 +3047,10 @@ const SYS = (() => {
     const nGr = currentSubjects().filter(s => { const g = gradeStats(s); return g && g.done; }).length;
     const fold = (k, title, sum, html) => `<details class="db-fold" data-fold="${k}"${_dbFold[k] ? ' open' : ''}>
         <summary><h3 class="db-h">${title}</h3><span class="db-fold-s">${sum}</span></summary>${html}</details>`;
+    // Calendario plegado: el resumen dice cuántas entregas hay y cuál es la próxima.
+    const nx = evs.find(e => e.due && e.due.slice(0, 10) >= t0 && !(e.kind === 'item' && /\bclase\b/i.test(e.title)));
+    const agSum = `${n14} entrega${n14 !== 1 ? 's' : ''} en 14 días${nx ? ` · la próxima: ${esc(_shortTitle(nx.title))} (${wlFmtDue(nx.due)})` : ''}`;
+    const todo = _dbAlerts(ctx) + _dbSubjects(ctx) + fold('ag', 'Tu calendario: qué toca cada día', agSum, _dbAgenda(evs));
     el.innerHTML = `${todo}${past}
       ${fold('q', 'Vista de 14 días', n14 ? `${n14} entrega${n14 !== 1 ? 's' : ''} y tus clases` : 'tus clases', _dbQuincena(evs))}
       <div class="db-pair">
@@ -3135,8 +3144,8 @@ const SYS = (() => {
     }
     el.innerHTML = `<div class="wh-top"><h2 class="wh-t">${esc(w.title || w.id)}</h2>
         <span class="wh-s">${formatDate(w.start)} → ${formatDate(w.end)}${w.cut ? ' · parte de ' + esc(w.cut) : ''}</span></div>
-      ${w.headline ? `<p class="wh-hl">${esc(w.headline)}</p>` : ''}
-      ${(w.alerts || []).map(a => `<p class="wh-al ${a.lvl === 'p0' ? 'p0' : 'p1'}">${a.lvl === 'p0' ? '🚨' : '⚠️'} ${esc(a.text)}</p>`).join('')}`;
+      ${w.headline ? `<p class="wh-hl">${esc(w.headline)}</p>` : ''}`;
+    // Las alertas ya están arriba, en la cinta «Alertas» del Dashboard (17-dic): aquí no se repiten.
   }
 
   // ── Pestaña 🎯 ACAs ──

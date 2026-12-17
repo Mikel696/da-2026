@@ -600,3 +600,9 @@ button.mt-fi-v:focus-visible{outline:2px solid var(--vi2);outline-offset:1px}
 .mt-fb-b>.mt-row.compact{margin-bottom:5px}
 .acd-in{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;color:var(--gn);display:flex;flex-direction:column;gap:4px}
 .mt-fb.done>summary.mt-blk-h{color:var(--gn)}
+
+/* Dashboard: alertas y calendario plegados (17-dic) */
+.dba-f>summary{flex-wrap:wrap}
+.dba-f .dba-top{flex-basis:100%;font-size:12.5px;line-height:1.45;color:var(--t2);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;line-clamp:1;overflow:hidden;padding-left:18px}
+.dba-f[open] .dba-top{display:none}
+.dba-f .dba{border:0;padding:0 0 4px;background:transparent}
