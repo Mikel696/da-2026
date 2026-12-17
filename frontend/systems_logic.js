@@ -2416,7 +2416,7 @@ const SYS = (() => {
   function goAca(aid) {
     showTab(8);
     const card = document.getElementById('aca-' + aid);
-    if (card) { card.scrollIntoView({ block: 'start' }); card.focus({ preventScroll: true }); }
+    if (card) { card.open = true; _dbFold['aca:' + aid] = true; card.scrollIntoView({ block: 'start' }); card.querySelector('summary').focus({ preventScroll: true }); }
   }
 
   // ── Todo lo de una materia, clasificado ──
@@ -2662,7 +2662,7 @@ const SYS = (() => {
     const status = TL.todo.length
       ? `${TL.todo.length} por hacer${nxt && nxt.it.due ? ` · lo primero cierra ${wlFmtDue(nxt.it.due)}` : ''}`
       : '✓ al día en el parte de esta semana';
-    if (todo) out.push(blk('Qué hacer, en orden', null, `<p class="tk-lead">Ve en orden. Toca una tarea y ves todo: qué es, para qué, lo que necesitas, los pasos y el texto listo para pegar. Al terminar, «✓ Hecho».</p>${todo}`, 'mt-todo', 'todo', esc(status), true));
+    if (todo) out.push(blk('Qué hacer, en orden', null, `<p class="tk-lead">Ve en orden. Toca una cinta y ves todo: qué es, para qué, lo que necesitas, los pasos, los enlaces y el texto listo para pegar. Al terminar, «✓ Hecho».</p>${todo}`, 'mt-todo', 'todo', esc(status), true));
     // 2. Lo que solo está en el cronograma (sin pasos del parte): una línea por entrega.
     const rest = [...f.urgent, ...f.week, ...f.later].filter(e => e.kind !== 'item');
     // Plegado: son fechas del resto del bloque, no tareas de hoy (Miguel, 2-dic: «no quiero una lista larga»).
@@ -2892,15 +2892,15 @@ const SYS = (() => {
       ev.length ? `<details class="td-more"><summary>De dónde sale esto</summary>${ev.map(_mtQuote).join('')}</details>` : '',
     ].join('') || '<p class="mt-empty">Sin detalle todavía: la revisión de CDigital lo completa.</p>';
   }
-  // En la ficha de cada materia: acordeón en lugar de tarjetas. La primera tarea abre sola; las demás
-  // muestran turno, título y cierre hasta tocarlas.
+  // En la ficha de cada materia: cintas plegadas (17-dic: «veo todo muy desplegado»). Cada cinta muestra
+  // turno, título y cierre; al tocarla se ve todo el detalle.
   function _todoAcc(x, n, sid) {
     const { it } = x;
     const links = (it.links || []).filter(l => l && (l.url || l.nb));
     const main = links.find(l => l.url);
     const steps = (it.steps || []).map(st => st && typeof st === 'object' && st.link && main && st.link.url === main.url && !st.copy ? { ...st, link: null } : st);
     const key = `tk:${sid}:${it.id}`;
-    const open = key in _dbFold ? _dbFold[key] : n === 1;
+    const open = key in _dbFold ? _dbFold[key] : false;
     const hot = it.prio === 'p0';
     return `<details class="tk${hot ? ' hot' : ''}" data-fold="${escA(key)}"${open ? ' open' : ''}>
       <summary><span class="tk-n">${n}</span><span class="tk-sum"><span class="tk-t">${esc(it.title)}</span>
@@ -3186,35 +3186,40 @@ section p{font-size:var(--fs);line-height:1.55;margin:0}
     w.document.close();
     w.focus();
   }
-  function _acaCard(a, raw) {
+  // Pedido de Miguel (17-dic): «quiero cintas desplegables con títulos dicientes; me pierdo, no sé qué ya
+  // está hecho». Cada ACA pendiente es una cinta plegada que dice materia, qué es, estado, cierre y avance;
+  // dentro, cada paso es otra cinta con su explicación, enlaces y texto para copiar. Lo entregado va aparte.
+  function _acaStepBand(a, x, raw) {
+    const ok = _acaStepDone(a, x, raw), body = _acaStepX(a, x);
+    const k = `acs:${a.id}:${x.id}`, open = k in _dbFold ? _dbFold[k] : false;
+    const head = `<label class="acs-ck" title="${ok ? 'Hecho' : 'Marcar como hecho'}"><input type="checkbox" ${ok ? 'checked' : ''} data-mt="aca-step" data-aca="${escA(a.id)}" data-step="${escA(x.id)}"><span class="acs-t">${esc(x.text)}</span></label>${x.owner && x.owner !== 'Miguel' ? `<span class="aca-own">${esc(x.owner)}</span>` : ''}`;
+    if (!body) return `<li class="acs${ok ? ' ok' : ''}"><div class="acs-h">${head}</div></li>`;
+    return `<li class="acs${ok ? ' ok' : ''}"><details data-fold="${escA(k)}"${open ? ' open' : ''}><summary class="acs-h">${head}<span class="acs-more">${ok ? 'ver' : 'cómo se hace'}</span></summary>${body}</details></li>`;
+  }
+  function _acaBand(a, raw) {
     const s = getSubjects().find(x => x.id === a.subj) || { icon: '📌', name: 'Sin materia', color: 'var(--vi)' };
-    const st = _acaStatus(a, raw), S = ACA_ST[st], p = _acaProgress(a, raw), done = st === 'entregado', next = _acaNext(a, raw);
+    const st = _acaStatus(a, raw), S = ACA_ST[st], p = _acaProgress(a, raw), next = _acaNext(a, raw);
+    const k = `aca:${a.id}`, open = k in _dbFold ? _dbFold[k] : false;
+    const steps = a.steps || [], pend = steps.filter(x => !_acaStepDone(a, x, raw)), hecho = steps.filter(x => _acaStepDone(a, x, raw));
     const opensLater = a.opens && _ms(a.opens, true) > Date.now();
-    const members = (a.group || {}).members || [];
-    const steps = a.steps || [];
-    const date = (lbl, v, extra) => `<div class="aca-date"><span>${lbl}</span><b>${v ? wlFmtDue(v) : 'sin fecha'}</b>${extra || ''}</div>`;
-    return `<article class="aca-card${done ? ' is-done' : ''}" id="aca-${escA(a.id)}" tabindex="-1" style="--sc:${escA(s.color || 'var(--vi)')}">
-      <p class="aca-subj">${a.prio && !done ? `<span class="aca-prio">Prioridad ${esc(a.prio)}${a.when ? ' · ' + esc(a.when) : ''}</span> ` : ''}<span aria-hidden="true">${s.icon || '📚'}</span> ${esc(_short(s))}</p>
-      <h3 class="aca-t">${esc(a.title)}</h3>
-      <div class="aca-pills"><span class="aca-st st-${S.cls}">${S.label}</span>${a.weight ? `<span class="aca-pill">Vale ${esc(a.weight)}</span>` : ''}<span class="aca-pill">${ACA_MODE[a.mode] || ACA_MODE.por_definir}</span></div>
-      <div class="aca-dates">
-        ${date('Abre', a.opens, opensLater ? `<span class="mt-cd warm">abre ${daysBetween(todayStr(), a.opens.slice(0, 10)) <= 1 ? 'mañana' : 'en ' + daysBetween(todayStr(), a.opens.slice(0, 10)) + ' días'}</span>` : '')}
-        ${date('Cierra', a.closes, (a.closes && !done ? _cdHtml(a.closes) : '') + (a.est ? ' ' + EST_MINI : ''))}
-      </div>
-      ${next && !done ? `<div class="aca-next"><span>Siguiente paso</span><p>${esc(next)}</p></div>` : ''}
-      ${steps.length ? `<div class="aca-prog"><div class="aca-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${p.n}" aria-valuenow="${p.d}" aria-label="Pasos hechos"><i style="width:${Math.round(p.d / p.n * 100)}%"></i></div><span>${p.d} de ${p.n} pasos</span></div>
-        <ol class="aca-steps">${steps.map(x => { const ok = _acaStepDone(a, x, raw); return `<li class="${ok ? 'ok' : ''}"><label><input type="checkbox" ${ok ? 'checked' : ''} data-mt="aca-step" data-aca="${escA(a.id)}" data-step="${escA(x.id)}"><span>${esc(x.text)}</span></label>${x.owner ? `<span class="aca-own">${esc(x.owner)}</span>` : ''}${_acaStepX(a, x)}</li>`; }).join('')}</ol>` : ''}
-      ${members.length || (a.group || {}).notes ? `<div class="aca-sec"><h4>Grupo${members.length ? ` · ${members.length}` : ''}</h4>
-        ${members.length ? `<div class="aca-mem">${members.map(m => `<span>${esc(m.name)}${m.role ? ` <i>${esc(m.role)}</i>` : ''}</span>`).join('')}</div>` : ''}
-        ${a.group.notes ? `<p class="aca-notes">${esc(a.group.notes)}</p>` : ''}</div>` : ''}
-      ${(a.rules || []).length ? `<div class="aca-sec"><h4>Reglas y advertencias</h4><ul class="aca-rules">${a.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}
-      ${(a.ev || []).length ? `<details class="aca-sec mt-det"><summary>De dónde sale · ${a.ev.length}</summary>${a.ev.map(_mtQuote).join('')}</details>` : ''}
-      ${(a.links || []).length ? `<div class="aca-sec mt-row-a">${a.links.map(_mtLink).join('')}</div>` : ''}
-      <div class="aca-foot">
-        <button type="button" class="mt-done${done ? ' undo' : ''}" data-mt="aca-deliver" data-id="${escA(a.id)}">${done ? 'Marcar como no entregada' : '✓ Ya la entregué'}</button>
-        ${a.updated ? `<span class="mt-src">Actualizada el ${formatDate(a.updated.slice(0, 10))}</span>` : ''}
-      </div>
-    </article>`;
+    const when = a.closes ? `cierra ${wlFmtDue(a.closes)}` : 'sin fecha de cierre';
+    return `<details class="acb" id="aca-${escA(a.id)}" data-fold="${escA(k)}"${open ? ' open' : ''} style="--sc:${escA(s.color || 'var(--vi)')}">
+      <summary class="acb-h">
+        <span class="acb-subj"><span aria-hidden="true">${s.icon || '📚'}</span> ${esc(_short(s))}</span>
+        <span class="acb-t">${esc(a.title)}</span>
+        <span class="acb-meta"><span class="aca-st st-${S.cls}">${S.label}</span>${a.closes ? _cdHtml(a.closes) : ''}<span>${when}</span>${a.est ? EST_MINI : ''}${opensLater ? `<span>abre ${wlFmtDue(a.opens)}</span>` : ''}${steps.length ? `<span class="acb-p">${p.d} de ${p.n} pasos hechos</span>` : ''}</span>
+        ${next ? `<span class="acb-next"><b>Lo siguiente:</b> ${esc(next)}</span>` : ''}
+      </summary>
+      <div class="acb-b">
+        <div class="aca-pills">${a.weight ? `<span class="aca-pill">Vale ${esc(a.weight)}</span>` : ''}<span class="aca-pill">${ACA_MODE[a.mode] || ACA_MODE.por_definir}</span>${a.opens ? `<span class="aca-pill">Abre ${wlFmtDue(a.opens)}</span>` : ''}${a.closes ? `<span class="aca-pill">Cierra ${wlFmtDue(a.closes)}</span>` : ''}</div>
+        ${pend.length ? `<h4 class="acb-sh">Por hacer · ${pend.length}</h4><ol class="acs-l">${pend.map(x => _acaStepBand(a, x, raw)).join('')}</ol>` : steps.length ? '<p class="acb-ok">✓ Todos los pasos están hechos.</p>' : '<p class="mt-src">Sin pasos todavía: aparecen cuando el docente publique las instrucciones.</p>'}
+        ${hecho.length ? `<details class="acb-done"><summary>✓ Ya hecho · ${hecho.length}</summary><ol class="acs-l">${hecho.map(x => _acaStepBand(a, x, raw)).join('')}</ol></details>` : ''}
+        ${(a.rules || []).length ? `<details class="acb-sec"><summary>Reglas y advertencias · ${a.rules.length}</summary><ul class="aca-rules">${a.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>` : ''}
+        ${((a.group || {}).members || []).length || (a.group || {}).notes ? `<details class="acb-sec"><summary>Grupo</summary>${(a.group.members || []).length ? `<div class="aca-mem">${a.group.members.map(m => `<span>${esc(m.name)}${m.role ? ` <i>${esc(m.role)}</i>` : ''}</span>`).join('')}</div>` : ''}${a.group.notes ? `<p class="aca-notes">${esc(a.group.notes)}</p>` : ''}</details>` : ''}
+        ${(a.ev || []).length ? `<details class="acb-sec"><summary>De dónde sale · ${a.ev.length}</summary>${a.ev.map(_mtQuote).join('')}</details>` : ''}
+        ${(a.links || []).length ? `<div class="mt-row-a">${a.links.map(_mtLink).join('')}</div>` : ''}
+        <div class="aca-foot"><button type="button" class="mt-done" data-mt="aca-deliver" data-id="${escA(a.id)}">✓ Ya la entregué</button>${a.updated ? `<span class="mt-src">Actualizada el ${formatDate(a.updated.slice(0, 10))}</span>` : ''}</div>
+      </div></details>`;
   }
   function renderAcas() {
     const el = document.getElementById('acaList');
@@ -3232,8 +3237,12 @@ section p{font-size:var(--fs);line-height:1.55;margin:0}
       || (a.prio || 99) - (b.prio || 99)
       || (_ms(a.closes) || Infinity) - (_ms(b.closes) || Infinity));
     const first = sorted.find(a => _acaStatus(a, raw) !== 'entregado' && a.closes);
-    el.innerHTML = `<p class="aca-sum">${active.length} por entregar · ${acas.length - active.length} entregada${acas.length - active.length !== 1 ? 's' : ''}${first ? ` · la próxima cierra ${wlFmtDue(first.closes)}` : ''}<br><span class="mt-src">Datos del parte ${esc(w.title || w.id)}${w.cut ? ', cortado el ' + esc(w.cut) : ''}.</span></p>
-      <div class="aca-grid">${sorted.map(a => _acaCard(a, raw)).join('')}</div>`;
+    const doneL = sorted.filter(a => _acaStatus(a, raw) === 'entregado');
+    const doneRow = a => { const s = getSubjects().find(x => x.id === a.subj) || {}; return `<li style="--sc:${escA(s.color || 'var(--vi)')}"><span class="db-dot"></span><span class="acd-t"><b>${esc(_short(s) || '')}</b> · ${esc(a.title)}</span><button type="button" class="mt-done undo" data-mt="aca-deliver" data-id="${escA(a.id)}">Marcar como no entregada</button></li>`; };
+    el.innerHTML = `<p class="aca-sum"><b>${active.length} por entregar</b>${first ? ` · la próxima cierra ${wlFmtDue(first.closes)}` : ''} · ${doneL.length} ya entregada${doneL.length !== 1 ? 's' : ''}<br><span class="mt-src">Toca una cinta para ver sus pasos; toca un paso para ver cómo se hace. Datos del parte ${esc(w.title || w.id)}${w.cut ? ', cortado el ' + esc(w.cut) : ''}.</span></p>
+      <h3 class="acb-H">Por entregar</h3>
+      <div class="acb-l">${sorted.filter(a => _acaStatus(a, raw) !== 'entregado').map(a => _acaBand(a, raw)).join('') || '<p class="acb-ok">✓ No tienes ACAs pendientes.</p>'}</div>
+      ${doneL.length ? `<details class="acd" data-fold="aca:done"${_dbFold['aca:done'] ? ' open' : ''}><summary>✓ Ya entregadas · ${doneL.length} <span class="mt-src">(no hay que hacer nada)</span></summary><ul>${doneL.map(doneRow).join('')}</ul></details>` : ''}`;
   }
 
   // Abre la ficha completa de una materia en 📚 Materias (cuaderno, archivos, notas).
