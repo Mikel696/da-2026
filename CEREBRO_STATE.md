@@ -17,6 +17,13 @@
 - **Hallazgo técnico:** cuando el video de la clase dice «No tienes permiso», el Transcript del evento de Calendar sí se lee
   por `docs.google.com/document/d/ID/mobilebasic`. Quedó en `PROMPT_10-SYS_SEMANA.md` (paso 3).
 - Notas y detalle académico: solo en el repo privado de Sistemas (`ESTADO.md`).
+- **Rediseño pedido por Miguel (16-dic, p59 y p60):** la ficha de cada materia tiene todos sus bloques plegables con una
+  línea de estado; «Qué hacer, en orden» vive SOLO en la materia, como acordeón: la tarea abierta muestra qué es, para qué,
+  antes de empezar (`needs`), paso a paso, lo que hay que poner (`fill`, texto listo para copiar), ojo (`tips`) y repaso.
+  El Dashboard ya no tiene la lista: alertas del parte, una tarjeta por materia (pendientes, lo próximo, nota) y una agenda
+  de 14 días con título completo y qué hacer; tocar una entrega abre la materia con esa tarea desplegada (`dbGo(sid, id)`).
+  La vista previa local usa `da-2026-node` (servidor de Node en el puerto 3458): `npx serve` no arrancaba.
+- Programada una tarea única para el 17-dic 9:00 a. m. (`sys-barrido-17dic`): barrido completo y plan de desarrollo.
 
 ## 🖥 21-HOB · Hobbies (módulo nuevo) · «Mi PC» — lunes 14-dic
 - Pedido de Miguel: un combo de piezas, partiendo de su PC, para correr GTA VI, «al mejor rendimiento calidad/precio»; a mitad de
