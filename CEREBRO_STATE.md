@@ -39,6 +39,11 @@
   en el encabezado del parte). PNA no salía en «Cómo vas con las notas» porque no tenía esquema: nuevo `cun_pna` (Q1 10 · P1 20
   verificados en CDigital; Q2 10 · P2 20 dichos en clase; el 40 % del tercer corte en un solo renglón `c3` hasta que el docente
   publique sus pesos — al salir, partirlo).
+- **p66 (17-dic) · comando /ing:** skill personal `ing` (fuera del repo; respaldo en el repo privado de Sistemas) que hace el
+  barrido completo, verifica, actualiza el parte, arma el plan día a día y prepara las entregas. En el código: «Tu día» salía
+  escondido en «Ver el parte completo» → ahora es la cinta «Tu plan de trabajo, día a día» del Dashboard (`_dbPlanSum`,
+  `#actionNow` dentro de `renderDashboard`); fechas del Quiz 2 y Parcial 2 de IO y Animación pasan a `real` en `cronoB2`
+  (verificadas en CDigital); se quita del cronograma de PNA una entrega que el aula ya no tiene.
 
 ## 🖥 21-HOB · Hobbies (módulo nuevo) · «Mi PC» — lunes 14-dic
 - Pedido de Miguel: un combo de piezas, partiendo de su PC, para correr GTA VI, «al mejor rendimiento calidad/precio»; a mitad de
