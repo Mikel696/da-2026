@@ -35,6 +35,10 @@
   host)`, sin id para no duplicarlo). Filas del cronograma con paso a paso o enlaces → cinta `.mtr`. Se quitaron `_mtAcaMini`,
   `_tileDone` y el botón «Ver hechas». Regla de datos: **cada paso de un ACA lleva `links`** (PDF, actividad, grabación o
   transcripción de la clase donde se explicó) y cada clase del parte su enlace de grabación o transcripción.
+- **p64–p65 (17-dic):** Dashboard con «Alertas» y «Tu calendario» plegados (resumen de una línea; las alertas ya no se repiten
+  en el encabezado del parte). PNA no salía en «Cómo vas con las notas» porque no tenía esquema: nuevo `cun_pna` (Q1 10 · P1 20
+  verificados en CDigital; Q2 10 · P2 20 dichos en clase; el 40 % del tercer corte en un solo renglón `c3` hasta que el docente
+  publique sus pesos — al salir, partirlo).
 
 ## 🖥 21-HOB · Hobbies (módulo nuevo) · «Mi PC» — lunes 14-dic
 - Pedido de Miguel: un combo de piezas, partiendo de su PC, para correr GTA VI, «al mejor rendimiento calidad/precio»; a mitad de
