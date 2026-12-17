@@ -3106,11 +3106,31 @@ const SYS = (() => {
     renderTiles(host);
     const t = document.getElementById(`mtt-${host}-${sid}`);
     if (t) t.focus({ preventScroll: true });
-    // Solo se mueve la página si el panel recién abierto quedó fuera de la vista: entonces
-    // el módulo pulsado sube arriba y su panel se ve justo debajo.
-    const p = document.getElementById('mtp-' + host);
-    if (p && t && was !== sid) { const r = p.getBoundingClientRect(); if (r.top > innerHeight - 140 || r.top < 0) t.scrollIntoView({ block: 'start' }); }
+    // Pedido de Miguel (17-dic): «cuando esté viendo una materia, que pase arriba». Al abrir una materia,
+    // su bloque sube al tope y su panel queda justo debajo.
+    if (t && was !== sid) t.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
+
+  // Cintas plegables de todo el módulo, con la misma lógica (17-dic): al abrir una con un toque, se cierran
+  // sus hermanas del mismo tipo y la abierta sube al tope de la pantalla. Solo reacciona al toque de Miguel:
+  // los repintados (que reabren lo que estaba abierto) no mueven la página.
+  const _ACC = '.acb,.tk,.mt-fb,.acs>details,.db-fold,.mt-cls';
+  document.addEventListener('click', ev => {
+    const sum = ev.target.closest && ev.target.closest('summary');
+    if (!sum || ev.target.closest('input,button,a,label')) return;
+    const d = sum.parentElement;
+    if (!d || !d.matches(_ACC)) return;
+    setTimeout(() => {
+      if (!d.open) return;
+      const sel = _ACC.split(',').find(s => d.matches(s));
+      const sibs = d.parentElement && d.parentElement.parentElement && sel.startsWith('.acs')
+        ? [...d.closest('.acs-l').querySelectorAll(':scope > .acs > details')]
+        : [...(d.parentElement ? d.parentElement.children : [])].filter(x => x.matches && x.matches(sel));
+      sibs.forEach(x => { if (x !== d && x.open) { x.open = false; if (x.dataset.fold) _dbFold[x.dataset.fold] = false; } });
+      const r = d.getBoundingClientRect();
+      if (r.top < 60 || r.top > innerHeight * 0.35) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }, 0);
+  });
 
   // ── Encabezado del parte (Dashboard): título, corte, titular y alertas ──
   function renderWeekHead() {
@@ -3192,7 +3212,8 @@ section p{font-size:var(--fs);line-height:1.55;margin:0}
   function _acaStepBand(a, x, raw) {
     const ok = _acaStepDone(a, x, raw), body = _acaStepX(a, x);
     const k = `acs:${a.id}:${x.id}`, open = k in _dbFold ? _dbFold[k] : false;
-    const head = `<label class="acs-ck" title="${ok ? 'Hecho' : 'Marcar como hecho'}"><input type="checkbox" ${ok ? 'checked' : ''} data-mt="aca-step" data-aca="${escA(a.id)}" data-step="${escA(x.id)}"><span class="acs-t">${esc(x.text)}</span></label>${x.owner && x.owner !== 'Miguel' ? `<span class="aca-own">${esc(x.owner)}</span>` : ''}`;
+    // La casilla va sola en su label: tocar el texto abre el paso, no lo marca.
+    const head = `<label class="acs-ck" title="${ok ? 'Hecho: tócalo para desmarcar' : 'Marcar como hecho'}"><input type="checkbox" ${ok ? 'checked' : ''} data-mt="aca-step" data-aca="${escA(a.id)}" data-step="${escA(x.id)}" aria-label="${ok ? 'Hecho' : 'Marcar como hecho'}: ${escA(x.text)}"></label><span class="acs-t">${esc(x.text)}</span>${x.owner && x.owner !== 'Miguel' ? `<span class="aca-own">${esc(x.owner)}</span>` : ''}`;
     if (!body) return `<li class="acs${ok ? ' ok' : ''}"><div class="acs-h">${head}</div></li>`;
     return `<li class="acs${ok ? ' ok' : ''}"><details data-fold="${escA(k)}"${open ? ' open' : ''}><summary class="acs-h">${head}<span class="acs-more">${ok ? 'ver' : 'cómo se hace'}</span></summary>${body}</details></li>`;
   }
