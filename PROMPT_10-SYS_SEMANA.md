@@ -145,6 +145,9 @@ SYS.injectWeek({
   (`steps` se fusiona por id de paso; `{ id, _del: true }` quita un paso; `group` se fusiona campo a campo; lo demás se
   reemplaza). Si el ACA no existe, se crea mandando al menos `subj` y `title`. Si la semana vigente no tenía ACAs, primero
   copia las de la última que las tenga. Devuelve un texto que empieza por ✅ o ❌.
+- **Cada paso lleva `links` (17-dic, pedido de Miguel: «las tareas, ¿por qué no tienen los enlaces?»):** el PDF o la actividad
+  del aula, y la grabación o la transcripción de la clase donde el profe lo explicó (`drive.google.com/file/d/ID/view?authuser=…`,
+  `docs.google.com/document/d/ID/edit?authuser=…`). Un paso sin enlace solo si de verdad no hay recurso.
 - **Leer antes de tocar:** `SYS.getAcas()` devuelve una copia de cada ACA con `_week`, `_status` (estado efectivo) y
   `_steps_done` (pasos que Miguel ya marcó).
 - **Revisión rápida de cada sábado:** `SYS.getAcas()` → comparar con el aula y el chat del grupo →

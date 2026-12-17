@@ -30,6 +30,11 @@
   (`_acaBand`, `_acaStepBand`; se quitó `_acaCard`). En todo el módulo, al abrir una cinta (`_ACC`: ACA, paso, tarea, bloque de
   materia, clase, sección del Dashboard) se cierran sus hermanas y sube al tope; abrir una materia la lleva arriba. Las tareas
   de cada materia arrancan plegadas. La casilla de un paso va aparte del texto: tocar el texto abre, no marca.
+- **p63 (17-dic):** todas las secciones de cada materia son cintas y van ordenadas (`_mtOrder`: qué hacer, vencidas, ACA,
+  cronograma, clases, ya hecho, ficha, enlaces). El ACA dentro de la materia usa la misma cinta que la pestaña (`_acaBand(a, raw,
+  host)`, sin id para no duplicarlo). Filas del cronograma con paso a paso o enlaces → cinta `.mtr`. Se quitaron `_mtAcaMini`,
+  `_tileDone` y el botón «Ver hechas». Regla de datos: **cada paso de un ACA lleva `links`** (PDF, actividad, grabación o
+  transcripción de la clase donde se explicó) y cada clase del parte su enlace de grabación o transcripción.
 
 ## 🖥 21-HOB · Hobbies (módulo nuevo) · «Mi PC» — lunes 14-dic
 - Pedido de Miguel: un combo de piezas, partiendo de su PC, para correr GTA VI, «al mejor rendimiento calidad/precio»; a mitad de
