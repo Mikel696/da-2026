@@ -1,13 +1,13 @@
-# Informe del guardián · 2026-12-19
+# Informe nocturno 2026-12-20
 
-1. Versiones en lockstep: 🟢 una sola versión por archivo (cloud-sync.js?v=p26 en 8 páginas, nb-shared.js?v=p28 en 3).
-2. Frescura de datos: 🟢 credit-co, jobs-feed, macro-co y world generados hoy 02:35 UTC (la Action corre). Los demás JSON llevan fecha de edición manual (24-nov a 9-dic), no de generación.
-3. Sintaxis: 🟢 `node --check` sin fallos en frontend/js/ y frontend/.
-4. Enlaces internos: 🟢 sin archivos faltantes (las 6 coincidencias son `about:blank` y textos dentro del JS de english-engine, no enlaces).
-5. Seguridad: 🟢 sin service_role, sk-, tokens ni contraseñas. Nombres de clientes: 0 en el árbol, 0 en el historial publicado (hay 12 commits con una subcadena dentro de la palabra «ytapi», de YouTube API: no es palabra suelta, descartada).
-6. Sesiones: 🟢 ningún archivo en docs/sesiones/ tocado en las últimas 48 h.
+1. Versiones en lockstep: 🟢 cloud-sync.js?v=p26 (8 páginas) y nb-shared.js?v=p28 (3 páginas); una sola versión por archivo.
+2. Frescura de datos: 🟢 credit-co, jobs-feed, macro-co y world generados hoy 20-dic ~02:19 UTC. Los demás (english-survival, jobs-companies, plan-cerebro, rol-objetivo) son fechas de edición manual, no de la Action.
+3. Sintaxis: 🟢 node --check sin fallos en todos los .js de frontend/js/ y frontend/.
+4. Enlaces internos: 🟢 ningún href/src roto. Las únicas coincidencias están en plantillas de JS dentro de pages/english-engine.html (falsos positivos).
+5. Seguridad: 🟢 sin service_role real, tokens, contraseñas ni sk- (solo menciones en textos y en informes viejos). Nombres de clientes: 0 en el árbol, 0 en el historial.
+6. Sesiones: sin cambios reales en 48 h (los 3 archivos de docs/sesiones/ solo aparecen por el clon reciente; son diseños de juegos de octubre-noviembre).
 
-Cola: sin tarea `[ ]` en docs/noche/COLA.md (todas están en `[x]`); no se hizo nada. Rama: —. Commit: —. Verificación: —.
+Cola: sin tareas [ ] pendientes (todas están en [x]); no se hizo ninguna tarea.
 
 Arreglos: ninguno necesario.
-Necesita decisión de Miguel: nada. Hace falta rellenar la cola si quiere trabajo nocturno.
+Decisiones para Miguel: ninguna. La cola está vacía; el Integrador puede rellenarla si quiere trabajo nocturno.
