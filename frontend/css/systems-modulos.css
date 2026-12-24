@@ -344,6 +344,15 @@ button.mt-fi-v:focus-visible{outline:2px solid var(--vi2);outline-offset:1px}
 .td-done-t{flex:1;min-width:0;color:var(--t3);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--t3) 60%,transparent)}
 .td-done .mt-done{margin-left:0;padding:3px 9px;font-size:11px}
 
+/* Una sola lista «Qué hacer» por materia (23-dic) */
+.mq{padding:12px 0;border-top:1px solid var(--bd)}
+.mq:first-child{border-top:0;padding-top:0}
+.mq-t{display:flex;gap:10px;align-items:baseline;margin:0 0 4px;font:600 17px/1.3 "Newsreader",serif;overflow-wrap:anywhere}
+.mq-t .tk-n{font:600 24px/1 "Newsreader",serif;color:var(--sc)}
+.mq .td-steps{margin:8px 0 10px;padding-left:22px;display:flex;flex-direction:column;gap:10px;line-height:1.5}
+.mt-how{margin:4px 0 6px;padding-left:18px;font-size:12.5px;line-height:1.5;color:var(--t2)}
+.mq-aula{margin-top:12px;padding-top:10px;border-top:1px dashed var(--bd)}
+
 /* La ventana de una tarea */
 .td-dlg{width:min(680px,calc(100vw - 32px));max-height:min(86dvh,880px);padding:0;overflow:hidden;color:var(--tx);background:var(--c1);
   border:1px solid var(--bd);border-top:4px solid var(--sc);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.45)}

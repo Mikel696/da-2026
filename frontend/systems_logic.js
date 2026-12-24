@@ -2561,9 +2561,11 @@ const SYS = (() => {
   // El texto a pegar se muestra completo (para leerlo antes) y se copia con un toque.
   function _mtStep(x) {
     if (typeof x === 'string') return `<li>${esc(x)}</li>`;
+    const ls = (x.links || (x.link ? [x.link] : [])).filter(Boolean);
+    const how = (x.how || []).length ? `<ul class="mt-how">${x.how.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : '';
     const extra = (x.copy ? `<blockquote class="mt-copy">${esc(x.copy)}</blockquote>` : '')
-      + ((x.link || x.copy) ? `<div class="mt-row-a">${x.link ? _mtLink(x.link) : ''}${x.copy ? `<button type="button" class="mt-lk" data-mt="copy" data-v="${escA(x.copy)}">📋 ${esc(x.copyLabel || 'Copiar texto')}</button>` : ''}</div>` : '');
-    return `<li>${esc(x.t)}${extra}</li>`;
+      + ((ls.length || x.copy) ? `<div class="mt-row-a">${ls.map(_mtLink).join('')}${x.copy ? `<button type="button" class="mt-lk" data-mt="copy" data-v="${escA(x.copy)}">📋 ${esc(x.copyLabel || 'Copiar texto')}</button>` : ''}</div>` : '');
+    return `<li>${esc(x.t)}${how}${extra}</li>`;
   }
   function _mtNote(n) {
     return `<div class="mt-row compact note"><span class="mt-row-d">${esc(n.when || '')}</span><span class="mt-row-t">${esc(n.text)}${n.est ? ' ' + EST_MINI : ''}</span></div>`;
@@ -2610,95 +2612,39 @@ const SYS = (() => {
       <span class="mt-data">${body}</span>
     </button>`;
   }
-  // Ficha de la materia: los datos que piden los formularios de la CUN (Reglas de participación,
-  // evaluaciones, solicitudes). Un dato sin fuente sale como hueco, nunca adivinado.
-  // La cédula no se escribe aquí: este archivo es público.
-  function _mtFicha(s) {
-    const rows = [
-      ['Docente (facilitador)', s.professor],
-      ['Correo del docente', s.professor_email],
-      ['Código de la asignatura', s.code],
-      ['Nombre de la asignatura', s.name],
-      ['Número de grupo (ficha)', s.group],
-      ['Período', s.period],
-      ['Programa académico', 'Ingeniería de Sistemas'],
-      ['Modalidad', 'Virtual'],
-      ['Estudiante', 'Miguel Angel Barros Torres'],
-      ['Horario de clase', s.schedule],
-    ];
-    const cell = ([k, v]) => `<div class="mt-fi"><span class="mt-fi-k">${esc(k)}</span>${v
-      ? `<button type="button" class="mt-fi-v" data-mt="copy" data-v="${escA(v)}" title="Copiar">${esc(v)}<span aria-hidden="true">📋</span></button>`
-      : '<span class="mt-fi-v none">Sin dato verificado</span>'}</div>`;
-    const k = `mb:${s.id}:ficha`, open = k in _dbFold ? _dbFold[k] : false;
-    return `<details class="mt-blk mt-fb mt-ficha" data-fold="${escA(k)}"${open ? ' open' : ''}><summary class="mt-blk-h">🪪 Ficha de la materia <span class="mt-fi-h">· para formularios · toca un dato para copiarlo</span></summary>
-      <div class="mt-fi-g">${rows.map(cell).join('')}<div class="mt-fi"><span class="mt-fi-k">Cédula</span><span class="mt-fi-v none">La tuya (no se guarda en esta página pública)</span></div></div></details>`;
+  // Una tarea del parte, en plano: título, pasos en orden (con cómo y enlaces), texto para pegar y enlaces.
+  function _mtQue(x, n) {
+    const it = x.it, fill = (it.fill || []).filter(f => f && f.text), hot = it.prio === 'p0';
+    const links = (it.links || []).filter(l => l && (l.url || l.nb));
+    return `<section class="mq${hot ? ' hot' : ''}"><h4 class="mq-t"><span class="tk-n">${n}</span>${esc(it.title)}</h4>
+      <p class="td-meta">${_todoMeta(it)}${hot ? '<span class="tk-hot">urgente</span>' : ''}</p>
+      ${(it.steps || []).length ? `<ol class="td-steps">${it.steps.map(_mtStep).join('')}</ol>` : ''}
+      ${fill.map(f => `<div class="tk-fill-i"><p class="tk-fill-k">${esc(f.label || 'Texto')}</p><blockquote class="mt-copy">${esc(f.text)}</blockquote><button type="button" class="mt-lk" data-mt="copy" data-v="${escA(f.text)}">📋 Copiar</button></div>`).join('')}
+      <div class="mt-row-a">${links.map(_mtLink).join('')}${_mtDoneBtn({ kind: 'item', key: it.id, title: it.title, done: false })}</div></section>`;
   }
-  // Orden de las cintas de una materia (17-dic): lo que hay que hacer y lo vencido arriba; ACA y fechas
-  // después; lo ya hecho, la ficha y los enlaces al final.
-  const _MT_ORDER = ['todo', 'past', 'aca', 'later', 'cls', 'done', 'ficha', 'links'];
-  function _mtOrder(out) {
-    const key = h => { const m = /data-fold="mb:[^:"]*:([^"]+)"/.exec(h); return m ? m[1] : ''; };
-    return out.map((h, i) => ({ h, i, o: _MT_ORDER.indexOf(key(h)) })).sort((a, b) => (a.o < 0 ? 99 : a.o) - (b.o < 0 ? 99 : b.o) || a.i - b.i).map(x => x.h).join('');
-  }
+  // Pedido de Miguel (23-dic): cada materia muestra una sola lista desplegable, «Qué hacer», con los pasos en orden
+  // y los enlaces de lo que se usa. Sin ficha, cronograma, clases ni lo ya hecho.
   function _mtPanel(host, s, f, ctx) {
-    // Cada bloque se pliega (pedido de Miguel, 16-dic: «ocupan mucho espacio»). El resumen dice lo esencial
-    // sin abrirlo; lo abierto se recuerda mientras la página siga abierta.
-    const blk = (name, n, html, cls, key, sum, def) => {
-      const k = `mb:${s.id}:${key || name}`, open = k in _dbFold ? _dbFold[k] : !!def;
-      return `<details class="mt-blk mt-fb${cls ? ' ' + cls : ''}" data-fold="${escA(k)}"${open ? ' open' : ''}>
-        <summary class="mt-blk-h">${name}${n ? ` <span class="n">${n}</span>` : ''}${sum ? `<span class="mt-fb-s">${sum}</span>` : ''}</summary>
-        <div class="mt-fb-b">${html}</div></details>`;
-    };
-    const g = gradeStats(s);
-    let grade = '';
-    if (g && g.done) {
-      const tail = g.left <= 0 || g.need === null ? ''
-        : g.need <= 0 ? ` · ya aseguraste ${g.meta.toFixed(1)}`
-        : g.need > 5 ? ` · para ${g.meta.toFixed(1)} ya no alcanza`
-        : ` · necesitas <b>${g.need.toFixed(2)}</b> en el ${g.left} % que falta`;
-      grade = `<p class="mt-grade">Notas: llevas <b>${g.acum.toFixed(2)}</b> de 5 con el ${g.done} % evaluado${tail}</p>`;
-    }
-    const out = [];
-    // 1. Lo que hay que hacer, en orden y con sus pasos a la vista (mismas tarjetas que el Dashboard).
-    const todo = _todoBlock(ctx, s.id);
-    const TL = _todoList(ctx, s.id);
-    const nxt = TL.todo[0];
-    const status = TL.todo.length
-      ? `${TL.todo.length} por hacer${nxt && nxt.it.due ? ` · lo primero cierra ${wlFmtDue(nxt.it.due)}` : ''}`
-      : '✓ al día en el parte de esta semana';
-    if (todo) out.push(blk('Qué hacer, en orden', null, `<p class="tk-lead">Ve en orden. Toca una cinta y ves todo: qué es, para qué, lo que necesitas, los pasos, los enlaces y el texto listo para pegar. Al terminar, «✓ Hecho».</p>${todo}`, 'mt-todo', 'todo', esc(status), true));
-    // 2. Lo que solo está en el cronograma (sin pasos del parte): una cinta por entrega, plegadas.
-    const rest = [...f.urgent, ...f.week, ...f.later].filter(e => e.kind !== 'item');
-    if (rest.length || f.next.length) out.push(blk('Más adelante en el cronograma', rest.length + f.next.length,
-      rest.map(e => _mtRow(e, { compact: true })).join('') + f.next.map(_mtNote).join(''), '', 'later', 'fechas del resto del bloque'));
-    // 3. ACA de la materia: la misma cinta de la pestaña 🎯 ACAs (pasos, enlaces, lo hecho aparte).
-    if (f.acas.length) {
-      const pendA = f.acas.filter(a => _acaStatus(a, ctx.raw) !== 'entregado'), doneA = f.acas.filter(a => _acaStatus(a, ctx.raw) === 'entregado');
-      const a0 = pendA[0];
-      const sum = a0 ? `${ACA_ST[_acaStatus(a0, ctx.raw)].label}${a0.closes ? ` · cierra ${wlFmtDue(a0.closes)}` : ''}` : '✓ entregada';
-      out.push(blk(f.acas.length > 1 ? 'ACAs' : 'ACA', null, `<div class="acb-l">${pendA.map(a => _acaBand(a, ctx.raw, host)).join('')}</div>`
-        + (doneA.length ? `<ul class="acd-in">${doneA.map(a => `<li>✓ ${esc(a.title)}</li>`).join('')}</ul>` : ''), '', 'aca', esc(sum)));
-    }
-    if (f.classes.length) out.push(blk('Clases recientes', f.classes.length, f.classes.map(_mtClass).join(''), '', 'cls', 'lo que dijo el profe en cada clase'));
-    if (!todo && !rest.length && !f.acas.length) out.push(`<p class="mt-empty">Nada pendiente en ${esc(_short(s))}.</p>`);
+    const TL = _todoList(ctx, s.id), nxt = TL.todo[0];
+    const sum = TL.todo.length ? `${TL.todo.length} por hacer${nxt && nxt.it.due ? ` · lo primero cierra ${wlFmtDue(nxt.it.due)}` : ''}` : '✓ al día';
     const sl = s.subject_links || {};
     const links = [
       s.cdigital_id ? _mtLink({ label: '🎓 Aula en CDigital', url: `https://cdigital.cun.edu.co/course/view.php?id=${s.cdigital_id}` }) : '',
       sl.clase ? _mtLink({ label: '📡 Clase', url: sl.clase }) : '',
       sl.grabaciones ? _mtLink({ label: '📹 Grabaciones', url: sl.grabaciones }) : '',
       sl.material ? _mtLink({ label: '📂 Material', url: sl.material }) : '',
-      `<button type="button" class="mt-lk" data-mt="card" data-sid="${escA(s.id)}">📓 Cuaderno, archivos y notas</button>`,
     ].join('');
-    out.push(_mtFicha(s));
-    out.push(blk('Enlaces', null, `<div class="mt-row-a">${links}</div>`, '', 'links', 'aula, clase, grabaciones y cuaderno'));
-    if (f.past.length) out.push(blk('⚠ Con fecha pasada sin marcar', f.past.length, `<p class="mt-src">Si ya lo hiciste, márcalo. Si de verdad quedó pendiente, déjalo así.</p>${f.past.map(e => _mtRow(e, { compact: true })).join('')}`, '', 'past', 'revisa si ya lo hiciste'));
-    if (f.done.length) out.push(blk('✓ Ya hecho', f.done.length, f.done.map(e => _mtRow(e, { compact: true })).join(''), 'done', 'done', 'lo que ya marcaste'));
+    const k = `mb:${s.id}:todo`, open = k in _dbFold ? _dbFold[k] : true;
     const sub = [s.code, s.schedule].filter(Boolean).map(esc).join(' · ');
     return `<header class="mt-ph">
         <div class="mt-ph-l"><h3 class="mt-pt"><span aria-hidden="true">${s.icon || '📚'}</span> ${esc(s.name)}</h3>${sub ? `<p class="mt-ps">${sub}</p>` : ''}</div>
         <button type="button" class="mt-x" data-mt="tile" data-host="${host}" data-sid="${escA(s.id)}" aria-label="Cerrar ${escA(_short(s))}">✕</button>
       </header>
-      ${grade}${_mtOrder(out)}`;
+      <details class="mt-blk mt-fb mt-todo" data-fold="${escA(k)}"${open ? ' open' : ''}>
+        <summary class="mt-blk-h">Qué hacer<span class="mt-fb-s">${esc(sum)}</span></summary>
+        <div class="mt-fb-b">${TL.todo.map((x, i) => _mtQue(x, i + 1)).join('') || `<p class="mt-empty">Nada pendiente en ${esc(_short(s))}.</p>`}
+          ${links ? `<div class="mt-row-a mq-aula">${links}</div>` : ''}</div>
+      </details>`;
   }
 
   // ══ TABLERO DEL DASHBOARD ══
