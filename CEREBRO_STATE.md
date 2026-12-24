@@ -11,6 +11,15 @@
 
 ---
 
+## 📚 10-SYS · panel de cada materia: una sola lista «Qué hacer» — miércoles 23-dic
+
+- **Pedido de Miguel:** quitar las cintas de la ficha de materia (Más adelante en el cronograma, Clases recientes, Ya hecho, Ficha, Enlaces, ACAs) y dejar una sola lista desplegable con los pasos en orden y los enlaces.
+- **Hecho:** `_mtPanel` (systems_logic.js `?v=p67`, css `?v=18`) pinta solo `Qué hacer` (abierta por defecto) con las tareas pendientes del parte (`_mtQue`) y, al final, aula/clase/grabaciones/material. `_mtStep` acepta ahora pasos `{t, how[], links[]}`. Se retiraron `_mtFicha`, `_MT_ORDER` y `_mtOrder` del panel (la pestaña 🎯 ACAs y la ventana de tarea no cambian).
+- **Verificado en producción** (sesión de Miguel): las 4 materias con ACA abierto muestran una sola sección con sus pasos y enlaces.
+- **Ojo:** una tarea con `kind: "aviso"` no entra en la lista (cuenta como dato para tener en cuenta); marcar `done` una tarea que Claude solo preparó la saca de la lista.
+
+---
+
 ## 📡 10-SYS · Parte `26V05-S12` (Bloque II, semana 4) — miércoles 16-dic (noche)
 - Revisión completa pedida por Miguel: CDigital de las 4 aulas, correo CUN y 8 clases grabadas leídas completas.
   Parte `26V05-S12` inyectado (6 actividades, 9 clases) y 4 ACA actualizados con `SYS.setAca`; verificado en Supabase, cola 0.
