@@ -1,14 +1,12 @@
-# Informe nocturno 2026-12-23
+# Informe nocturno 2026-12-24
 
-1. Versiones en lockstep: 🟢 cloud-sync.js?v=p26 (8 páginas) y nb-shared.js?v=p28 (3 páginas); una sola versión por archivo.
-2. Frescura de datos: 🟢 credit-co, jobs-feed, macro-co y world generados hoy 23-dic ~03:37 UTC.
-3. Sintaxis: 🟢 node --check sin fallos en todos los .js de frontend/js/ y frontend/.
-4. Enlaces internos: 🟢 ningún href/src roto (solo falsos positivos de plantillas JS en pages/english-engine.html y el about:blank de index.html).
-5. Seguridad: 🟢 sin service_role, tokens, contraseñas ni sk- reales. Nombres de clientes: 0 en el árbol, 0 en el historial (palabra completa). Por subcadena, un término da 16 commits: es el falso positivo ya conocido (la palabra de la API de YouTube).
-6. Sesiones: sin cambios en docs/sesiones/ en 48 h.
+1. Versiones en lockstep: VERDE. cloud-sync.js?v=p26 (8 páginas), nb-shared.js?v=p28 (3 páginas); una sola versión por archivo.
+2. Frescura de datos: VERDE. credit-co, jobs-feed, macro-co y world generados hoy 03:40 UTC.
+3. Sintaxis: VERDE. node --check sin fallos en frontend/js/ y frontend/.
+4. Enlaces internos: VERDE. Solo salieron falsos positivos (about:blank y variables de JS dentro de english-engine.html); ningún archivo realmente inexistente.
+5. Seguridad: VERDE. Sin claves, tokens ni contraseñas. Nombres de clientes: 0 en el árbol, 0 en el historial (repo ya completo, no superficial).
+6. Sesiones: VERDE. Ningún archivo de docs/sesiones/ cambió en las últimas 48 h (los 3 existentes son de octubre y noviembre).
 
-Cola: sin tareas [ ] ni [r]; no se hizo ninguna tarea.
-
+Cola: sin tareas marcadas [ ] (solo hay [x]); no se hizo ninguna. Sin rama nocturna.
 Arreglos: ninguno necesario.
-
-Decisiones de Miguel: ninguna. La cola sigue vacía; el Integrador puede rellenarla si quiere que el guardián produzca algo.
+Decisiones para Miguel: ninguna. Conviene que el Integrador rellene la cola si quiere que el guardián trabaje.
