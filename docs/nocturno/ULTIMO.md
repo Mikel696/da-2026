@@ -1,13 +1,12 @@
-# Informe nocturno 2026-12-26
+# Informe nocturno · 2026-12-27
 
-1. Versiones en lockstep: 🟢 cloud-sync.js?v=p26 (8 páginas), nb-shared.js?v=p28 (3 páginas). Una sola versión por archivo.
-2. Frescura de datos: 🟢 credit-co, jobs-feed, macro-co y world generados el 26-dic 03:19 UTC (menos de 1 día).
-3. Sintaxis: 🟢 node --check sin fallos en frontend/js/ y frontend/.
-4. Enlaces internos: 🟢 sin enlaces rotos reales (solo about:blank y plantillas internas de english-engine.html).
-5. Seguridad: 🟢 sin service_role, tokens ni sk-. Nombres de clientes: 0 en el árbol, 17 en el historial con búsqueda de texto suelto; con palabra completa son 0 (es una sigla corta dentro de otras palabras, igual que ayer). Sin acción.
-6. Sesiones: 🟡 tres archivos de docs/sesiones/ con fecha reciente en disco (juegos 23-oct, convoy 10-nov, luciérnaga 9-nov); son notas de diseño de juegos de hace semanas, sin cambios reales (el repo se clona de nuevo cada noche).
+1. Versiones en lockstep: 🟢 cloud-sync.js solo `p26` (8 páginas); nb-shared.js solo `p28` (3 páginas).
+2. Frescura de datos: 🟢 credit-co, jobs-feed, macro-co y world con generatedAt de hoy (27-dic, ~02:49 UTC). Los demás JSON llevan fecha fija de edición manual, no de la Action.
+3. Sintaxis: 🟢 `node --check` sin fallos en todos los .js de frontend/ y frontend/js/.
+4. Enlaces internos: 🟢 ninguno roto. Los únicos que salta son `about:blank` y plantillas de JavaScript dentro de english-engine.html (no son archivos).
+5. Seguridad: 🟢 sin service_role real, tokens ni sk-. Nombres de clientes: 0 en el árbol, 0 en el historial con palabra completa. Con texto suelto, uno de los términos da 17 commits: es una sigla corta dentro de otra palabra (la de la API de YouTube), igual que en informes anteriores. Sin acción.
+6. Sesiones: 🟢 nada en docs/sesiones/ en las últimas 48 horas.
 
-Cola: sin tareas `[ ]` ni `[r]` en docs/noche/COLA.md (todas `[x]`); no se hizo ninguna.
-
+Cola: sin tareas `[ ]` (las 5 están `[x]`). No se hizo ninguna.
 Arreglos: ninguno necesario.
-Decisiones para Miguel: ninguna. La cola está vacía; el Integrador puede rellenarla si quiere trabajo nocturno.
+Para Miguel: nada; hay que llenar la cola si quieres que el guardián trabaje de noche.
