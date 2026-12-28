@@ -1,12 +1,13 @@
-# Informe nocturno · 2026-12-27
+# Informe del guardián · 2026-12-28
 
-1. Versiones en lockstep: 🟢 cloud-sync.js solo `p26` (8 páginas); nb-shared.js solo `p28` (3 páginas).
-2. Frescura de datos: 🟢 credit-co, jobs-feed, macro-co y world con generatedAt de hoy (27-dic, ~02:49 UTC). Los demás JSON llevan fecha fija de edición manual, no de la Action.
-3. Sintaxis: 🟢 `node --check` sin fallos en todos los .js de frontend/ y frontend/js/.
-4. Enlaces internos: 🟢 ninguno roto. Los únicos que salta son `about:blank` y plantillas de JavaScript dentro de english-engine.html (no son archivos).
-5. Seguridad: 🟢 sin service_role real, tokens ni sk-. Nombres de clientes: 0 en el árbol, 0 en el historial con palabra completa. Con texto suelto, uno de los términos da 17 commits: es una sigla corta dentro de otra palabra (la de la API de YouTube), igual que en informes anteriores. Sin acción.
-6. Sesiones: 🟢 nada en docs/sesiones/ en las últimas 48 horas.
+1. Versiones en lockstep: VERDE. cloud-sync.js solo `p26` (8 páginas), nb-shared.js solo `p28` (3 páginas).
+2. Frescura de datos: VERDE. credit-co, jobs-feed, macro-co y world generados hoy 03:14–03:19 UTC. Los demás JSON llevan fecha fija (nov/dic), no son del Action.
+3. Sintaxis: VERDE. `node --check` sin fallos en frontend/js/ y frontend/.
+4. Enlaces internos: VERDE. Los únicos «rotos» son plantillas de JavaScript dentro de pages/english-engine.html (no son enlaces).
+5. Seguridad: VERDE. Sin claves ni tokens. Nombres de clientes: 0 en el árbol, 0 en el historial publicado (una búsqueda por subcadena dio coincidencias falsas dentro de otra palabra; con límites de palabra, 0).
+6. Sesiones: sin cambios reales en 48 h (los 3 archivos de docs/sesiones/ son de juegos, nov; su fecha reciente es solo del clon).
 
-Cola: sin tareas `[ ]` (las 5 están `[x]`). No se hizo ninguna.
-Arreglos: ninguno necesario.
-Para Miguel: nada; hay que llenar la cola si quieres que el guardián trabaje de noche.
+Cola: no hay tareas `[ ]` ni `[r]` en docs/noche/COLA.md (todas `[x]`). No se hizo ninguna tarea.
+
+Arreglos: ninguno hizo falta.
+Necesita decisión de Miguel: nada. La cola está vacía; el Integrador debe rellenarla si quiere trabajo nocturno.
