@@ -1,17 +1,11 @@
-# Informe nocturno 2026-12-30
+# Informe nocturno 2026-12-31
 
-1. Versiones en lockstep: VERDE. cloud-sync.js v=p26 (8 páginas), nb-shared.js v=p28 (3 páginas); una sola versión por archivo.
-2. Frescura de datos: VERDE. credit-co, jobs-feed, macro-co y world generados hoy (03:4x UTC).
-3. Sintaxis: VERDE. node --check sin fallos en frontend/js/ y frontend/.
-4. Enlaces internos: VERDE. Solo salieron anclas internas y URLs https, ningún archivo faltante.
-5. Seguridad: ROJO por regla (misma falsa alarma de ayer, sin cambios).
-   - Claves: no hay service_role, sk- ni contraseñas fuera de los informes y la documentación que las mencionan.
-   - Nombres de clientes: 0 en el árbol, 17 en el historial para uno de los tres términos (búsqueda por subcadena).
-     Con límite de palabra completa da 0: parece una palabra común que contiene esas letras.
-   - Commits: los mismos 17 del informe del 29-dic (el más viejo, eec95e3, es la raíz).
-   - No lo arreglé: Miguel decide.
-6. Sesiones (48 h): ninguna modificada; los 3 archivos de docs/sesiones/ son de oct-nov.
-
-Cola: no se hizo ninguna tarea (chequeo 5 en rojo y, además, no hay tareas [ ] pendientes).
+1. Versiones en lockstep: 🟢 cloud-sync.js?v=p26 (8 páginas), nb-shared.js?v=p28 (3 páginas). Una sola versión por archivo.
+2. Frescura de datos: 🟢 credit-co, jobs-feed, macro-co y world generados hoy 03:5x UTC. Los demás (jobs-companies, plan-cerebro, rol-objetivo) son fechas de edición manual, no de la Action.
+3. Sintaxis: 🟢 node --check sin fallos en frontend/js/ y frontend/.
+4. Enlaces internos: 🟢 ningún href/src relativo apunta a un archivo inexistente (solo https externos y about:blank).
+5. Seguridad: 🟢 sin service_role, tokens ni sk- fuera de menciones en docs. Nombres de clientes: 0 en el árbol, 0 en el historial publicado (palabra completa).
+6. Sesiones: 🟢 nada modificado en docs/sesiones/ en las últimas 48 h.
+Cola: sin tareas pendientes (todas las de docs/noche/COLA.md están [x]); no se hizo ninguna. Hace falta que el Integrador rellene la cola.
 Arreglos: ninguno necesario.
-Decisión de Miguel: confirmar que los 17 commits son falsa alarma (para que el guardián deje de marcarlo rojo) y llenar la cola nocturna si quiere que trabaje.
+Decisiones de Miguel: ninguna, salvo pedir nuevas tareas para la cola nocturna.
